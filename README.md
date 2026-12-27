@@ -21,6 +21,10 @@ Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. All 
 
 The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed. The papers are also on [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88).
 
+## Support
+
+All current project materials remain free and publicly accessible. If paid access or supporter contributions are introduced later, Patreon will be the sole payment channel. Paid access and Patreon payouts are not currently configured.
+
 ## Questions are welcome
 
 Professors and engineers are invited to read the projects, ask hard questions and point out mistakes. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
