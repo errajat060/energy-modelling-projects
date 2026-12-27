@@ -1,2 +1,28 @@
-# energy-modelling-projects
-Seven open projects on hydrogen and power systems in GAMS, Python and MATLAB
+# Seven open projects on hydrogen and power systems
+
+Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. All code is free to use (MIT licence).
+
+## Two GAMS projects from the course Energy Systems Modelling
+
+| | Question | Result | Open |
+|---|---|---|---|
+| 1 | What does it cost to avoid the worst case when future demand is unknown? | A risk-averse planner (CVaR) pays 3.2 % more on average and lowers the worst case by 3.7 % | [code](https://github.com/errajat060/risk-averse-investment-planner-gams) |
+| 2 | Which power plants are built when CO2 gets a price? | From 0 to 80 EUR/t, lignite disappears and emissions fall by 96 % (own example data) | [code](https://github.com/errajat060/co2-price-investment-gams) |
+
+## Five independent studies in Python, MATLAB and GAMS
+
+| | Question | Result | Open |
+|---|---|---|---|
+| 3 | At which load does an alkaline electrolysis plant work best? | 53 % load with 53.2 kWh/kg, heater included | [code](https://github.com/errajat060/alkaline-electrolysis-plant-balance), [animated page](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) |
+| 4 | Does high pressure in an AEM stack make hydrogen cheaper? | Not in this model: 6.40 EUR/kg at 35 bar, 4.71 at 1.5 bar | [code](https://github.com/errajat060/high-pressure-aem-stack-design), [animated page](https://errajat060.github.io/high-pressure-aem-stack-design/) |
+| 5 | Which pair of metal hydrides compresses hydrogen best with waste heat? | On paper from 10 to 122 bar with heat at 100 °C | [code](https://github.com/errajat060/metal-hydride-compressor-screening), [animated page](https://errajat060.github.io/metal-hydride-compressor-screening/) |
+| 6 | Hydrogen by pipeline or made on site in Germany? | 5.49 against 9.40 EUR/kg with wind and solar power only | [code](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany), [animated page](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) |
+| 7 | What is a flexible electrolyzer worth at the power prices of 2025? | The cost falls from 6.24 to 5.84 EUR/kg | [code](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [animated page](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) |
+
+The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed. The papers are also on [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88).
+
+## Questions are welcome
+
+Professors and engineers are invited to read the projects, ask hard questions and point out mistakes. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
+
+I finish my M.Sc. in March 2027 and look for a PhD position or a full-time job in Germany or Italy from April 2027.
