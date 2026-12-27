@@ -1,6 +1,12 @@
-# Seven open projects on hydrogen and power systems
+# Energy and power systems modelling portfolio
 
-Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. All code is free to use (MIT licence).
+**Rajat Kumar** · M.Sc. candidate in Power Engineering, BTU Cottbus-Senftenberg
+**Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB
+**Availability:** seeking a PhD or full-time energy-modelling role in Germany or Italy from April 2027.
+
+[LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88)
+
+All code is free to use under the MIT licence.
 
 ## Two GAMS projects from the course Energy Systems Modelling
 
@@ -19,10 +25,14 @@ Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. All 
 | 6 | Hydrogen by pipeline or made on site in Germany? | 5.49 against 9.40 EUR/kg with wind and solar power only | [code](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany), [animated page](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) |
 | 7 | What is a flexible electrolyzer worth at the power prices of 2025? | The cost falls from 6.24 to 5.84 EUR/kg | [code](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [animated page](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) |
 
-The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed. The papers are also on [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88).
+The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed.
+
+## Research status
+
+These are independent working papers, not peer-reviewed papers or university publications. Full text, code, and supporting materials are currently available from the project repositories; paid access is not configured.
 
 ## Questions are welcome
 
 Professors and engineers are invited to read the projects, ask hard questions and point out mistakes. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
 
-I finish my M.Sc. in March 2027 and look for a PhD position or a full-time job in Germany or Italy from April 2027.
+I expect to complete my M.Sc. in March 2027 and am available from April 2027.

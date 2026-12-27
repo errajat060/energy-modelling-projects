@@ -19,7 +19,8 @@ class PortfolioTests(unittest.TestCase):
 
     def test_profile_includes_job_search_status(self):
         readme = README.read_text(encoding="utf-8").lower()
-        self.assertIn("job", readme)
+        self.assertIn("seeking", readme)
+        self.assertIn("role", readme)
         self.assertIn("april 2027", readme)
 
 
