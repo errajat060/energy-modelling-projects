@@ -27,6 +27,12 @@ All code is free to use under the MIT licence.
 
 The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed.
 
+## Maintained PEM electrolyzer software
+
+The [PEM electrolyzer model](https://github.com/errajat060/pem-electrolyzer-model) covers cell and stack physics, plant dynamics, kinetic fitting, and least-cost dispatch, with Python tests and MATLAB/GAMS examples.
+
+The older [PEM repository](https://github.com/errajat060/pem-electrolyzer-model-old) is an archive; use the maintained repository for current work.
+
 ## Research status
 
 These are independent working papers, not peer-reviewed papers or university publications. Full text, code, and supporting materials are currently available from the project repositories; paid access is not configured.
