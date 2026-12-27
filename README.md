@@ -35,7 +35,7 @@ The older [PEM repository](https://github.com/errajat060/pem-electrolyzer-model-
 
 ## Research status
 
-These are independent working papers, not peer-reviewed papers or university publications. Full text, code, and supporting materials are currently available from the project repositories; paid access is not configured.
+These are independent working papers, not peer-reviewed papers or university publications. Full text, code, and supporting materials are currently available from the project repositories. If paid access or supporter contributions are introduced later, Patreon is intended as the sole payment channel; neither paid access nor Patreon payouts are currently configured.
 
 ## Questions are welcome
 
