@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this portfolio, please cite it as below."
+title: "Energy and power systems modelling portfolio"
+authors:
+  - family-names: Kumar
+    given-names: Rajat
+    orcid: "https://orcid.org/0009-0009-8115-8099"
+url: "https://github.com/errajat060/energy-modelling-projects"
+license: MIT
+date-released: 2026-12-30

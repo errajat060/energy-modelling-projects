@@ -5,7 +5,7 @@
 
 [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-All code is free to use under the MIT licence.
+All code is free to use under the [MIT licence](LICENSE).
 
 I build small energy models, check them in more than one program and write down what they leave out. Two of the projects come from my course Energy Systems Modelling. I did all the others on my own, outside my courses.
 
@@ -47,7 +47,7 @@ I build small energy models, check them in more than one program and write down 
 | 6 | Hydrogen by pipeline or made on site in Germany? | 5.49 against 9.40 EUR/kg with wind and solar power only | [code](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany), [paper](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) |
 | 7 | What is a flexible electrolyzer worth at the power prices of 2025? | The cost falls from 6.24 to 5.84 EUR/kg | [code](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [paper](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) |
 
-The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed.
+The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers, not publications of the university.
 
 ## Six small educational models
 
@@ -62,15 +62,15 @@ These models use illustrative or synthetic inputs. Models 8 to 12 each have a sh
 | 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [paper](https://github.com/errajat060/electrolyzer-waste-heat-district-energy/blob/main/paper/paper.pdf) |
 | 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt) |
 
-## Maintained PEM electrolyzer software
+## PEM electrolyzer software
 
 The [PEM electrolyzer model](https://github.com/errajat060/pem-electrolyzer-model) covers cell and stack physics, plant dynamics, kinetic fitting, and least-cost dispatch, with Python tests and MATLAB/GAMS examples.
 
-The older [PEM repository](https://github.com/errajat060/pem-electrolyzer-model-old) is an archive with the same code; please use the maintained one.
+## How to cite
 
-## Research status
+R. Kumar, "Energy and power systems modelling portfolio," 2026. [Online]. Available: https://github.com/errajat060/energy-modelling-projects
 
-The ten papers are independent working papers, not peer reviewed and not university publications. Full text, code, and supporting materials are currently available from the project repositories. If paid access or supporter contributions are introduced later, Patreon is intended as the sole payment channel; neither paid access nor Patreon payouts are currently configured.
+To cite a single project, use the line in its own README. Author: Rajat Kumar, ORCID [0009-0009-8115-8099](https://orcid.org/0009-0009-8115-8099). You can also use the **Cite this repository** button on the right of the GitHub page.
 
 ## Questions are welcome
 
