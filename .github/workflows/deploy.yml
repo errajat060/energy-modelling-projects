@@ -7,7 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
 concurrency:
   group: website
   cancel-in-progress: false
@@ -32,8 +31,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       # The website is published from the gh-pages branch. Nothing is committed to main, so this workflow never starts itself.
       - name: Publish on GitHub Pages
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git fetch -q --depth 1 origin gh-pages
           git worktree add -q "$RUNNER_TEMP/site" FETCH_HEAD
@@ -44,7 +41,6 @@ jobs:
           if git diff --cached --quiet; then echo "The website is already up to date."; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Publish the website"
           git push -q origin HEAD:gh-pages
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "GitHub starts the build itself."
       - name: Publish on Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: |
