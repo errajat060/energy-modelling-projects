@@ -62,6 +62,15 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(len(prices), 8760)
         self.assertEqual(sum(p < 0 for p in prices), 573)
 
+    def test_tree_scene_keeps_its_names_to_itself(self):
+        # its draw() once replaced the draw() of the price map
+        page = build.build()
+        self.assertIn("(()=>{const C=$('air')", page)
+        self.assertEqual(len(re.findall(r"^function draw\(", page.split("(()=>{const C=$('air')")[0], re.M)), 1)
+
+    def test_cv_file_is_there(self):
+        self.assertTrue((ROOT / "docs" / "cv" / "Rajat_Kumar_CV.pdf").read_bytes().startswith(b"%PDF"))
+
 
 if __name__ == "__main__":
     unittest.main()

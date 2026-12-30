@@ -255,7 +255,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-save]'),h=
 const SH=$('share');let su='';function share(l){su=$('url').href+'#'+l.id;const t=l.querySelector('h4').textContent;if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:t,url:su}).catch(()=>{});return}$('sq').textContent=t;$('sl').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(su);SH.showModal()}
 $('sx').onclick=()=>SH.close();SH.addEventListener('click',e=>{if(e.target===SH)SH.close()});$('sc').onclick=async()=>{SH.close();copy(su,'Link copied')};
 // trees and a capture unit at the bottom. An illustration, not a model.
-{const C=$('air'),c=C.getContext('2d');let W,H,G,U,on=true,run=!still,seen=false,last=0,T=0,trees=[],gas=[],down=[],rock=0,smoke=[],car=null,puff=0,made=0;
+(()=>{const C=$('air'),c=C.getContext('2d');let W,H,G,U,on=true,run=!still,seen=false,last=0,T=0,trees=[],gas=[],down=[],rock=0,smoke=[],car=null,puff=0,made=0;
 const spots=[.07,.2,.33,.46,.135,.265,.395,.53],rnd=(a,b)=>a+Math.random()*(b-a),size=t=>Math.min(1,H/480)*(W<600?74:112)*t.k*(.35+.65*t.g);
 const tree=(i,g)=>trees.push({x:spots[i%8],k:[1,.82,1.1,.9,.7,.78,.72,.8][i%8],g,to:g,glow:0,kind:i%3});[0,1,2,3].forEach(i=>tree(i,.75));
 const air=o=>Object.assign(o,{x:rnd(-60,W),y:rnd(24,G*.55),vx:rnd(10,26),p:rnd(0,6),goal:null,wait:rnd(1,9),a:0});
@@ -284,7 +284,7 @@ smoke.forEach(q=>{q.t+=d;q.x-=q.v*d*.7;q.y-=q.v*d*1.25;q.r+=d*8*z});smoke=smoke.
 function loop(n){if(!run||!seen){last=0;return}if(last)step(Math.min(.05,(n-last)/1000));last=n;draw();requestAnimationFrame(loop)}const go=()=>{if(run&&seen&&!last)requestAnimationFrame(loop)};
 let ow=0;new ResizeObserver(()=>{const w=C.clientWidth;if(w!==ow){ow=w;fit()}}).observe(C);new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(C);const PB=$('halt');const pt=()=>PB.textContent=run?'Pause':'Play';pt();PB.onclick=()=>{run=!run;pt();go()};
 $('plant').onclick=e=>{if(trees.length>=8){say('The ground is full of trees');return}tree(trees.length,run?0:.8);trees[trees.length-1].to=.8;if(!run)draw();say(trees.length+' trees');if(trees.length>=8)e.target.textContent='All trees planted'};
-$('unit').onclick=e=>{on=!on;e.target.textContent=on?'Switch capture unit off':'Switch capture unit on';if(!run)draw()}}
+$('unit').onclick=e=>{on=!on;e.target.textContent=on?'Switch capture unit off':'Switch capture unit on';if(!run)draw()}})();
 // message at the bottom, also above the open panel
 const D=$('panel'),T=$('toast');let tt=0;function say(s){(D.open?D:document.body).append(T);T.textContent=s;requestAnimationFrame(()=>T.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),2400)}
 async function copy(s,ok){try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';(D.open?D:document.body).append(a);a.select();const g=document.execCommand('copy');a.remove();if(!g){say('Copying is blocked here. Please select the text.');return}}say(ok)}
