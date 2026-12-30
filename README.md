@@ -1,11 +1,13 @@
 # Energy and power systems modelling portfolio
 
-**Rajat Kumar** · M.Sc. candidate in Power Engineering, BTU Cottbus-Senftenberg<br>
+**Rajat Kumar** · M.Sc. student in Power Engineering, Brandenburg University of Technology (BTU) Cottbus-Senftenberg, Germany<br>
 **Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB
 
 [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
 All code is free to use under the MIT licence.
+
+I build small energy models, check them in more than one program and write down what they leave out. Two of the projects come from my course Energy Systems Modelling. I did all the others on my own, outside my courses.
 
 ## Three results to start with
 
@@ -13,7 +15,13 @@ All code is free to use under the MIT licence.
 - **High pressure does not make AEM hydrogen cheaper in my model:** 6.40 EUR/kg at 35 bar against 4.71 at 1.5 bar, because the thicker membrane it needs costs more electricity than the compressor saves. [See why](https://errajat060.github.io/high-pressure-aem-stack-design/).
 - **Paying 3.2 % more on average lowers the worst case by 3.7 %.** That is the trade of a risk-averse power plant planner with CVaR. [Read the GAMS model](https://github.com/errajat060/risk-averse-investment-planner-gams).
 
-**How you can check them:** the main studies solve the same problem in several programs and compare the answers. Tests run on GitHub after every change, and every README says what the model leaves out.
+## How I work
+
+- **More than one program:** the five independent studies are solved in Python, MATLAB and GAMS, and the answers are compared.
+- **Tests:** they run on GitHub after every change to a project.
+- **Sources:** every idea, number and data set names where it comes from. Own assumptions are marked.
+- **Mistakes stay visible:** a real-gas check showed that my ideal-gas vessel model promises 20 % too much hydrogen. The [project](https://github.com/errajat060/compressed-hydrogen-bunkering) says so next to the result.
+- **AI tools** help me with code and text. The numbers come from running the code.
 
 ## Two GAMS projects from the course Energy Systems Modelling
 
@@ -36,11 +44,11 @@ The five studies answer questions from public thesis topic lists of BTU Cottbus-
 
 ## Five small educational models
 
-These models use illustrative or synthetic inputs. They show the method, they are not validated against measured data, and they are not meant for design or investment decisions.
+These models use illustrative or synthetic inputs. Each one has a short paper (PDF). They show the method, they are not validated against measured data, and they are not meant for design or investment decisions.
 
 | | Question | Result of the example | Open |
 |---|---|---|---|
-| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss) | [code](https://github.com/errajat060/compressed-hydrogen-bunkering) |
+| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss); 396 K with real gas properties | [code](https://github.com/errajat060/compressed-hydrogen-bunkering) |
 | 9 | How much hydrogen can an offshore wind plant make when it also has to desalinate its water? | 320 kg in four periods of changing wind | [code](https://github.com/errajat060/offshore-wind-hydrogen-water) |
 | 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance) |
 | 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) |
