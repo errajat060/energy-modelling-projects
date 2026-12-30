@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rajat Kumar: energy models you can check</title>
+<meta name="description" content="Hydrogen and power system models in Python, MATLAB and GAMS by Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg.">
+<meta property="og:title" content="Rajat Kumar: energy models you can check"><meta property="og:description" content="Fourteen questions about hydrogen and power, each with an answer, code and sources."><meta property="og:type" content="website">
+<meta property="og:url" content="https://errajat060.github.io/energy-modelling-projects/"><meta property="og:image" content="https://errajat060.github.io/energy-modelling-projects/preview.png"><meta name="twitter:card" content="summary_large_image">
+<!-- Built by site/build.py. Font: Archivo, SIL Open Font License. Prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. -->
+<style>
+@font-face{font-family:Archivo;src:url(data:font/woff2;base64,@FONT) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--ink:#1b2733;--soft:#4d5b69;--blue:#1f5fa8;--deep:#174a85;--orange:#d9730d;--rest:#e4eaf1;--line:#cfd8e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Archivo,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left))}
+h1,h2{font-stretch:118%;font-weight:680;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.6vw,84px);color:var(--blue);max-width:13em}h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:clamp(20px,2vw,25px);line-height:1.25;font-weight:620;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}a{color:var(--deep);text-underline-offset:.2em}
+.top{padding-block:clamp(40px,8vh,90px) clamp(36px,6vh,64px)}.top p{margin-top:22px;font-size:clamp(18px,1.7vw,22px);line-height:1.5}
+.year{padding-bottom:40px}.year p{margin-top:12px}
+.map{position:relative;margin:26px 0 0}canvas{display:block;width:100%;height:clamp(230px,30vw,350px);image-rendering:pixelated;touch-action:pan-y;cursor:crosshair}
+.months{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:6px}
+.side{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;min-height:22px;gap:16px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.play{display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr;gap:20px 56px;align-items:end;margin-top:26px}
+label{display:flex;justify-content:space-between;gap:12px}label output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);touch-action:pan-y}
+.say{font-size:clamp(20px,2vw,25px);line-height:1.35;font-variant-numeric:tabular-nums;min-height:4.05em}.say b{color:var(--deep)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--soft);margin-top:14px}.key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
+.year .note{font-size:15px;color:var(--soft)}
+section{padding-top:clamp(56px,9vh,100px);scroll-margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 10px}
+button,.dock{background:rgba(214,229,246,.45);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(31,95,168,.16),0 5px 18px rgba(31,95,168,.18);border-radius:999px}
+button{font:650 16px/1 Archivo,system-ui,sans-serif;min-height:44px;padding:8px 19px;color:var(--deep);cursor:pointer;touch-action:manipulation;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+button:hover{background:rgba(190,214,241,.6)}button:active{transform:scale(.95)}button[aria-pressed=true]{background:var(--blue);color:#fff}
+ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 56px;padding:26px 0;border-bottom:1px solid var(--line)}li[hidden]{display:none}
+.go{display:flex;gap:4px 22px;margin-top:4px}.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.how{display:grid;grid-template-columns:1fr 1.4fr;gap:20px 56px}.how p+p{margin-top:16px}
+.write{padding-bottom:150px;min-height:62vh}.write p{margin-top:18px}.write .go{flex-wrap:wrap;font-size:20px}.write .note{font-size:15px;color:var(--soft)}
+.dock{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;padding:5px}
+.dock a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}.dock a[aria-current]{color:var(--deep);background:rgba(255,255,255,.8);box-shadow:0 1px 5px rgba(31,95,168,.25)}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.play,.how,li{grid-template-columns:1fr}.months span:nth-child(even){display:none}.dock a{padding:0 14px;font-size:14px}}
+@media(prefers-reduced-transparency:reduce){button,.dock{background:#e6eff9;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}@media print{.dock,.chips{display:none}}
+</style></head><body>
+<main>
+<header class="wrap top"><h1>Energy models you can check</h1>
+<p>I am Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. I ask small questions about hydrogen and power and calculate the answers in Python, MATLAB and GAMS.</p></header>
+<div class="wrap year" id="year"><h2>When would you make hydrogen?</h2>
+<p>Every cell is one hour of 2025 and has its real German power price. Set the highest price you would pay. The coloured hours are the ones in which your plant runs.</p>
+<div class="map"><div class="side"><span>Midnight at the top, noon in the middle</span><span id="cell"></span></div>
+<canvas id="c" width="365" height="24" role="img" aria-label="Map of all 8760 hours of 2025. Days run from left to right, hours from top to bottom. The hours below your price limit are coloured. Around noon in spring and summer power is often cheap."></canvas>
+<div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
+<div class="play"><div><label for="p">Highest price <output id="o" for="p"></output></label><input id="p" type="range" min="-20" max="200" step="5" value="80"></div>
+<p class="say" id="say" aria-live="polite"></p></div>
+<div class="key"><span><i style="background:#1f5fa8"></i>plant runs</span><span><i style="background:#d9730d"></i>plant runs, price below zero</span><span><i style="background:#dce3eb"></i>plant waits</span></div>
+<p class="note">Electricity only, with 53.6 kWh per kg. Plant, network fees and taxes come on top. The <a href="https://errajat060.github.io/electrolyzer-day-ahead-market-2025/">full study</a> adds the cost of the plant. Prices: Bundesnetzagentur, <a href="https://www.smard.de">SMARD.de</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shown in CET all year.</p></div>
+<section class="wrap" id="work"><h2>Fourteen questions, fourteen models</h2>
+<div class="chips" role="group" aria-label="Choose a topic">@CHIPS</div><p class="sr" id="count" aria-live="polite"></p>
+<ul>
+@ROWS
+</ul></section>
+<section class="wrap how" id="how"><h2>How you can check them</h2><div>
+<p>Five studies are solved in Python, MATLAB and GAMS, and I compare the answers. Tests run on GitHub after every change. Every idea and number names its source, and own assumptions are marked.</p>
+<p>The two GAMS projects on investment and CO2 prices come from my course Energy Systems Modelling. I did the others on my own. Many of them take a topic from a public thesis or a university topic list, and each project names it. The papers are not peer reviewed.</p>
+<p>I also show what went wrong. My first vessel model promised 20 % too much hydrogen, because it used the ideal gas law at 350 bar. The project now says so next to the result.</p>
+<p>AI tools help me with code and text. The numbers come from running the code.</p></div></section>
+<section class="wrap write" id="write"><h2>Found a mistake? Tell me.</h2>
+<p>Questions from professors, engineers and students are welcome.</p>
+<p class="go"><a href="https://www.linkedin.com/in/rajat-k-914028201/">LinkedIn</a><a href="https://github.com/errajat060">GitHub</a><a href="https://www.researchgate.net/profile/Rajat-Kumar-88">ResearchGate</a><a href="https://orcid.org/0009-0009-8115-8099">ORCID</a></p></section>
+</main>
+<nav class="dock" aria-label="Sections"><a href="#year">Prices</a><a href="#work">Projects</a><a href="#how">Checks</a><a href="#write">Contact</a></nav>
+<script>
+const P=@PRICES,$=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),im=x.createImageData(365,24),N=new Intl.NumberFormat('en-GB');
+const at=(d,h)=>P[d*24+h];
+function paint(m){for(let d=0;d<365;d++)for(let h=0;h<24;h++){const v=at(d,h),k=(h*365+d)*4;let q;if(v<=m){if(v<0)q=[217,115,13];else{const t=Math.min(v/160,1);q=[31+t*95,95+t*75,168+t*45]}}else{const t=Math.min(v/250,1);q=[236-t*30,241-t*27,246-t*22]}im.data.set([q[0],q[1],q[2],255],k)}x.putImageData(im,0,0)}
+function read(m){const r=P.filter(v=>v<=m),a=r.reduce((s,v)=>s+v,0)/r.length;$('o').textContent=m+' EUR/MWh';$('p').setAttribute('aria-valuetext',m+' euros per megawatt hour');
+$('say').innerHTML=r.length?`The plant runs <b>${N.format(r.length)} hours</b>, ${Math.round(r.length/87.6)} % of the year, and pays <b>${a.toFixed(0).replace('-','−')} EUR/MWh</b> on average. That is <b>${(a*.0536).toFixed(2).replace('-','−')} EUR</b> of electricity per kg of hydrogen.`:'The plant never runs.'}
+let run=0;const p=$('p');p.addEventListener('input',()=>{cancelAnimationFrame(run);paint(+p.value);read(+p.value)});
+read(80);if(matchMedia('(prefers-reduced-motion:reduce)').matches)paint(80);else{const t0=performance.now();(function f(t){const u=Math.max(0,Math.min(1,(t-t0)/1800)),e=1-(1-u)**3;paint(-60+140*e);if(u<1)run=requestAnimationFrame(f)})(t0)}
+c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),d=Math.min(364,Math.max(0,Math.floor((e.clientX-b.left)/b.width*365))),h=Math.min(23,Math.max(0,Math.floor((e.clientY-b.top)/b.height*24)));
+$('cell').textContent=new Date(Date.UTC(2025,0,1+d)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})+', '+String(h).padStart(2,'0')+':00: '+at(d,h).toFixed(0).replace('-','−')+' EUR/MWh'});c.addEventListener('pointerleave',()=>$('cell').textContent='');
+const B=[...document.querySelectorAll('[data-f]')],L=[...document.querySelectorAll('li')];B.forEach(b=>b.onclick=()=>{B.forEach(a=>a.setAttribute('aria-pressed',a===b));let n=0;L.forEach(l=>{l.hidden=b.dataset.f!=='all'&&l.dataset.t!==b.dataset.f;n+=!l.hidden});$('count').textContent=n+' projects shown'});
+const A=[...document.querySelectorAll('.dock a')],T=A.map(a=>document.querySelector(a.hash));function mark(){let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<innerHeight*.45)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=3;A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}addEventListener('scroll',mark,{passive:true});mark();
+</script></body></html>
