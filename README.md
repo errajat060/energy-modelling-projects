@@ -66,7 +66,7 @@ Each badge opens a project or a file that shows it.
 | 6 | Hydrogen by pipeline or made on site in Germany? | 5.49 against 9.40 EUR/kg with wind and solar power only | [code](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany), [paper](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) |
 | 7 | What is a flexible electrolyzer worth at the power prices of 2025? | The cost falls from 6.24 to 5.84 EUR/kg | [code](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [paper](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) |
 
-The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers, not publications of the university.
+The five studies answer questions from public topic lists of BTU Cottbus-Senftenberg. They are independent working papers, not publications of the university.
 
 ## Six small educational models
 
