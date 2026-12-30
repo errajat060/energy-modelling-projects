@@ -19,6 +19,7 @@ I build small energy models, check them in more than one program and write down 
 
 - **More than one program:** the five independent studies are solved in Python, MATLAB and GAMS, and the answers are compared.
 - **Tests:** they run on GitHub after every change to a project.
+- **Run again:** [CHECKS.md](CHECKS.md) lists which results I calculated again, with which program, and what was not run.
 - **Sources:** every idea, number and data set names where it comes from. Own assumptions are marked.
 - **Mistakes stay visible:** a real-gas check showed that my ideal-gas vessel model promises 20 % too much hydrogen. The [project](https://github.com/errajat060/compressed-hydrogen-bunkering) says so next to the result.
 - **AI tools** help me with code and text. The numbers come from running the code.
