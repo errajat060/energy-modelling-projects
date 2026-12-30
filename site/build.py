@@ -1,6 +1,5 @@
 """Builds docs/index.html, the home page of all projects. Run: python site/build.py"""
 
-import base64
 import csv
 import html
 import json
@@ -54,6 +53,17 @@ WORDS = {
     "co2-price-investment-gams": "gams python coal lignite gas investment course emissions",
     "solar-hydrogen-microgrid-sizing": "python gams fuel cell tank storage night linear program",
 }
+# abstract, key results, equations, chart and date of each project. The abstracts and equations are copied from the papers.
+PAPERS = json.loads((HERE / "papers.json").read_text(encoding="utf-8"))
+HOME = WEB + "energy-modelling-projects/"
+ELECTROLYSIS = {"electrolyzer-day-ahead-market-2025", "high-pressure-aem-stack-design", "pem-electrolyzer-model", "offshore-wind-hydrogen-water", "hydrogen-pipeline-vs-onsite-germany",
+                "italy-h2-valley-rail-refueling-opt", "electrolyzer-waste-heat-district-energy", "alkaline-electrolysis-plant-balance", "solar-hydrogen-microgrid-sizing"}
+OPTIMIZATION = {"electrolyzer-day-ahead-market-2025", "high-pressure-aem-stack-design", "pem-electrolyzer-model", "offshore-wind-hydrogen-water", "hydrogen-pipeline-vs-onsite-germany",
+                "italy-h2-valley-rail-refueling-opt", "electrolyzer-waste-heat-district-energy", "risk-averse-investment-planner-gams", "co2-price-investment-gams", "solar-hydrogen-microgrid-sizing"}
+NAMES = {"python": "Python", "matlab": "MATLAB", "gams": "GAMS", "electrolysis": "Electrolysis", "optimization": "Optimization", "thermal": "Thermal", "power": "Power systems"}
+KIND = {"risk-averse-investment-planner-gams": "Course project", "co2-price-investment-gams": "Course project", "italy-h2-valley-rail-refueling-opt": "Draft paper"}
+OTHER_PAPER = {"risk-averse-investment-planner-gams": (GIT + "risk-averse-investment-planner-gams/blob/main/Rajat_Kumar_ESM_Project_Report_and_GAMS_Code.pdf", "View report"),
+               "italy-h2-valley-rail-refueling-opt": (GIT + "italy-h2-valley-rail-refueling-opt/blob/main/paper/paper.md", "View draft")}
 # skill, what shows it, link text, link
 SKILLS = [
     ("Optimization", "Linear, mixed-integer and nonlinear models in Python, MATLAB and GAMS, solved with HiGHS, CPLEX and other solvers", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
@@ -111,23 +121,68 @@ def prices():
         return [float(r["price_eur_mwh"]) for r in csv.DictReader(f)]
 
 
-def row(topic, question, answer, repo, page, paper):
-    def link(url, text):
-        return f'<a href="{url}">{text}<span class="sr"> for: {html.escape(question)}</span></a>'
+def tags(topic, repo):
+    """Filter keys of a project: software, method and topic."""
+    words = WORDS[repo].split()
+    found = [k for k in ("python", "matlab", "gams") if k in words]
+    found += ["electrolysis"] * (repo in ELECTROLYSIS) + ["optimization"] * (repo in OPTIMIZATION)
+    return found + [topic] * (topic != "hydrogen")
 
-    links = [link(f"{WEB}{repo}/", "Try it")] if page else []
-    links.append(link(GIT + repo, "Code"))
-    if paper:
-        branch = "master" if repo == "offshore-wind-hydrogen-water" else "main"
-        links.append(link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "Paper"))
-    return (f'<li data-k="{WORDS[repo]}"><h4>{html.escape(question)}</h4><p>{html.escape(answer)}</p>'
-            f'<p class="go">{"".join(links)}</p></li>')
+
+def bibtex(repo, paper):
+    data = PAPERS[repo]
+    year, month, _ = data["date"].split("-")
+    key = "kumar" + year + "".join(w.lower() for w in repo.split("-")[:2] if w.isalnum())
+    note = "Working paper, not peer reviewed" if paper else KIND.get(repo, "Open model") + ", not peer reviewed"
+    return (f"@misc{{{key},\n  author = {{Kumar, Rajat}},\n  title  = {{{{{data['title']}}}}},\n  year   = {{{year}}},\n  month  = {{{int(month)}}},\n"
+            f"  url    = {{{GIT}{repo}}},\n  note   = {{{note}}}\n}}")
+
+
+def card(topic, question, answer, repo, page, paper):
+    data, esc = PAPERS[repo], html.escape
+    about = f'<span class="sr"> for: {esc(question)}</span>'
+
+    def link(url, text):
+        return f'<a class="btn" href="{url}">{text}{about}</a>'
+
+    branch = "master" if repo == "offshore-wind-hydrogen-water" else "main"
+    links = [link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "View PDF")] if paper else []
+    links += [link(*OTHER_PAPER[repo])] if repo in OTHER_PAPER else []
+    links += [link(GIT + repo, "GitHub repo")] + ([link(f"{WEB}{repo}/", "Try it live")] if page else [])
+    links.append(f'<button type="button" class="btn" data-bib="{repo}">Copy BibTeX{about}</button>')
+    keys = tags(topic, repo)
+    shown = "".join(f"<li>{NAMES[k]}</li>" for k in keys)
+    kind = "Working paper" if paper else KIND.get(repo, "Open model")
+    parts = [f'<h2 id="pt" tabindex="-1">{esc(data["title"])}</h2><p class="by">Rajat Kumar, {data["date"][:4]}. Not peer reviewed.</p>',
+             f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>',
+             f'<h3>{"Abstract" if paper else "About"}</h3><p>{esc(data["abstract"])}</p>',
+             f'<h3>Key results</h3><ul class="find">{"".join(f"<li>{esc(r)}</li>" for r in data["results"])}</ul>']
+    if data["equations"]:
+        parts.append("<h3>In one equation</h3>" if len(data["equations"]) == 1 else "<h3>The main equations</h3>")
+        parts += [f'<div class="eq" tabindex="0" role="group" aria-label="Equation">{m}</div><p>{esc(t)}</p>' for m, t in data["equations"]]
+    if "caption" in data:
+        w, h = data["size"]
+        parts.append(f'<h3>Chart</h3><figure><img src="figures/{repo}.webp" width="{w}" height="{h}" alt="{esc(data["caption"])}"><figcaption>{esc(data["caption"])}</figcaption></figure>')
+    parts.append(f"<h3>Cite this work</h3><pre>{esc(bibtex(repo, paper))}</pre>")
+    return (f'<article class="card" id="{repo}" data-t="{" ".join(keys)}" data-k="{WORDS[repo]}">'
+            f'<p class="meta"><b>{kind}</b><span>{data["minutes"]} min read</span></p><h4>{esc(question)}</h4><p class="answer">{esc(answer)}</p>'
+            f'<ul class="tags" aria-label="Software and topic">{shown}</ul><div class="act">'
+            f'<button type="button" class="btn main" data-open>{"Read abstract and key results" if paper else "Read key results"}{about}</button>{"".join(links)}</div>'
+            f'<template>{"".join(parts)}</template></article>')
 
 
 def group(key, name, text):
-    rows = "\n".join(row(*p) for p in PROJECTS if p[0] == key)
-    return (f'<div class="group" data-t="{key}"><div class="head">'
-            f'<h3>{name}</h3><p>{text}</p></div>\n<ul>\n{rows}\n</ul></div>')
+    cards = "\n".join(card(*p) for p in PROJECTS if p[0] == key)
+    return f'<div class="group"><div class="head"><h3>{name}</h3><p>{text}</p></div>\n<div class="grid">\n{cards}\n</div></div>'
+
+
+def json_ld():
+    """Structured data for search engines."""
+    me = {"@type": "Person", "@id": HOME + "#me", "name": "Rajat Kumar", "description": "M.Sc. student in Power Engineering", "affiliation": {"@type": "CollegeOrUniversity", "name": "BTU Cottbus-Senftenberg"},
+          "url": HOME, "sameAs": [url for _, _, url in CONTACT]}
+    works = [{"@type": "Report" if paper else "SoftwareSourceCode", "name": PAPERS[r]["title"], "author": {"@id": HOME + "#me"}, "datePublished": PAPERS[r]["date"],
+              "abstract": PAPERS[r]["abstract"], "url": GIT + r} for _, _, _, r, _, paper in PROJECTS]
+    return json.dumps({"@context": "https://schema.org", "@graph": [me, *works]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def contact(logo_name, name, url):
@@ -146,9 +201,9 @@ def software(key, name, url):
 
 
 def build():
-    button = '<button type="button" data-f="{}" aria-pressed="{}">{}</button>'
-    chips = button.format("all", "true", "All") + "".join(
-        button.format(k, "false", name.replace(" projects", "").replace(" system", "")) for k, name, _ in GROUPS)
+    count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
+    button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
+    chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items())
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, value in {"@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
@@ -156,8 +211,8 @@ def build():
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
-                       "@PRICES": json.dumps(prices(), separators=(",", ":")),
-                       "@FONT": base64.b64encode((HERE / "archivo.woff2").read_bytes()).decode()}.items():
+                       "@JSONLD": json_ld(),
+                       "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
         page = page.replace(key, value)
     return page.replace(" %", "\u00a0%")
 
