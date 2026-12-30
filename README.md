@@ -33,11 +33,11 @@ These models use illustrative or synthetic inputs. They show the method, they ar
 
 | | Question | Result of the example | Open |
 |---|---|---|---|
-| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss) | [code](https://github.com/errajat060/compressed-hydrogen-bunkering) |
-| 9 | How much hydrogen can an offshore wind plant make when it also has to desalinate its water? | 320 kg in four periods of changing wind | [code](https://github.com/errajat060/offshore-wind-hydrogen-water) |
-| 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance) |
-| 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) |
-| 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy) |
+| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss) | [code](https://github.com/errajat060/compressed-hydrogen-bunkering), [animated page](https://errajat060.github.io/compressed-hydrogen-bunkering/) |
+| 9 | How much hydrogen can an offshore wind plant make when it also has to desalinate its water? | 320 kg in four periods of changing wind | [code](https://github.com/errajat060/offshore-wind-hydrogen-water), [animated page](https://errajat060.github.io/offshore-wind-hydrogen-water/) |
+| 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance), [animated page](https://errajat060.github.io/hydrogen-dri-steel-balance/) |
+| 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing), [animated page](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/) |
+| 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [animated page](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) |
 
 ## Maintained PEM electrolyzer software
 
