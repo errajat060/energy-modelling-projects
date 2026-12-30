@@ -79,6 +79,17 @@ class PortfolioTests(unittest.TestCase):
             for s in tool["s"]:
                 self.assertIn(s[3], range(len(s[2])), name)
 
+    def test_quiz_answers_stand_in_the_results(self):
+        answers = [q[5] for q in build.QUIZ]
+        self.assertEqual(answers[0], sum(p < 0 for p in build.prices()))
+        known = {p[3]: p[2] for p in build.PROJECTS}
+        for q in (build.QUIZ[1], build.QUIZ[3], build.QUIZ[4]):
+            self.assertRegex(known[q[7]], rf"\b{q[5]} (%|kW)")
+        fill = json.loads((ROOT / "site" / "tools.json").read_text(encoding="utf-8"))["compressed-hydrogen-bunkering"]
+        self.assertIn("(112 °C)", fill["text"][fill["s"][0][3]][fill["s"][1][3]])
+        self.assertEqual((fill["s"][0][2][fill["s"][0][3]], fill["s"][1][2][fill["s"][1][3]]), (280, 20))
+        self.assertTrue(all(q[2] <= q[5] <= q[3] for q in build.QUIZ))
+
     def test_cv_file_is_there(self):
         self.assertTrue((ROOT / "docs" / "cv" / "Rajat_Kumar_CV.pdf").read_bytes().startswith(b"%PDF"))
 

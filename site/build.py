@@ -285,6 +285,40 @@ def ideas():
     return [{"t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else "", "l": f"{WEB}{r}/" if known[r][4] else "", "d": TOOLS[r]} for r, words in HUB.items()]
 
 
+# what each public link shows: icon, name, explanation, address
+PROOF = [
+    ("orcid", "ORCID", "My researcher ID, 0009-0009-8115-8099.", CONTACT[3][2]),
+    ("researchgate", "ResearchGate", "My research profile.", CONTACT[2][2]),
+    ("linkedin", "LinkedIn", "Studies, work experience and posts.", CONTACT[0][2]),
+    ("github", "Code on GitHub", "Every project with its full code and history.", CONTACT[1][2]),
+    ("check", "Check report", "What I ran again for each project, and what I did not.", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
+    ("cv", "One-page CV", "Education, work experience and skills, also as PDF.", "cv/"),
+]
+OWN = {"check": '<path d="M9.2 16.6 4.4 11.8l1.7-1.7 3.1 3.1 8.7-8.7 1.7 1.7z"/>', "cv": '<path d="M5 2h9l5 5v15H5zM13 3.5V8h4.5zM8 12h8v1.6H8zm0 4h8v1.6H8z" fill-rule="evenodd"/>'}
+
+# guessing game: question, unit, smallest, largest, step, answer, explanation, repository
+QUIZ = [
+    ("How many of the 8,760 hours of 2025 had a German power price below zero?", "hours", 0, 2000, 10, 573, "Many of them were around noon in spring and summer.", "electrolyzer-day-ahead-market-2025"),
+    ("At which load does the alkaline plant need the least electricity per kg, heater included?", "% load", 10, 100, 1, 53, "Below that load the stack cools down and needs a heater.", "alkaline-electrolysis-plant-balance"),
+    ("A vessel at 27 °C is filled with hydrogen of 7 °C, from 20 to 350 bar. How hot is it inside at the end?", "°C", 30, 200, 1, 112, "This is the ideal gas result without heat loss. With real gas data it gets hotter.", "compressed-hydrogen-bunkering"),
+    ("By how much does a heat pump lower the operating cost in the waste heat example?", "%", 0, 60, 1, 21, "It lifts the waste heat of the electrolyzer to a useful temperature. The example has four hours.", "electrolyzer-waste-heat-district-energy"),
+    ("An island grid has a peak demand of 6 kW. How much solar power does it need with hydrogen storage?", "kW", 6, 60, 1, 31, "The panels must also fill the hydrogen tank for the night.", "solar-hydrogen-microgrid-sizing"),
+]
+
+
+def proof(logo_name, name, text, url):
+    if logo_name in OWN:
+        path = OWN[logo_name]
+    else:
+        logo = (HERE / "icons" / f"{logo_name}.svg").read_text(encoding="utf-8")
+        path = logo[logo.index("<path"):logo.index("</svg>")]
+    return f'<li><a href="{url}">{icon(path, 24)}<b>{name}</b><span>{text}</span></a></li>'
+
+
+def quiz():
+    return [{"q": q, "u": u, "a": a, "b": b, "s": s, "n": n, "w": w, "l": f"{WEB}{r}/"} for q, u, a, b, s, n, w, r in QUIZ]
+
+
 def script_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
@@ -305,7 +339,7 @@ def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    for key, value in {"@TOOLCSS": TOOLCSS, "@TOOLJS": TOOLJS, "@TOOLS": script_json(ideas()), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@TOOLCSS": TOOLCSS, "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json(ideas()), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
