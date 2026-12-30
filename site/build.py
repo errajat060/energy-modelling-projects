@@ -316,4 +316,6 @@ if __name__ == "__main__":
     hub = out.parent / "hub" / "index.html"
     hub.parent.mkdir(exist_ok=True)
     hub.write_text(build_hub(), encoding="utf-8")
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc></url>\n" for path in ("", "hub/", "cv/"))
+    (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     print(out.name, out.stat().st_size // 1000, "kB")
