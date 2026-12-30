@@ -65,8 +65,32 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .find{flex-basis:100%;max-width:none}.chips{display:flex;width:100%}.chips button{flex:1 1 auto;padding:8px 5px}.write{padding-bottom:150px}}
 @media(prefers-reduced-transparency:reduce){.menu,.dock{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill,input[type=range]::-webkit-slider-thumb{transition:none}}@media print{.menu,.pick{display:none}}
+/* water glass: a pale water background, and clear panels with a light edge on top of it */
+:root{--soft:#465562;--line:#cddae5;--clear:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.42));--edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -8px 14px -10px rgba(31,95,168,.28),0 0 0 .5px rgba(23,74,133,.2),0 8px 26px -8px rgba(23,74,133,.28)}
+body{background:#edf5fa}body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(52vmax 40vmax at 88% 4%,#bfe0f2,transparent 70%),radial-gradient(46vmax 42vmax at 4% 48%,#d2eaf3,transparent 70%),radial-gradient(56vmax 40vmax at 84% 96%,#c3def1,transparent 70%),#edf5fa}
+.menu .wrap,.tool,.glass,.chips,.links a,.soft a,.find button{background:var(--clear);-webkit-backdrop-filter:blur(16px) saturate(190%);backdrop-filter:blur(16px) saturate(190%);box-shadow:var(--edge)}
+.chips button{min-width:46px}.links{gap:10px}.links a,.soft a{padding:0 17px;border-radius:99px;text-decoration:none;transition:transform .25s var(--ease)}
+.glass,.glass input,.chips,.find button{border-radius:99px}.pill{border-radius:99px;background:rgba(255,255,255,.9)}.tool{border-radius:30px}
+.soft{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.soft a{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:var(--ink);font-weight:580}.soft svg{color:var(--deep)}
+.soft i{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:var(--deep);color:#fff;font:700 14px/1 Archivo,sans-serif}
+.links a:active,.soft a:active,.chips button:active,.find button:active,.dock a:active{transform:scale(.95)}
+.links a:focus-visible,.soft a:focus-visible,.glass input:focus-visible,.chips button:focus-visible{border-radius:99px}
+@media(min-width:861px){.menu{top:12px;margin-top:12px;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:22px}.menu .wrap{max-width:1120px;min-height:54px;padding-inline:26px;border-radius:99px}section,.year{scroll-margin-top:24px}}
+@media(max-width:860px){.menu .wrap{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dock{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:5px 8px;border:0;border-radius:99px;background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.62));-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:var(--edge)}.dock a{color:var(--ink)}.dock a[aria-current]{color:var(--deep)}}
+.drop{position:fixed;z-index:10;top:16px;right:max(26px,calc(50vw - 556px))}.drop summary{display:grid;place-items:center;width:46px;height:46px;border-radius:99px;color:var(--deep);cursor:pointer;list-style:none;transition:transform .25s var(--ease)}.drop summary::-webkit-details-marker{display:none}.drop summary:active{transform:scale(.92)}.drop[open] summary{background:#fff}
+.drop nav{position:absolute;right:0;top:56px;width:min(250px,80vw);padding:9px;border-radius:24px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);box-shadow:var(--edge);max-height:calc(100vh - 150px);overflow:auto}
+.drop nav a{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 14px;border-radius:16px;color:var(--ink);text-decoration:none;font-weight:560}.drop nav a:hover{background:rgba(31,95,168,.1)}.drop nav svg{color:var(--deep);width:20px;height:20px}.drop hr{border:0;border-top:1px solid var(--line);margin:7px 14px}
+.drop summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:99px}
+@media(min-width:861px){.menu .wrap{padding-right:74px}}
+@media(max-width:860px){.drop{top:calc(12px + env(safe-area-inset-top));right:16px}.drop summary{background:var(--clear);-webkit-backdrop-filter:blur(16px) saturate(190%);backdrop-filter:blur(16px) saturate(190%);box-shadow:var(--edge)}}
+@media print{.drop{display:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.menu .wrap,.dock{background:#fff}}
+@media(prefers-reduced-transparency:reduce){body::before{display:none}.menu .wrap,.dock,.tool,.glass,.chips,.links a,.soft a,.find button{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.links a,.soft a{transition:none}}
 </style></head><body>
 <div class="menu"><div class="wrap"><b>Rajat Kumar</b><nav class="dock" aria-label="Sections">@DOCK</nav></div></div>
+<details class="drop"><summary aria-label="Menu with sections and profiles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="All links">@DROP</nav></details>
 <main>
 <header class="wrap top"><div><h1>Rajat Kumar</h1>
 <p class="lead">I model hydrogen and power systems in Python, MATLAB and GAMS, and publish every model so that you can check it.</p>
@@ -92,7 +116,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="chips" role="group" aria-label="Choose a topic">@CHIPS</div></div><p class="sr" id="count" aria-live="polite"></p>
 @GROUPS
 <p class="none" id="none" hidden></p></section>
-<section class="wrap" id="skills"><h2>Skills, with proof</h2><dl>
+<section class="wrap" id="skills"><h2>Skills, with proof</h2>
+<p>The software I use. Each button opens a project or a file that shows it.</p><ul class="soft">@SOFTWARE</ul><dl>
 @SKILLS
 </dl></section>
 <section class="wrap" id="how"><h2>How you can check them</h2><dl>
@@ -122,4 +147,6 @@ const B=[...document.querySelectorAll('[data-f]')],L=[...document.querySelectorA
 B.forEach(b=>b.onclick=()=>{F=b.dataset.f;B.forEach(a=>a.setAttribute('aria-pressed',a===b));sift();slide(b.parentNode,b);if(!still)document.querySelectorAll('.group:not([hidden])').forEach(g=>g.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'}))});$('q').addEventListener('input',sift);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$('x').onclick=()=>{$('q').value='';sift();$('q').focus()};
 const A=[...document.querySelectorAll('.dock a')],T=A.map(a=>document.querySelector(a.hash));function mark(){let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<innerHeight*.45)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=A.length-1;A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}addEventListener('scroll',mark,{passive:true});mark();
 function place(){slide(B[0].parentNode,B.find(b=>b.getAttribute('aria-pressed')==='true'));mark()}place();addEventListener('resize',place);document.fonts.ready.then(place);
+
+const D=document.querySelector('.drop');addEventListener('click',e=>{if(!D.contains(e.target)||e.target.closest('.drop a'))D.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open){D.open=false;D.firstElementChild.focus()}});
 </script></body></html>

@@ -3,7 +3,7 @@
 **Rajat Kumar** · M.Sc. student in Power Engineering, Brandenburg University of Technology (BTU) Cottbus-Senftenberg, Germany<br>
 **Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB
 
-[LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
+**[Website](https://errajat060.github.io/energy-modelling-projects/)** · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -22,6 +22,10 @@ I build small energy models, check them in more than one program and write down 
 - **Paying 3.2 % more on average lowers the worst case by 3.7 %.** That is the trade of a risk-averse power plant planner with CVaR. [Read the GAMS model](https://github.com/errajat060/risk-averse-investment-planner-gams).
 
 ## Skills, with proof
+
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/python/model.py) [![MATLAB](https://img.shields.io/badge/MATLAB-e16737)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/matlab/model.m) [![GAMS](https://img.shields.io/badge/GAMS-1f5fa8)](https://github.com/errajat060/risk-averse-investment-planner-gams) [![HiGHS solver](https://img.shields.io/badge/HiGHS%20solver-2e7d32)](https://github.com/errajat060/offshore-wind-hydrogen-water) [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://github.com/errajat060/electrolyzer-waste-heat-district-energy) [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) [![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt) [![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/notebook.ipynb) [![Excel](https://img.shields.io/badge/Excel-217346)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/results/calculator.xlsx) [![LaTeX](https://img.shields.io/badge/LaTeX-008080?logo=latex&logoColor=white)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.tex) [![JavaScript](https://img.shields.io/badge/JavaScript-323330?logo=javascript&logoColor=white)](https://github.com/errajat060/energy-modelling-projects/blob/main/site/template.html) [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](https://github.com/errajat060/energy-modelling-projects/tree/main/.github/workflows)
+
+Each badge opens a project or a file that shows it.
 
 | Skill | What I did | See it |
 |---|---|---|
@@ -70,12 +74,12 @@ These models use illustrative or synthetic inputs. Models 8 to 12 each have a sh
 
 | | Question | Result of the example | Open |
 |---|---|---|---|
-| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss); 396 K with real gas properties | [code](https://github.com/errajat060/compressed-hydrogen-bunkering), [paper](https://github.com/errajat060/compressed-hydrogen-bunkering/blob/main/paper/paper.pdf) |
-| 9 | How much hydrogen can an offshore wind plant make when it also has to desalinate its water? | 320 kg in four periods of changing wind | [code](https://github.com/errajat060/offshore-wind-hydrogen-water), [paper](https://github.com/errajat060/offshore-wind-hydrogen-water/blob/master/paper/paper.pdf) |
-| 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance), [paper](https://github.com/errajat060/hydrogen-dri-steel-balance/blob/main/paper/paper.pdf) |
-| 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing), [paper](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/blob/main/paper/paper.pdf) |
-| 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [paper](https://github.com/errajat060/electrolyzer-waste-heat-district-energy/blob/main/paper/paper.pdf) |
-| 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt) |
+| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss); 396 K with real gas properties | [code](https://github.com/errajat060/compressed-hydrogen-bunkering), [paper](https://github.com/errajat060/compressed-hydrogen-bunkering/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/compressed-hydrogen-bunkering/) |
+| 9 | How much hydrogen can an offshore wind plant make when it also has to desalinate its water? | 320 kg in four periods of changing wind | [code](https://github.com/errajat060/offshore-wind-hydrogen-water), [paper](https://github.com/errajat060/offshore-wind-hydrogen-water/blob/master/paper/paper.pdf), [animated page](https://errajat060.github.io/offshore-wind-hydrogen-water/) |
+| 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance), [paper](https://github.com/errajat060/hydrogen-dri-steel-balance/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/hydrogen-dri-steel-balance/) |
+| 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing), [paper](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/) |
+| 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [paper](https://github.com/errajat060/electrolyzer-waste-heat-district-energy/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) |
+| 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt), [animated page](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/) |
 
 ## PEM electrolyzer software
 

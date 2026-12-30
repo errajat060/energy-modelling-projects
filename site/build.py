@@ -4,6 +4,7 @@ import base64
 import csv
 import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,17 +15,17 @@ PROJECTS = [
     ("hydrogen", "What is a flexible electrolyzer worth on the German power market?", "The hydrogen cost falls from 6.24 to 5.84 EUR/kg at the prices of 2025.", "electrolyzer-day-ahead-market-2025", 1, 1),
     ("hydrogen", "Does high pressure in an AEM stack make hydrogen cheaper?", "Not in this model: 6.40 EUR/kg at 35 bar, 4.71 at 1.5 bar.", "high-pressure-aem-stack-design", 1, 1),
     ("hydrogen", "How does a PEM electrolyzer behave, from the cell to the whole plant?", "Cell, stack and plant over time in Python and MATLAB, planned hour by hour.", "pem-electrolyzer-model", 0, 0),
-    ("hydrogen", "Can an offshore wind plant make hydrogen and its own water?", "Yes, 320 kg in four example hours. The size of the desalination unit matters, its energy hardly does.", "offshore-wind-hydrogen-water", 0, 1),
+    ("hydrogen", "Can an offshore wind plant make hydrogen and its own water?", "Yes, 320 kg in four example hours. The size of the desalination unit matters, its energy hardly does.", "offshore-wind-hydrogen-water", 1, 1),
     ("hydrogen", "Hydrogen by pipeline or made on site in Germany?", "5.49 against 9.40 EUR/kg with wind and solar power only.", "hydrogen-pipeline-vs-onsite-germany", 1, 1),
-    ("hydrogen", "How much electricity does iron from hydrogen need?", "About 5 kWh per kg of iron if 70 % of the hydrogen reacts.", "hydrogen-dri-steel-balance", 0, 1),
-    ("hydrogen", "What does hydrogen for trains and buses cost for one day?", "771 EUR of operating cost for 349 kg, with invented data.", "italy-h2-valley-rail-refueling-opt", 0, 0),
-    ("thermal", "Can the waste heat of an electrolyzer warm homes?", "In the example a heat pump lowers the operating cost by 21 %.", "electrolyzer-waste-heat-district-energy", 0, 1),
+    ("hydrogen", "How much electricity does iron from hydrogen need?", "About 5 kWh per kg of iron if 70 % of the hydrogen reacts.", "hydrogen-dri-steel-balance", 1, 1),
+    ("hydrogen", "What does hydrogen for trains and buses cost for one day?", "771 EUR of operating cost for 349 kg, with invented data.", "italy-h2-valley-rail-refueling-opt", 1, 0),
+    ("thermal", "Can the waste heat of an electrolyzer warm homes?", "In the example a heat pump lowers the operating cost by 21 %.", "electrolyzer-waste-heat-district-energy", 1, 1),
     ("thermal", "Can waste heat compress hydrogen without moving parts?", "On paper from 10 to 122 bar with heat at 100 °C.", "metal-hydride-compressor-screening", 1, 1),
     ("thermal", "At which load does an alkaline electrolysis plant work best?", "At 53 % load, with 53.2 kWh/kg including the heater.", "alkaline-electrolysis-plant-balance", 1, 1),
-    ("thermal", "Why does a hydrogen vessel get hot when it is filled?", "From 300 to 385 K at 350 bar, or 396 K with real gas properties.", "compressed-hydrogen-bunkering", 0, 1),
+    ("thermal", "Why does a hydrogen vessel get hot when it is filled?", "From 300 to 385 K at 350 bar, or 396 K with real gas properties.", "compressed-hydrogen-bunkering", 1, 1),
     ("power", "What does it cost to avoid the worst case when demand is unknown?", "3.2 % more on average lowers the worst case by 3.7 %.", "risk-averse-investment-planner-gams", 0, 0),
     ("power", "Which power plants are built when CO2 gets a price?", "From 0 to 80 EUR/t, lignite disappears and emissions fall by 96 % (own example data).", "co2-price-investment-gams", 0, 0),
-    ("power", "How big must a solar and hydrogen island grid be?", "31 kW of solar panels for a peak of 6 kW.", "solar-hydrogen-microgrid-sizing", 0, 1),
+    ("power", "How big must a solar and hydrogen island grid be?", "31 kW of solar panels for a peak of 6 kW.", "solar-hydrogen-microgrid-sizing", 1, 1),
 ]
 # extra words that the search finds
 WORDS = {
@@ -45,7 +46,7 @@ WORDS = {
 }
 # skill, what shows it, link text, link
 SKILLS = [
-    ("Optimization", "Linear, mixed-integer and nonlinear models with HiGHS, CPLEX and other solvers", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
+    ("Optimization", "Linear, mixed-integer and nonlinear models, solved in Python, MATLAB and GAMS", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
     ("Decisions under uncertainty", "Two-stage stochastic investment planning with CVaR in GAMS", "Risk-averse planner", GIT + "risk-averse-investment-planner-gams"),
     ("Checking results", "The same model written in Python, MATLAB and GAMS, with the answers compared by tests", "Pipeline study", GIT + "hydrogen-pipeline-vs-onsite-germany"),
     ("Thermodynamics", "Mass and energy balances, ideal gas against real gas properties", "Hydrogen vessel", GIT + "compressed-hydrogen-bunkering"),
@@ -53,6 +54,17 @@ SKILLS = [
     ("Data", "German market prices of a whole year, downloaded by script and checked", "Price data and script", GIT + "electrolyzer-day-ahead-market-2025/tree/main/data"),
     ("Interactive web pages", "JavaScript without a framework: the price map of 8760 hours, the slider, the search and the topic filter on this page", "Try the price tool", "#year"),
     ("Explaining", "Short papers, lessons for beginners and pages with charts you can move", "Alkaline plant page", WEB + "alkaline-electrolysis-plant-balance/"),
+]
+# software, a file that shows it. Programs without a free logo get a letter tile.
+EL = GIT + "electrolyzer-day-ahead-market-2025/blob/main/"
+SOFTWARE = [
+    ("python", "Python", EL + "python/model.py"), ("", "MATLAB", EL + "matlab/model.m"),
+    ("", "GAMS", GIT + "risk-averse-investment-planner-gams"), ("", "HiGHS solver", GIT + "offshore-wind-hydrogen-water"),
+    ("numpy", "NumPy", GIT + "electrolyzer-waste-heat-district-energy"), ("scipy", "SciPy", GIT + "solar-hydrogen-microgrid-sizing"),
+    ("pandas", "pandas", GIT + "italy-h2-valley-rail-refueling-opt"), ("plotly", "Plotly", WEB + "alkaline-electrolysis-plant-balance/"),
+    ("jupyter", "Jupyter", EL + "notebook.ipynb"), ("", "Excel", EL + "results/calculator.xlsx"), ("latex", "LaTeX", EL + "paper/paper.tex"),
+    ("javascript", "JavaScript", GIT + "energy-modelling-projects/blob/main/site/template.html"),
+    ("githubactions", "GitHub Actions", GIT + "energy-modelling-projects/tree/main/.github/workflows"),
 ]
 GROUPS = [
     ("hydrogen", "Hydrogen projects", "Making hydrogen, moving it and using it."),
@@ -118,6 +130,11 @@ def skill(name, text, label, url):
     return f'<div><dt>{name}</dt><dd>{html.escape(text)}. <a href="{url}">{label}</a></dd></div>'
 
 
+def software(key, name, url):
+    mark = icon("".join(re.findall(r"<path[^>]*/>", (HERE / f"icons/{key}.svg").read_text())), 22) if key else f'<i aria-hidden="true">{name[0]}</i>'
+    return f'<li><a href="{url}">{mark}{name}</a></li>'
+
+
 def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{}</button>'
     chips = button.format("all", "true", "All") + "".join(
@@ -125,6 +142,8 @@ def build():
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, value in {"@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
+                       "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
+                       "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
                        "@PRICES": json.dumps(prices(), separators=(",", ":")),
                        "@FONT": base64.b64encode((HERE / "archivo.woff2").read_bytes()).decode()}.items():
