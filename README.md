@@ -42,9 +42,9 @@ I build small energy models, check them in more than one program and write down 
 
 The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed.
 
-## Five small educational models
+## Six small educational models
 
-These models use illustrative or synthetic inputs. Each one has a short paper (PDF). They show the method, they are not validated against measured data, and they are not meant for design or investment decisions.
+These models use illustrative or synthetic inputs. Each one has a short paper. They show the method, they are not validated against measured data, and they are not meant for design or investment decisions.
 
 | | Question | Result of the example | Open |
 |---|---|---|---|
@@ -53,6 +53,7 @@ These models use illustrative or synthetic inputs. Each one has a short paper (P
 | 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance) |
 | 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) |
 | 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy) |
+| 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt) |
 
 ## Maintained PEM electrolyzer software
 

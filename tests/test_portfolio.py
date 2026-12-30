@@ -7,15 +7,15 @@ README = Path(__file__).resolve().parents[1] / "README.md"
 
 
 class PortfolioTests(unittest.TestCase):
-    def test_lists_twelve_distinct_public_projects(self):
+    def test_lists_thirteen_distinct_public_projects(self):
         readme = README.read_text(encoding="utf-8")
         rows = re.findall(r"^\|\s*(\d+)\s*\|", readme, re.MULTILINE)
         repositories = re.findall(
             r"https://github\.com/errajat060/([a-z0-9-]+)", readme
         )
 
-        self.assertEqual(rows, [str(n) for n in range(1, 13)])
-        self.assertEqual(len(set(repositories)), 14)
+        self.assertEqual(rows, [str(n) for n in range(1, 14)])
+        self.assertEqual(len(set(repositories)), 15)
 
     def test_links_maintained_pem_project_and_marks_archive(self):
         readme = README.read_text(encoding="utf-8")
