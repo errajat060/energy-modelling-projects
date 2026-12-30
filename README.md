@@ -85,7 +85,18 @@ The [PEM electrolyzer model](https://github.com/errajat060/pem-electrolyzer-mode
 
 R. Kumar, "Energy and power systems modelling portfolio," 2026. [Online]. Available: https://github.com/errajat060/energy-modelling-projects
 
-To cite a single project, use the line in its own README. Author: Rajat Kumar, ORCID [0009-0009-8115-8099](https://orcid.org/0009-0009-8115-8099). You can also use the **Cite this repository** button on the right of the GitHub page.
+To cite a single paper, use its line below. The papers are working papers and not peer reviewed. Author: Rajat Kumar, ORCID [0009-0009-8115-8099](https://orcid.org/0009-0009-8115-8099). You can also use the **Cite this repository** button on the right of the GitHub page.
+
+1. R. Kumar, "What is a flexible electrolyzer worth on the German electricity market of 2025?" Working paper, Dec. 27, 2026. [Online]. Available: https://github.com/errajat060/electrolyzer-day-ahead-market-2025
+2. R. Kumar, "Pipeline or on-site electrolysis? Hydrogen for a 100 MW consumer in south-west Germany," Working paper, Dec. 27, 2026. [Online]. Available: https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany
+3. R. Kumar, "How much pressure should an AEM electrolysis stack deliver?" Working paper, Dec. 27, 2026. [Online]. Available: https://github.com/errajat060/high-pressure-aem-stack-design
+4. R. Kumar, "Mass and energy balance of a small alkaline electrolysis plant," Working paper, Dec. 27, 2026. [Online]. Available: https://github.com/errajat060/alkaline-electrolysis-plant-balance
+5. R. Kumar, "Which metal hydride pair compresses hydrogen best with low-grade heat?" Working paper, Dec. 27, 2026. [Online]. Available: https://github.com/errajat060/metal-hydride-compressor-screening
+6. R. Kumar, "Why does a hydrogen vessel get hot when it is filled?" Working paper, Dec. 30, 2026. [Online]. Available: https://github.com/errajat060/compressed-hydrogen-bunkering
+7. R. Kumar, "Can an offshore wind plant make hydrogen and its own water?" Working paper, Dec. 30, 2026. [Online]. Available: https://github.com/errajat060/offshore-wind-hydrogen-water
+8. R. Kumar, "How much electricity does iron from hydrogen need?" Working paper, Dec. 30, 2026. [Online]. Available: https://github.com/errajat060/hydrogen-dri-steel-balance
+9. R. Kumar, "How big must a solar and hydrogen island grid be?" Working paper, Dec. 30, 2026. [Online]. Available: https://github.com/errajat060/solar-hydrogen-microgrid-sizing
+10. R. Kumar, "Can the waste heat of an electrolyzer warm homes?" Working paper, Dec. 30, 2026. [Online]. Available: https://github.com/errajat060/electrolyzer-waste-heat-district-energy
 
 ## Questions are welcome
 
