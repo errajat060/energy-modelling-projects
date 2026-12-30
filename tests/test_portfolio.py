@@ -23,11 +23,9 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("pem-electrolyzer-model-old", readme)
         self.assertIn("is an archive", readme)
 
-    def test_profile_includes_job_search_status(self):
-        readme = README.read_text(encoding="utf-8").lower()
-        self.assertIn("seeking", readme)
-        self.assertIn("role", readme)
-        self.assertIn("april 2027", readme)
+    def test_opens_with_results_before_the_project_list(self):
+        readme = README.read_text(encoding="utf-8")
+        self.assertLess(readme.index("## Three results"), readme.index("## Two GAMS projects"))
 
 
 if __name__ == "__main__":

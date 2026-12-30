@@ -1,12 +1,19 @@
 # Energy and power systems modelling portfolio
 
 **Rajat Kumar** · M.Sc. candidate in Power Engineering, BTU Cottbus-Senftenberg<br>
-**Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB<br>
-**Availability:** seeking a PhD or full-time energy-modelling role in Germany or Italy from April 2027.
+**Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB
 
 [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
 All code is free to use under the MIT licence.
+
+## Three results to start with
+
+- **A flexible electrolyzer cuts the hydrogen cost from 6.24 to 5.84 EUR/kg** at the German power prices of 2025. The answer comes from all 8760 hours, solved in Python, MATLAB and GAMS. [Try your own plant](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) or read the [paper](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.pdf).
+- **High pressure does not make AEM hydrogen cheaper in my model:** 6.40 EUR/kg at 35 bar against 4.71 at 1.5 bar, because the thicker membrane it needs costs more electricity than the compressor saves. [See why](https://errajat060.github.io/high-pressure-aem-stack-design/).
+- **Paying 3.2 % more on average lowers the worst case by 3.7 %.** That is the trade of a risk-averse power plant planner with CVaR. [Read the GAMS model](https://github.com/errajat060/risk-averse-investment-planner-gams).
+
+**How you can check them:** the main studies solve the same problem in several programs and compare the answers. Tests run on GitHub after every change, and every README says what the model leaves out.
 
 ## Two GAMS projects from the course Energy Systems Modelling
 
@@ -52,5 +59,3 @@ The five studies are independent working papers, not peer-reviewed papers or uni
 ## Questions are welcome
 
 Professors and engineers are invited to read the projects, ask hard questions and point out mistakes. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
-
-I expect to complete my M.Sc. in March 2027 and am available from April 2027.
