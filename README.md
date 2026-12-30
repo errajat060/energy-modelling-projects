@@ -21,6 +21,21 @@ I build small energy models, check them in more than one program and write down 
 - **High pressure does not make AEM hydrogen cheaper in my model:** 6.40 EUR/kg at 35 bar against 4.71 at 1.5 bar, because the thicker membrane it needs costs more electricity than the compressor saves. [See why](https://errajat060.github.io/high-pressure-aem-stack-design/).
 - **Paying 3.2 % more on average lowers the worst case by 3.7 %.** That is the trade of a risk-averse power plant planner with CVaR. [Read the GAMS model](https://github.com/errajat060/risk-averse-investment-planner-gams).
 
+## Skills, with proof
+
+| Skill | What I did | See it |
+|---|---|---|
+| **Optimization** | linear, mixed-integer and nonlinear models, solved in Python, MATLAB and GAMS | [linear: power market](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [mixed-integer: PEM dispatch](https://github.com/errajat060/pem-electrolyzer-model), [nonlinear: AEM stack](https://github.com/errajat060/high-pressure-aem-stack-design) |
+| **Decisions under uncertainty** | two-stage stochastic programming with CVaR; Monte Carlo analysis | [risk-averse planner](https://github.com/errajat060/risk-averse-investment-planner-gams), [metal hydrides](https://github.com/errajat060/metal-hydride-compressor-screening) |
+| **Investment planning** | power plants under a CO2 price; hydrogen supply for a large consumer | [CO2 price](https://github.com/errajat060/co2-price-investment-gams), [pipeline study](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany) |
+| **Electrochemistry** | cell voltage and losses of alkaline, AEM and PEM electrolyzers; the AEM model is calibrated to published data | [alkaline plant](https://github.com/errajat060/alkaline-electrolysis-plant-balance), [AEM stack](https://github.com/errajat060/high-pressure-aem-stack-design), [PEM model](https://github.com/errajat060/pem-electrolyzer-model) |
+| **Thermodynamics** | mass and energy balances, ideal and real gas, heat pumps | [hydrogen vessel](https://github.com/errajat060/compressed-hydrogen-bunkering), [waste heat](https://github.com/errajat060/electrolyzer-waste-heat-district-energy) |
+| **Dynamic simulation and control** | a complete PEM plant over time with three PI controllers | [PEM model](https://github.com/errajat060/pem-electrolyzer-model) |
+| **Numerical methods** | an interior point solver for linear programs, written in MATLAB without a toolbox | [solver](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/matlab/lp_ipm.m) |
+| **Data** | German power prices of 2025, downloaded by script | [script and data](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/tree/main/data) |
+| **Software practice** | Git, automated tests on GitHub, the same answer compared between programs | [what was checked](CHECKS.md) |
+| **Explaining** | short papers in LaTeX, lessons for beginners, Excel calculators, interactive pages | [lesson](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/LESSON.md), [interactive page](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) |
+
 ## How I work
 
 - **More than one program:** the five independent studies are solved in Python, MATLAB and GAMS, and the answers are compared.
