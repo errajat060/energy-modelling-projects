@@ -7,8 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 sys.path.insert(0, str(ROOT / "site"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
+import sync_repos  # noqa: E402
 
 
 class PortfolioTests(unittest.TestCase):
@@ -33,6 +35,19 @@ class PortfolioTests(unittest.TestCase):
 
     def test_home_page_is_built_from_the_script(self):
         self.assertEqual((ROOT / "docs" / "index.html").read_text(encoding="utf-8"), build.build())
+
+    def test_cv_is_built_and_names_known_projects(self):
+        self.assertEqual((ROOT / "docs" / "cv" / "index.html").read_text(encoding="utf-8"), build.build_cv())
+        self.assertLessEqual(set(build.CV), {p[3] for p in build.PROJECTS})
+
+    def test_github_data_covers_every_project(self):
+        self.assertEqual(set(build.GITHUB), {p[3] for p in build.PROJECTS})
+        for data in build.GITHUB.values():
+            self.assertRegex(data["updated"], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_readme_summary_skips_badges_and_links(self):
+        text = "# Title\n\n[![Tests](a.svg)](b)\n\nBinder needs no account; the first start can take a few minutes.\n\nA **small** model of a [plant](x) that shows one clear thing."
+        self.assertEqual(sync_repos.summary(text), "A small model of a plant that shows one clear thing.")
 
     def test_home_page_shows_every_project_of_the_readme(self):
         listed = set(re.findall(r"https://github\.com/errajat060/([a-z0-9-]+)", README.read_text(encoding="utf-8")))

@@ -1,0 +1,55 @@
+name: Update and publish the website
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"  # every Monday, 04:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: website
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the project data from GitHub
+        run: python scripts/sync_repos.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Build the website
+        run: python site/build.py
+      - name: Test
+        run: python -m unittest discover -s tests -v
+      # The website is published from the gh-pages branch. Nothing is committed to main, so this workflow never starts itself.
+      - name: Publish on GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q --depth 1 origin gh-pages
+          git worktree add -q "$RUNNER_TEMP/site" FETCH_HEAD
+          rsync -a --delete --exclude .git docs/ "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site"
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then echo "The website is already up to date."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Publish the website"
+          git push -q origin HEAD:gh-pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "GitHub starts the build itself."
+      - name: Publish on Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: |
+          npx --yes wrangler@4 pages project create energy-modelling-projects --production-branch main || echo "The project exists already."
+          npx --yes wrangler@4 pages deploy docs --project-name energy-modelling-projects --branch main
+      - name: Cloudflare is not set up
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::Cloudflare Pages was skipped. Add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to turn it on."

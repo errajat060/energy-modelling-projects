@@ -55,6 +55,8 @@ WORDS = {
 }
 # abstract, key results, equations, chart and date of each project. The abstracts and equations are copied from the papers.
 PAPERS = json.loads((HERE / "papers.json").read_text(encoding="utf-8"))
+# stars, language and last update from GitHub, written by scripts/sync_repos.py
+GITHUB = json.loads((HERE.parent / "src" / "data" / "projects.json").read_text(encoding="utf-8"))
 HOME = WEB + "energy-modelling-projects/"
 ELECTROLYSIS = {"electrolyzer-day-ahead-market-2025", "high-pressure-aem-stack-design", "pem-electrolyzer-model", "offshore-wind-hydrogen-water", "hydrogen-pipeline-vs-onsite-germany",
                 "italy-h2-valley-rail-refueling-opt", "electrolyzer-waste-heat-district-energy", "alkaline-electrolysis-plant-balance", "solar-hydrogen-microgrid-sizing"}
@@ -121,6 +123,28 @@ def prices():
         return [float(r["price_eur_mwh"]) for r in csv.DictReader(f)]
 
 
+def day(date):
+    year, month, d = date.split("-")
+    return f"{int(d)} {'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(month) - 1]} {year}"
+
+
+def live(repo):
+    """The line on a card that comes from GitHub."""
+    data = GITHUB.get(repo)
+    if not data:
+        return ""
+    stars = data["stars"]
+    parts = [f'Mostly {data["language"]}' if data["language"] else "", f"{stars} star{'s' * (stars != 1)}" if stars else "", f'Updated {day(data["updated"])}']
+    return '<p class="live">' + "".join(f"<span>{html.escape(p)}</span>" for p in parts if p) + "</p>"
+
+
+def preview(repo):
+    """The main chart of the paper, cut to one shape for all cards."""
+    if not (HERE.parent / "docs" / "figures" / f"{repo}.webp").exists():
+        return ""
+    return f'<img class="shot" src="figures/{repo}.webp" alt="" width="700" height="450" loading="lazy" decoding="async">'
+
+
 def tags(topic, repo):
     """Filter keys of a project: software, method and topic."""
     words = WORDS[repo].split()
@@ -164,9 +188,9 @@ def card(topic, question, answer, repo, page, paper):
         w, h = data["size"]
         parts.append(f'<h3>Chart</h3><figure><img src="figures/{repo}.webp" width="{w}" height="{h}" alt="{esc(data["caption"])}"><figcaption>{esc(data["caption"])}</figcaption></figure>')
     parts.append(f"<h3>Cite this work</h3><pre>{esc(bibtex(repo, paper))}</pre>")
-    return (f'<article class="card" id="{repo}" data-t="{" ".join(keys)}" data-k="{WORDS[repo]}">'
+    return (f'<article class="card" id="{repo}" data-t="{" ".join(keys)}" data-k="{esc(WORDS[repo] + " " + GITHUB.get(repo, {}).get("description", ""))}">'
             f'<p class="meta"><b>{kind}</b><span>{data["minutes"]} min read</span></p><h4>{esc(question)}</h4><p class="answer">{esc(answer)}</p>'
-            f'<ul class="tags" aria-label="Software and topic">{shown}</ul><div class="act">'
+            f'<ul class="tags" aria-label="Software and topic">{shown}</ul>{live(repo)}{preview(repo)}<div class="act">'
             f'<button type="button" class="btn main" data-open>{"Read abstract and key results" if paper else "Read key results"}{about}</button>{"".join(links)}</div>'
             f'<template>{"".join(parts)}</template></article>')
 
@@ -200,6 +224,28 @@ def software(key, name, url):
     return f'<li><a href="{url}">{mark}{name}</a></li>'
 
 
+# projects on the CV: title, what was found, tools
+CV = {
+    "electrolyzer-day-ahead-market-2025": ("Flexible electrolyzer on the German power market 2025", "Sized a plant and tank on 8760 hourly prices. Flexible operation lowers the hydrogen cost from 6.24 to 5.84 EUR/kg.", "Python, MATLAB, GAMS"),
+    "hydrogen-pipeline-vs-onsite-germany": ("Hydrogen by pipeline or made on site", "Investment model for a large consumer in south-west Germany: 5.49 EUR/kg by pipeline, 9.40 on site, with wind and solar power only.", "Python, MATLAB, GAMS"),
+    "high-pressure-aem-stack-design": ("High-pressure AEM electrolysis stack", "Design model with a limit for hydrogen crossover. In this model, pressure in the stack does not lower the cost of hydrogen at 350 bar.", "Python, MATLAB, GAMS"),
+    "alkaline-electrolysis-plant-balance": ("Alkaline electrolysis plant", "Mass and energy balance of the complete plant. With the heater included, it works best at 53 % load.", "Python, MATLAB, GAMS"),
+    "risk-averse-investment-planner-gams": ("Risk-averse power plant investment (course project)", "Two-stage stochastic model with CVaR: 3.2 % higher expected cost, 3.7 % lower worst case.", "GAMS"),
+    "pem-electrolyzer-model": ("PEM electrolyzer plant", "Cell, stack and plant with three PI controllers, and hourly dispatch at least cost.", "Python, MATLAB, GAMS"),
+}
+
+
+def build_cv():
+    work = "\n".join(f'<div class="job"><h3><a href="{GIT + repo}">{title}</a></h3><p>{html.escape(text)}</p><p class="tools">{tools}</p></div>'
+                     for repo, (title, text, tools) in CV.items())
+    links = [("Website", HOME)] + [(name, url) for _, name, url in CONTACT if name != "ResearchGate"]
+    page = (HERE / "cv.html").read_text(encoding="utf-8")
+    for key, value in {"@LINKS": "".join(f'<a href="{url}">{re.sub("^https://(www.)?", "", url).rstrip("/")}</a>' for _, url in links),
+                       "@WORK": work, "@COUNT": str(len(PROJECTS)), "@HOME": HOME}.items():
+        page = page.replace(key, value)
+    return page.replace(" %", "\u00a0%")
+
+
 def build():
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
@@ -220,4 +266,7 @@ def build():
 if __name__ == "__main__":
     out = HERE.parent / "docs" / "index.html"
     out.write_text(build(), encoding="utf-8")
+    cv = out.parent / "cv" / "index.html"
+    cv.parent.mkdir(exist_ok=True)
+    cv.write_text(build_cv(), encoding="utf-8")
     print(out.name, out.stat().st_size // 1000, "kB")

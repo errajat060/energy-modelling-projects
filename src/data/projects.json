@@ -1,0 +1,114 @@
+{
+  "electrolyzer-day-ahead-market-2025": {
+    "description": "Flexible electrolyzer on German day-ahead prices 2025: sizing and operation in Python, GAMS and MATLAB, with paper",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "Electricity prices change every hour, and in 2025 they were below zero in 573 hours. An electrolyzer with a tank can make hydrogen when power is cheap and rest when it is expensive. This study finds the best size of both for the real prices of 2025.",
+    "url": "https://github.com/errajat060/electrolyzer-day-ahead-market-2025"
+  },
+  "high-pressure-aem-stack-design": {
+    "description": "Design of a high-pressure AEM electrolysis cell and stack in Python, MATLAB and GAMS, with paper",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "Hydrogen is stored at high pressure, so it seems clever to make it at high pressure straight away. The catch is the thin membrane inside the cell. The higher the pressure, the more hydrogen leaks through it into the oxygen, and that mixture becomes dangerous.",
+    "url": "https://github.com/errajat060/high-pressure-aem-stack-design"
+  },
+  "pem-electrolyzer-model": {
+    "description": "PEM water electrolyzer model in Python and MATLAB, with least-cost hydrogen dispatch in Python and GAMS",
+    "stars": 0,
+    "language": "Jupyter Notebook",
+    "updated": "2026-12-30",
+    "summary": "How much electricity does a PEM electrolyzer need per kilogram of hydrogen, and when should it run? This repository answers both with small, tested models:",
+    "url": "https://github.com/errajat060/pem-electrolyzer-model"
+  },
+  "offshore-wind-hydrogen-water": {
+    "description": "Illustrative offshore wind, electrolyzer and desalination dispatch with SciPy HiGHS and MATLAB integration",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "How much hydrogen can a small offshore plant produce when desalination and electrolysis must share variable wind power? This independent educational linear program schedules electrolysis, desalination, water storage and wind curtailment.",
+    "url": "https://github.com/errajat060/offshore-wind-hydrogen-water"
+  },
+  "hydrogen-pipeline-vs-onsite-germany": {
+    "description": "Investment model: hydrogen by pipeline or on-site electrolysis in Germany, in GAMS, Python and MATLAB, with paper",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "A factory in south-west Germany needs hydrogen all year. It can make the hydrogen next door, where there is less wind, or have it made in the windy north-east and sent through a pipeline.",
+    "url": "https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany"
+  },
+  "hydrogen-dri-steel-balance": {
+    "description": "Independent educational hematite hydrogen-DRI mass and electricity balance in Python and MATLAB",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "An independent educational model of hydrogen reduction of hematite to iron. It calculates material flows for a batch and an illustrative electricity requirement for hydrogen production and electric heating.",
+    "url": "https://github.com/errajat060/hydrogen-dri-steel-balance"
+  },
+  "italy-h2-valley-rail-refueling-opt": {
+    "description": "Italy Hydrogen Valley rail and bus refueling and buffer optimization",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "A synthetic, reproducible hourly hydrogen-production and storage dispatch model, with a draft paper. This is not a calibrated Italian project, engineering design, investment appraisal, or empirical validation. The data and all reported outcomes are illustrative.",
+    "url": "https://github.com/errajat060/italy-h2-valley-rail-refueling-opt"
+  },
+  "electrolyzer-waste-heat-district-energy": {
+    "description": "Educational synthetic optimization of electrolyzer waste heat for district energy",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "An original, small linear optimization model explores how an electrolyzer and a heat pump can serve a district-heating demand while producing a fixed amount of hydrogen.",
+    "url": "https://github.com/errajat060/electrolyzer-waste-heat-district-energy"
+  },
+  "metal-hydride-compressor-screening": {
+    "description": "Screening of metal hydride pairs for a two-stage hydrogen compressor in Python, MATLAB and GAMS, with paper",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "Some metals soak up hydrogen like a sponge when they are cold and push it out again at a much higher pressure when they are warm. Two such metals in a row make a compressor without moving parts that runs on heat. This study tests all 110 ordered pairs of eleven known alloys.",
+    "url": "https://github.com/errajat060/metal-hydride-compressor-screening"
+  },
+  "alkaline-electrolysis-plant-balance": {
+    "description": "Mass and energy balance of an alkaline electrolysis plant in Python, MATLAB and GAMS, with paper",
+    "stars": 1,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "An electrolyzer splits water into hydrogen and oxygen with electricity. Not all of the electricity ends up in the hydrogen: some becomes heat.",
+    "url": "https://github.com/errajat060/alkaline-electrolysis-plant-balance"
+  },
+  "compressed-hydrogen-bunkering": {
+    "description": "",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "An independent, educational ideal-gas model of a single rigid vessel filling from a prescribed inlet. The calculation illustrates mass and energy balances, not a practical bunkering design.",
+    "url": "https://github.com/errajat060/compressed-hydrogen-bunkering"
+  },
+  "risk-averse-investment-planner-gams": {
+    "description": "Two-stage stochastic power plant investment model in GAMS with CVaR risk aversion, EVPI and VSS. Course project, M.Sc. Power Engineering, BTU Cottbus-Senftenberg.",
+    "stars": 0,
+    "language": "GAMS",
+    "updated": "2026-12-30",
+    "summary": "Which power plants should a new island build when nobody knows the future demand? This project compares a planner who only looks at the expected cost with a planner who also wants to avoid the worst case.",
+    "url": "https://github.com/errajat060/risk-averse-investment-planner-gams"
+  },
+  "co2-price-investment-gams": {
+    "description": "Beginner-friendly GAMS model: which power plants are built when CO2 gets a price? All parameters explained.",
+    "stars": 0,
+    "language": "GAMS",
+    "updated": "2026-12-30",
+    "summary": "A small investment model in GAMS for people who are new to energy system modelling. Three regions start without any power plants. The model finds the cheapest plants to build, for three CO2 prices.",
+    "url": "https://github.com/errajat060/co2-price-investment-gams"
+  },
+  "solar-hydrogen-microgrid-sizing": {
+    "description": "",
+    "stars": 0,
+    "language": "Python",
+    "updated": "2026-12-30",
+    "summary": "How much solar, electrolyzer, fuel-cell and hydrogen storage capacity can supply an islanded load over a repeating day? This independent educational model uses linear programming and synthetic data to explore that question.",
+    "url": "https://github.com/errajat060/solar-hydrogen-microgrid-sizing"
+  }
+}
