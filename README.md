@@ -66,6 +66,12 @@ These models use illustrative or synthetic inputs. Models 8 to 12 each have a sh
 
 The [PEM electrolyzer model](https://github.com/errajat060/pem-electrolyzer-model) covers cell and stack physics, plant dynamics, kinetic fitting, and least-cost dispatch, with Python tests and MATLAB/GAMS examples.
 
+## How to cite
+
+R. Kumar, "Energy and power systems modelling portfolio," 2026. [Online]. Available: https://github.com/errajat060/energy-modelling-projects
+
+To cite a single project, use the line in its own README. Author: Rajat Kumar, ORCID [0009-0009-8115-8099](https://orcid.org/0009-0009-8115-8099). You can also use the **Cite this repository** button on the right of the GitHub page.
+
 ## Questions are welcome
 
 Professors and engineers are invited to read the projects, ask hard questions and point out mistakes. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
