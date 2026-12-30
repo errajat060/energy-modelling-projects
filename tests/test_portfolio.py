@@ -90,6 +90,11 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual((fill["s"][0][2][fill["s"][0][3]], fill["s"][1][2][fill["s"][1][3]]), (280, 20))
         self.assertTrue(all(q[2] <= q[5] <= q[3] for q in build.QUIZ))
 
+    def test_every_idea_has_a_card_and_an_open_question(self):
+        self.assertEqual(set(build.WHATIF), set(build.HUB))
+        self.assertTrue(all(w.startswith("What if ") and w.endswith("?") for w in build.WHATIF.values()))
+        self.assertEqual(build.strip().count("<button"), 14)
+
     def test_cv_file_is_there(self):
         self.assertTrue((ROOT / "docs" / "cv" / "Rajat_Kumar_CV.pdf").read_bytes().startswith(b"%PDF"))
 

@@ -279,10 +279,47 @@ TOOLS = json.loads((HERE / "tools.json").read_text(encoding="utf-8"))
 TOOLJS, TOOLCSS = ((HERE / name).read_text(encoding="utf-8").strip() for name in ("tool.js", "tool.css"))
 
 
+# open questions for new work; each one starts where the model of the project stops
+WHATIF = {
+    "alkaline-electrolysis-plant-balance": "What if measured data from a running plant were used to check the model?",
+    "high-pressure-aem-stack-design": "What if a new membrane let much less hydrogen through?",
+    "metal-hydride-compressor-screening": "What if the time to heat and cool the metal bed were included?",
+    "hydrogen-pipeline-vs-onsite-germany": "What if several cities shared one pipeline?",
+    "compressed-hydrogen-bunkering": "What if the vessel wall took up part of the heat?",
+    "offshore-wind-hydrogen-water": "What if a full year of measured wind were used?",
+    "hydrogen-dri-steel-balance": "What if the unused hydrogen went back into the furnace?",
+    "solar-hydrogen-microgrid-sizing": "What if a battery covered the night and hydrogen the cloudy weeks?",
+    "electrolyzer-waste-heat-district-energy": "What if a tank stored the heat until people need it?",
+    "electrolyzer-day-ahead-market-2025": "What if the plant knew only the prices of tomorrow?",
+    "pem-electrolyzer-model": "What if the cell aged a little every day?",
+    "risk-averse-investment-planner-gams": "What if fuel prices were uncertain too, and not only the demand?",
+    "co2-price-investment-gams": "What if batteries could store the wind power?",
+    "italy-h2-valley-rail-refueling-opt": "What if real timetables of trains and buses were used?",
+}
+
+
+def spark(tool):
+    """Small picture of the curve behind an idea."""
+    j = tool["s"][1][3] if len(tool["s"]) > 1 else 0
+    v = [row[j] for row in tool["val"]]
+    if isinstance(tool["s"][0][2][0], str):
+        w = 100 / len(v)
+        shape = "".join(f'<rect x="{k * w + w * .2:.1f}" y="{38 - 34 * a / max(v):.1f}" width="{w * .6:.1f}" height="{34 * a / max(v):.1f}" rx="2"/>' for k, a in enumerate(v))
+    else:
+        x, lo, span = tool["s"][0][2], min(v), (max(v) - min(v)) or 1
+        points = " ".join(f"{3 + 94 * (a - x[0]) / (x[-1] - x[0]):.1f},{36 - 31 * (b - lo) / span:.1f}" for a, b in zip(x, v))
+        shape = f'<polyline points="{points}"/>'
+    return f'<svg viewBox="0 0 100 40" aria-hidden="true">{shape}</svg>'
+
+
+def strip():
+    return "".join(f'<li><button type="button" data-k="{k}">{spark(TOOLS[r])}<span>{SHORT[r]}</span></button></li>' for k, r in enumerate(HUB))
+
+
 def ideas():
     """Question, answer, links and tool of every project, for the home page and the hub."""
     known = {p[3]: p for p in PROJECTS}
-    return [{"t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else "", "l": f"{WEB}{r}/" if known[r][4] else "", "d": TOOLS[r]} for r, words in HUB.items()]
+    return [{"w": WHATIF[r], "t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else "", "l": f"{WEB}{r}/" if known[r][4] else "", "d": TOOLS[r]} for r, words in HUB.items()]
 
 
 # what each public link shows: icon, name, explanation, address
@@ -339,7 +376,7 @@ def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    for key, value in {"@TOOLCSS": TOOLCSS, "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json(ideas()), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json(ideas()), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
