@@ -41,20 +41,19 @@ button:hover{background:rgba(190,214,241,.6)}button:active{transform:scale(.95)}
 .group{padding-top:46px}.group[hidden]{display:none}.head{display:flex;gap:16px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--blue)}.head p{color:var(--soft);font-size:16px;text-wrap:balance}
 ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 56px;padding:26px 0;border-bottom:1px solid var(--line)}li[hidden]{display:none}
 .go{display:flex;gap:4px 22px;margin-top:4px}.go a{gap:7px;display:inline-flex;align-items:center;min-height:44px;font-weight:650}
-.how{display:grid;grid-template-columns:1fr 1.4fr;gap:20px 56px}.how p+p{margin-top:16px}
 .write{padding-bottom:150px;min-height:62vh}.write p{margin-top:18px}.write .go{flex-wrap:wrap;font-size:20px}.write .note{font-size:15px;color:var(--soft)}
 .dock{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;padding:5px}
 .dock a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}.dock a[aria-current]{color:var(--deep);background:rgba(255,255,255,.8);box-shadow:0 1px 5px rgba(31,95,168,.25)}
 a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:760px){.play,.how,li,dl div{grid-template-columns:1fr}.months span:nth-child(even){display:none}.dock a{padding:0 11px;font-size:14px}}
+@media(max-width:760px){.play,li,dl div{grid-template-columns:1fr}.months span:nth-child(even){display:none}.dock a{padding:0 11px;font-size:14px}}
 @media(prefers-reduced-transparency:reduce){button,.dock,.glass{background:#e6eff9;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}@media print{.dock,.chips,.find{display:none}}
 /* iOS look: grouped cards, sliding highlights, capsule slider */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 50vmax at 88% -8%,#cfe2fb,transparent 70%),radial-gradient(46vmax 42vmax at -6% 58%,#dcebff,transparent 70%),radial-gradient(40vmax 34vmax at 100% 96%,#ffe6cf,transparent 70%)}
-.card,ul,dl,.how>div{background:#fff;border-radius:28px;box-shadow:0 1px 2px rgba(27,39,51,.05),0 10px 30px rgba(27,39,51,.05)}
+.card,ul,dl{background:#fff;border-radius:28px;box-shadow:0 1px 2px rgba(27,39,51,.05),0 10px 30px rgba(27,39,51,.05)}
 .card{margin-top:26px;padding:22px clamp(16px,2.4vw,30px) 26px}.card .map{margin:0}canvas{border-radius:14px}
-ul,dl{padding-inline:clamp(18px,2.4vw,30px)}.how>div{padding:26px clamp(18px,2.4vw,30px)}
+ul,dl{padding-inline:clamp(18px,2.4vw,30px)}
 li,dl div{border-bottom:0}li:not([hidden])~li,dl div+div{border-top:1px solid var(--line)}
 .head{border:0;padding:0 6px 16px}
 .chips{position:relative;display:inline-flex;flex-wrap:nowrap;gap:0;padding:4px;border-radius:999px;background:rgba(118,128,148,.16);max-width:100%}
@@ -74,6 +73,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 @media(max-width:760px){.chips{display:flex}.chips button{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:15px}}
 @media(prefers-reduced-transparency:reduce){.dock{background:#eef2f8;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.pill,.dock a,.write .go a,input[type=range]::-webkit-slider-thumb{transition:none}}
+/* projects as a grid of cards, facts as two even columns */
+.group ul{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0;background:none;box-shadow:none;border-radius:0}
+.group li{display:flex;flex-direction:column;gap:10px;padding:24px 26px 14px;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(27,39,51,.05),0 8px 24px rgba(27,39,51,.05)}.group li[hidden]{display:none}.group li:not([hidden])~li{border-top:0}
+.group li>div{display:flex;flex-direction:column;flex:1}.group li .go{margin-top:auto;padding-top:12px}.group h4{font-size:20px}.group li p{font-size:17px;line-height:1.5}
+.group li:first-child:nth-last-child(odd){grid-column:1/-1}
+dl div{grid-template-columns:240px 1fr;padding:18px 0}dd{max-width:72ch}
+@media(max-width:760px){.group ul,dl div{grid-template-columns:1fr}.group ul{gap:12px}.group li{padding:20px 20px 10px}}
 /* app icons, dock and window */
 .app{flex:none;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.235);color:#fff;background:linear-gradient(180deg,var(--a),var(--b));box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(0,0,0,.07),0 calc(var(--s)*.03) calc(var(--s)*.12) rgba(27,39,51,.2)}
 @supports(corner-shape:squircle){.app{border-radius:calc(var(--s)*.42);corner-shape:squircle}}
@@ -116,12 +122,13 @@ p,dd{text-wrap:pretty}
 <section class="wrap" id="skills"><h2>Skills, with proof</h2><dl>
 @SKILLS
 </dl></section>
-<section class="wrap how" id="how"><h2>How you can check them</h2><div>
-<p>Five studies are solved in Python, MATLAB and GAMS, and I compare the answers. Tests run on GitHub after every change. Every idea and number names its source, and own assumptions are marked.</p>
-<p>On 30 December 2026 I ran the calculations again in Python and GAMS, and the answers matched. MATLAB was not part of this rerun. <a href="https://github.com/errajat060/energy-modelling-projects/blob/main/CHECKS.md">See what was run for each project</a></p>
-<p>The two GAMS projects on investment and CO2 prices come from my course Energy Systems Modelling. I did the others on my own. Many of them take a topic from a public thesis or a university topic list, and each project names it. The papers are not peer reviewed.</p>
-<p>I also show what went wrong. My first vessel model promised 20 % too much hydrogen, because it used the ideal gas law at 350 bar. The project now says so next to the result.</p>
-<p>AI tools help me with code and text. The numbers come from running the code.</p></div></section>
+<section class="wrap" id="how"><h2>How you can check them</h2><dl>
+<div><dt>Compared and tested</dt><dd>Five studies are solved in Python, MATLAB and GAMS, and I compare the answers. Tests run on GitHub after every change. Every idea and number names its source, and own assumptions are marked.</dd></div>
+<div><dt>Run again</dt><dd>On 30 December 2026 I ran the calculations again in Python and GAMS, and the answers matched. MATLAB was not part of this rerun. <a href="https://github.com/errajat060/energy-modelling-projects/blob/main/CHECKS.md">See what was run for each project</a></dd></div>
+<div><dt>Where the topics come from</dt><dd>The two GAMS projects on investment and CO2 prices come from my course Energy Systems Modelling. I did the others on my own. Many of them take a topic from a public thesis or a university topic list, and each project names it. The papers are not peer reviewed.</dd></div>
+<div><dt>Mistakes stay visible</dt><dd>I also show what went wrong. My first vessel model promised 20 % too much hydrogen, because it used the ideal gas law at 350 bar. The project now says so next to the result.</dd></div>
+<div><dt>AI tools</dt><dd>AI tools help me with code and text. The numbers come from running the code.</dd></div>
+</dl></section>
 <section class="wrap write" id="write"><h2>Found a mistake? Tell me.</h2>
 <p>Questions from professors, engineers and students are welcome.</p>
 <p class="go home">@CONTACT</p></section>
