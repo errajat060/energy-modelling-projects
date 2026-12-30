@@ -119,7 +119,7 @@ def skill(name, text, label, url):
 def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{}{}</button>'
     chips = button.format("all", "true", "", "All") + "".join(
-        button.format(k, "false", line(ICON[k], 18), name.replace(" projects", "").replace(" system", " systems")) for k, name, _ in GROUPS)
+        button.format(k, "false", line(ICON[k], 18), name.replace(" projects", "").replace(" system", "")) for k, name, _ in GROUPS)
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, value in {"@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
