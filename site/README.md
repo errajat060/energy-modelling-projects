@@ -20,3 +20,4 @@ Both versions are in the same page, so there is only one address.
 
 - **Laptop (wider than 700 px):** the price map is a landscape drawn with WebGL 2. The height of each bar is the price. Without WebGL, or if the visitor prefers less motion, the flat map is shown.
 - **Phone:** the year builds up while you scroll, project cards are swiped sideways, and the menu is at the bottom.
+- **Opening:** the bars rise from the middle outwards, glow and cool down to their real colours. It plays once and is off for visitors who prefer less motion.

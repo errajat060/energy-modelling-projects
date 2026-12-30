@@ -28,7 +28,7 @@ button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:non
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:30;padding:12px 18px;background:var(--accent);color:var(--on);border-radius:0 0 10px 10px}.skip:focus{top:0}
 /* top bar */
-.nav{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.86);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.95);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .nav .wrap{display:flex;align-items:center;gap:8px;min-height:64px}.nav .me{margin-right:auto;font:600 19px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;min-height:44px}
 .dock{display:flex}.dock a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--soft);text-decoration:none;font-size:15px;font-weight:550;border-radius:10px}.dock a svg{display:none}.dock a:hover{color:var(--ink)}.dock a[aria-current]{color:var(--accent)}
 .round{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--ink)}.round:hover{background:var(--lift)}
@@ -44,7 +44,7 @@ button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:non
 .bars{display:grid;gap:6px}.bars span{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w);height:62px;padding:0 14px;border-radius:4px;background:var(--line);color:var(--ink);white-space:nowrap}.bars .on{background:var(--accent);color:var(--on)}.bars em{font-style:normal;font-size:14px;font-weight:550}.bars b{font-size:clamp(23px,2.3vw,31px);letter-spacing:-.035em;font-weight:680;font-variant-numeric:tabular-nums}
 .js .bars span{transform-origin:left;transition:clip-path .8s cubic-bezier(.2,.8,.2,1)}.js .bars.reveal{opacity:1;transform:none}.js .bars.reveal span{clip-path:inset(0 100% 0 0)}.js .bars.seen span{clip-path:inset(0)}.js .bars.seen span+span{transition-delay:.18s}
 h1 .w{display:inline-block;white-space:nowrap}h1 .w span{display:inline-block;font-weight:var(--wt,700)}
-.js h1 .w span{animation:letter .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes letter{from{font-weight:100;transform:translateY(.22em);opacity:0}}h1 .w span{transition:font-weight .28s ease-out}
+.js h1 .w span{animation:letter 1.25s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes letter{0%{font-weight:100;transform:translateY(.4em);opacity:0;color:#D97706}55%{opacity:1;color:#D97706}100%{color:var(--ink)}}h1 .w span{transition:font-weight .28s ease-out}
 /* laptop: the map as a landscape. phone: the year as a scroll, projects to swipe, bar at the bottom */
 canvas[hidden]{display:none}.tiny{display:none}#g{height:clamp(300px,52vh,560px);image-rendering:auto;margin-top:-56px}.story,.tabs{display:none}
 /* price tool */
@@ -107,7 +107,7 @@ dl{margin:28px 0 0}.split>dl{margin-top:0}dl div{display:grid;grid-template-colu
 .clock{display:grid;grid-template-columns:repeat(4,1fr);height:26px;font:500 13px/26px "JetBrains Mono",monospace;color:var(--soft)}.clock span{padding-left:6px;border-left:1px solid var(--field)}.clock span:first-child{border:0}
 .now{position:absolute;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));padding:14px 18px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.now b{display:block;font-size:clamp(38px,13vw,60px);line-height:1;letter-spacing:-.055em;font-weight:700}.now span{display:block;margin-top:8px;color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}
 .grid{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 10px;scroll-padding-inline:20px;overscroll-behavior-x:contain;scrollbar-width:none}.grid::-webkit-scrollbar{display:none}.cols{display:contents}.grid .card{flex:0 0 min(86%,340px);margin:0;scroll-snap-align:start}
-.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:rgba(248,250,252,.92);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--line)}
+.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:rgba(248,250,252,.97);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--line)}
 .tabs a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:50px;border-radius:12px;color:var(--soft);text-decoration:none;font-size:12px;font-weight:600;line-height:1}.tabs a[aria-current]{color:var(--accent)}.tabs a svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.tabs a[aria-current] svg{transform:translateY(-2px) scale(1.12)}
 .write{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}dialog .toast{bottom:26px}}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.story{height:auto}.pin{position:relative;top:0}}
@@ -310,26 +310,26 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,at=(d,h)=>P[d*
 const M5=[[15,118,110],[125,190,183],[217,119,6],[236,241,246],[212,220,230]];
 let lim=80;
 // laptop: every hour is a bar, its height is the price. WebGL 2, drawn only while something moves
-const g=$('g'),gl=still?null:g.getContext('webgl2',{antialias:true,alpha:true});let tilt=0,goal=.86,hov=-99,to=-99,amp=0,busy=0,U;
+const g=$('g'),gl=still?null:g.getContext('webgl2',{antialias:true,alpha:true});let tilt=.45,goal=.86,born=0,hov=-99,to=-99,amp=0,busy=0,U;
 const FLOOR=v=>Math.max(-60,Math.min(300,v))+60,box=()=>{const w=g.clientWidth,h=g.clientHeight;return{w,h,r:h/24*Math.cos(tilt),k:h*.00105*Math.sin(tilt)}},lift=d=>amp*24*Math.sin(tilt)*Math.exp(-((d-hov)**2)/50);
 if(gl){const S=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o},G=gl.createProgram();
 gl.attachShader(G,S(gl.VERTEX_SHADER,`#version 300 es
-layout(location=0) in vec3 a;uniform vec2 size;uniform float tilt,hov,amp;flat out float v;flat out float day;out float side;
+layout(location=0) in vec3 a;uniform vec2 size;uniform float tilt,hov,amp,age;flat out float v;flat out float hot;flat out float lit;flat out float day;out float side;
 const vec2 Q[6]=vec2[](vec2(0,0),vec2(1,0),vec2(0,1),vec2(0,1),vec2(1,0),vec2(1,1));
-void main(){vec2 q=Q[gl_VertexID%6];bool top=gl_VertexID<6;float r=size.y/24.*cos(tilt),H=(clamp(a.z,-60.,300.)+60.)*size.y*.00105*sin(tilt)+amp*24.*sin(tilt)*exp(-pow(a.x-hov,2.)/50.);
+void main(){vec2 q=Q[gl_VertexID%6];bool top=gl_VertexID<6;float s=clamp((age-abs(a.x-182.)/182.*1.15-fract(sin(a.x*12.9898+a.y*78.233)*43758.5453)*.45)/1.1,0.,1.),u=s-1.,up=1.+2.4*u*u*u+1.4*u*u;hot=smoothstep(0.,.1,s)*(1.-smoothstep(.22,.85,s));lit=smoothstep(0.,.1,s);float r=size.y/24.*cos(tilt),H=up*(clamp(a.z,-60.,300.)+60.)*size.y*.00105*sin(tilt)+amp*24.*sin(tilt)*exp(-pow(a.x-hov,2.)/50.);
 float y=top?(23.-a.y+q.y)*r+H:(23.-a.y)*r+q.y*H;v=a.z;day=a.x;side=top?0.:1.-.45*q.y;
 gl_Position=vec4((a.x+q.x)/182.5-1.,y/size.y*2.-1.,(top?23.-a.y+q.y:23.-a.y)/25.,1);}`));
 gl.attachShader(G,S(gl.FRAGMENT_SHADER,`#version 300 es
-precision highp float;flat in float v;flat in float day;in float side;uniform float lim,hov,amp;out vec4 o;
+precision highp float;flat in float v;flat in float day;flat in float hot;flat in float lit;in float side;uniform float lim,hov,amp;out vec4 o;
 void main(){vec3 c=v<=lim?(v<0.?vec3(.851,.467,.024):mix(vec3(.059,.463,.431),vec3(.49,.745,.718),min(v/160.,1.))):mix(vec3(.945,.96,.975),vec3(.80,.84,.885),min(max(v,0.)/250.,1.));
-c*=1.-(v<=lim?.24:.07)*side;c=mix(c,vec3(.059,.09,.165),.55*amp*step(abs(day-floor(hov+.5)),.1));o=vec4(c,1);}`));
-gl.linkProgram(G);if(gl.getProgramParameter(G,gl.LINK_STATUS)){gl.useProgram(G);U=n=>gl.getUniformLocation(G,n);U=Object.fromEntries(['size','tilt','hov','amp','lim'].map(n=>[n,U(n)]));
+c=mix(vec3(.925,.943,.963),c,lit);c=mix(c,mix(vec3(.96,.62,.10),vec3(.80,.27,.05),side),hot*.92);c*=1.-(v<=lim?.24:.07)*side;c=mix(c,vec3(.059,.09,.165),.55*amp*step(abs(day-floor(hov+.5)),.1));o=vec4(c,1);}`));
+gl.linkProgram(G);if(gl.getProgramParameter(G,gl.LINK_STATUS)){gl.useProgram(G);U=n=>gl.getUniformLocation(G,n);U=Object.fromEntries(['size','tilt','hov','amp','lim','age'].map(n=>[n,U(n)]));
 const D=new Float32Array(26280);P.forEach((v,i)=>D.set([i/24|0,i%24,v],i*3));gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,D,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(0,1);gl.enable(gl.DEPTH_TEST);
 g.hidden=false;c.hidden=true;g.setAttribute('role','img');g.setAttribute('aria-label',c.getAttribute('aria-label')+' The height of each bar is the price.');g.addEventListener('webglcontextlost',()=>{g.hidden=true;c.hidden=false})}else U=0}
 function draw(){busy=0;if(!U||!g.clientWidth)return;const z=Math.min(devicePixelRatio||1,2),w=g.clientWidth*z|0,h=g.clientHeight*z|0;if(g.width!==w||g.height!==h){g.width=w;g.height=h}
-tilt+=(goal-tilt)*.055;hov=hov<0||amp<.02?to:hov+(to-hov)*.22;const A=lens.hidden?0:1;amp+=(A-amp)*.14;
-gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(U.size,g.clientWidth,g.clientHeight);gl.uniform1f(U.tilt,tilt);gl.uniform1f(U.hov,hov);gl.uniform1f(U.amp,amp);gl.uniform1f(U.lim,lim);gl.drawArraysInstanced(gl.TRIANGLES,0,12,8760);
-if(Math.abs(goal-tilt)>.002||Math.abs(to-hov)>.02||Math.abs(A-amp)>.004)kick()}
+tilt+=(goal-tilt)*.03;hov=hov<0||amp<.02?to:hov+(to-hov)*.22;const A=lens.hidden?0:1;amp+=(A-amp)*.14;
+gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(U.size,g.clientWidth,g.clientHeight);gl.uniform1f(U.tilt,tilt);gl.uniform1f(U.hov,hov);gl.uniform1f(U.amp,amp);gl.uniform1f(U.lim,lim);const age=(performance.now()-(born=born||performance.now()))/1e3;gl.uniform1f(U.age,age);gl.drawArraysInstanced(gl.TRIANGLES,0,12,8760);
+if(age<2.8||Math.abs(goal-tilt)>.002||Math.abs(to-hov)>.02||Math.abs(A-amp)>.004)kick()}
 function kick(){if(U&&!busy)busy=requestAnimationFrame(draw)}addEventListener('resize',()=>{kick();year()});
 // which bar is under the pointer: from the front row to the back row
 function pick(X,Y){const b=box(),d=Math.min(364,Math.max(0,Math.floor(X/b.w*365))),y=b.h-Y;for(let h=23;h>=0;h--){const f=(23-h)*b.r;if(y>=f&&y<f+FLOOR(at(d,h))*b.k+lift(d)+b.r)return[d,h]}return[d,-1]}
