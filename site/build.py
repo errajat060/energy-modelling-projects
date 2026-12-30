@@ -196,8 +196,11 @@ def card(topic, question, answer, repo, page, paper):
 
 
 def group(key, name, text):
-    cards = "\n".join(card(*p) for p in PROJECTS if p[0] == key)
-    return f'<div class="group"><div class="head"><h3>{name}</h3><p>{text}</p></div>\n<div class="grid">\n{cards}\n</div></div>'
+    cards = [card(*p) for p in PROJECTS if p[0] == key]
+    # a first card with a chart opens the topic across the full width
+    first = cards.pop(0).replace('class="card"', 'class="card lead-card"', 1) if 'class="shot"' in cards[0] else ""
+    newline = "\n"
+    return f'<div class="group"><div class="head"><h3>{name}</h3><p>{text}</p></div>\n<div class="grid">\n{first}<div class="cols">\n{newline.join(cards)}\n</div></div></div>'
 
 
 def json_ld():
