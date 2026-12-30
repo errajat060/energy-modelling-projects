@@ -9,6 +9,12 @@ All code is free to use under the MIT licence.
 
 I build small energy models, check them in more than one program and write down what they leave out. Two of the projects come from my course Energy Systems Modelling. I did all the others on my own, outside my courses.
 
+**What you can check yourself**
+
+- Five studies are solved in Python, MATLAB and GAMS, and the answers are compared.
+- [CHECKS.md](CHECKS.md) lists what I calculated again on 30 December 2026, and what I did not.
+- Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
+
 ## Three results to start with
 
 - **A flexible electrolyzer cuts the hydrogen cost from 6.24 to 5.84 EUR/kg** at the German power prices of 2025. The answer comes from all 8760 hours, solved in Python, MATLAB and GAMS. [Try your own plant](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) or read the [paper](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.pdf).
