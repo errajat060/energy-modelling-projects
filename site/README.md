@@ -12,7 +12,7 @@ Cloudflare Pages is optional. It starts when the repository has the secrets `CLO
 - The charts of the reading panel are in `docs/figures`.
 - `template.html`: layout, style and script of the page.
 - `cv.html`: the one-page CV, with print styles for A4.
-- `icons/`: logos of LinkedIn, GitHub, ResearchGate and ORCID from [Simple Icons](https://simpleicons.org), CC0. The logos are trademarks of their owners. The other icons are drawn in `build.py`.
+- `icons/`: logos of LinkedIn, GitHub, ResearchGate and ORCID from [Simple Icons](https://simpleicons.org), CC0. The logos are trademarks of their owners. The handshake is from [Lucide](https://lucide.dev), ISC licence, see `icons/lucide-LICENSE.txt`. The other icons are drawn in `build.py`.
 
 ## Laptop and phone
 

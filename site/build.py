@@ -162,6 +162,11 @@ def bibtex(repo, paper):
             f"  url    = {{{GIT}{repo}}},\n  note   = {{{note}}}\n}}")
 
 
+LINE = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
+SAVE = LINE.format('<path d="M6 3.5h12v17l-6-4.5-6 4.5Z"/>')
+SHARE = LINE.format('<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/>')
+
+
 def card(topic, question, answer, repo, page, paper):
     data, esc = PAPERS[repo], html.escape
     about = f'<span class="sr"> for: {esc(question)}</span>'
@@ -189,7 +194,9 @@ def card(topic, question, answer, repo, page, paper):
         parts.append(f'<h3>Chart</h3><figure><img src="figures/{repo}.webp" width="{w}" height="{h}" alt="{esc(data["caption"])}"><figcaption>{esc(data["caption"])}</figcaption></figure>')
     parts.append(f"<h3>Cite this work</h3><pre>{esc(bibtex(repo, paper))}</pre>")
     return (f'<article class="card" id="{repo}" data-t="{" ".join(keys)}" data-k="{esc(WORDS[repo] + " " + GITHUB.get(repo, {}).get("description", ""))}">'
-            f'<p class="meta"><b>{kind}</b><span>{data["minutes"]} min read</span></p><h4>{esc(question)}</h4><p class="answer">{esc(answer)}</p>'
+            f'<div class="hd"><p class="meta"><b>{kind}</b><span>{data["minutes"]} min read</span></p>'
+            f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(question)}">{SAVE}</button>'
+            f'<button type="button" class="round" data-share title="Share" aria-label="Share: {esc(question)}">{SHARE}</button></div></div><h4>{esc(question)}</h4><p class="answer">{esc(answer)}</p>'
             f'<ul class="tags" aria-label="Software and topic">{shown}</ul>{live(repo)}{preview(repo)}<div class="act">'
             f'<button type="button" class="btn main" data-open>{"Read abstract and key results" if paper else "Read key results"}{about}</button>{"".join(links)}</div>'
             f'<template>{"".join(parts)}</template></article>')
@@ -285,7 +292,7 @@ def last_change():
 def build():
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
-    chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items())
+    chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, value in {"@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
