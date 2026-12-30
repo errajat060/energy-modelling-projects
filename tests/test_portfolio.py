@@ -15,11 +15,18 @@ class PortfolioTests(unittest.TestCase):
         )
 
         self.assertEqual(rows, [str(n) for n in range(1, 13)])
-        self.assertEqual(len(set(repositories)), 12)
+        self.assertEqual(len(set(repositories)), 14)
+
+    def test_links_maintained_pem_project_and_marks_archive(self):
+        readme = README.read_text(encoding="utf-8")
+        self.assertIn("pem-electrolyzer-model)", readme)
+        self.assertIn("pem-electrolyzer-model-old", readme)
+        self.assertIn("is an archive", readme)
 
     def test_profile_includes_job_search_status(self):
         readme = README.read_text(encoding="utf-8").lower()
-        self.assertIn("job", readme)
+        self.assertIn("seeking", readme)
+        self.assertIn("role", readme)
         self.assertIn("april 2027", readme)
 
 

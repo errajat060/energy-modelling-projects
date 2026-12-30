@@ -1,6 +1,12 @@
-# Twelve open projects on hydrogen and power systems
+# Energy and power systems modelling portfolio
 
-Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. All code is free to use (MIT licence).
+**Rajat Kumar** · M.Sc. candidate in Power Engineering, BTU Cottbus-Senftenberg
+**Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB
+**Availability:** seeking a PhD or full-time energy-modelling role in Germany or Italy from April 2027.
+
+[LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88)
+
+All code is free to use under the MIT licence.
 
 ## Two GAMS projects from the course Energy Systems Modelling
 
@@ -19,7 +25,7 @@ Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. All 
 | 6 | Hydrogen by pipeline or made on site in Germany? | 5.49 against 9.40 EUR/kg with wind and solar power only | [code](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany), [animated page](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) |
 | 7 | What is a flexible electrolyzer worth at the power prices of 2025? | The cost falls from 6.24 to 5.84 EUR/kg | [code](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [animated page](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) |
 
-The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed. The papers are also on [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88).
+The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed.
 
 ## Five small educational models
 
@@ -33,12 +39,18 @@ These models use illustrative or synthetic inputs. They show the method, they ar
 | 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) |
 | 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy) |
 
-## Support
+## Maintained PEM electrolyzer software
 
-All current project materials remain free and publicly accessible. If paid access or supporter contributions are introduced later, Patreon will be the sole payment channel. Paid access and Patreon payouts are not currently configured.
+The [PEM electrolyzer model](https://github.com/errajat060/pem-electrolyzer-model) covers cell and stack physics, plant dynamics, kinetic fitting, and least-cost dispatch, with Python tests and MATLAB/GAMS examples.
+
+The older [PEM repository](https://github.com/errajat060/pem-electrolyzer-model-old) is an archive; use the maintained repository for current work.
+
+## Research status
+
+The five studies are independent working papers, not peer-reviewed papers or university publications. Full text, code, and supporting materials are currently available from the project repositories. If paid access or supporter contributions are introduced later, Patreon is intended as the sole payment channel; neither paid access nor Patreon payouts are currently configured.
 
 ## Questions are welcome
 
 Professors and engineers are invited to read the projects, ask hard questions and point out mistakes. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
 
-I finish my M.Sc. in March 2027 and look for a PhD position or a full-time job in Germany or Italy from April 2027.
+I expect to complete my M.Sc. in March 2027 and am available from April 2027.
