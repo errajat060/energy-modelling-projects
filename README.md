@@ -41,36 +41,36 @@ I build small energy models, check them in more than one program and write down 
 
 | | Question | Result | Open |
 |---|---|---|---|
-| 3 | At which load does an alkaline electrolysis plant work best? | 53 % load with 53.2 kWh/kg, heater included | [code](https://github.com/errajat060/alkaline-electrolysis-plant-balance), [animated page](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) |
-| 4 | Does high pressure in an AEM stack make hydrogen cheaper? | Not in this model: 6.40 EUR/kg at 35 bar, 4.71 at 1.5 bar | [code](https://github.com/errajat060/high-pressure-aem-stack-design), [animated page](https://errajat060.github.io/high-pressure-aem-stack-design/) |
-| 5 | Which pair of metal hydrides compresses hydrogen best with waste heat? | On paper from 10 to 122 bar with heat at 100 °C | [code](https://github.com/errajat060/metal-hydride-compressor-screening), [animated page](https://errajat060.github.io/metal-hydride-compressor-screening/) |
-| 6 | Hydrogen by pipeline or made on site in Germany? | 5.49 against 9.40 EUR/kg with wind and solar power only | [code](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany), [animated page](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) |
-| 7 | What is a flexible electrolyzer worth at the power prices of 2025? | The cost falls from 6.24 to 5.84 EUR/kg | [code](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [animated page](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) |
+| 3 | At which load does an alkaline electrolysis plant work best? | 53 % load with 53.2 kWh/kg, heater included | [code](https://github.com/errajat060/alkaline-electrolysis-plant-balance), [paper](https://github.com/errajat060/alkaline-electrolysis-plant-balance/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) |
+| 4 | Does high pressure in an AEM stack make hydrogen cheaper? | Not in this model: 6.40 EUR/kg at 35 bar, 4.71 at 1.5 bar | [code](https://github.com/errajat060/high-pressure-aem-stack-design), [paper](https://github.com/errajat060/high-pressure-aem-stack-design/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/high-pressure-aem-stack-design/) |
+| 5 | Which pair of metal hydrides compresses hydrogen best with waste heat? | On paper from 10 to 122 bar with heat at 100 °C | [code](https://github.com/errajat060/metal-hydride-compressor-screening), [paper](https://github.com/errajat060/metal-hydride-compressor-screening/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/metal-hydride-compressor-screening/) |
+| 6 | Hydrogen by pipeline or made on site in Germany? | 5.49 against 9.40 EUR/kg with wind and solar power only | [code](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany), [paper](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) |
+| 7 | What is a flexible electrolyzer worth at the power prices of 2025? | The cost falls from 6.24 to 5.84 EUR/kg | [code](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), [paper](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) |
 
 The five studies answer questions from public thesis topic lists of BTU Cottbus-Senftenberg. They are independent working papers and not peer reviewed.
 
 ## Six small educational models
 
-These models use illustrative or synthetic inputs. Each one has a short paper. They show the method, they are not validated against measured data, and they are not meant for design or investment decisions.
+These models use illustrative or synthetic inputs. Models 8 to 12 each have a short paper, and model 13 has a draft. They show the method, they are not validated against measured data, and they are not meant for design or investment decisions.
 
 | | Question | Result of the example | Open |
 |---|---|---|---|
-| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss); 396 K with real gas properties | [code](https://github.com/errajat060/compressed-hydrogen-bunkering) |
-| 9 | How much hydrogen can an offshore wind plant make when it also has to desalinate its water? | 320 kg in four periods of changing wind | [code](https://github.com/errajat060/offshore-wind-hydrogen-water) |
-| 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance) |
-| 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) |
-| 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy) |
+| 8 | How warm does hydrogen get when a vessel is filled? | From 300 to 385 K when filled from 20 to 350 bar (ideal gas, no heat loss); 396 K with real gas properties | [code](https://github.com/errajat060/compressed-hydrogen-bunkering), [paper](https://github.com/errajat060/compressed-hydrogen-bunkering/blob/main/paper/paper.pdf) |
+| 9 | How much hydrogen can an offshore wind plant make when it also has to desalinate its water? | 320 kg in four periods of changing wind | [code](https://github.com/errajat060/offshore-wind-hydrogen-water), [paper](https://github.com/errajat060/offshore-wind-hydrogen-water/blob/master/paper/paper.pdf) |
+| 10 | How much electricity does iron from hydrogen need? | 3905 kWh per batch of 598 kg iron at 50 % hydrogen utilization, 2466 kWh at 90 % | [code](https://github.com/errajat060/hydrogen-dri-steel-balance), [paper](https://github.com/errajat060/hydrogen-dri-steel-balance/blob/main/paper/paper.pdf) |
+| 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing), [paper](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/blob/main/paper/paper.pdf) |
+| 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [paper](https://github.com/errajat060/electrolyzer-waste-heat-district-energy/blob/main/paper/paper.pdf) |
 | 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt) |
 
 ## Maintained PEM electrolyzer software
 
 The [PEM electrolyzer model](https://github.com/errajat060/pem-electrolyzer-model) covers cell and stack physics, plant dynamics, kinetic fitting, and least-cost dispatch, with Python tests and MATLAB/GAMS examples.
 
-The older [PEM repository](https://github.com/errajat060/pem-electrolyzer-model-old) is an archive; use the maintained repository for current work.
+The older [PEM repository](https://github.com/errajat060/pem-electrolyzer-model-old) is an archive with the same code; please use the maintained one.
 
 ## Research status
 
-The five studies are independent working papers, not peer-reviewed papers or university publications. Full text, code, and supporting materials are currently available from the project repositories. If paid access or supporter contributions are introduced later, Patreon is intended as the sole payment channel; neither paid access nor Patreon payouts are currently configured.
+The ten papers are independent working papers, not peer reviewed and not university publications. Full text, code, and supporting materials are currently available from the project repositories. If paid access or supporter contributions are introduced later, Patreon is intended as the sole payment channel; neither paid access nor Patreon payouts are currently configured.
 
 ## Questions are welcome
 
