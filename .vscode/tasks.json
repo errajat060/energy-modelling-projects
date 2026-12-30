@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Python: tests", "type": "shell", "command": "python -m pytest -q"},
+    {"label": "Python: page and figures", "type": "shell", "command": "python reading_page.py; python figures.py"},
+    {"label": "Python: compare programs", "type": "shell", "command": "python compare_tools.py"},
+    {"label": "GAMS: one week", "type": "shell", "command": "gams one_week.gms lo=2", "options": {"cwd": "${workspaceFolder}/gams"}},
+    {"label": "MATLAB: one week", "type": "shell", "command": "matlab -batch one_week", "options": {"cwd": "${workspaceFolder}/matlab"}}
+  ]
+}

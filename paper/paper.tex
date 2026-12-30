@@ -1,0 +1,105 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{newtxtext,newtxmath,microtype,amsmath,booktabs,graphicx,textcomp,xcolor,listings,xurl,adjustbox,cite,placeins}
+\usepackage[hidelinks]{hyperref}\hypersetup{pdftitle={How many hours ahead must a hydrogen plant look?},pdfauthor={Rajat Kumar}}\urlstyle{same}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true,showstringspaces=false}
+\emergencystretch=1.5em
+\title{How many hours ahead must a hydrogen plant look?}
+\author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\\url{https://github.com/errajat060/hydrogen-plant-foresight}\\ORCID: \url{https://orcid.org/0009-0009-8115-8099}\\30 December 2026}}
+\begin{document}\maketitle
+\begin{abstract}A small hydrogen plant with solar panels, a battery and a tank plans its next hours, carries out the first one and plans again. This paper asks how long that plan must be. All 8760 hours of 2025 are calculated with German power prices for ten horizons and five tank sizes. With one hour of foresight the power bill is 63 \% higher than with perfect knowledge of the year, with 24 hours it is 3.2 \% higher and with 48 hours 0.9 \%. A large tank does not replace foresight: with one hour, a tank sixteen times larger saves 0.5 \%. Giving the hydrogen left at the end of each plan a value of 6 EUR/kg cuts the bill of the one-hour plan by 23 \%.\end{abstract}
+\begin{IEEEkeywords}hydrogen, electrolyzer, rolling horizon, linear programming, electricity market, storage\end{IEEEkeywords}
+\begingroup\renewcommand\thefootnote{}\footnotetext{Independent working paper, not peer reviewed. The idea comes from a public thesis of Politecnico di Torino \cite{belvedere}. The paper is not a publication of any university. The authors named here were not involved and have not reviewed it. AI tools helped with code and text.}\endgroup
+
+\section{Introduction}
+An electrolyzer with a tank can make hydrogen when power is cheap and deliver it later. In a calculation the whole year is often known in advance. A real plant knows a day or two at most. It has to plan with what it can see and correct the plan as time moves on.
+
+Belvedere \cite{belvedere} optimizes a hydrogen plant with a rolling horizon of 24 hours. That raises a simple question: is 24 hours a good choice, and what happens with less or more? This paper answers it for one small plant with open data. It uses its own model and none of the data, text or results of the thesis.
+\section{Related Work}
+The thesis \cite{belvedere} describes a mixed-integer model of a plant with solar power, a PEM electrolyzer, batteries, a metal hydride tank and fuel cells. Rolling horizons are also used by Haggi et al. \cite{haggi} to schedule hydrogen systems for resilient grids, by Abdelghany et al. \cite{abdel} to smooth the output of a wind and solar microgrid with several hydrogen tanks, and by He Yuhan et al. \cite{yuhan} for electricity-hydrogen systems on several time scales. Gonzalez-Saenz and Becerra \cite{gonzalez} study battery dispatch in the day-ahead market, and Aatabe et al. \cite{aatabe} control a solar, battery and electrolyzer system under uncertainty. Nani \cite{nani} looks at the effect of ageing on the design of hydrogen systems.
+
+The present model is smaller than all of these. It leaves out technical detail in order to isolate one effect, the length of the plan.
+\section{Method}
+\subsection{Plant}
+The plant has 800 kW of solar panels, an electrolyzer of 500 kW that needs 52 kWh/kg, a battery of 500 kWh and 250 kW with an efficiency of 95 \% each way, and a tank of 120 kg. A customer takes 5 kg every hour. Bought power costs the market price plus 60 EUR/MWh for fees and taxes; sold power earns the market price. Battery and tank start half full. All these values are assumptions. Prices and the solar profile are the hourly values of Germany in 2025 \cite{smard}. The solar profile is scaled to its highest hour.
+\subsection{One plan}
+For the hours $t = 1 \ldots H$ the plan minimizes
+\begin{equation} \sum_{t=1}^{H} \left[(p_t + f)\, b_t - p_t\, s_t\right] - v\, m_H \end{equation}
+with the price $p$, the fee $f$, bought power $b$, sold power $s$, the hydrogen $m_H$ left in the tank and its value $v$. The limits are
+\begin{align} b_t + g_t + d_t &= e_t + c_t + s_t, \\ q_t &= q_{t-1} + \eta c_t - d_t/\eta, \\ m_t &= m_{t-1} + e_t/k - D, \end{align}
+where $g$ is the solar power used, $e$ the electrolyzer, $c$ and $d$ charging and discharging, $q$ the battery content, $\eta = 0.95$, $k = 52$ kWh/kg and $D = 5$ kg. All variables are positive and have the size of the equipment as upper limit. Only solar power may stay unused. A first version allowed this for all power, and the model then bought endless power at prices below $-60$ EUR/MWh.
+\subsection{Moving on}
+The first hour of the plan is carried out, the contents of battery and tank are passed on, and the next plan starts one hour later. One case therefore needs 8760 linear programs. Horizons from 1 to 48 hours and tanks from 30 to 480 kg are calculated, first with $v = 0$. For comparison the whole year is solved as a single plan with 70\,080 variables. No real plant can reach this bill.
+\section{Results and Discussion}
+\begin{table}[t]\centering\caption{Power bill of 2025 with a tank of 120 kg}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrr}\toprule
+Horizon & bill, EUR & extra cost & bill with $v=6$ EUR/kg \\ \midrule
+1 h & 238\,544 & 63.4 \% & 183\,877 \\
+2 h & 216\,961 & 48.6 \% & 173\,721 \\
+3 h & 201\,067 & 37.7 \% & 165\,766 \\
+6 h & 174\,533 & 19.5 \% & 157\,231 \\
+9 h & 164\,407 & 12.6 \% & 154\,195 \\
+12 h & 159\,579 & 9.3 \% & 152\,668 \\
+18 h & 153\,596 & 5.2 \% & 150\,727 \\
+24 h & 150\,742 & 3.2 \% & 149\,132 \\
+36 h & 148\,284 & 1.6 \% & 147\,727 \\
+48 h & 147\,355 & 0.9 \% & 147\,069 \\
+whole year & 146\,010 & & \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig1_horizon.png}\caption{Power bill against the length of the plan, tank of 120 kg.}\end{figure}
+\subsection{One day is almost enough}
+Table~I and Fig.~1 show the main result. The bill falls quickly up to about 12 hours and slowly after that. At 24 hours the plant pays 3.2 \% more than with perfect knowledge. The reason is the daily pattern of the price. Around noon solar power makes electricity cheap, and the evening is expensive. A plan of 24 hours always contains both.
+\subsection{A tank needs foresight}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig2_tank.png}\caption{Power bill against the size of the tank.}\end{figure}
+With one hour of foresight the size of the tank hardly matters (Fig.~2 and Table~II). A tank of 480 kg instead of 30 kg saves 0.5 \%, because the plan never sees a reason to fill it. With 48 hours the same change saves 9.4 \%, and with perfect knowledge 13.7 \%. Money for a larger tank is therefore only useful together with a longer plan.
+\begin{table}[t]\centering\caption{Power bill in thousand EUR for all tanks, $v=0$}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrrr}\toprule
+Horizon & 30 kg & 60 kg & 120 kg & 240 kg & 480 kg \\ \midrule
+1 h & 238.7 & 238.6 & 238.5 & 238.4 & 237.4 \\
+2 h & 217.1 & 217.0 & 217.0 & 216.8 & 215.9 \\
+3 h & 201.2 & 201.1 & 201.1 & 200.9 & 200.1 \\
+6 h & 174.6 & 174.6 & 174.5 & 174.4 & 173.6 \\
+9 h & 165.3 & 164.5 & 164.4 & 164.2 & 163.6 \\
+12 h & 162.2 & 159.7 & 159.6 & 159.4 & 158.8 \\
+18 h & 160.9 & 153.9 & 153.6 & 153.4 & 153.0 \\
+24 h & 160.8 & 151.8 & 150.7 & 150.6 & 150.2 \\
+36 h & 160.8 & 151.0 & 148.3 & 147.8 & 147.4 \\
+48 h & 160.8 & 150.9 & 147.4 & 146.2 & 145.7 \\
+whole year & 160.8 & 150.8 & 146.0 & 141.7 & 138.8 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+\subsection{The end of the plan}
+A short plan empties the tank, since hydrogen left at the end has no value in the objective. With $v = 6$ EUR/kg the bill of the one-hour plan falls from 238\,544 to 183\,877 EUR, or by 23 \%. At 24 hours the gain is about 1 \%. The value of 6 EUR/kg is an assumption. It corresponds to hydrogen made with power that costs 115 EUR/MWh with fees. The best value depends on the prices and was not searched for.
+\section{Verification}
+\begin{table}[t]\centering\caption{The same summer week in several programs}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrr}\toprule
+Program & bill, EUR & solving, s & start to end, s \\ \midrule
+Python, SciPy with HiGHS & 77.276191 & 0.011 & 0.49 \\
+GAMS with CPLEX & 77.276191 & 0.008 & 0.06 \\
+GAMS with HIGHS & 77.276191 & 0.016 & 0.07 \\
+GAMS with CBC & 77.276191 & 0.010 & 0.06 \\
+GAMS with SOPLEX & 77.276191 & 0.010 & 0.06 \\
+Octave with GLPK & 77.276191 & 0.014 & 0.19 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+One summer week with 168 hours is solved as a single plan in Python, in GAMS with four solvers and in Octave. All find 77.276191 EUR (Table~III). The times are the median of five runs on one processor core of a cloud computer at 2.1 GHz. The solver times are too short for a ranking, and they do not include exactly the same steps in each program.
+
+For the whole year in one plan, SciPy with HiGHS needed about 1 s and Octave with GLPK 20 s, with the same bill. The demo licence of GAMS stops at 2000 rows or columns and refused this size. The Octave file also contains a branch for MATLAB, which has not been run.
+
+Automatic tests in the repository check the balances and limits in every hour, a case that can be calculated by hand, and that a rolling plan over the whole period gives the same bill as perfect knowledge.
+\section{Limitations}
+Inside its horizon the plant knows prices and sun exactly. Forecast errors would raise the bill, and they grow with the horizon, so the gain beyond 24 hours is probably smaller in practice. Only the power bill is counted, not the cost of the equipment. Start-up, minimum load, ageing, compression and grid limits are missing. The prices are German, and the results are not valid for other markets. The model is not validated with a real plant.
+\section{Conclusion}
+For this plant a plan of 24 hours is long enough to come within 3.2 \% of perfect knowledge. Longer plans pay off mainly with large tanks. If only a few hours can be seen, a value for leftover hydrogen is a simple and effective correction. The next step is to repeat the study with real price and weather forecasts.
+\section*{Code and Data}
+All code, input data and results are in the repository named above under the MIT licence. The market data are from Bundesnetzagentur, SMARD.de, licence CC BY 4.0. Software: Python 3.13 with NumPy, SciPy 1.18.1 (HiGHS) and Matplotlib; GAMS 55.2 with a demo licence; Octave 8.4.
+\section*{Acknowledgment}
+Thank you to Leonardo Belvedere and Fabiana Nani for making their theses public.
+\begin{thebibliography}{99}
+\bibitem{belvedere} L. Belvedere, ``Ottimizzazione di un impianto di produzione di idrogeno verde per la flessibilit\`a energetica tramite modellazione MILP,'' M.S. thesis, Politecnico di Torino, Turin, Italy, 2026, supervisor D. Papurello. [Online]. Available: \url{https://webthesis.biblio.polito.it/40025/}
+\bibitem{haggi} H. Haggi, W. Sun, J. M. Fenton, and P. Brooker, ``Proactive Rolling-Horizon-Based Scheduling of Hydrogen Systems for Resilient Power Grids,'' \textit{IEEE Transactions on Industry Applications}, vol. 58, no. 2, pp. 1737--1746, 2022, doi: \href{https://doi.org/10.1109/tia.2022.3146848}{\nolinkurl{10.1109/tia.2022.3146848}}.
+\bibitem{abdel} M.~B. Abdelghany, A. Al-Durra, H. Zeineldin, and J. Hu, ``Integration of cascaded coordinated rolling horizon control for output power smoothing in islanded wind--solar microgrid with multiple hydrogen storage tanks,'' \textit{Energy}, vol. 291, Art. no. 130442, 2024, doi: \href{https://doi.org/10.1016/j.energy.2024.130442}{\nolinkurl{10.1016/j.energy.2024.130442}}.
+\bibitem{yuhan} He Yuhan, Tao Ding, Jia Wenhao, Zhang Jingzhong, and Wang Yanan, ``Multi-timescale rolling horizon scheduling of integrated electricity-hydrogen systems with hybrid energy storage and electrolyzer dynamics,'' \textit{International Journal of Electrical Power \& Energy Systems}, vol. 181, Art. no. 112111, 2026, doi: \href{https://doi.org/10.1016/j.ijepes.2026.112111}{\nolinkurl{10.1016/j.ijepes.2026.112111}}.
+\bibitem{gonzalez} J. Gonzalez-Saenz and V. Becerra, ``Optimal Battery Energy Storage Dispatch for the Day-Ahead Electricity Market,'' \textit{Batteries}, vol. 10, Art. no. 228, 2024, doi: \href{https://doi.org/10.3390/batteries10070228}{\nolinkurl{10.3390/batteries10070228}}.
+\bibitem{aatabe} M. Aatabe, W. Jenkal, M.~I. Mosaad, and S.~A. Hussien, ``Stochastic Control for Sustainable Hydrogen Generation in Standalone PV--Battery--PEM Electrolyzer Systems,'' \textit{Energies}, vol. 18, Art. no. 3899, 2025, doi: \href{https://doi.org/10.3390/en18153899}{\nolinkurl{10.3390/en18153899}}.
+\bibitem{nani} F. Nani, ``The impact of the performance degradation on the optimal design of the hydrogen systems,'' M.S. thesis, Politecnico di Torino, Turin, Italy, 2025, supervisors P. Marocco, M. Gandiglio, M. Santarelli, and G. Humbert (only the abstract is public). [Online]. Available: \url{https://webthesis.biblio.polito.it/34955/}
+\bibitem{smard} Bundesnetzagentur, ``SMARD.de: electricity market data,'' 2025, licence CC BY 4.0. [Online]. Available: \url{https://www.smard.de}
+\end{thebibliography}
+\clearpage\onecolumn\appendices
+\section{GAMS code}\lstinputlisting{../gams/one_week.gms}
+\section{MATLAB and Octave code}\lstinputlisting{../matlab/one_week.m}
+\end{document}

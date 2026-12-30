@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+225*/
+*.lst
+*.log
+*.aux
+*.out
+result.txt
