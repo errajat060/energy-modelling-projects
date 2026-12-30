@@ -1,10 +1,10 @@
 # Energy and power systems modelling portfolio
 
-**Rajat Kumar** · M.Sc. candidate in Power Engineering, BTU Cottbus-Senftenberg
-**Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB
+**Rajat Kumar** · M.Sc. candidate in Power Engineering, BTU Cottbus-Senftenberg<br>
+**Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB<br>
 **Availability:** seeking a PhD or full-time energy-modelling role in Germany or Italy from April 2027.
 
-[LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88)
+[LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
 All code is free to use under the MIT licence.
 
