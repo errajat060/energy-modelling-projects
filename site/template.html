@@ -56,7 +56,9 @@ label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}label o
 .say{font-size:clamp(18px,1.6vw,21px);line-height:1.5;min-height:4.5em}.say b{font-weight:650;color:var(--accent)}
 .key{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--soft)}.key i{display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-1px;border-radius:3px}.run{background:var(--accent)}.neg{background:var(--neg)}.wait{background:var(--wait);box-shadow:inset 0 0 0 1px var(--field)}
 @TOOLCSS
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,6vw,96px);margin-top:clamp(28px,4vh,44px)}.two h3{font-size:21px;line-height:1.25;margin-bottom:14px;text-wrap:balance}.two a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.idh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px 40px}.idh p{margin-top:12px;color:var(--soft)}.ctl{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}#try .ctl{scroll-margin-bottom:96px}.ctl .btn{min-width:84px;justify-content:center}.where{display:flex;gap:4px;margin-top:26px}.where i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background-color .3s}.where i.on{background:var(--accent)}
+.stage{margin-top:14px;padding:clamp(20px,3vw,40px);border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;touch-action:pan-y}.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(32px,5vw,80px);align-items:start}.idea h3{margin-top:8px;font-size:clamp(25px,3vw,38px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}.idea h3+p{margin-top:14px;font-size:18px;color:var(--soft)}.idea .act{margin-top:14px;display:flex;flex-wrap:wrap;gap:0 20px}.idea .act a{display:inline-flex;align-items:center;min-height:44px}.cnt{color:var(--soft);font-size:15px}
+@media(max-width:860px){.idea{grid-template-columns:minmax(0,1fr)}.ctl{width:100%}.ctl .btn{flex:1}.idea h3{font-size:25px}}
 .note{margin-top:34px;font-size:15px;color:var(--soft);max-width:92ch}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--v,45%),var(--field) var(--v,45%))}
@@ -158,10 +160,11 @@ dl{margin:28px 0 0}.split>dl{margin-top:0}dl div{display:grid;grid-template-colu
 <li><div class="bars" aria-hidden="true"><span style="--w:86.5%"><em>Average cost</em><b>+3.2 %</b></span><span class="on" style="--w:100%"><em>Worst case</em><b>−3.7 %</b></span></div>
 <p><b>Paying 3.2 % more on average lowers the worst case by 3.7 %</b> for a planner of power plants who avoids risk. <a href="https://github.com/errajat060/risk-averse-investment-planner-gams">Read the GAMS model</a></p></li>
 </ul></section>
-<section class="wrap" id="try"><h2>Try two of the models</h2><p>Move a slider. The numbers are results of the Python models.</p>
-<div class="two"><div><h3>At which load does an alkaline plant work best?</h3><div id="alk"></div><a href="https://errajat060.github.io/alkaline-electrolysis-plant-balance/">Open the project</a></div>
-<div><h3>How hot does a hydrogen vessel get when it is filled?</h3><div id="fill"></div><a href="https://errajat060.github.io/compressed-hydrogen-bunkering/">Open the project</a></div></div>
-<p class="note"><a href="hub/">Try all 14 models in the hub</a></p></section>
+<section class="wrap" id="try"><div class="idh"><div><h2>Fourteen ideas, one at a time</h2><p>Press Play and watch, or move the sliders yourself. The numbers are results of the models.</p></div></div>
+<div class="where" id="iw" aria-hidden="true"></div>
+<div class="stage" id="is"><div class="idea" id="ii"><div><p class="cnt" id="ic"></p><h3 id="it"></h3><p id="ir"></p><p class="act" id="il"></p></div><div id="id"></div></div></div>
+<div class="ctl"><button type="button" class="btn" id="ib">Back</button><button type="button" class="btn main" id="ip" aria-pressed="false">Play</button><button type="button" class="btn" id="in">Next</button></div>
+</section>
 <section class="wrap" id="work"><h2>Fourteen questions, fourteen models</h2>
 <p>Open a card to read the abstract, the key results, an equation and a chart without leaving this page.</p>
 <div class="pick"><div class="glass" role="search"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13.2 13.2 4.8 4.8"/></svg><input id="q" type="search" placeholder="Search: tank, GAMS, Italy" aria-label="Search the papers and projects" autocomplete="off" enterkeyhint="search">
@@ -310,6 +313,18 @@ const TB=[...document.querySelectorAll('.tabs a')],A=[...document.querySelectorA
 const M=document.querySelector('.drop');addEventListener('click',e=>{if(!M.contains(e.target)||e.target.closest('.drop a'))M.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&M.open){M.open=false;M.firstElementChild.focus()}});
 const V=document.querySelectorAll('.card,.bars');if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(s=>s.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});V.forEach(v=>{v.classList.add('reveal');io.observe(v)})}
 (()=>{@TOOLJS
-const T=@TOOLS;for(const k in T)tool(document.getElementById(k),T[k])})();
+const I=@TOOLS,B=$('ii'),st=$('is');let k=0,m,play=false,tm=0,busy=false,wide=0;I.forEach(()=>$('iw').append(document.createElement('i')));
+function show(){const p=I[k];$('ic').textContent='Idea '+(k+1)+' of '+I.length;$('it').textContent=p.t;$('ir').textContent=p.r;$('il').textContent='';for(const[n,u]of[['Project page',p.l],['Code on GitHub',p.u]])if(u){const l=document.createElement('a');l.href=u;l.textContent=n;$('il').append(l)}m=tool($('id'),p.d);m.live(!play);[...$('iw').children].forEach((e,i)=>e.classList.toggle('on',i<=k))}
+const slide=(x,f)=>B.animate(f?[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}]:[{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-x}px)`}],{duration:f?380:200,easing:f?'cubic-bezier(.2,.8,.2,1)':'ease-in',fill:f?'none':'forwards'});
+async function to(d){if(busy)return;busy=true;const n=(k+d+I.length)%I.length;if(still||!B.animate){k=n;show()}else{const o=slide(d*70,0);await o.finished;k=n;show();o.cancel();await slide(d*70,1).finished}busy=false}
+function stop(){play=false;clearTimeout(tm);$('ip').textContent='Play';$('ip').setAttribute('aria-pressed','false');m.live(true)}
+function run(q){if(!play)return;if(q<m.n){m.set(q);tm=setTimeout(run,Math.max(180,Math.min(900,3600/m.n)),q+1)}else tm=setTimeout(async()=>{if(!play)return;if(k==I.length-1){stop();m.set(m.start);return}await to(1);run(0)},1500)}
+$('ip').onclick=()=>{if(play){stop();return}play=true;$('ip').textContent='Pause';$('ip').setAttribute('aria-pressed','true');m.live(false);if(k==I.length-1){to(1).then(()=>run(0))}else run(0)};
+$('ib').onclick=()=>{stop();to(-1)};$('in').onclick=()=>{stop();to(1)};$('id').addEventListener('input',stop);$('id').addEventListener('pointerdown',e=>{if(e.target.type=='range')stop()});
+let sx=null,sy=0;st.addEventListener('touchstart',e=>{sx=e.target.type=='range'?null:e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});st.addEventListener('touchend',e=>{if(sx===null)return;const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5){stop();to(x<0?1:-1)}},{passive:true});
+if('IntersectionObserver'in window)new IntersectionObserver(e=>{if(play&&!e[e.length-1].isIntersecting)stop()}).observe(st);document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)stop()});
+// one height for all ideas, so that the page below never moves
+function fix(){if(innerWidth==wide)return;wide=innerWidth;const was=k;let h=0;st.style.minHeight='';for(k=0;k<I.length;k++){show();h=Math.max(h,st.offsetHeight)}st.style.minHeight=h+'px';k=was;show()}
+show();fix();document.fonts?.ready.then(()=>{wide=0;if(!play&&!busy)fix()});addEventListener('resize',()=>{if(innerWidth!=wide){stop();fix()}})})();
 byHash();
 </script></body></html>

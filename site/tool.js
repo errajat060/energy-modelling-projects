@@ -12,4 +12,4 @@ const R=d.s.map(q=>{const l=h('label','',box),t=h('span','',l);t.textContent=q[0
 function draw(){const k=+R[0].i.value,j=R[1]?+R[1].i.value:0;for(const r of R){const v=r.q[2][r.i.value]+(r.q[1]?' '+r.q[1]:'');r.o.textContent=v;r.i.setAttribute('aria-valuetext',v);r.i.style.setProperty('--v',100*r.i.value/r.i.max+'%')}
 if(bar)bars.forEach((e,m)=>e.setAttribute('class',m==k?'ta':'tr'));else{const X=x(k),Y=y(d.val[k][j]);line.setAttribute('d',d.val.map((v,m)=>(m?'L':'M')+x(m).toFixed(1)+' '+y(v[j]).toFixed(1)).join(''));dot.setAttribute('cx',X);dot.setAttribute('cy',Y);for(const[q,v]of[['x1',X],['x2',X],['y1',Y],['y2',H-1]])drop.setAttribute(q,v)}
 say.textContent=d.text[k][j]}
-draw()}
+draw();return{n,start:a[3],set(k){R[0].i.value=k;draw()},live(v){say.setAttribute('aria-live',v?'polite':'off')}}}
