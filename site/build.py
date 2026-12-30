@@ -61,14 +61,8 @@ GROUPS = [
 ]
 
 
-# app icons: simple filled signs drawn for this page, in the style of a phone home screen
+# simple signs for the tab bar on a phone, drawn for this page
 ICON = {
-    "hydrogen": '<path d="M3.5 4.5v13M12.5 4.5v13M3.5 11h9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M16.8 15.2c.3-2.6 4.7-2.5 4.5.2-.1 1.7-2.9 3-4.5 5.1h4.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
-    "thermal": '<path d="M12.6 1.8c.5 3.6 6 6.2 6 12.1a6.6 6.6 0 0 1-13.2 0c0-2.6 1.2-4.5 2.6-5.8.2 1.8.8 2.8 1.8 3.3-.1-3.8.6-7.2 2.8-9.6Z"/>',
-    "power": '<path d="M13.9 1.5 4.2 13.7h6.3L9.3 22.5l10.5-13h-6.7l.8-8Z"/>',
-    "try": '<path d="M3 6h18v2.6H3zM3 15.4h18V18H3z"/><circle cx="15.5" cy="7.3" r="3.6"/><circle cx="8.5" cy="16.7" r="3.6"/>',
-    "code": '<path d="m8.5 6-6 6 6 6M15.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
-    "paper": '<path fill-rule="evenodd" d="M6.5 2H13v6h6v12a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.5 9.5v1.8h7.5v-1.8Zm0 4v1.8h7.5v-1.8Z"/><path d="M14.7 2 19 6.3h-4.3z"/>',
     "prices": '<rect x="3" y="12" width="4.6" height="9" rx="1.3"/><rect x="9.7" y="3" width="4.6" height="18" rx="1.3"/><rect x="16.4" y="8" width="4.6" height="13" rx="1.3"/>',
     "projects": '<rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/>',
     "skills": '<path d="M12 3.5 1 9l11 5.5L23 9Z"/><path d="M5.2 13v4.3c3.3 3.3 10.3 3.3 13.6 0V13L12 16.5Z"/>',
@@ -78,10 +72,8 @@ ICON = {
 DOCK = [("prices", "Prices", "year"), ("projects", "Projects", "work"), ("skills", "Skills", "skills"), ("checks", "Checks", "how"), ("contact", "Contact", "write")]
 
 
-def app(name, size, paths=""):
-    """A rounded app icon. The colours are in template.html as .a-name."""
-    return (f'<span class="app a-{name}" style="--s:{size}px" aria-hidden="true">'
-            f'<svg viewBox="0 0 24 24" fill="currentColor">{paths or ICON[name]}</svg></span>')
+def icon(paths, size):
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paths}</svg>'
 
 
 CONTACT = [
@@ -98,28 +90,28 @@ def prices():
 
 
 def row(topic, question, answer, repo, page, paper):
-    def link(icon, url, text):
-        return f'<a href="{url}">{app(icon, 28)}<span>{text}</span><span class="sr"> for: {html.escape(question)}</span></a>'
+    def link(url, text):
+        return f'<a href="{url}">{text}<span class="sr"> for: {html.escape(question)}</span></a>'
 
-    links = [link("try", f"{WEB}{repo}/", "Try it")] if page else []
-    links.append(link("code", GIT + repo, "Code"))
+    links = [link(f"{WEB}{repo}/", "Try it")] if page else []
+    links.append(link(GIT + repo, "Code"))
     if paper:
         branch = "master" if repo == "offshore-wind-hydrogen-water" else "main"
-        links.append(link("paper", f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "Paper"))
-    return (f'<li data-k="{WORDS[repo]}"><h4>{html.escape(question)}</h4><div><p>{html.escape(answer)}</p>'
-            f'<p class="go">{"".join(links)}</p></div></li>')
+        links.append(link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "Paper"))
+    return (f'<li data-k="{WORDS[repo]}"><h4>{html.escape(question)}</h4><p>{html.escape(answer)}</p>'
+            f'<p class="go">{"".join(links)}</p></li>')
 
 
 def group(key, name, text):
     rows = "\n".join(row(*p) for p in PROJECTS if p[0] == key)
-    return (f'<div class="group" data-t="{key}"><div class="head">{app(key, 60)}'
-            f'<div><h3>{name}</h3><p>{text}</p></div></div>\n<ul>\n{rows}\n</ul></div>')
+    return (f'<div class="group" data-t="{key}"><div class="head">'
+            f'<h3>{name}</h3><p>{text}</p></div>\n<ul>\n{rows}\n</ul></div>')
 
 
-def contact(icon, name, url):
-    logo = (HERE / "icons" / f"{icon}.svg").read_text(encoding="utf-8")
+def contact(logo_name, name, url):
+    logo = (HERE / "icons" / f"{logo_name}.svg").read_text(encoding="utf-8")
     path = logo[logo.index("<path"):logo.index("</svg>")]
-    return f'<a href="{url}">{app(icon, 68, path)}<span>{name}</span></a>'
+    return f'<a href="{url}">{icon(path, 20)}{name}</a>'
 
 
 def skill(name, text, label, url):
@@ -127,12 +119,12 @@ def skill(name, text, label, url):
 
 
 def build():
-    button = '<button type="button" data-f="{}" aria-pressed="{}">{}{}</button>'
-    chips = button.format("all", "true", "", "All") + "".join(
-        button.format(k, "false", app(k, 26), name.replace(" projects", "").replace(" system", "")) for k, name, _ in GROUPS)
+    button = '<button type="button" data-f="{}" aria-pressed="{}">{}</button>'
+    chips = button.format("all", "true", "All") + "".join(
+        button.format(k, "false", name.replace(" projects", "").replace(" system", "")) for k, name, _ in GROUPS)
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, value in {"@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
-                       "@DOCK": "".join(f'<a href="#{to}">{app(k, 46)}<span>{name}</span></a>' for k, name, to in DOCK),
+                       "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
                        "@PRICES": json.dumps(prices(), separators=(",", ":")),
                        "@FONT": base64.b64encode((HERE / "archivo.woff2").read_bytes()).decode()}.items():

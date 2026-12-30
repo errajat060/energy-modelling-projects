@@ -1,122 +1,95 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rajat Kumar: energy models you can check</title>
+<title>Rajat Kumar: hydrogen and power system models</title>
 <meta name="description" content="Hydrogen and power system models in Python, MATLAB and GAMS by Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg.">
-<meta property="og:title" content="Rajat Kumar: energy models you can check"><meta property="og:description" content="Fourteen questions about hydrogen and power, each with an answer, code and sources."><meta property="og:type" content="website">
+<meta property="og:title" content="Rajat Kumar: hydrogen and power system models"><meta property="og:description" content="Fourteen questions about hydrogen and power, each with an answer, code and sources."><meta property="og:type" content="website">
 <meta property="og:url" content="https://errajat060.github.io/energy-modelling-projects/"><meta property="og:image" content="https://errajat060.github.io/energy-modelling-projects/preview.png"><meta name="twitter:card" content="summary_large_image">
 <!-- Built by site/build.py. Font: Archivo, SIL Open Font License. Prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. -->
 <style>
 @font-face{font-family:Archivo;src:url(data:font/woff2;base64,@FONT) format("woff2");font-weight:100 900;font-stretch:62% 125%}
-:root{--ink:#1b2733;--soft:#4d5b69;--blue:#1f5fa8;--deep:#174a85;--orange:#d9730d;--rest:#e4eaf1;--line:#d9dce3;--spring:cubic-bezier(.3,1.45,.45,1)}
+:root{--ink:#16212c;--soft:#51606e;--blue:#1f5fa8;--deep:#174a85;--orange:#c2620a;--line:#dbe1e8;--tint:#f4f7fa;--ease:cubic-bezier(.2,.8,.3,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#f2f2f7;color:var(--ink);font:400 18px/1.55 -apple-system,BlinkMacSystemFont,Archivo,system-ui,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left))}
-h1,h2{font-stretch:118%;font-weight:680;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,6.6vw,84px);color:var(--blue);max-width:13em}h2{font-size:clamp(28px,3.6vw,44px)}
-h3{font-size:clamp(23px,2.4vw,30px);line-height:1.2;font-weight:680;font-stretch:112%;letter-spacing:-.01em;margin:0}h4{font-size:clamp(19px,1.8vw,23px);line-height:1.28;font-weight:620;margin:0;text-wrap:balance}
-p{margin:0;max-width:62ch}a{color:var(--deep);text-underline-offset:.2em}
-.top{padding-block:clamp(40px,8vh,90px) clamp(36px,6vh,64px)}.top p{margin-top:22px;font-size:clamp(18px,1.7vw,22px);line-height:1.5}
-.year{padding-bottom:40px}.year p{margin-top:12px}
-.map{position:relative;margin:26px 0 0}canvas{display:block;width:100%;height:clamp(230px,30vw,350px);image-rendering:pixelated;touch-action:pan-y;cursor:crosshair}
-.months{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:6px}
-.side{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;min-height:22px;gap:16px;margin-bottom:6px;font-variant-numeric:tabular-nums}
-.play{display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr;gap:20px 56px;align-items:end;margin-top:26px}
-label{display:flex;justify-content:space-between;gap:12px}label output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);touch-action:pan-y}
-.say{font-size:clamp(20px,2vw,25px);line-height:1.35;font-variant-numeric:tabular-nums;min-height:4.05em}.say b{color:var(--deep)}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--soft);margin-top:14px}.key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
-.year .note{font-size:15px;color:var(--soft)}
-section{padding-top:clamp(56px,9vh,100px);scroll-margin-top:0}
-.find{position:sticky;top:calc(12px + env(safe-area-inset-top));z-index:8;display:flex;align-items:center;gap:10px;margin:26px 0 0;max-width:560px}
-.glass{position:relative;display:flex;align-items:center;flex:1;min-width:0;height:54px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(226,237,249,.42));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.5),0 0 0 1px rgba(31,95,168,.2),0 8px 24px rgba(23,74,133,.16)}
-.glass svg{position:absolute;left:19px;pointer-events:none}.glass input{flex:1;min-width:0;height:100%;padding:0 20px 0 50px;border:0;background:none;color:var(--ink);font:500 17px/1 -apple-system,BlinkMacSystemFont,Archivo,system-ui,sans-serif;border-radius:999px;appearance:none}
-.glass input::placeholder{color:#4d5b69;opacity:1}.glass input::-webkit-search-cancel-button{display:none}
-.find button{flex:none;width:54px;height:54px;padding:0;display:grid;place-items:center}.find button[hidden]{display:none}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,-apple-system,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left))}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-weight:650;letter-spacing:-.015em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,68px);font-stretch:112%}h2{font-size:clamp(27px,2.8vw,36px);font-stretch:108%}h3{font-size:21px}h4{font-size:18px;line-height:1.35;font-weight:620;text-wrap:balance}
+p,dd{max-width:66ch;text-wrap:pretty}a{color:var(--deep);text-decoration-thickness:1px;text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}
+section{padding-top:clamp(64px,9vh,104px);scroll-margin-top:0}section>p{margin-top:12px;color:var(--soft)}
+/* menu: a bar at the top on a computer, a tab bar at the bottom on a phone */
+.menu{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--line)}
+.menu .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px}.menu b{font-weight:650}.dock{display:flex;gap:4px;margin-right:-14px}
+.dock a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--soft);text-decoration:none;font-size:15px;font-weight:560}.dock a:hover,.dock a[aria-current]{color:var(--deep)}.dock svg{display:none}
+/* opening */
+.top{display:grid;grid-template-columns:1fr 1.12fr;gap:40px 72px;padding-block:clamp(48px,9vh,96px) 0}
+.lead{margin-top:20px;font-size:clamp(19px,1.7vw,22px);line-height:1.45}.who{margin-top:14px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}.links a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:560}
+.results{align-self:end}.results h2{font-size:21px;font-stretch:100%}.results ul{margin-top:12px}.results li{padding:16px 0;border-top:1px solid var(--line)}.results b{font-weight:650}
+ul{list-style:none;margin:0;padding:0}
+/* price tool */
+.tool{margin-top:26px;padding:clamp(18px,2.4vw,30px);background:var(--tint);border-radius:18px}
+canvas{display:block;width:100%;height:clamp(220px,27vw,310px);image-rendering:pixelated;touch-action:pan-y;cursor:crosshair;border-radius:6px}
+.months,.side{display:flex;justify-content:space-between;gap:16px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}.months{margin-top:6px}.side{min-height:22px;margin-bottom:6px}
+.play{display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr;gap:18px 56px;align-items:start;margin-top:24px}
+label{display:flex;justify-content:space-between;gap:12px}label output{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.say{font-size:clamp(18px,1.6vw,21px);line-height:1.4;font-variant-numeric:tabular-nums;min-height:4.2em}.say b{font-weight:650;color:var(--deep)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--soft)}.key i{display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-1px;border-radius:3px}
+.note{margin-top:12px;font-size:15px;color:var(--soft);max-width:90ch}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--v,45%),#cbd4de var(--v,45%))}
+input[type=range]::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--v,45%),#cbd4de var(--v,45%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:25px;margin-top:-10px;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px rgba(22,33,44,.2),0 2px 7px rgba(22,33,44,.25);transition:transform .25s var(--ease)}
+input[type=range]::-moz-range-thumb{width:38px;height:25px;border:0;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px rgba(22,33,44,.2),0 2px 7px rgba(22,33,44,.25)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+/* project index */
+.pick{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:26px}
+.find{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:440px}.glass{position:relative;display:flex;align-items:center;flex:1;min-width:0;height:46px;border-radius:14px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line)}
+.glass svg{position:absolute;left:15px;pointer-events:none}.glass input{flex:1;min-width:0;height:100%;padding:0 16px 0 44px;border:0;background:none;color:var(--ink);font:500 16px/1 Archivo,-apple-system,system-ui,sans-serif;border-radius:14px;appearance:none}
+.glass input::placeholder{color:var(--soft);opacity:1}.glass input::-webkit-search-cancel-button{display:none}
+button{font:600 15px/1 Archivo,-apple-system,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:0;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.find button{width:46px;padding:0;display:grid;place-items:center}.find button[hidden]{display:none}
+.chips{position:relative;display:inline-flex;padding:3px;border-radius:14px;background:#e6ebf1;max-width:100%}.chips button{position:relative;z-index:1}.chips button[aria-pressed=true]{color:var(--deep)}
+.pill{position:absolute;left:0;top:3px;bottom:3px;width:0;border-radius:11px;background:#fff;box-shadow:0 0 0 .5px rgba(22,33,44,.08),0 2px 6px rgba(22,33,44,.14);opacity:0;transition:transform .35s var(--ease),width .35s var(--ease),opacity .2s;pointer-events:none}
+.group{padding-top:44px}.group[hidden]{display:none}.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding-bottom:12px;border-bottom:2px solid var(--ink)}.head p{color:var(--soft);font-size:16px}
+.group li{display:grid;grid-template-columns:1.15fr 1fr 190px;gap:6px 40px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}.group li[hidden]{display:none}
+.go{display:flex;gap:0 20px}.go a{display:inline-flex;align-items:center;min-height:44px;margin-block:-9px;font-weight:560}
 .none{padding:30px 0}.none[hidden]{display:none}
-dl{margin:26px 0 0}dl div{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 56px;padding:16px 0;border-bottom:1px solid var(--line)}dt{font-weight:650}dd{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 10px}
-button,.dock{background:rgba(214,229,246,.45);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(31,95,168,.16),0 5px 18px rgba(31,95,168,.18);border-radius:999px}
-button{font:650 16px/1 -apple-system,BlinkMacSystemFont,Archivo,system-ui,sans-serif;min-height:44px;padding:8px 19px;display:inline-flex;align-items:center;gap:8px;color:var(--deep);cursor:pointer;touch-action:manipulation;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
-button:hover{background:rgba(190,214,241,.6)}button:active{transform:scale(.95)}button[aria-pressed=true]{background:var(--blue);color:#fff}
-.group{padding-top:46px}.group[hidden]{display:none}.head{display:flex;gap:16px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--blue)}.head p{color:var(--soft);font-size:16px;text-wrap:balance}
-ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 56px;padding:26px 0;border-bottom:1px solid var(--line)}li[hidden]{display:none}
-.go{display:flex;gap:4px 22px;margin-top:4px}.go a{gap:7px;display:inline-flex;align-items:center;min-height:44px;font-weight:650}
-.write{padding-bottom:150px;min-height:62vh}.write p{margin-top:18px}.write .go{flex-wrap:wrap;font-size:20px}.write .note{font-size:15px;color:var(--soft)}
-.dock{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;padding:5px}
-.dock a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;font-size:15px;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}.dock a[aria-current]{color:var(--deep);background:rgba(255,255,255,.8);box-shadow:0 1px 5px rgba(31,95,168,.25)}
-a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+dl{margin:26px 0 0;border-top:2px solid var(--ink)}dl div{display:grid;grid-template-columns:240px 1fr;gap:4px 40px;padding:16px 0;border-bottom:1px solid var(--line)}dt{font-weight:620}dd{margin:0}
+.write{padding-bottom:90px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:760px){.play,li,dl div{grid-template-columns:1fr}.months span:nth-child(even){display:none}.dock a{padding:0 11px;font-size:14px}}
-@media(prefers-reduced-transparency:reduce){button,.dock,.glass{background:#e6eff9;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}@media print{.dock,.chips,.find{display:none}}
-/* iOS look: grouped cards, sliding highlights, capsule slider */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 50vmax at 88% -8%,#cfe2fb,transparent 70%),radial-gradient(46vmax 42vmax at -6% 58%,#dcebff,transparent 70%),radial-gradient(40vmax 34vmax at 100% 96%,#ffe6cf,transparent 70%)}
-.card,ul,dl{background:#fff;border-radius:28px;box-shadow:0 1px 2px rgba(27,39,51,.05),0 10px 30px rgba(27,39,51,.05)}
-.card{margin-top:26px;padding:22px clamp(16px,2.4vw,30px) 26px}.card .map{margin:0}canvas{border-radius:14px}
-ul,dl{padding-inline:clamp(18px,2.4vw,30px)}
-li,dl div{border-bottom:0}li:not([hidden])~li,dl div+div{border-top:1px solid var(--line)}
-.head{border:0;padding:0 6px 16px}
-.chips{position:relative;display:inline-flex;flex-wrap:nowrap;gap:0;padding:4px;border-radius:999px;background:rgba(118,128,148,.16);max-width:100%}
-.chips button{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;position:relative;z-index:1;color:var(--ink);white-space:nowrap}
-.chips button[aria-pressed=true]{background:none;color:var(--deep)}.chips button:hover{background:none;color:var(--deep)}
-.dock{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(20px) saturate(200%);backdrop-filter:blur(20px) saturate(200%)}
-.dock a{position:relative;z-index:1}.dock a[aria-current]{background:none;box-shadow:none}.dock a:active{transform:scale(.94)}.dock a{transition:transform .3s var(--spring)}
-.pill{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgba(27,39,51,.08),0 3px 10px rgba(27,39,51,.16);opacity:0;transition:transform .45s var(--spring),width .45s var(--spring),opacity .2s;pointer-events:none}
-.dock .pill{background:rgba(255,255,255,.8)}
-input[type=range]{-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--v,45%),#d5d9e1 var(--v,45%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--v,45%),#d5d9e1 var(--v,45%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:26px;margin-top:-10px;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px rgba(27,39,51,.18),0 3px 9px rgba(27,39,51,.24);transition:transform .3s var(--spring)}
-input[type=range]::-moz-range-thumb{width:40px;height:26px;border:0;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px rgba(27,39,51,.18),0 3px 9px rgba(27,39,51,.24)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
-.write .go{gap:12px}.write .go a{min-height:50px;padding:0 20px;border-radius:999px;background:#fff;text-decoration:none;font-size:17px;box-shadow:0 1px 2px rgba(27,39,51,.06),0 6px 18px rgba(27,39,51,.08);transition:transform .3s var(--spring)}.write .go a:active{transform:scale(.95)}
-@media(max-width:760px){.chips{display:flex}.chips button{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:15px}}
-@media(prefers-reduced-transparency:reduce){.dock{background:#eef2f8;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){.pill,.dock a,.write .go a,input[type=range]::-webkit-slider-thumb{transition:none}}
-/* projects as a grid of cards, facts as two even columns */
-.group ul{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0;background:none;box-shadow:none;border-radius:0}
-.group li{display:flex;flex-direction:column;gap:10px;padding:24px 26px 14px;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(27,39,51,.05),0 8px 24px rgba(27,39,51,.05)}.group li[hidden]{display:none}.group li:not([hidden])~li{border-top:0}
-.group li>div{display:flex;flex-direction:column;flex:1}.group li .go{margin-top:auto;padding-top:12px}.group h4{font-size:20px}.group li p{font-size:17px;line-height:1.5}
-.group li:first-child:nth-last-child(odd){grid-column:1/-1}
-dl div{grid-template-columns:240px 1fr;padding:18px 0}dd{max-width:72ch}
-@media(max-width:760px){.group ul,dl div{grid-template-columns:1fr}.group ul{gap:12px}.group li{padding:20px 20px 10px}}
-/* app icons, dock and window */
-.app{flex:none;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.235);color:#fff;background:linear-gradient(180deg,var(--a),var(--b));box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(0,0,0,.07),0 calc(var(--s)*.03) calc(var(--s)*.12) rgba(27,39,51,.2)}
-@supports(corner-shape:squircle){.app{border-radius:calc(var(--s)*.42);corner-shape:squircle}}
-.app svg{position:static;display:block;width:62%;height:62%}
-.a-hydrogen,.a-prices{--a:#4aa8ff;--b:#0a5fe0}.a-thermal{--a:#ffa62b;--b:#f0421c}.a-power,.a-contact{--a:#5ddc72;--b:#12a63c}.a-try,.a-projects{--a:#8f8bff;--b:#4a3fd6}.a-code{--a:#525a66;--b:#1c222b}.a-paper{--a:#ff7a70;--b:#dc2a35}.a-skills{--a:#ffa62b;--b:#f0681c}.a-checks{--a:#3fd0d8;--b:#0a8fb0}
-.a-linkedin{--a:#fff;--b:#eef2f7;color:#0a66c2}.a-github{--a:#444c58;--b:#14181e}.a-researchgate{--a:#12cdbd;--b:#009688}.a-orcid{--a:#fff;--b:#eef2f7;color:#8fb82a}
-.head{gap:18px}.go a{text-decoration:none;gap:9px}.go a>span:nth-child(2){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}.go .app,.home .app,.dock .app{transition:transform .3s var(--spring)}.go a:active .app{transform:scale(.9)}
-.chips .app svg{display:block}
-.write .home{gap:22px 30px;margin-top:28px}.write .home a{flex-direction:column;gap:8px;width:88px;padding:0;background:none;box-shadow:none;border-radius:16px;font-size:14px;font-weight:560;color:var(--ink)}.write .home a>span:nth-child(2){text-decoration:none}.home a:hover .app{transform:translateY(-3px)}
-.dock{gap:6px;padding:9px 12px 12px;border-radius:26px;background:rgba(246,248,252,.84);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}.dock a{flex-direction:column;justify-content:flex-start;gap:4px;min-width:62px;padding:0;border-radius:14px;font-size:12px;line-height:1.2;font-weight:560}
-.dock .pill{top:auto;bottom:4px;height:4px;background:none;box-shadow:none}.dock .pill::after{content:"";position:absolute;left:50%;top:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
-@media(hover:hover){.dock a:hover .app{transform:translateY(-7px) scale(1.14)}}
-.win{padding-top:0;overflow:hidden;border-radius:18px;box-shadow:0 0 0 .5px rgba(27,39,51,.16),0 24px 60px rgba(27,39,51,.16)}
-.bar{display:flex;align-items:center;gap:8px;height:44px;margin:0 calc(-1*clamp(16px,2.4vw,30px)) 18px;padding:0 16px;background:linear-gradient(180deg,#f8f9fb,#eef0f4);border-bottom:1px solid var(--line)}
-.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}.bar span{flex:1;text-align:center;margin-right:52px;font-size:14px;font-weight:620;color:var(--soft)}
-@media(max-width:760px){.chips .app{display:none}.dock{gap:0;padding-inline:6px}.dock a{min-width:0;width:min(66px,17.5vw);padding:0;font-size:11.5px}.write .home{gap:20px 0;display:grid;grid-template-columns:repeat(4,1fr)}.write .home a{width:auto;font-size:12px}}
-p,dd{text-wrap:pretty}
-@media(max-width:360px){.go{flex-wrap:wrap;column-gap:14px}.write .home{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-transparency:reduce){.dock{background:#eef2f8;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){.go .app,.home .app,.dock .app{transition:none}}
+@media(min-width:861px){section,.year{scroll-margin-top:10px}}
+@media(max-width:860px){.top,.play,dl div,.group li{grid-template-columns:1fr}.results{align-self:auto}.group li{gap:4px;padding:16px 0 10px}.go a{margin-block:0}.months span:nth-child(even){display:none}
+.menu{position:static;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}.menu .wrap{min-height:0;padding:0}.menu b{display:none}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;gap:0;margin:0;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-top:1px solid var(--line)}
+.dock a{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:50px;padding:0;font-size:12px}.dock svg{display:block}
+.find{flex-basis:100%;max-width:none}.chips{display:flex;width:100%}.chips button{flex:1 1 auto;padding:8px 5px}.write{padding-bottom:150px}}
+@media(prefers-reduced-transparency:reduce){.menu,.dock{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill,input[type=range]::-webkit-slider-thumb{transition:none}}@media print{.menu,.pick{display:none}}
 </style></head><body>
+<div class="menu"><div class="wrap"><b>Rajat Kumar</b><nav class="dock" aria-label="Sections">@DOCK</nav></div></div>
 <main>
-<header class="wrap top"><h1>Energy models you can check</h1>
-<p>I am Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. I ask small questions about hydrogen and power and calculate the answers in Python, MATLAB and GAMS.</p></header>
-<div class="wrap year" id="year"><h2>When would you make hydrogen?</h2>
+<header class="wrap top"><div><h1>Rajat Kumar</h1>
+<p class="lead">I model hydrogen and power systems in Python, MATLAB and GAMS, and publish every model so that you can check it.</p>
+<p class="who">M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg, Germany</p>
+<p class="links">@CONTACT</p></div>
+<div class="results"><h2>Three results to start with</h2><ul>
+<li><b>A flexible electrolyzer cuts the hydrogen cost from 6.24 to 5.84 EUR/kg</b> at the German power prices of 2025. <a href="https://errajat060.github.io/electrolyzer-day-ahead-market-2025/">Try your own plant</a></li>
+<li><b>High pressure does not make AEM hydrogen cheaper in my model:</b> 6.40 EUR/kg at 35 bar against 4.71 at 1.5 bar. <a href="https://errajat060.github.io/high-pressure-aem-stack-design/">See why</a></li>
+<li><b>Paying 3.2 % more on average lowers the worst case by 3.7 %</b> for a planner of power plants who avoids risk. <a href="https://github.com/errajat060/risk-averse-investment-planner-gams">Read the GAMS model</a></li>
+</ul></div></header>
+<section class="wrap year" id="year"><h2>When would you make hydrogen?</h2>
 <p>Every cell is one hour of 2025 and has its real German power price. Set the highest price you would pay. The coloured hours are the ones in which your plant runs.</p>
-<div class="card win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>German power prices 2025</span></div><div class="map"><div class="side"><span>Midnight at the top, noon in the middle</span><span id="cell"></span></div>
+<div class="tool"><div class="map"><div class="side"><span>Midnight at the top, noon in the middle</span><span id="cell"></span></div>
 <canvas id="c" width="365" height="24" role="img" aria-label="Map of all 8760 hours of 2025. Days run from left to right, hours from top to bottom. The hours below your price limit are coloured. Around noon in spring and summer power is often cheap."></canvas>
 <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
 <div class="play"><div><label for="p">Highest price <output id="o" for="p"></output></label><input id="p" type="range" min="-20" max="200" step="5" value="80"></div>
 <p class="say" id="say" aria-live="polite"></p></div>
 <div class="key"><span><i style="background:#1f5fa8"></i>plant runs</span><span><i style="background:#d9730d"></i>plant runs, price below zero</span><span><i style="background:#dce3eb"></i>plant waits</span></div>
-<p class="note">Electricity only, with 53.6 kWh per kg. Plant, network fees and taxes come on top. The <a href="https://errajat060.github.io/electrolyzer-day-ahead-market-2025/">full study</a> adds the cost of the plant. Prices: Bundesnetzagentur, <a href="https://www.smard.de">SMARD.de</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shown in CET all year.</p></div></div>
+<p class="note">Electricity only, with 53.6 kWh per kg. Plant, network fees and taxes come on top. The <a href="https://errajat060.github.io/electrolyzer-day-ahead-market-2025/">full study</a> adds the cost of the plant. Prices: Bundesnetzagentur, <a href="https://www.smard.de">SMARD.de</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shown in CET all year.</p></div></section>
 <section class="wrap" id="work"><h2>Fourteen questions, fourteen models</h2>
-<div class="find" role="search"><div class="glass"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#174a85" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13.2 13.2 4.8 4.8"/></svg><input id="q" type="search" placeholder="Search: tank, GAMS, Italy" aria-label="Search the projects" autocomplete="off" enterkeyhint="search"></div>
+<div class="pick"><div class="find" role="search"><div class="glass"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#174a85" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13.2 13.2 4.8 4.8"/></svg><input id="q" type="search" placeholder="Search: tank, GAMS, Italy" aria-label="Search the projects" autocomplete="off" enterkeyhint="search"></div>
 <button type="button" id="x" aria-label="Clear the search" hidden><svg width="18" height="18" viewBox="0 0 18 18" stroke="#174a85" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></div>
-<div class="chips" role="group" aria-label="Choose a topic">@CHIPS</div><p class="sr" id="count" aria-live="polite"></p>
+<div class="chips" role="group" aria-label="Choose a topic">@CHIPS</div></div><p class="sr" id="count" aria-live="polite"></p>
 @GROUPS
 <p class="none" id="none" hidden></p></section>
 <section class="wrap" id="skills"><h2>Skills, with proof</h2><dl>
@@ -131,9 +104,8 @@ p,dd{text-wrap:pretty}
 </dl></section>
 <section class="wrap write" id="write"><h2>Found a mistake? Tell me.</h2>
 <p>Questions from professors, engineers and students are welcome.</p>
-<p class="go home">@CONTACT</p></section>
+<p class="links">@CONTACT</p></section>
 </main>
-<nav class="dock" aria-label="Sections">@DOCK</nav>
 <script>
 const P=@PRICES,$=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),im=x.createImageData(365,24),N=new Intl.NumberFormat('en-GB');
 const at=(d,h)=>P[d*24+h];
@@ -146,8 +118,8 @@ c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),d=Math.mi
 $('cell').textContent=new Date(Date.UTC(2025,0,1+d)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})+', '+String(h).padStart(2,'0')+':00: '+at(d,h).toFixed(0).replace('-','−')+' EUR/MWh'});c.addEventListener('pointerleave',()=>$('cell').textContent='');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function slide(box,on){let s=box.querySelector('.pill');if(!s){s=document.createElement('span');s.className='pill';s.setAttribute('aria-hidden','true');box.prepend(s)}if(!on){s.style.opacity=0;return}s.style.width=on.offsetWidth+'px';s.style.transform=`translateX(${on.offsetLeft}px)`;s.style.opacity=1}
-const B=[...document.querySelectorAll('[data-f]')],L=[...document.querySelectorAll('li')];L.forEach(l=>l.k=(l.dataset.k+' '+l.querySelector('h4').textContent+' '+l.querySelector('p').textContent).toLowerCase());let F='all';function sift(){const w=$('q').value.trim(),q=w.toLowerCase().split(/\s+/);let n=0;document.querySelectorAll('.group').forEach(g=>{let m=0;g.querySelectorAll('li').forEach(l=>{l.hidden=!((F==='all'||g.dataset.t===F)&&q.every(s=>l.k.includes(s)));m+=!l.hidden});g.hidden=!m;n+=m});$('x').hidden=!w;$('none').hidden=n>0;$('none').textContent=n?'':'No project matches this. Try another word or choose All.';$('count').textContent=n+(n===1?' project':' projects')+' shown'}
+const B=[...document.querySelectorAll('[data-f]')],L=[...document.querySelectorAll('.group li')];L.forEach(l=>l.k=(l.dataset.k+' '+l.querySelector('h4').textContent+' '+l.querySelector('p').textContent).toLowerCase());let F='all';function sift(){const w=$('q').value.trim(),q=w.toLowerCase().split(/\s+/);let n=0;document.querySelectorAll('.group').forEach(g=>{let m=0;g.querySelectorAll('li').forEach(l=>{l.hidden=!((F==='all'||g.dataset.t===F)&&q.every(s=>l.k.includes(s)));m+=!l.hidden});g.hidden=!m;n+=m});$('x').hidden=!w;$('none').hidden=n>0;$('none').textContent=n?'':'No project matches this. Try another word or choose All.';$('count').textContent=n+(n===1?' project':' projects')+' shown'}
 B.forEach(b=>b.onclick=()=>{F=b.dataset.f;B.forEach(a=>a.setAttribute('aria-pressed',a===b));sift();slide(b.parentNode,b);if(!still)document.querySelectorAll('.group:not([hidden])').forEach(g=>g.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1)'}))});$('q').addEventListener('input',sift);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$('x').onclick=()=>{$('q').value='';sift();$('q').focus()};
-const A=[...document.querySelectorAll('.dock a')],T=A.map(a=>document.querySelector(a.hash));function mark(){let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<innerHeight*.45)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=A.length-1;A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));slide(A[0].parentNode,A[k])}addEventListener('scroll',mark,{passive:true});mark();
+const A=[...document.querySelectorAll('.dock a')],T=A.map(a=>document.querySelector(a.hash));function mark(){let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<innerHeight*.45)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=A.length-1;A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}addEventListener('scroll',mark,{passive:true});mark();
 function place(){slide(B[0].parentNode,B.find(b=>b.getAttribute('aria-pressed')==='true'));mark()}place();addEventListener('resize',place);document.fonts.ready.then(place);
 </script></body></html>
