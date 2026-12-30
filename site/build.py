@@ -275,10 +275,16 @@ HUB = {
 }
 
 
+TOOLS = json.loads((HERE / "tools.json").read_text(encoding="utf-8"))
+TOOLJS, TOOLCSS = ((HERE / name).read_text(encoding="utf-8").strip() for name in ("tool.js", "tool.css"))
+# the two small models on the home page
+HOME_TOOLS = {"alk": "alkaline-electrolysis-plant-balance", "fill": "compressed-hydrogen-bunkering"}
+
+
 def build_hub():
     known = {p[3]: p for p in PROJECTS}
-    data = [{"t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else ""} for r, words in HUB.items()]
-    page = (HERE / "hub.html").read_text(encoding="utf-8")
+    data = [{"t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else "", "l": f"{WEB}{r}/" if known[r][4] else "", "d": TOOLS[r]} for r, words in HUB.items()]
+    page = (HERE / "hub.html").read_text(encoding="utf-8").replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
     data = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return page.replace("@DATA", data).replace("@HOME", HOME).replace(" %", "\u00a0%")
 
@@ -294,7 +300,7 @@ def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    for key, value in {"@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@TOOLCSS": TOOLCSS, "@TOOLJS": TOOLJS, "@TOOLS": json.dumps({k: TOOLS[r] for k, r in HOME_TOOLS.items()}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),

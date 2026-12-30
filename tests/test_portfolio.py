@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 import unittest
@@ -67,6 +68,16 @@ class PortfolioTests(unittest.TestCase):
         page = build.build()
         self.assertIn("(()=>{const C=$('air')", page)
         self.assertEqual(len(re.findall(r"^function draw\(", page.split("(()=>{const C=$('air')")[0], re.M)), 1)
+
+    def test_every_project_has_a_working_tool(self):
+        tools = json.loads((ROOT / "site" / "tools.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(tools), {p[3] for p in build.PROJECTS})
+        for name, tool in tools.items():
+            shape = [len(s[2]) for s in tool["s"]] + [1] * (2 - len(tool["s"]))
+            for table in (tool["val"], tool["text"]):
+                self.assertEqual([len(table)] + sorted({len(row) for row in table}), shape, name)
+            for s in tool["s"]:
+                self.assertIn(s[3], range(len(s[2])), name)
 
     def test_cv_file_is_there(self):
         self.assertTrue((ROOT / "docs" / "cv" / "Rajat_Kumar_CV.pdf").read_bytes().startswith(b"%PDF"))
