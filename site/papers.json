@@ -63,7 +63,7 @@
   "caption": "Hydrogen cost at 350 bar for two part-load requirements.",
   "size": [
    1400,
-   922
+   900
   ],
   "minutes": 10
  },
@@ -85,7 +85,7 @@
   "caption": "Outlet pressure for one and two stages, feed at 10 bar.",
   "size": [
    1400,
-   909
+   900
   ],
   "minutes": 10
  },
