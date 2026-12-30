@@ -249,6 +249,33 @@ def build_cv():
     return page.replace(" %", "\u00a0%")
 
 
+# hub page: the first five are the ones to step through
+HUB = {
+    "high-pressure-aem-stack-design": "AEM stack, hydrogen crossover",
+    "alkaline-electrolysis-plant-balance": "Alkaline plant, part load, heat",
+    "metal-hydride-compressor-screening": "Metal hydride, compression",
+    "hydrogen-pipeline-vs-onsite-germany": "Pipeline, 100 MW supply, LCOH",
+    "electrolyzer-day-ahead-market-2025": "Power market, SMARD prices, LCOH",
+    "pem-electrolyzer-model": "PEM cell, stack and plant, control",
+    "offshore-wind-hydrogen-water": "Offshore wind, desalination",
+    "hydrogen-dri-steel-balance": "Steel, DRI",
+    "italy-h2-valley-rail-refueling-opt": "Trains and buses, refuelling",
+    "electrolyzer-waste-heat-district-energy": "Waste heat, heat pump",
+    "compressed-hydrogen-bunkering": "Filling a vessel, real gas",
+    "risk-averse-investment-planner-gams": "GAMS, risk, CVaR",
+    "co2-price-investment-gams": "GAMS, CO2 price",
+    "solar-hydrogen-microgrid-sizing": "Solar, island grid, battery",
+}
+
+
+def build_hub():
+    known = {p[3]: p for p in PROJECTS}
+    data = [{"t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else ""} for r, words in HUB.items()]
+    page = (HERE / "hub.html").read_text(encoding="utf-8")
+    data = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return page.replace("@DATA", data).replace("@HOME", HOME).replace(" %", "\u00a0%")
+
+
 def build():
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
@@ -272,4 +299,7 @@ if __name__ == "__main__":
     cv = out.parent / "cv" / "index.html"
     cv.parent.mkdir(exist_ok=True)
     cv.write_text(build_cv(), encoding="utf-8")
+    hub = out.parent / "hub" / "index.html"
+    hub.parent.mkdir(exist_ok=True)
+    hub.write_text(build_hub(), encoding="utf-8")
     print(out.name, out.stat().st_size // 1000, "kB")

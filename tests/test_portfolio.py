@@ -40,6 +40,10 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual((ROOT / "docs" / "cv" / "index.html").read_text(encoding="utf-8"), build.build_cv())
         self.assertLessEqual(set(build.CV), {p[3] for p in build.PROJECTS})
 
+    def test_hub_is_built_and_shows_every_project(self):
+        self.assertEqual((ROOT / "docs" / "hub" / "index.html").read_text(encoding="utf-8"), build.build_hub())
+        self.assertEqual(set(build.HUB), {p[3] for p in build.PROJECTS})
+
     def test_github_data_covers_every_project(self):
         self.assertEqual(set(build.GITHUB), {p[3] for p in build.PROJECTS})
         for data in build.GITHUB.values():
