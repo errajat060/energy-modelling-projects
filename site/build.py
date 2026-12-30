@@ -51,6 +51,7 @@ SKILLS = [
     ("Thermodynamics", "Mass and energy balances, ideal gas against real gas properties", "Hydrogen vessel", GIT + "compressed-hydrogen-bunkering"),
     ("Dynamic simulation", "A complete PEM plant over time with three PI controllers", "PEM plant", GIT + "pem-electrolyzer-model"),
     ("Data", "German market prices of a whole year, downloaded by script and checked", "Price data and script", GIT + "electrolyzer-day-ahead-market-2025/tree/main/data"),
+    ("Interactive web pages", "JavaScript without a framework: the price map of 8760 hours, the slider, the search and the topic filter on this page", "Try the price tool", "#year"),
     ("Explaining", "Short papers, lessons for beginners and pages with charts you can move", "Alkaline plant page", WEB + "alkaline-electrolysis-plant-balance/"),
 ]
 GROUPS = [
