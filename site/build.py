@@ -56,7 +56,7 @@ WORDS = {
 }
 # skill, what shows it, link text, link
 SKILLS = [
-    ("Optimization", "Linear, mixed-integer and nonlinear models, solved in Python, MATLAB and GAMS", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
+    ("Optimization", "Linear, mixed-integer and nonlinear models in Python, MATLAB and GAMS, solved with HiGHS, CPLEX and other solvers", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
     ("Decisions under uncertainty", "Two-stage stochastic investment planning with CVaR in GAMS", "Risk-averse planner", GIT + "risk-averse-investment-planner-gams"),
     ("Checking results", "The same model written in Python, MATLAB and GAMS, with the answers compared by tests", "Pipeline study", GIT + "hydrogen-pipeline-vs-onsite-germany"),
     ("Thermodynamics", "Mass and energy balances, ideal gas against real gas properties", "Hydrogen vessel", GIT + "compressed-hydrogen-bunkering"),
@@ -69,7 +69,7 @@ SKILLS = [
 EL = GIT + "electrolyzer-day-ahead-market-2025/blob/main/"
 SOFTWARE = [
     ("python", "Python", EL + "python/model.py"), ("", "MATLAB", EL + "matlab/model.m"),
-    ("", "GAMS", GIT + "risk-averse-investment-planner-gams"), ("", "HiGHS solver", GIT + "offshore-wind-hydrogen-water"),
+    ("", "GAMS", GIT + "risk-averse-investment-planner-gams"), ("", "HiGHS solver", GIT + "offshore-wind-hydrogen-water"), ("", "CPLEX solver", GIT + "solar-hydrogen-microgrid-sizing"),
     ("numpy", "NumPy", GIT + "electrolyzer-waste-heat-district-energy"), ("scipy", "SciPy", GIT + "solar-hydrogen-microgrid-sizing"),
     ("pandas", "pandas", GIT + "italy-h2-valley-rail-refueling-opt"), ("plotly", "Plotly", WEB + "alkaline-electrolysis-plant-balance/"),
     ("jupyter", "Jupyter", EL + "notebook.ipynb"), ("", "Excel", EL + "results/calculator.xlsx"), ("latex", "LaTeX", EL + "paper/paper.tex"),

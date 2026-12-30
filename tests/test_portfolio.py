@@ -12,7 +12,7 @@ import build  # noqa: E402
 
 
 class PortfolioTests(unittest.TestCase):
-    def test_lists_thirteen_distinct_public_projects(self):
+    def test_lists_all_projects_once(self):
         readme = README.read_text(encoding="utf-8")
         rows = re.findall(r"^\|\s*(\d+)\s*\|", readme, re.MULTILINE)
         repositories = re.findall(
