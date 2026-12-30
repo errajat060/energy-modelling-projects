@@ -94,6 +94,9 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(set(build.WHATIF), set(build.HUB))
         self.assertTrue(all(w.startswith("What if ") and w.endswith("?") for w in build.WHATIF.values()))
         self.assertEqual(build.strip().count("<button"), 14)
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        for repo in build.HUB:  # the sliding text links to these cards
+            self.assertIn(f'id="{repo}"', page)
 
     def test_cv_file_is_there(self):
         self.assertTrue((ROOT / "docs" / "cv" / "Rajat_Kumar_CV.pdf").read_bytes().startswith(b"%PDF"))
