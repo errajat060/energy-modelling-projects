@@ -276,6 +276,12 @@ def build_hub():
     return page.replace("@DATA", data).replace("@HOME", HOME).replace(" %", "\u00a0%")
 
 
+def last_change():
+    y, m, d = max(v["updated"] for v in GITHUB.values()).split("-")
+    month = "January February March April May June July August September October November December".split()[int(m) - 1]
+    return f"{int(d)} {month} {y}"
+
+
 def build():
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
@@ -287,6 +293,7 @@ def build():
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
+                       "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
         page = page.replace(key, value)

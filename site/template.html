@@ -19,7 +19,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
 h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-family:Inter,system-ui,sans-serif;letter-spacing:-.022em;line-height:1.18;font-weight:680;text-wrap:balance}
-h1{font-size:clamp(46px,13.2vw,184px);letter-spacing:-.058em;line-height:.92;font-weight:700;margin-left:-.05em;white-space:nowrap}h2{font-size:clamp(33px,5vw,62px);letter-spacing:-.038em;line-height:1.04}h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.028em}h4{font-size:20px;line-height:1.3;letter-spacing:-.012em}
+h1{font-size:clamp(46px,8.4vw,124px);letter-spacing:-.055em;line-height:.96;font-weight:700;margin-left:-.04em;max-width:11em}h2{font-size:clamp(33px,5vw,62px);letter-spacing:-.038em;line-height:1.04}h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.028em}h4{font-size:20px;line-height:1.3;letter-spacing:-.012em}
 p,dd{max-width:68ch;text-wrap:pretty}ul{list-style:none;margin:0;padding:0}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}
 section{padding-top:clamp(84px,14vh,160px)}section>p{margin-top:12px;color:var(--soft)}
@@ -43,8 +43,8 @@ button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:inherit;background:non
 .results ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(28px,4.5vw,72px);margin-top:clamp(30px,5vh,54px)}.results li p{margin-top:20px;color:var(--soft)}.results li p b{color:var(--ink);font-weight:650}
 .bars{display:grid;gap:6px}.bars span{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w);height:62px;padding:0 14px;border-radius:4px;background:var(--line);color:var(--ink);white-space:nowrap}.bars .on{background:var(--accent);color:var(--on)}.bars em{font-style:normal;font-size:14px;font-weight:550}.bars b{font-size:clamp(23px,2.3vw,31px);letter-spacing:-.035em;font-weight:680;font-variant-numeric:tabular-nums}
 .js .bars span{transform-origin:left;transition:clip-path .8s cubic-bezier(.2,.8,.2,1)}.js .bars.reveal{opacity:1;transform:none}.js .bars.reveal span{clip-path:inset(0 100% 0 0)}.js .bars.seen span{clip-path:inset(0)}.js .bars.seen span+span{transition-delay:.18s}
-h1 .w{display:inline-block;white-space:nowrap}h1 .w span{display:inline-block;font-weight:var(--wt,700)}
-.js h1 .w span{animation:letter 1.25s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes letter{0%{font-weight:100;transform:translateY(.4em);opacity:0;color:#D97706}55%{opacity:1;color:#D97706}100%{color:var(--ink)}}h1 .w span{transition:font-weight .28s ease-out}
+h1 .w{display:inline-block;white-space:nowrap}h1 .w span{display:inline-block}
+.js h1 .w span{animation:letter 1.25s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes letter{0%{font-weight:100;transform:translateY(.4em);opacity:0;color:#D97706}55%{opacity:1;color:#D97706}100%{color:var(--ink)}}
 /* laptop: the map as a landscape. phone: the year as a scroll, projects to swipe, bar at the bottom */
 canvas[hidden]{display:none}.tiny{display:none}#g{height:clamp(300px,52vh,560px);image-rendering:auto;margin-top:-56px}.story,.tabs{display:none}
 /* price tool */
@@ -112,7 +112,7 @@ dl{margin:28px 0 0}.split>dl{margin-top:0}dl div{display:grid;grid-template-colu
 .write{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}dialog .toast{bottom:26px}}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.story{height:auto}.pin{position:relative;top:0}}
 @media(max-width:360px){.btn{white-space:normal;padding-inline:12px}.play{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){h1{font-size:25.5vw;white-space:normal;line-height:.86;max-width:3.4em}body{font-size:16.5px}.card{padding:20px 18px}.card .act .main{flex:1 1 100%}.card .act .btn:not(.main){flex:1 1 auto}}
+@media(max-width:560px){h1{font-size:15.4vw;line-height:.95}body{font-size:16.5px}.card{padding:20px 18px}.card .act .main{flex:1 1 100%}.card .act .btn:not(.main){flex:1 1 auto}}
 @media(prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:var(--bg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 @media print{.tabs,.nav,.pick,.act,.toast{display:none}.js .reveal{opacity:1;transform:none}}
@@ -122,10 +122,10 @@ dl{margin:28px 0 0}.split>dl{margin-top:0}dl div{display:grid;grid-template-colu
 <a class="btn main cv" href="cv/">CV</a>
 <details class="drop"><summary class="round" aria-label="Menu with sections and profiles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="All links">@DROP</nav></details></div></header>
 <main id="top">
-<div class="wrap top"><h1 aria-label="Rajat Kumar"><span aria-hidden="true"><span class="w"><span>R</span><span>a</span><span>j</span><span>a</span><span>t</span></span> <span class="w"><span>K</span><span>u</span><span>m</span><span>a</span><span>r</span></span></span></h1>
-<div class="intro"><div><p class="lead">I model hydrogen and power systems in Python, MATLAB and GAMS, and publish every model so that you can check it.</p>
-<p class="who">M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg, Germany</p></div>
-<p class="links"><a class="go" href="cv/">One-page CV</a><a class="go" href="hub/">Interactive hub</a>@CONTACT</p></div></div>
+<div class="wrap top"><h1 aria-label="Make hydrogen when power is cheap"><span aria-hidden="true"><span class="w"><span>Make</span></span> <span class="w"><span>hydrogen</span></span> <span class="w"><span>when</span></span> <span class="w"><span>power</span></span> <span class="w"><span>is</span></span> <span class="w"><span>cheap</span></span></span></h1>
+<div class="intro"><div><p class="lead">In my model this cuts the cost from 6.24 to 5.84 EUR/kg, with all German prices of 2025 known in advance. It is one of 14 open energy models.</p>
+<p class="who">By Rajat Kumar, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. <a href="#about">About this page</a></p></div>
+<p class="links"><a class="go" href="#work">See the 14 models</a><a class="go" href="hub/">Interactive hub</a><a href="cv/">One-page CV</a>@CONTACT</p></div></div>
 <section class="year" id="year">
 <div class="map" id="map"><canvas id="c" width="365" height="24" role="img" aria-label="Map of all 8760 hours of 2025. Days run from left to right, hours from top to bottom. The hours below your price limit are coloured. Around noon in spring and summer power is often cheap."></canvas>
 <canvas id="g" hidden></canvas>
@@ -159,7 +159,14 @@ dl{margin:28px 0 0}.split>dl{margin-top:0}dl div{display:grid;grid-template-colu
 <p>The software I use. Each button opens a project or a file that shows it.</p></div><div><ul class="soft">@SOFTWARE</ul><dl>
 @SKILLS
 </dl></div></section>
-<section class="wrap split" id="how"><div class="stay"><h2>How you can check them</h2></div><dl>
+<section class="wrap split" id="about"><div class="stay"><h2>About this page</h2></div><dl>
+<div><dt>Who makes it</dt><dd>Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. <a href="cv/">Read the CV</a></dd></div>
+<div><dt>What you find</dt><dd>Fourteen small models of hydrogen and power systems. Each one asks a question and gives an answer with code and limits. Ten have a short paper.</dd></div>
+<div><dt>Which data it uses</dt><dd>The price map has all 8760 hourly German power prices of 2025 from SMARD.de, the last full year. Other projects use published values or example data, and each one says which.</dd></div>
+<div><dt>What you may use</dt><dd>The code is free under the MIT licence. Please name the project if you use it.</dd></div>
+<div><dt>Last change in a project</dt><dd>@UPDATED. The page has no ads and no tracking code.</dd></div>
+</dl></section>
+<section class="wrap split" id="how"><div class="stay"><h2>How you can check the models</h2></div><dl>
 <div><dt>Compared and tested</dt><dd>Five studies are solved in Python, MATLAB and GAMS, and I compare the answers. Tests run on GitHub after every change. Every idea and number names its source, and own assumptions are marked.</dd></div>
 <div><dt>Run again</dt><dd>On 30 December 2026 I ran the calculations again in Python and GAMS, and the answers matched. MATLAB was not part of this rerun. <a href="https://github.com/errajat060/energy-modelling-projects/blob/main/CHECKS.md">See what was run for each project</a></dd></div>
 <div><dt>Where the topics come from</dt><dd>The two GAMS projects on investment and CO2 prices come from my course Energy Systems Modelling. I did the others on my own. Many of them take a topic from a public study or a university topic list, and each project names it. The papers are not peer reviewed.</dd></div>
@@ -221,9 +228,7 @@ const Y=v=>58-(v-lo)/(hi-lo)*54;let lo=0,hi=1;function look(e){const E=e.current
 $('cell').textContent=new Date(Date.UTC(2025,0,1+d)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})+(z?'':', '+String(h).padStart(2,'0')+':00  '+at(d,h).toFixed(0).replace('-','−')+' EUR');$('dot').style.opacity=z?0:1;if(z)h=0;
 const w=P.slice(d*24,d*24+24);lo=Math.min(...w,L0);hi=Math.max(...w,L0);$('day').setAttribute('d','M'+Array.from({length:24},(_,i)=>i*8+' '+Y(at(d,i)).toFixed(1)).join('L'));$('dot').setAttribute('cx',h*8);$('dot').setAttribute('cy',Y(at(d,h)));$('lim').setAttribute('y1',Y(L0));$('lim').setAttribute('y2',Y(L0));lens.style.setProperty('--x',X+'px');lens.style.setProperty('--l',(X+230>b.width?Math.max(8,X-226):X+14)+'px');lens.hidden=false;kick()}
 [c,g].forEach(q=>{q.addEventListener('pointermove',look);q.addEventListener('pointerdown',look);q.addEventListener('pointerleave',()=>{lens.hidden=true;kick()})});
-// the letters of the name get bolder or lighter near the mouse
-const H1=document.querySelector('h1'),W=[...H1.querySelectorAll('.w span')];W.forEach((s,i)=>s.style.setProperty('--i',i));
-if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){H1.addEventListener('pointermove',e=>{const r=W.map(s=>s.getBoundingClientRect());W.forEach((s,i)=>s.style.setProperty('--wt',Math.round(700-520*Math.exp(-(((e.clientX-r[i].left-r[i].width/2)/(r[i].height*.62))**2)))))});H1.addEventListener('pointerleave',()=>W.forEach(s=>s.style.setProperty('--wt',700)))}
+document.querySelectorAll('h1 .w span').forEach((s,i)=>s.style.setProperty('--i',i*2));
 // search and filter
 const B=[...document.querySelectorAll('[data-f]')],L=[...document.querySelectorAll('.card')];L.forEach(l=>l.k=(l.dataset.k+' '+l.textContent+' '+l.querySelector('template').content.textContent).toLowerCase());let F='all';
 function sift(){const w=$('q').value.trim(),q=w.toLowerCase().split(/\s+/);let n=0;document.querySelectorAll('.group').forEach(g=>{let m=0;g.querySelectorAll('.card').forEach(l=>{l.hidden=!((F==='all'||l.dataset.t.split(' ').includes(F))&&q.every(s=>l.k.includes(s)));m+=!l.hidden;if(!l.hidden&&(w||F!=='all'))l.classList.add('seen')});g.hidden=!m;n+=m});$('x').hidden=!w;$('none').hidden=n>0;$('none').textContent=n?'':'No project matches this. Try another word or choose All.';$('count').textContent=n+(n===1?' project':' projects')+' shown'}
