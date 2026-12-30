@@ -38,7 +38,7 @@ dl{margin:26px 0 0}dl div{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 5
 button,.dock{background:rgba(214,229,246,.45);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(31,95,168,.16),0 5px 18px rgba(31,95,168,.18);border-radius:999px}
 button{font:650 16px/1 -apple-system,BlinkMacSystemFont,Archivo,system-ui,sans-serif;min-height:44px;padding:8px 19px;display:inline-flex;align-items:center;gap:8px;color:var(--deep);cursor:pointer;touch-action:manipulation;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
 button:hover{background:rgba(190,214,241,.6)}button:active{transform:scale(.95)}button[aria-pressed=true]{background:var(--blue);color:#fff}
-.group{padding-top:46px}.group[hidden]{display:none}.head{display:flex;gap:16px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--blue)}.head p{color:var(--soft);font-size:16px;text-wrap:balance}.ico{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:#e8f0f9;color:var(--deep)}
+.group{padding-top:46px}.group[hidden]{display:none}.head{display:flex;gap:16px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--blue)}.head p{color:var(--soft);font-size:16px;text-wrap:balance}
 ul{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 56px;padding:26px 0;border-bottom:1px solid var(--line)}li[hidden]{display:none}
 .go{display:flex;gap:4px 22px;margin-top:4px}.go a{gap:7px;display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .how{display:grid;grid-template-columns:1fr 1.4fr;gap:20px 56px}.how p+p{margin-top:16px}
@@ -56,7 +56,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .card{margin-top:26px;padding:22px clamp(16px,2.4vw,30px) 26px}.card .map{margin:0}canvas{border-radius:14px}
 ul,dl{padding-inline:clamp(18px,2.4vw,30px)}.how>div{padding:26px clamp(18px,2.4vw,30px)}
 li,dl div{border-bottom:0}li:not([hidden])~li,dl div+div{border-top:1px solid var(--line)}
-.head{border:0;padding:0 6px 16px}.ico{background:var(--blue);color:#fff;border-radius:13px}
+.head{border:0;padding:0 6px 16px}
 .chips{position:relative;display:inline-flex;flex-wrap:nowrap;gap:0;padding:4px;border-radius:999px;background:rgba(118,128,148,.16);max-width:100%}
 .chips button{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;position:relative;z-index:1;color:var(--ink);white-space:nowrap}
 .chips button[aria-pressed=true]{background:none;color:var(--deep)}.chips button:hover{background:none;color:var(--deep)}
@@ -71,16 +71,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 input[type=range]::-moz-range-thumb{width:40px;height:26px;border:0;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px rgba(27,39,51,.18),0 3px 9px rgba(27,39,51,.24)}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 .write .go{gap:12px}.write .go a{min-height:50px;padding:0 20px;border-radius:999px;background:#fff;text-decoration:none;font-size:17px;box-shadow:0 1px 2px rgba(27,39,51,.06),0 6px 18px rgba(27,39,51,.08);transition:transform .3s var(--spring)}.write .go a:active{transform:scale(.95)}
-@media(max-width:760px){.chips{display:flex}.chips button{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:15px}.chips svg{display:none}}
+@media(max-width:760px){.chips{display:flex}.chips button{flex:1 1 auto;justify-content:center;padding:8px 6px;font-size:15px}}
 @media(prefers-reduced-transparency:reduce){.dock{background:#eef2f8;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.pill,.dock a,.write .go a,input[type=range]::-webkit-slider-thumb{transition:none}}
+/* app icons, dock and window */
+.app{flex:none;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.235);color:#fff;background:linear-gradient(180deg,var(--a),var(--b));box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(0,0,0,.07),0 calc(var(--s)*.03) calc(var(--s)*.12) rgba(27,39,51,.2)}
+@supports(corner-shape:squircle){.app{border-radius:calc(var(--s)*.42);corner-shape:squircle}}
+.app svg{position:static;display:block;width:62%;height:62%}
+.a-hydrogen,.a-prices{--a:#4aa8ff;--b:#0a5fe0}.a-thermal{--a:#ffa62b;--b:#f0421c}.a-power,.a-contact{--a:#5ddc72;--b:#12a63c}.a-try,.a-projects{--a:#8f8bff;--b:#4a3fd6}.a-code{--a:#525a66;--b:#1c222b}.a-paper{--a:#ff7a70;--b:#dc2a35}.a-skills{--a:#ffa62b;--b:#f0681c}.a-checks{--a:#3fd0d8;--b:#0a8fb0}
+.a-linkedin{--a:#fff;--b:#eef2f7;color:#0a66c2}.a-github{--a:#444c58;--b:#14181e}.a-researchgate{--a:#12cdbd;--b:#009688}.a-orcid{--a:#fff;--b:#eef2f7;color:#8fb82a}
+.head{gap:18px}.go a{text-decoration:none;gap:9px}.go a>span:nth-child(2){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}.go .app,.home .app,.dock .app{transition:transform .3s var(--spring)}.go a:active .app{transform:scale(.9)}
+.chips .app svg{display:block}
+.write .home{gap:22px 30px;margin-top:28px}.write .home a{flex-direction:column;gap:8px;width:88px;padding:0;background:none;box-shadow:none;border-radius:16px;font-size:14px;font-weight:560;color:var(--ink)}.write .home a>span:nth-child(2){text-decoration:none}.home a:hover .app{transform:translateY(-3px)}
+.dock{gap:6px;padding:9px 12px 12px;border-radius:26px;background:rgba(246,248,252,.84);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}.dock a{flex-direction:column;justify-content:flex-start;gap:4px;min-width:62px;padding:0;border-radius:14px;font-size:12px;line-height:1.2;font-weight:560}
+.dock .pill{top:auto;bottom:4px;height:4px;background:none;box-shadow:none}.dock .pill::after{content:"";position:absolute;left:50%;top:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ink)}
+@media(hover:hover){.dock a:hover .app{transform:translateY(-7px) scale(1.14)}}
+.win{padding-top:0;overflow:hidden;border-radius:18px;box-shadow:0 0 0 .5px rgba(27,39,51,.16),0 24px 60px rgba(27,39,51,.16)}
+.bar{display:flex;align-items:center;gap:8px;height:44px;margin:0 calc(-1*clamp(16px,2.4vw,30px)) 18px;padding:0 16px;background:linear-gradient(180deg,#f8f9fb,#eef0f4);border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}.bar span{flex:1;text-align:center;margin-right:52px;font-size:14px;font-weight:620;color:var(--soft)}
+@media(max-width:760px){.chips .app{display:none}.dock{gap:0;padding-inline:6px}.dock a{min-width:0;width:min(66px,17.5vw);padding:0;font-size:11.5px}.write .home{gap:20px 0;display:grid;grid-template-columns:repeat(4,1fr)}.write .home a{width:auto;font-size:12px}}
+p,dd{text-wrap:pretty}
+@media(max-width:360px){.go{flex-wrap:wrap;column-gap:14px}.write .home{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-transparency:reduce){.dock{background:#eef2f8;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.go .app,.home .app,.dock .app{transition:none}}
 </style></head><body>
 <main>
 <header class="wrap top"><h1>Energy models you can check</h1>
 <p>I am Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg. I ask small questions about hydrogen and power and calculate the answers in Python, MATLAB and GAMS.</p></header>
 <div class="wrap year" id="year"><h2>When would you make hydrogen?</h2>
 <p>Every cell is one hour of 2025 and has its real German power price. Set the highest price you would pay. The coloured hours are the ones in which your plant runs.</p>
-<div class="card"><div class="map"><div class="side"><span>Midnight at the top, noon in the middle</span><span id="cell"></span></div>
+<div class="card win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>German power prices 2025</span></div><div class="map"><div class="side"><span>Midnight at the top, noon in the middle</span><span id="cell"></span></div>
 <canvas id="c" width="365" height="24" role="img" aria-label="Map of all 8760 hours of 2025. Days run from left to right, hours from top to bottom. The hours below your price limit are coloured. Around noon in spring and summer power is often cheap."></canvas>
 <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>
 <div class="play"><div><label for="p">Highest price <output id="o" for="p"></output></label><input id="p" type="range" min="-20" max="200" step="5" value="80"></div>
@@ -104,9 +124,9 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 <p>AI tools help me with code and text. The numbers come from running the code.</p></div></section>
 <section class="wrap write" id="write"><h2>Found a mistake? Tell me.</h2>
 <p>Questions from professors, engineers and students are welcome.</p>
-<p class="go">@CONTACT</p></section>
+<p class="go home">@CONTACT</p></section>
 </main>
-<nav class="dock" aria-label="Sections"><a href="#year">Prices</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#how">Checks</a><a href="#write">Contact</a></nav>
+<nav class="dock" aria-label="Sections">@DOCK</nav>
 <script>
 const P=@PRICES,$=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),im=x.createImageData(365,24),N=new Intl.NumberFormat('en-GB');
 const at=(d,h)=>P[d*24+h];
