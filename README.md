@@ -17,7 +17,7 @@ I build small energy models, check them in more than one program and write down 
 
 ## Three results to start with
 
-- **A flexible electrolyzer cuts the hydrogen cost from 6.24 to 5.84 EUR/kg** at the German power prices of 2025. The answer comes from all 8760 hours, solved in Python, MATLAB and GAMS. [Try your own plant](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) or read the [paper](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.pdf).
+- **A flexible electrolyzer cuts the hydrogen cost from 6.24 to 5.84 EUR/kg** at the German power prices of 2025. Python and MATLAB solve all 8760 hours, and GAMS confirms two weeks of them. [Try your own plant](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) or read the [paper](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.pdf).
 - **High pressure does not make AEM hydrogen cheaper in my model:** 6.40 EUR/kg at 35 bar against 4.71 at 1.5 bar, because the thicker membrane it needs costs more electricity than the compressor saves. [See why](https://errajat060.github.io/high-pressure-aem-stack-design/).
 - **Paying 3.2 % more on average lowers the worst case by 3.7 %.** That is the trade of a risk-averse power plant planner with CVaR. [Read the GAMS model](https://github.com/errajat060/risk-averse-investment-planner-gams).
 
