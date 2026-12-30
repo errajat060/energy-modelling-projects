@@ -46,7 +46,7 @@ Each badge opens a project or a file that shows it.
 - **Tests:** they run on GitHub after every change to a project.
 - **Run again:** [CHECKS.md](CHECKS.md) lists which results I calculated again, with which program, and what was not run.
 - **Sources:** every idea, number and data set names where it comes from. Own assumptions are marked.
-- **Mistakes stay visible:** a real-gas check showed that my ideal-gas vessel model promises 20 % too much hydrogen. The [project](https://github.com/errajat060/compressed-hydrogen-bunkering) says so next to the result.
+- **Limits next to the results:** at 350 bar the ideal gas law gives 20 % more hydrogen in a vessel than real gas data. The [project](https://github.com/errajat060/compressed-hydrogen-bunkering) shows both.
 - **AI tools** help me with code and text. The numbers come from running the code.
 
 ## Two GAMS projects from the course Energy Systems Modelling
@@ -104,4 +104,4 @@ To cite a single paper, use its line below. The papers are working papers and no
 
 ## Questions are welcome
 
-Professors and engineers are invited to read the projects, ask hard questions and point out mistakes. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
+Professors and engineers are invited to read the projects, ask hard questions and suggest improvements. Please open an issue in the project or write to me on [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/). I am glad to meet online or in person.
