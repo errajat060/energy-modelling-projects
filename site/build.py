@@ -27,6 +27,16 @@ PROJECTS = [
     ("power", "Which power plants are built when CO2 gets a price?", "From 0 to 80 EUR/t, lignite disappears and emissions fall by 96 % (own example data).", "co2-price-investment-gams", 0, 0),
     ("power", "How big must a solar and hydrogen island grid be?", "31 kW of solar panels for a peak of 6 kW.", "solar-hydrogen-microgrid-sizing", 1, 1),
 ]
+# short names for the list at the end of the page
+SHORT = {
+    "electrolyzer-day-ahead-market-2025": "Flexible electrolyzer", "high-pressure-aem-stack-design": "High-pressure AEM stack",
+    "pem-electrolyzer-model": "PEM electrolyzer", "offshore-wind-hydrogen-water": "Offshore wind and water",
+    "hydrogen-pipeline-vs-onsite-germany": "Pipeline or on site", "hydrogen-dri-steel-balance": "Iron from hydrogen",
+    "italy-h2-valley-rail-refueling-opt": "Trains and buses in Italy", "electrolyzer-waste-heat-district-energy": "Waste heat for homes",
+    "metal-hydride-compressor-screening": "Metal hydride compressor", "alkaline-electrolysis-plant-balance": "Alkaline plant",
+    "compressed-hydrogen-bunkering": "Filling a hydrogen vessel", "risk-averse-investment-planner-gams": "Risk-averse planning",
+    "co2-price-investment-gams": "CO2 price and power plants", "solar-hydrogen-microgrid-sizing": "Solar island grid",
+}
 # extra words that the search finds
 WORDS = {
     "electrolyzer-day-ahead-market-2025": "python matlab gams tank storage smard price linear program germany market",
@@ -142,6 +152,7 @@ def build():
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for key, value in {"@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
+                       "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}">{SHORT[repo]}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),

@@ -85,6 +85,8 @@ body{background:#edf5fa}body::before{content:"";position:fixed;inset:0;z-index:-
 @media(min-width:861px){.menu .wrap{padding-right:74px}}
 @media(max-width:860px){.drop{top:calc(12px + env(safe-area-inset-top));right:16px}.drop summary{background:var(--clear);-webkit-backdrop-filter:blur(16px) saturate(190%);backdrop-filter:blur(16px) saturate(190%);box-shadow:var(--edge)}}
 @media print{.drop{display:none}}
+.allh{margin-top:44px}.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px;margin-top:10px}.all a{display:flex;align-items:center;min-height:44px;font-weight:560}
+.addr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:620px;margin-top:26px;padding:16px 18px 16px 24px;border-radius:28px;background:var(--clear);-webkit-backdrop-filter:blur(16px) saturate(190%);backdrop-filter:blur(16px) saturate(190%);box-shadow:var(--edge)}.addr p{min-width:0;color:var(--soft);font-size:15px}.addr a{font-size:17px;font-weight:580;overflow-wrap:anywhere}.addr button{min-width:124px;border-radius:99px;background:var(--deep);color:#fff}.addr button:active{transform:scale(.95)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.menu .wrap,.dock{background:#fff}}
 @media(prefers-reduced-transparency:reduce){body::before{display:none}.menu .wrap,.dock,.tool,.glass,.chips,.links a,.soft a,.find button{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.links a,.soft a{transition:none}}
@@ -129,7 +131,9 @@ body{background:#edf5fa}body::before{content:"";position:fixed;inset:0;z-index:-
 </dl></section>
 <section class="wrap write" id="write"><h2>Found a mistake? Tell me.</h2>
 <p>Questions from professors, engineers and students are welcome.</p>
-<p class="links">@CONTACT</p></section>
+<p class="links">@CONTACT</p>
+<div class="addr"><p>Address of this page<br><a id="url" href="https://errajat060.github.io/energy-modelling-projects/">errajat060.github.io/energy-modelling-projects</a></p><button type="button" id="copy" aria-live="polite">Copy link</button></div>
+<h3 class="allh">All fourteen projects</h3><ul class="all">@ALL</ul></section>
 </main>
 <script>
 const P=@PRICES,$=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),im=x.createImageData(365,24),N=new Intl.NumberFormat('en-GB');
@@ -148,5 +152,6 @@ B.forEach(b=>b.onclick=()=>{F=b.dataset.f;B.forEach(a=>a.setAttribute('aria-pres
 const A=[...document.querySelectorAll('.dock a')],T=A.map(a=>document.querySelector(a.hash));function mark(){let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<innerHeight*.45)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=A.length-1;A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}addEventListener('scroll',mark,{passive:true});mark();
 function place(){slide(B[0].parentNode,B.find(b=>b.getAttribute('aria-pressed')==='true'));mark()}place();addEventListener('resize',place);document.fonts.ready.then(place);
 
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('url').href);b.textContent='Copied'}catch(e){getSelection().selectAllChildren($('url'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy link',2000)};
 const D=document.querySelector('.drop');addEventListener('click',e=>{if(!D.contains(e.target)||e.target.closest('.drop a'))D.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open){D.open=false;D.firstElementChild.focus()}});
 </script></body></html>
