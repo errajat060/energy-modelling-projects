@@ -13,3 +13,10 @@ Cloudflare Pages is optional. It starts when the repository has the secrets `CLO
 - `template.html`: layout, style and script of the page.
 - `cv.html`: the one-page CV, with print styles for A4.
 - `icons/`: logos of LinkedIn, GitHub, ResearchGate and ORCID from [Simple Icons](https://simpleicons.org), CC0. The logos are trademarks of their owners. The other icons are drawn in `build.py`.
+
+## Laptop and phone
+
+Both versions are in the same page, so there is only one address.
+
+- **Laptop (wider than 700 px):** the price map is a landscape drawn with WebGL 2. The height of each bar is the price. Without WebGL, or if the visitor prefers less motion, the flat map is shown.
+- **Phone:** the year builds up while you scroll, project cards are swiped sideways, and the menu is at the bottom.
