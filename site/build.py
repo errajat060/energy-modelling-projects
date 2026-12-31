@@ -16,6 +16,8 @@ from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
 from languages import LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
+from punjabi import PA
+from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
 from reader import button as listen_button, reader
 from scenes import scenes
 
@@ -213,13 +215,16 @@ def card(topic, question, answer, repo, page, paper):
     links = [f'<button type="button" class="btn watch" data-watch="{repo}">{PLAY}Watch{about}</button>']
     links += [link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "View PDF")] if paper else []
     links += [link(*OTHER_PAPER[repo])] if repo in OTHER_PAPER else []
-    links += [link(GIT + repo, "GitHub repo")] + ([link(f"{WEB}{repo}/", "Try it live")] if page else [])
+    links += [link(GIT + repo, "GitHub repo")] + [link(f"{GIT}{repo}/actions", "Test runs")]
     links.append(f'<button type="button" class="btn" data-bib="{repo}">Copy BibTeX{about}</button>')
     keys = tags(topic, repo)
+    anchor = "dispatch" if repo.startswith("italy") else "try"
+    test = (f'<p class="live4"><b>Test the model live</b>' + "".join(f'<a href="{WEB}{repo}/{c}#{anchor}" lang="{l}" hreflang="{l}">{n}{about}</a>'
+            for l, c, n in (("en", "", "English"), ("de", "de/", "Deutsch"), ("it", "it/", "Italiano"), ("pa", "pa/", "ਪੰਜਾਬੀ"))) + "</p>") if page else ""
     shown = "".join(f"<li>{NAMES[k]}</li>" for k in keys)
     kind = "Working paper" if paper else KIND.get(repo, "Open model")
     parts = [f'<h2 id="pt" tabindex="-1">{esc(data["title"])}</h2><p class="by">Rajat Kumar, {data["date"][:4]}. Not peer reviewed.</p>',
-             f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>',
+             f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>{test}',
              f'<h3>{"Abstract" if paper else "About"}</h3><p>{esc(data["abstract"])}</p>',
              f'<h3>Key results</h3><ul class="find">{"".join(f"<li>{esc(r)}</li>" for r in data["results"])}</ul>']
     more = [c for c in studies() + cases() if c["r"] == repo]
@@ -237,7 +242,7 @@ def card(topic, question, answer, repo, page, paper):
             f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(question)}">{SAVE}</button>'
             f'<button type="button" class="round" data-share title="Share" aria-label="Share: {esc(question)}">{SHARE}</button></div></div><h4>{esc(question)}</h4><p class="answer">{esc(answer)}</p>'
             f'<ul class="tags" aria-label="Software and topic">{shown}</ul>{live(repo)}{preview(repo)}<div class="act">'
-            f'<button type="button" class="btn main" data-open>{"Read abstract and key results" if paper else "Read key results"}{about}</button>{"".join(links)}</div>'
+            f'<button type="button" class="btn main" data-open>{"Read abstract and key results" if paper else "Read key results"}{about}</button>{"".join(links)}</div>{test}'
             f'<template>{"".join(parts)}</template></article>')
 
 
@@ -284,13 +289,34 @@ CV = {
 }
 
 
-def build_cv():
+def build_cv(code="en"):
     work = "\n".join(f'<div class="job"><h3><a href="{GIT + repo}">{title}</a></h3><p>{html.escape(text)}</p><p class="tools">{tools}</p></div>'
                      for repo, (title, text, tools) in CV.items())
     links = [("Website", HOME)] + [(name, url) for _, name, url in CONTACT if name != "ResearchGate"]
     page = (HERE / "cv.html").read_text(encoding="utf-8")
     for key, value in {"@LINKS": "".join(f'<a href="{url}">{re.sub("^https://(www.)?", "", url).rstrip("/")}</a>' for _, url in links),
                        "@WORK": work, "@COUNT": str(len(PROJECTS)), "@HOME": HOME, "@ICON": SITE_ICON}.items():
+        page = page.replace(key, value)
+    titles = {p[3]: next(w for w in LANGUAGES if w["code"] == code)["projects"][p[3]][0] if code != "en" else p[1] for p in PROJECTS}
+    return cv_page(page, code, titles).replace(" %", "\u00a0%")
+
+
+def build_cv_pa():
+    """The CV in Punjabi for the author's parents: the look of the English page with simpler words."""
+    page = (HERE / "cv.html").read_text(encoding="utf-8")
+    page = page[:page.index("<body>")] + (HERE / "cv_pa.html").read_text(encoding="utf-8")
+    work = "".join(f'<div class="job"><h3><a href="{HOME.rsplit("/", 2)[0]}/{repo}/pa/">{html.escape(PA["projects"][repo][0])}</a></h3><p>{html.escape(PA["projects"][repo][1])}</p></div>'
+                   for repo in CV if any(p[3] == repo and p[4] for p in PROJECTS))
+    style = """@font-face{font-family:Gurmukhi;src:url(../../fonts/gurmukhi.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0964-0965,U+0A00-0A7F}
+body,button,h3 time{font-family:Gurmukhi,Inter,system-ui,sans-serif}body{font-size:19px;line-height:1.75}h1{font-size:clamp(46px,9vw,84px);line-height:1.25;letter-spacing:0}main>h2,dt{font-size:20px}h3{font-size:19px;line-height:1.6}
+h3 time{font-size:16px;line-height:30px}h3:has(time){display:block}h3 time{display:block}.bar{flex-wrap:wrap}.bar button{display:inline-flex;align-items:center;gap:8px;font-size:18px}[hidden]{display:none!important}
+.bar a,.bar button{font-family:Gurmukhi,Inter,sans-serif;font-size:16px}
+@media print{.rd-bar,.rd-note{display:none!important}body{font-size:10pt;line-height:1.5}h3,main>h2,dt{font-size:10.5pt}h3 time{font-size:9pt;line-height:1.5}h1{font-size:28pt}}</style>"""
+    style = CV_STYLE.replace("</style>", style)
+    for key, value in {"url(../fonts": "url(../../fonts", "</style>": style, '<html lang="en">': '<html lang="pa">', "@HOMEcv/": "@HOMEcv/pa/", "Rajat Kumar: CV": "ਰਜੱਤ ਕੁਮਾਰ: ਪੜ੍ਹਾਈ ਤੇ ਕੰਮ",
+                       "One-page CV of Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg: energy system models in Python, GAMS and MATLAB.": "ਰਜੱਤ ਕੁਮਾਰ ਦੀ ਪੜ੍ਹਾਈ, ਨੌਕਰੀ ਤੇ ਪ੍ਰੋਜੈਕਟ, ਸੌਖੀ ਪੰਜਾਬੀ ’ਚ।",
+                       "Energy system models in Python, GAMS and MATLAB.": "ਪੜ੍ਹਾਈ, ਨੌਕਰੀ ਤੇ ਪ੍ਰੋਜੈਕਟ, ਸੌਖੀ ਪੰਜਾਬੀ ’ਚ।", "@TOOLBAR@": toolbar("pa"), "@COPY@": COPY_SCRIPT.replace("@W", json.dumps({"copied": CV_WORDS["pa"]["copied"]}, ensure_ascii=False)),
+                       "@READER@": reader("pa", "main h1,main p,main h2,main h3,main dt,main dd"), "@WORK": work, "@COUNT": str(len(PROJECTS)), "@HOME": HOME, "@ICON": SITE_ICON}.items():
         page = page.replace(key, value)
     return page.replace(" %", "\u00a0%")
 
@@ -610,7 +636,7 @@ def protect(page):
     """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers.
     The only exception is the button Check this page, which reads the public code on GitHub when somebody presses it.
     It also links the app files, so that the website can be installed and opened without internet."""
-    up = "../" if "url(../fonts" in page else ""
+    up = "../../" if "url(../../fonts" in page else "../" if "url(../fonts" in page else ""
     page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
     word = {"en": "Source", "de": "Quelle", "it": "Fonte", "pa": "ਸਰੋਤ"}[re.search(r'<html lang="(\w+)"', page)[1]]
     if "modelling-projects/cv/" not in re.search(r'rel="canonical" href="([^"]*)"', page)[1]:
@@ -630,6 +656,11 @@ if __name__ == "__main__":
     cv = out.parent / "cv" / "index.html"
     cv.parent.mkdir(exist_ok=True)
     cv.write_text(protect(build_cv()), encoding="utf-8")
+    for code in ("de", "it"):
+        (cv.parent / code).mkdir(exist_ok=True)
+        (cv.parent / code / "index.html").write_text(protect(build_cv(code)), encoding="utf-8")
+    (cv.parent / "pa").mkdir(exist_ok=True)
+    (cv.parent / "pa" / "index.html").write_text(protect(build_cv_pa()), encoding="utf-8")
     hub = out.parent / "hub" / "index.html"
     hub.parent.mkdir(exist_ok=True)
     hub.write_text(protect(build_hub()), encoding="utf-8")
@@ -640,7 +671,7 @@ if __name__ == "__main__":
         short.parent.mkdir(exist_ok=True)
         short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", *(w["code"] + "/" for w in LANGUAGES)))
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES)))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:

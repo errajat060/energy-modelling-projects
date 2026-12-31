@@ -44,12 +44,12 @@ DE = {
     "title": "Rajat Kumar: Modelle für Wasserstoff und Stromsysteme",
     "desc": "14 offene Energiemodelle, 5 neue kleine Modelle und 6 Fallstudien zu echten Wasserstoffprojekten, kurz auf Deutsch. Mit Code, Quellen und amtlichen Daten.",
     "skip": "Direkt zum Inhalt", "langs": "Sprache", "signs": ["Handschlag, ein Zeichen für Zusammenhalt", "Handschlag", "Drei Menschen in einem Ring, ein Zeichen für Menschlichkeit", "Menschlichkeit"],
-    "h1": "Wasserstoff machen, wenn Strom billig ist",
-    "lead": "In meinem Modell sinken die Kosten so von 6,24 auf 5,84 EUR/kg, wenn alle deutschen Strompreise von 2025 vorher bekannt sind.",
+    "h1": "Wasserstoff erzeugen, wenn Strom günstig ist",
+    "lead": "Wer teure Stunden meidet, senkt in meinem Modell die Kosten von 6,24 auf 5,84 EUR/kg. Alle deutschen Strompreise von 2025 sind dabei vorab bekannt.",
     "who": "Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Offen für Promotionsstellen und Stellen im Energiebereich ab April 2027.",
-    "full": "Ganze Website auf Englisch", "cv": "Lebenslauf (Englisch)",
+    "full": "Ganze Website auf Englisch", "cv": "Lebenslauf",
     "map": "Karte aller 8.760 Stunden von 2025. Die Tage laufen von links nach rechts, die Stunden von oben nach unten. Farbige Stunden liegen unter der Preisgrenze.",
-    "ask": "Wann würden Sie Wasserstoff machen?", "limit": "Höchster Strompreis",
+    "ask": "Wann würden Sie die Anlage einschalten?", "limit": "Höchster Strompreis",
     "say": ["Die Anlage läuft", "von 8.760 Stunden. Der Strom für 1 kg Wasserstoff kostet", "Die Anlage läuft nie."],
     "maptext": "Jedes Feld ist eine Stunde von 2025. Grün: Die Anlage läuft. Orange: Der Preis liegt unter null. Nur Strom mit 53,6 kWh pro kg, ohne Anlage, Netzentgelte und Steuern.",
     "data": "Amtliche Daten", "datatext": "Elf amtliche oder öffentliche Quellen aus meinen Modellen, zum Öffnen und Vergleichen. Diese Stellen haben meine Arbeit nicht geprüft.",
@@ -61,20 +61,20 @@ DE = {
                  "cost": ("Dänische Energieagentur", "Kosten für Wind, Sonne und Batterien, über den offenen PyPSA-Datensatz"),
                  "rail": ("Italienisches Verkehrsministerium", "300 Mio. EUR für Wasserstoff auf der Schiene, 2023"),
                  "co2": ("IPCC, Vereinte Nationen", "CO₂ aus Kohle und Gas: 94,6 und 56,1 t/TJ")},
-    "h14": "14 Fragen, 14 Modelle", "t14": "Die verlinkten Projektseiten sind auf Englisch.",
-    "h5": "Fünf neue kleine Modelle", "t5": "Erste Schätzungen mit wenigen Eingaben, ohne Arbeitspapier.",
+    "h14": "14 Fragen, 14 Modelle", "t14": "Elf Projektseiten gibt es auf Deutsch, die anderen drei auf Englisch.",
+    "h5": "Fünf neue kleine Modelle", "t5": "Erste Abschätzungen mit wenigen Eingangsdaten, noch ohne Arbeitspapier.",
     "h6": "Sechs echte Projekte, nachgerechnet", "t6": "Diese Projekte gehören anderen Unternehmen. Ich bin nicht daran beteiligt. Die Rechnungen sind von mir, Stand 31. Dezember 2026.",
-    "hc": "So können Sie es prüfen",
-    "checks": ["Fünf Studien sind in Python, MATLAB und GAMS gelöst, und ich vergleiche die Antworten.", "Nach jeder Änderung laufen Tests auf GitHub.", "Zehn Projekte haben ein kurzes Arbeitspapier. Es ist eigenständige Arbeit ohne Peer-Review.", "KI-Werkzeuge helfen mir bei Code und Text. Die Zahlen kommen aus dem gerechneten Code."],
-    "report": "Prüfbericht", "contact": "Kontakt",
+    "hc": "Prüfen Sie es selbst",
+    "checks": ["Fünf Studien sind in Python, MATLAB und GAMS gelöst, und ich vergleiche die Antworten.", "Nach jeder Änderung prüfen automatische Tests auf GitHub den Code.", "Zu zehn Projekten gibt es ein kurzes Arbeitspapier. Ich habe sie eigenständig geschrieben, ohne Peer-Review.", "KI-Werkzeuge helfen mir bei Code und Text. Die Zahlen kommen aus dem gerechneten Code."],
+    "report": "Prüfbericht", "contact": "Kontakt", "test": "Modell live testen",
     "note": "Mit KI-Hilfe aus dem Englischen übersetzt. Es gilt die englische Seite.", "prices": "Strompreise",
     "projects": {
         "electrolyzer-day-ahead-market-2025": ("Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?", "Die Wasserstoffkosten sinken von 6,24 auf 5,84 EUR/kg, bei den Preisen von 2025."),
         "high-pressure-aem-stack-design": ("Macht hoher Druck im AEM-Stack den Wasserstoff billiger?", "In diesem Modell nicht: 6,40 EUR/kg bei 35 bar, 4,71 bei 1,5 bar."),
         "pem-electrolyzer-model": ("Wie verhält sich ein PEM-Elektrolyseur, von der Zelle bis zur Anlage?", "Zelle, Stack und Anlage über die Zeit in Python und MATLAB, Stunde für Stunde geplant."),
-        "offshore-wind-hydrogen-water": ("Kann ein Offshore-Windpark Wasserstoff und das Wasser dafür selbst herstellen?", "Ja, 320 kg in vier Beispielstunden. Die Größe der Entsalzung ist wichtig, ihr Energiebedarf kaum."),
+        "offshore-wind-hydrogen-water": ("Kann ein Offshore-Windpark Wasserstoff und das Wasser dafür selbst herstellen?", "Ja, 320 kg in vier Beispielstunden. Entscheidend ist die Größe der Entsalzung, kaum ihr Energiebedarf."),
         "hydrogen-pipeline-vs-onsite-germany": ("Wasserstoff per Pipeline oder vor Ort?", "5,49 gegen 9,40 EUR/kg, nur mit Wind- und Solarstrom."),
-        "hydrogen-dri-steel-balance": ("Wie viel Strom braucht Eisen mit Wasserstoff?", "Etwa 5 kWh pro kg Eisen, wenn 70 % des Wasserstoffs reagieren."),
+        "hydrogen-dri-steel-balance": ("Wie viel Strom steckt in Eisen, das mit Wasserstoff entsteht?", "Etwa 5 kWh pro kg Eisen, wenn 70 % des Wasserstoffs reagieren."),
         "italy-h2-valley-rail-refueling-opt": ("Was kostet Wasserstoff für Züge und Busse an einem Tag?", "771 EUR Betriebskosten für 349 kg, mit erfundenen Daten."),
         "electrolyzer-waste-heat-district-energy": ("Kann die Abwärme eines Elektrolyseurs Wohnungen heizen?", "Im Beispiel senkt eine Wärmepumpe die Betriebskosten um 21 %."),
         "metal-hydride-compressor-screening": ("Kann Abwärme Wasserstoff ohne bewegte Teile verdichten?", "Auf dem Papier von 10 auf 122 bar mit Wärme von 100 °C."),
@@ -107,11 +107,11 @@ IT = {
     "desc": "14 modelli energetici aperti, 5 nuovi piccoli modelli e 6 casi di studio su progetti reali di idrogeno, in breve in italiano. Con codice, fonti e dati ufficiali.",
     "skip": "Vai al contenuto", "langs": "Lingua", "signs": ["Stretta di mano, un segno di unione", "Stretta di mano", "Tre persone in un cerchio, un segno di umanità", "Umanità"],
     "h1": "Produrre idrogeno quando l’elettricità costa poco",
-    "lead": "Nel mio modello il costo scende così da 6,24 a 5,84 EUR/kg, se tutti i prezzi tedeschi dell’elettricità del 2025 sono noti in anticipo.",
+    "lead": "Evitando le ore più care, nel mio modello il costo scende da 6,24 a 5,84 EUR/kg. Tutti i prezzi tedeschi dell’elettricità del 2025 sono noti in anticipo.",
     "who": "Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Senftenberg. Disponibile per dottorati e lavori nel settore dell’energia da aprile 2027.",
-    "full": "Sito completo in inglese", "cv": "CV (in inglese)",
+    "full": "Sito completo in inglese", "cv": "CV",
     "map": "Mappa di tutte le 8.760 ore del 2025. I giorni vanno da sinistra a destra, le ore dall’alto in basso. Le ore colorate sono sotto il limite di prezzo.",
-    "ask": "Quando produrreste idrogeno?", "limit": "Prezzo massimo dell’elettricità",
+    "ask": "Voi quando accendereste l’impianto?", "limit": "Prezzo massimo dell’elettricità",
     "say": ["L’impianto funziona per", "ore su 8.760. L’elettricità per 1 kg di idrogeno costa", "L’impianto non funziona mai."],
     "maptext": "Ogni cella è un’ora del 2025. Verde: l’impianto funziona. Arancione: il prezzo è sotto zero. Solo elettricità, con 53,6 kWh per kg, senza impianto, oneri di rete e tasse.",
     "data": "Dati ufficiali", "datatext": "Undici fonti ufficiali o pubbliche usate nei miei modelli, da aprire e confrontare. Questi enti non hanno verificato il mio lavoro.",
@@ -123,20 +123,20 @@ IT = {
                  "cost": ("Agenzia danese per l’energia", "Costi di eolico, solare e batterie, tramite il dataset aperto PyPSA"),
                  "rail": ("Ministero delle Infrastrutture e dei Trasporti", "300 milioni di EUR per l’idrogeno ferroviario, 2023"),
                  "co2": ("IPCC, Nazioni Unite", "CO₂ da carbone e gas: 94,6 e 56,1 t/TJ")},
-    "h14": "14 domande, 14 modelli", "t14": "Le pagine dei progetti collegate sono in inglese.",
-    "h5": "Cinque nuovi piccoli modelli", "t5": "Prime stime con pochi dati di ingresso, senza articolo.",
-    "h6": "Sei progetti reali, con i miei calcoli", "t6": "Questi progetti appartengono ad altre aziende. Io non ne faccio parte. I calcoli sono miei, dati al 31 dicembre 2026.",
-    "hc": "Come potete verificare",
-    "checks": ["Cinque studi sono risolti in Python, MATLAB e GAMS, e confronto i risultati.", "Dopo ogni modifica partono test automatici su GitHub.", "Dieci progetti hanno un breve articolo di lavoro. È lavoro indipendente, senza revisione paritaria.", "Strumenti di IA mi aiutano con codice e testi. I numeri vengono dal codice eseguito."],
-    "report": "Rapporto di verifica", "contact": "Contatti",
+    "h14": "14 domande, 14 modelli", "t14": "Undici pagine dei progetti sono in italiano, le altre tre in inglese.",
+    "h5": "Cinque nuovi piccoli modelli", "t5": "Prime stime con pochi dati, per ora senza articolo.",
+    "h6": "Sei progetti reali, con i miei calcoli", "t6": "Sono progetti di altre aziende, a cui non partecipo. Miei sono solo i calcoli, aggiornati al 31 dicembre 2026.",
+    "hc": "Verificate voi stessi",
+    "checks": ["Cinque studi sono risolti in Python, MATLAB e GAMS, e confronto i risultati.", "Dopo ogni modifica partono test automatici su GitHub.", "Per dieci progetti c’è un breve articolo di lavoro, scritto in autonomia, senza revisione paritaria.", "Strumenti di IA mi aiutano con codice e testi. I numeri vengono dal codice eseguito."],
+    "report": "Rapporto di verifica", "contact": "Contatti", "test": "Provate il modello dal vivo",
     "note": "Tradotto dall’inglese con l’aiuto dell’IA. Fa fede la pagina inglese.", "prices": "Prezzi dell’elettricità",
     "projects": {
         "electrolyzer-day-ahead-market-2025": ("Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?", "Il costo dell’idrogeno scende da 6,24 a 5,84 EUR/kg con i prezzi del 2025."),
         "high-pressure-aem-stack-design": ("L’alta pressione in uno stack AEM rende l’idrogeno più economico?", "Non in questo modello: 6,40 EUR/kg a 35 bar, 4,71 a 1,5 bar."),
         "pem-electrolyzer-model": ("Come si comporta un elettrolizzatore PEM, dalla cella all’impianto?", "Cella, stack e impianto nel tempo in Python e MATLAB, pianificati ora per ora."),
-        "offshore-wind-hydrogen-water": ("Un parco eolico in mare può produrre idrogeno e l’acqua necessaria?", "Sì, 320 kg in quattro ore di esempio. Conta la dimensione del dissalatore, quasi per nulla la sua energia."),
+        "offshore-wind-hydrogen-water": ("Un parco eolico in mare può produrre idrogeno e l’acqua necessaria?", "Sì, 320 kg in quattro ore di esempio. Conta quanto è grande il dissalatore, molto meno l’energia che consuma."),
         "hydrogen-pipeline-vs-onsite-germany": ("Idrogeno via gasdotto o prodotto sul posto in Germania?", "5,49 contro 9,40 EUR/kg, solo con elettricità eolica e solare."),
-        "hydrogen-dri-steel-balance": ("Quanta elettricità serve per il ferro con idrogeno?", "Circa 5 kWh per kg di ferro, se reagisce il 70 % dell’idrogeno."),
+        "hydrogen-dri-steel-balance": ("Quanta elettricità serve per produrre ferro con l’idrogeno?", "Circa 5 kWh per kg di ferro, se reagisce il 70 % dell’idrogeno."),
         "italy-h2-valley-rail-refueling-opt": ("Quanto costa un giorno di idrogeno per treni e autobus?", "771 EUR di costi operativi per 349 kg, con dati inventati."),
         "electrolyzer-waste-heat-district-energy": ("Il calore di scarto di un elettrolizzatore può scaldare le case?", "Nell’esempio una pompa di calore riduce i costi operativi del 21 %."),
         "metal-hydride-compressor-screening": ("Il calore di scarto può comprimere idrogeno senza parti in movimento?", "Sulla carta da 10 a 122 bar con calore a 100 °C."),
@@ -190,7 +190,13 @@ def official_links(words):
 
 def short_page(t, shell, main, projects, prices, contacts):
     esc = html.escape
-    row = (lambda url, a, b: f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>") if t["code"] == "pa" else lambda url, a, b: f'<li><a href="{url}"><b>{esc(a)}</b><span>{esc(b)}</span></a></li>'
+    def row(url, a, b):
+        words = f"<b>{esc(a)}</b><span>{esc(b)}</span>"
+        # the Punjabi page links only to pages that are also in Punjabi
+        if t["code"] == "pa" and not url.endswith("/pa/"):
+            return f"<li>{words}</li>"
+        test = f'<a class="tm" href="{url}#{"dispatch" if "italy-h2" in url else "try"}">{esc(t["test"])}</a>' if url.endswith(f"/{t['code']}/") and url.startswith("https") else ""
+        return f'<li><a href="{url}">{words}</a>{test}</li>'
     fill = {
         "CODE": t["code"], "LOCALE": t["locale"], "ALT": alternates(), "SWITCH": switch(t["code"], "../"), "OFFICIAL": official_links(t["official"]),
         "P14": "".join(row(f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3], *t["projects"][p[3]]) for p in projects),
@@ -209,9 +215,9 @@ def short_page(t, shell, main, projects, prices, contacts):
 
 def readme(t, projects):
     """The same short version for GitHub."""
-    link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code'] + "/" if t["code"] != "pa" else ""}" if p[4] else GIT + p[3]
+    link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3]
     part = lambda a, b, rows: f"## {a}\n\n{b}\n\n" + "\n".join(rows) + "\n\n"
-    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/)\n\n"
+    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/{t['code']}/)\n\n"
             + part(t["data"], t["datatext"], [f"- [{t['official'][k][0]}]({u}): {t['official'][k][1]}" for k, u in OFFICIAL])
             + part(t["h14"], t["t14"], [f"- [{t['projects'][p[3]][0]}]({link(p)}) {t['projects'][p[3]][1]}" for p in projects])
             + part(t["h5"], t["t5"], [f"- [{a}]({URL}#study-{k}): {b}" for k, (a, b) in t["studies"].items()])

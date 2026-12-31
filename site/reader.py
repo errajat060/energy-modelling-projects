@@ -20,9 +20,9 @@ def button(lang, css=""):
     return f'<button type="button" class="rd-say {css}" id="rd-say" hidden>{ICON}{WORDS[lang]["listen"]}</button>'
 
 
-def reader(lang):
+def reader(lang, blocks=None):
     """The bar at the bottom, its style and its script. Only the Punjabi page needs the letter conversion."""
-    words = WORDS[lang]
+    words = {**WORDS[lang], **({"blocks": blocks} if blocks else {})}
     script = (HERE / "reader.js").read_text(encoding="utf-8")
     if lang != "pa":
         a, b = script.index("// Few devices"), script.index("(()=>{")

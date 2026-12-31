@@ -2,7 +2,7 @@
 // Few devices have a Punjabi voice, so a Hindi voice can read the same words written in Devanagari letters.
 function devanagari(text){
   const soft={'ਖ':'ਕ','ਘ':'ਗ','ਛ':'ਚ','ਝ':'ਜ','ਠ':'ਟ','ਢ':'ਡ','ਥ':'ਤ','ਧ':'ਦ','ਫ':'ਪ','ਭ':'ਬ'};
-  return text.normalize('NFD').replace(/ਸ਼/g,'श').replace(/ੜ੍ਹ/g,'ढ़').replace(/ੜ/g,'ड़')
+  return text.replace(/’ਚੋਂ/g,'ਵਿੱਚੋਂ').replace(/’ਚ/g,'ਵਿੱਚ').replace(/’ਤੇ/g,'ਤੇ').normalize('NFD').replace(/ਸ਼/g,'श').replace(/ੜ੍ਹ/g,'ढ़').replace(/ੜ/g,'ड़')
     .replace(/ੱ([ਕ-ਹ])/g,(m,c)=>(soft[c]||c)+'੍'+c).replace(/ੱ/g,'').replace(/ੰ/g,'ं')
     .replace(/[ਁ-੍]/g,c=>String.fromCharCode(c.charCodeAt(0)-256))
     .replace(/%/g,' प्रतिशत').replace(/EUR\/MWh/g,'यूरो').replace(/EUR/g,'यूरो').replace(/(\d),(\d)/g,'$1$2').normalize('NFC');
@@ -13,7 +13,7 @@ function devanagari(text){
   $('rd-say').hidden=false;s.getVoices();
   let blocks=[];
   const collect=()=>{blocks=[...document.querySelectorAll(W.blocks)].filter(b=>b.getClientRects().length)};
-  const find=l=>{const v=s.getVoices().filter(v=>new RegExp('^'+l+'([-_]|$)','i').test(v.lang));return v.find(v=>v.localService)||v[0]};
+  const find=l=>{const v=s.getVoices().filter(v=>new RegExp('^'+l+'([-_]|$)','i').test(v.lang));const good=x=>(/premium|enhanced|natural|neural|siri|google/i.test(x.name)?2:0)+(x.localService?1:0);return v.sort((a,b)=>good(b)-good(a))[0]};
   let at=0,run=0,on=false,slow=false;
   const paint=()=>{$('rd-play').setAttribute('aria-label',on?W.pause:W.play);bar.classList.toggle('on',on);$('rd-where').textContent=(at+1)+' / '+blocks.length};
   const mark=()=>{document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));const b=blocks[at];b.classList.add('rd-now');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,side=b.closest('.grid');

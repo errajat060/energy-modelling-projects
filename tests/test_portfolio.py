@@ -249,6 +249,10 @@ class PortfolioTests(unittest.TestCase):
             self.assertIn(f'id="{repo}"', page)
 
     def test_cv_file_is_there(self):
+        years = lambda path: set(re.findall(r"\b20\d\d\b", re.sub(r"<(script|style).*?</\1>", "", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8").split("<main>")[1], flags=re.S)))
+        for code, name in (("de", "Lebenslauf"), ("it", "CV_Italiano"), ("pa", "CV_Punjabi")):
+            self.assertEqual(years(f"cv/{code}") - {"2025"}, years("cv") - {"2025"})
+            self.assertTrue((ROOT / "docs" / "cv" / code / f"Rajat_Kumar_{name}.pdf").read_bytes().startswith(b"%PDF"))
         self.assertTrue((ROOT / "docs" / "cv" / "Rajat_Kumar_CV.pdf").read_bytes().startswith(b"%PDF"))
 
     def test_size_comparison(self):
@@ -292,7 +296,7 @@ class PortfolioTests(unittest.TestCase):
         """Every page allows only its own scripts."""
         import base64
         import hashlib
-        for path in ("", "hub/", "cv/", "de/", "it/", "pa/"):
+        for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", "de/", "it/", "pa/"):
             page = (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8")
             self.assertIn("default-src 'none'", page)
             self.assertNotRegex(page, r" on[a-z]+=\"")

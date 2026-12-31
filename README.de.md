@@ -4,9 +4,9 @@
 
 Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Offen für Promotionsstellen und Stellen im Energiebereich ab April 2027.
 
-**In meinem Modell sinken die Kosten so von 6,24 auf 5,84 EUR/kg, wenn alle deutschen Strompreise von 2025 vorher bekannt sind.**
+**Wer teure Stunden meidet, senkt in meinem Modell die Kosten von 6,24 auf 5,84 EUR/kg. Alle deutschen Strompreise von 2025 sind dabei vorab bekannt.**
 
-[Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf (Englisch)](https://errajat060.github.io/energy-modelling-projects/cv/)
+[Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
 ## Amtliche Daten
 
@@ -26,14 +26,14 @@ Elf amtliche oder öffentliche Quellen aus meinen Modellen, zum Öffnen und Verg
 
 ## 14 Fragen, 14 Modelle
 
-Die verlinkten Projektseiten sind auf Englisch.
+Elf Projektseiten gibt es auf Deutsch, die anderen drei auf Englisch.
 
 - [Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/de/) Die Wasserstoffkosten sinken von 6,24 auf 5,84 EUR/kg, bei den Preisen von 2025.
 - [Macht hoher Druck im AEM-Stack den Wasserstoff billiger?](https://errajat060.github.io/high-pressure-aem-stack-design/de/) In diesem Modell nicht: 6,40 EUR/kg bei 35 bar, 4,71 bei 1,5 bar.
 - [Wie verhält sich ein PEM-Elektrolyseur, von der Zelle bis zur Anlage?](https://github.com/errajat060/pem-electrolyzer-model) Zelle, Stack und Anlage über die Zeit in Python und MATLAB, Stunde für Stunde geplant.
-- [Kann ein Offshore-Windpark Wasserstoff und das Wasser dafür selbst herstellen?](https://errajat060.github.io/offshore-wind-hydrogen-water/de/) Ja, 320 kg in vier Beispielstunden. Die Größe der Entsalzung ist wichtig, ihr Energiebedarf kaum.
+- [Kann ein Offshore-Windpark Wasserstoff und das Wasser dafür selbst herstellen?](https://errajat060.github.io/offshore-wind-hydrogen-water/de/) Ja, 320 kg in vier Beispielstunden. Entscheidend ist die Größe der Entsalzung, kaum ihr Energiebedarf.
 - [Wasserstoff per Pipeline oder vor Ort?](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/de/) 5,49 gegen 9,40 EUR/kg, nur mit Wind- und Solarstrom.
-- [Wie viel Strom braucht Eisen mit Wasserstoff?](https://errajat060.github.io/hydrogen-dri-steel-balance/de/) Etwa 5 kWh pro kg Eisen, wenn 70 % des Wasserstoffs reagieren.
+- [Wie viel Strom steckt in Eisen, das mit Wasserstoff entsteht?](https://errajat060.github.io/hydrogen-dri-steel-balance/de/) Etwa 5 kWh pro kg Eisen, wenn 70 % des Wasserstoffs reagieren.
 - [Was kostet Wasserstoff für Züge und Busse an einem Tag?](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/de/) 771 EUR Betriebskosten für 349 kg, mit erfundenen Daten.
 - [Kann die Abwärme eines Elektrolyseurs Wohnungen heizen?](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/de/) Im Beispiel senkt eine Wärmepumpe die Betriebskosten um 21 %.
 - [Kann Abwärme Wasserstoff ohne bewegte Teile verdichten?](https://errajat060.github.io/metal-hydride-compressor-screening/de/) Auf dem Papier von 10 auf 122 bar mit Wärme von 100 °C.
@@ -45,7 +45,7 @@ Die verlinkten Projektseiten sind auf Englisch.
 
 ## Fünf neue kleine Modelle
 
-Erste Schätzungen mit wenigen Eingaben, ohne Arbeitspapier.
+Erste Abschätzungen mit wenigen Eingangsdaten, noch ohne Arbeitspapier.
 
 - [Salzkaverne für Wasserstoff](https://errajat060.github.io/energy-modelling-projects/#study-cavern): Eine Kaverne für zwei Wochen Bedarf senkt die Stromkosten von 4,75 auf 2,94 EUR/kg, mit einem doppelt so großen Elektrolyseur.
 - [Festoxid oder PEM](https://errajat060.github.io/energy-modelling-projects/#study-soec): Ab etwa 3.300 Stunden pro Jahr hat der heiße Festoxid-Typ die niedrigeren Energiekosten, bei 0,25 % Alterung pro 1000 Stunden.
@@ -64,11 +64,11 @@ Diese Projekte gehören anderen Unternehmen. Ich bin nicht daran beteiligt. Die 
 - [Wasserstofftal in Apulien](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 Mio. m³ sind etwa 22.500 t. Das bedeutet etwa 7.500 Volllaststunden pro Jahr.
 - [TH2ICINO und H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t pro Jahr sind etwa 1.370 kg pro Tag. Das erfundene Tal in meinem Modell braucht 349 kg.
 
-## So können Sie es prüfen
+## Prüfen Sie es selbst
 
 - Fünf Studien sind in Python, MATLAB und GAMS gelöst, und ich vergleiche die Antworten.
-- Nach jeder Änderung laufen Tests auf GitHub.
-- Zehn Projekte haben ein kurzes Arbeitspapier. Es ist eigenständige Arbeit ohne Peer-Review.
+- Nach jeder Änderung prüfen automatische Tests auf GitHub den Code.
+- Zu zehn Projekten gibt es ein kurzes Arbeitspapier. Ich habe sie eigenständig geschrieben, ohne Peer-Review.
 - KI-Werkzeuge helfen mir bei Code und Text. Die Zahlen kommen aus dem gerechneten Code.
 - [Prüfbericht](CHECKS.md)
 
