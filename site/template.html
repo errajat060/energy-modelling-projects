@@ -191,7 +191,7 @@ main{background:radial-gradient(38% 380px at 92% 560px,rgba(251,191,36,.13),tran
 <div class="roll" id="roll" role="group" aria-label="The 14 projects, one after the other"><a id="ra" href="#work"><b></b><span></span></a><div><button type="button" class="btn main" id="rb">Make hydrogen</button><button type="button" class="btn" id="rp">Pause</button><span class="cnt" id="rc"></span></div></div>
 <div class="intro"><div><p class="lead">In my model this cuts the cost from 6.24 to 5.84 EUR/kg, with all German prices of 2025 known in advance. It is one of 14 open energy models.</p>
 <p class="who">By Rajat Kumar. <a href="#about">About this page</a></p><nav class="lang" aria-label="Language">@SWITCH</nav></div>
-<p class="links"><a class="go" href="#work">See the 14 models</a><a class="go" href="hub/">Interactive hub</a><a href="cv/">One-page CV</a>@CONTACT</p></div></div>
+<p class="links">@LISTEN<a class="go" href="#work">See the 14 models</a><a class="go" href="hub/">Interactive hub</a><a href="cv/">One-page CV</a>@CONTACT</p></div></div>
 <section class="year" id="year">
 <div class="map" id="map"><canvas id="c" width="365" height="24" role="img" aria-label="Map of all 8760 hours of 2025. Days run from left to right, hours from top to bottom. The hours below your price limit are coloured. Around noon in spring and summer power is often cheap."></canvas>
 <canvas id="g" hidden></canvas>
@@ -549,4 +549,5 @@ if(location.origin!==home.origin){say('no','This is not the official address. Th
 const [a,b]=await Promise.all([location.pathname,'https://raw.githubusercontent.com/errajat060/energy-modelling-projects/main/docs/index.html'].map(async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return r.text()}));
 a===b?say('yes','This is the original. All '+N.format(a.length)+' characters match the code on GitHub.'):say('no','The two versions differ right now. After an update this can take a few minutes. Please try again later.')}catch(e){say('no','The check needs internet. Please try again later.')}};
 $('idx').onclick=()=>I.close();I.addEventListener('click',e=>{if(e.target===I)I.close()})}
-</script></body></html>
+</script>@READER
+</body></html>

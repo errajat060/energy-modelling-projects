@@ -1,0 +1,39 @@
+// The reader for all languages. It reads the page aloud, block by block, and shows which block it is reading.
+// Few devices have a Punjabi voice, so a Hindi voice can read the same words written in Devanagari letters.
+function devanagari(text){
+  const soft={'ਖ':'ਕ','ਘ':'ਗ','ਛ':'ਚ','ਝ':'ਜ','ਠ':'ਟ','ਢ':'ਡ','ਥ':'ਤ','ਧ':'ਦ','ਫ':'ਪ','ਭ':'ਬ'};
+  return text.normalize('NFD').replace(/ਸ਼/g,'श').replace(/ੜ੍ਹ/g,'ढ़').replace(/ੜ/g,'ड़')
+    .replace(/ੱ([ਕ-ਹ])/g,(m,c)=>(soft[c]||c)+'੍'+c).replace(/ੱ/g,'').replace(/ੰ/g,'ं')
+    .replace(/[ਁ-੍]/g,c=>String.fromCharCode(c.charCodeAt(0)-256))
+    .replace(/%/g,' प्रतिशत').replace(/EUR\/MWh/g,'यूरो').replace(/EUR/g,'यूरो').replace(/(\d),(\d)/g,'$1$2').normalize('NFC');
+}
+(()=>{
+  const $=i=>document.getElementById(i),s=window.speechSynthesis,bar=$('rd-bar'),W=@READER@;
+  if(!s||!window.SpeechSynthesisUtterance)return;
+  $('rd-say').hidden=false;s.getVoices();
+  let blocks=[];
+  const collect=()=>{blocks=[...document.querySelectorAll(W.blocks)].filter(b=>b.getClientRects().length)};
+  const find=l=>{const v=s.getVoices().filter(v=>new RegExp('^'+l+'([-_]|$)','i').test(v.lang));return v.find(v=>v.localService)||v[0]};
+  let at=0,run=0,on=false,slow=false;
+  const paint=()=>{$('rd-play').setAttribute('aria-label',on?W.pause:W.play);bar.classList.toggle('on',on);$('rd-where').textContent=(at+1)+' / '+blocks.length};
+  const mark=()=>{document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));const b=blocks[at];b.classList.add('rd-now');const r=b.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-130)scrollBy({top:r.top-innerHeight*.28,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const pause=()=>{on=false;run++;s.cancel();paint()};
+  const speak=()=>{
+    const pa=find(W.lang),hi=W.lang==='pa'&&find('hi');
+    if(!pa&&!hi&&s.getVoices().length){pause();$('rd-note').textContent=W.none;return}
+    $('rd-note').textContent=hi&&!pa?W.hindi:'';
+    const me=++run;s.cancel();on=true;paint();mark();
+    const b=blocks[at],parts=[...b.querySelectorAll(':scope>b,:scope>span')],text=parts.length?[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(W.lang==='pa'?'। ':'. '):b.getAttribute('aria-label')||b.textContent;
+    const L=text.replace(/\s+/g,' ').split(/(?<=[।?!]|[^\d\s]{2}\.)\s+/).filter(x=>/[^\s।?]/.test(x));let i=0;
+    const next=()=>{if(me!==run)return;if(i>=L.length){if(at<blocks.length-1){at++;speak()}else{at=0;pause()}return}
+      const u=new SpeechSynthesisUtterance(W.lang!=='pa'||pa?L[i]:devanagari(L[i])),v=pa||hi;i++;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):W.lang==='pa'?'hi-IN':W.lang;u.rate=slow?.7:.92;u.onend=next;u.onerror=()=>{if(me===run)pause()};s.speak(u)};
+    next()};
+  const go=n=>{at=Math.min(Math.max(n,0),blocks.length-1);if(on)speak();else{paint();mark()}};
+  $('rd-say').onclick=()=>{bar.hidden=false;document.body.classList.add('reading');collect();at=0;speak();$('rd-play').focus({preventScroll:true})};
+  $('rd-play').onclick=()=>on?pause():speak();$('rd-prev').onclick=()=>go(at-1);$('rd-next').onclick=()=>go(at+1);
+  $('rd-slow').onclick=()=>{slow=!slow;$('rd-slow').setAttribute('aria-pressed',slow);if(on)speak()};
+  $('rd-close').onclick=()=>{pause();bar.hidden=true;document.body.classList.remove('reading');document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));$('rd-say').focus()};
+  // while the reader is open, a tap on a text reads that text
+  document.addEventListener('click',e=>{if($('rd-bar').hidden||e.target.closest('a,button,input,label,summary,dialog'))return;const i=blocks.findIndex(b=>b.contains(e.target));if(i>=0){at=i;speak()}});
+  addEventListener('pagehide',()=>s.cancel());
+})();
