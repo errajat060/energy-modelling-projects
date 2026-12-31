@@ -222,7 +222,7 @@ def json_ld():
 def contact(logo_name, name, url):
     logo = (HERE / "icons" / f"{logo_name}.svg").read_text(encoding="utf-8")
     path = logo[logo.index("<path"):logo.index("</svg>")]
-    return f'<a href="{url}">{icon(path, 20)}{name}</a>'
+    return f'<a class="lk-{logo_name}" href="{url}">{icon(path, 20)}{name}</a>'
 
 
 def skill(name, text, label, url):
