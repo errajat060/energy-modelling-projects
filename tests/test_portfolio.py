@@ -16,6 +16,13 @@ import sync_repos  # noqa: E402
 
 
 class PortfolioTests(unittest.TestCase):
+    def test_funding_button_needs_a_real_address(self):
+        self.assertEqual(build.funding(""), "")
+        self.assertIn("Support this research", build.funding("https://www.patreon.com/example"))
+        for wrong in ("http://www.patreon.com/a", "https://patreon.example/a", 'https://ko-fi.com/a"b'):
+            with self.assertRaises(ValueError):
+                build.funding(wrong)
+
     def test_lists_all_projects_once(self):
         readme = README.read_text(encoding="utf-8")
         rows = re.findall(r"^\|\s*(\d+)\s*\|", readme, re.MULTILINE)

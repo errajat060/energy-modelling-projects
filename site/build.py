@@ -131,6 +131,19 @@ def icon(paths, size):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paths}</svg>'
 
 
+# Address of the author's own funding page (Patreon, GitHub Sponsors or Ko-fi). Empty: no funding button is shown.
+FUNDING = ""
+
+
+def funding(url):
+    """The funding button, only for an address on one of the three known services."""
+    if not url:
+        return ""
+    if not re.fullmatch(r"https://(www\.patreon\.com|github\.com/sponsors|ko-fi\.com)/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)?", url):
+        raise ValueError("this is not the address of a funding page: " + url)
+    return f'<a class="btn main" href="{url}">Support this research</a>'
+
+
 CONTACT = [
     ("linkedin", "LinkedIn", "https://www.linkedin.com/in/rajat-k-914028201/"),
     ("github", "GitHub", "https://github.com/errajat060"),
@@ -573,7 +586,7 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
@@ -588,12 +601,19 @@ def build():
     return page.replace(" %", "\u00a0%")
 
 
+# Copied text takes its source with it. Short selections, code and input fields stay as they are.
+REFERENCE = """document.addEventListener('copy',e=>{const s=String(getSelection()).trim(),n=e.target.closest?e.target:e.target.parentElement;if(s.length<40||!e.clipboardData||n&&n.closest('input,textarea,pre,code'))return;const c=n&&n.closest('.card[id]'),h=c&&c.querySelector('h4'),u=document.querySelector('link[rel=canonical]').href;e.clipboardData.setData('text/plain',s+'\\n\\n@WORD: Rajat Kumar, "'+(h?h.textContent.trim():'Energy and power systems modelling portfolio')+'", '+u+(h?'#'+c.id:''));e.preventDefault()})"""
+
+
 def protect(page):
     """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers.
     The only exception is the button Check this page, which reads the public code on GitHub when somebody presses it.
     It also links the app files, so that the website can be installed and opened without internet."""
     up = "../" if "url(../fonts" in page else ""
     page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
+    word = {"en": "Source", "de": "Quelle", "it": "Fonte"}[re.search(r'<html lang="(\w+)"', page)[1]]
+    if "modelling-projects/cv/" not in re.search(r'rel="canonical" href="([^"]*)"', page)[1]:
+        page = page.replace("</body>", f"<script>{REFERENCE.replace('@WORD', word)}</script></body>")
     codes = [base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() for s in re.findall(r"<script>(.*?)</script>", page, re.S)]
     rules = ("default-src 'none'; script-src " + (" ".join(f"'sha256-{c}'" for c in codes) or "'none'")
              + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'" + (" https://raw.githubusercontent.com" if 'id="chk"' in page else "") + "; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
