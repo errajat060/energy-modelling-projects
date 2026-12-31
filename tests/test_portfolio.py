@@ -45,6 +45,19 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual((ROOT / "docs" / "hub" / "index.html").read_text(encoding="utf-8"), build.build_hub())
         self.assertEqual(set(build.HUB), {p[3] for p in build.PROJECTS})
 
+    def test_the_hub_answers_inside_the_page(self):
+        know = build.knowledge()
+        self.assertTrue({p["t"] for p in build.ideas()} <= {e["h"] for e in know})
+        for entry in know:
+            self.assertTrue(entry["l"].startswith("https://"), entry["h"])
+            for sentence in entry["x"]:
+                self.assertTrue(sentence)
+                self.assertNotRegex(sentence, r"@[A-Z]|<|thes[ie]s")
+        self.assertNotIn("window.open", build.build_hub())
+        for tool in ("Python", "GAMS", "MATLAB"):  # the same labels as on the project cards
+            count = sum(tool.lower() in build.tags(p[0], p[3]) for p in build.PROJECTS)
+            self.assertTrue(any(e["x"][0].startswith(f"{count} of the 14 projects use {tool}") for e in know))
+
     def test_github_data_covers_every_project(self):
         self.assertEqual(set(build.GITHUB), {p[3] for p in build.PROJECTS})
         for data in build.GITHUB.values():

@@ -360,9 +360,45 @@ def script_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+def plain(text):
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))).replace(" .", ".").replace(" ,", ",").strip()
+
+
+def knowledge():
+    """Everything the search on the hub page can answer from: h heading, x sentences, l link, k extra words."""
+    papers = json.loads((HERE / "papers.json").read_text(encoding="utf-8"))
+    out = []
+    for p in ideas():
+        repo = p["u"].rsplit("/", 1)[1]
+        paper = papers[repo]
+        text = [p["r"]] + [r.rstrip(".") + "." for r in paper["results"]] + re.split(r"(?<=[.?!]) (?=[A-Z])", plain(paper["abstract"]))
+        out.append({"h": p["t"], "x": list(dict.fromkeys(text)), "l": p["l"] or p["u"], "k": f"{p['g']} {paper['title']} {repo.replace('-', ' ')}"})
+    out.append({"h": "What hydrogen costs in the models", "x": [
+        "With all German power prices of 2025 known in advance, a flexible electrolyzer brings the cost from 6.24 to 5.84 EUR/kg.",
+        "For a large consumer in south-west Germany with wind and solar power only, it is 5.49 EUR/kg by pipeline and 9.40 EUR/kg made on site.",
+        "The AEM model gives 6.40 EUR/kg with a stack at 35 bar and 4.71 EUR/kg at 1.5 bar.",
+        "Each model has its own assumptions, so these numbers should not be compared with each other."], "l": HOME + "#work", "k": "hydrogen cost price kg", "b": 1})
+    for tool in ("Python", "GAMS", "MATLAB"):
+        names = [SHORT[p[3]] for p in PROJECTS if tool.lower() in tags(p[0], p[3])]
+        out.append({"h": f"Projects with {tool}", "x": [f"{len(names)} of the 14 projects use {tool}.", "They are: " + "; ".join(names) + "."], "l": HOME + "#work", "k": f"software tool program language {tool} {tool}"})
+    page = (HERE / "template.html").read_text(encoding="utf-8")
+    for name, text in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", page, re.S):
+        text = plain(re.sub(r"<a [^>]*>(?:Read the CV|See what was run for each project)</a>", "", text).replace("@UPDATED", last_change()))
+        out.append({"h": plain(name), "x": re.split(r"(?<=[.?!]) (?=[A-Z])", text), "l": HOME + "#about", "k": ""})
+    cv = (HERE / "cv.html").read_text(encoding="utf-8").replace("@COUNT", str(len(PROJECTS)))
+    for part in re.split(r"<h2[^>]*>", cv)[1:]:
+        name, _, body = part.partition("</h2>")
+        lines = [plain(x) for x in re.findall(r"<(?:h3|p|li)[^>]*>(.*?)</(?:h3|p|li)>", body, re.S)]
+        lines = [x if x[-1] in ".?!" else x + "." for x in lines if x and "@" not in x]
+        if lines and name != "Selected projects":
+            out.append({"h": "CV: " + plain(name), "x": lines, "l": HOME + "cv/", "k": "Rajat Kumar CV " + {"Work experience": "job company worked employer", "Education": "study degree university"}.get(name, "")})
+    out.append({"h": "Contact", "x": ["You can reach Rajat Kumar on LinkedIn.", "The code is on GitHub, and the research profiles are on ResearchGate and ORCID."], "l": CONTACT[0][2], "k": "write message email reach contact hire"})
+    return out
+
+
 def build_hub():
     page = (HERE / "hub.html").read_text(encoding="utf-8").replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
-    return page.replace("@DATA", script_json(ideas())).replace("@HOME", HOME).replace(" %", "\u00a0%")
+    return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@HOME", HOME).replace(" %", "\u00a0%")
 
 
 def last_change():
