@@ -1,13 +1,13 @@
-"""New Year greeting in three languages. The page shows it from 31 December to 6 January."""
+"""New Year greeting in three languages. The page shows it on 31 December and 1 January. A new visitor sees it once."""
 from pathlib import Path
 
 GREET = {"en": "Happy New Year", "de": "Frohes neues Jahr", "it": "Buon anno"}
 WORDS = {
-    "en": {"WISH": "I wish you health, peace and clean energy.", "HINT": "Tap the sky to light a firework.", "FIRE": "Light a firework",
+    "en": {"WELCOME": "Welcome! The website opens in a moment. Tap the sky to stay.", "WISH": "I wish you health, peace and clean energy.", "HINT": "Tap the sky to light a firework.", "FIRE": "Light a firework",
            "SEND": "Send this greeting", "COPIED": "Greeting copied. Paste it into a message.", "CLOSE": "Close the New Year greeting"},
-    "de": {"WISH": "Ich wünsche Ihnen Gesundheit, Frieden und saubere Energie.", "HINT": "Tippen Sie in den Himmel und zünden Sie ein Feuerwerk.", "FIRE": "Feuerwerk zünden",
+    "de": {"WELCOME": "Willkommen! Die Website öffnet sich gleich. Tippen Sie in den Himmel, um zu bleiben.", "WISH": "Ich wünsche Ihnen Gesundheit, Frieden und saubere Energie.", "HINT": "Tippen Sie in den Himmel und zünden Sie ein Feuerwerk.", "FIRE": "Feuerwerk zünden",
            "SEND": "Gruß verschicken", "COPIED": "Der Gruß ist kopiert. Fügen Sie ihn in eine Nachricht ein.", "CLOSE": "Neujahrsgruß schließen"},
-    "it": {"WISH": "Vi auguro salute, pace ed energia pulita.", "HINT": "Toccate il cielo per accendere un fuoco.", "FIRE": "Accendere un fuoco",
+    "it": {"WELCOME": "Benvenuti! Il sito si apre tra poco. Toccate il cielo per restare.", "WISH": "Vi auguro salute, pace ed energia pulita.", "HINT": "Toccate il cielo per accendere un fuoco.", "FIRE": "Accendere un fuoco",
            "SEND": "Inviare gli auguri", "COPIED": "Auguri copiati. Potete incollarli in un messaggio.", "CLOSE": "Chiudere gli auguri"},
 }
 
