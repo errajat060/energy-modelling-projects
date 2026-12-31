@@ -16,7 +16,9 @@ function devanagari(text){
   const find=l=>{const v=s.getVoices().filter(v=>new RegExp('^'+l+'([-_]|$)','i').test(v.lang));return v.find(v=>v.localService)||v[0]};
   let at=0,run=0,on=false,slow=false;
   const paint=()=>{$('rd-play').setAttribute('aria-label',on?W.pause:W.play);bar.classList.toggle('on',on);$('rd-where').textContent=(at+1)+' / '+blocks.length};
-  const mark=()=>{document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));const b=blocks[at];b.classList.add('rd-now');const r=b.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-130)scrollBy({top:r.top-innerHeight*.28,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const mark=()=>{document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));const b=blocks[at];b.classList.add('rd-now');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,side=b.closest('.grid');
+    if(side&&side.scrollWidth>side.clientWidth+4){b.closest('.card').scrollIntoView({inline:'start',block:'nearest',behavior:'instant'})}
+    const r=b.getBoundingClientRect(),y=r.top-innerHeight*.28;if(r.top<90||r.bottom>innerHeight-130)scrollBy({top:y,behavior:calm||Math.abs(y)>innerHeight*1.5?'instant':'smooth'})};
   const pause=()=>{on=false;run++;s.cancel();paint()};
   const speak=()=>{
     const pa=find(W.lang),hi=W.lang==='pa'&&find('hi');
