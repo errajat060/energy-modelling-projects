@@ -65,6 +65,24 @@ Each badge opens a project or a file that shows it.
 - **Limits next to the results:** at 350 bar the ideal gas law gives 20 % more hydrogen in a vessel than real gas data. The [project](https://github.com/errajat060/compressed-hydrogen-bunkering) shows both.
 - **AI tools** help me with code and text. The numbers come from running the code.
 
+## Official data I use
+
+These offices did not check or approve my work.
+
+| Source | What I took from it |
+| --- | --- |
+| [SMARD.de, Bundesnetzagentur](https://www.smard.de/en) | All 8,760 German power prices of 2025 |
+| [Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2024/20241022_H2.html) | Approval of the German hydrogen core grid |
+| [Bundesnetzagentur](https://www.bundesnetzagentur.de/1065986) | Fee for the hydrogen core grid: 25 EUR per kWh/h and year |
+| [BSH, German maritime agency](https://digitale-bibliothek.bsh.bund.de/viewer/fulltext/189920/9/) | Wind measured at FINO1 in the North Sea |
+| [European Hydrogen Observatory](https://observatory.clean-hydrogen.europa.eu/hy2infra/ws1-large-scale-electrolysis/pghyv-srl-apulia-green-hydrogen-valley-project-it49) | EU project page for Puglia |
+| [ACER, EU energy regulators](https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-Security-of-EU-electricity-supply.pdf) | Cost of missing power in Germany: 12,240 EUR/MWh |
+| [ENTSO-E, European grid operators](https://www.entsoe.eu/data/power-stats/) | Highest and lowest German power demand in 2023 |
+| [Danish Energy Agency](https://ens.dk/en/analyses-and-statistics/technology-catalogues) | Wind, solar and battery costs, through the open PyPSA data set |
+| [Italian Ministry of Transport](https://www.mit.gov.it/comunicazione/news/trasporto-ferroviario-assegnati-300-milioni-per-realizzazione-impianti-per) | 300 million EUR for hydrogen in rail, 2023 |
+| [US Department of Energy](https://www.energy.gov/node/4827231) | Targets for hot electrolyzer stacks |
+| [IPCC, United Nations](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | CO₂ from coal and gas: 94.6 and 56.1 t/TJ |
+
 ## Two GAMS projects from the course Energy Systems Modelling
 
 | | Question | Result | Open |

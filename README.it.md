@@ -10,13 +10,19 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 ## Dati ufficiali
 
-Potete aprire queste fonti e fare il confronto.
+Undici fonti ufficiali o pubbliche usate nei miei modelli, da aprire e confrontare. Questi enti non hanno verificato il mio lavoro.
 
 - [SMARD.de, Bundesnetzagentur](https://www.smard.de/en): Tutti gli 8.760 prezzi tedeschi dell’elettricità del 2025
 - [Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2024/20241022_H2.html): Approvazione della rete tedesca dell’idrogeno
+- [Bundesnetzagentur](https://www.bundesnetzagentur.de/1065986): Tariffa della rete tedesca dell’idrogeno: 25 EUR per kWh/h all’anno
 - [BSH, ente marittimo tedesco](https://digitale-bibliothek.bsh.bund.de/viewer/fulltext/189920/9/): Vento misurato a FINO1 nel Mare del Nord
 - [European Hydrogen Observatory](https://observatory.clean-hydrogen.europa.eu/hy2infra/ws1-large-scale-electrolysis/pghyv-srl-apulia-green-hydrogen-valley-project-it49): Pagina UE sul progetto in Puglia
+- [ACER, regolatori europei dell’energia](https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-Security-of-EU-electricity-supply.pdf): Costo dell’elettricità mancante in Germania: 12.240 EUR/MWh
+- [ENTSO-E, gestori di rete europei](https://www.entsoe.eu/data/power-stats/): Domanda elettrica tedesca massima e minima nel 2023
+- [Agenzia danese per l’energia](https://ens.dk/en/analyses-and-statistics/technology-catalogues): Costi di eolico, solare e batterie, tramite il dataset aperto PyPSA
+- [Ministero delle Infrastrutture e dei Trasporti](https://www.mit.gov.it/comunicazione/news/trasporto-ferroviario-assegnati-300-milioni-per-realizzazione-impianti-per): 300 milioni di EUR per l’idrogeno ferroviario, 2023
 - [Dipartimento dell’Energia USA](https://www.energy.gov/node/4827231): Obiettivi per stack di elettrolisi ad alta temperatura
+- [IPCC, Nazioni Unite](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf): CO₂ da carbone e gas: 94,6 e 56,1 t/TJ
 
 ## 14 domande, 14 modelli
 

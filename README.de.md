@@ -10,13 +10,19 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 ## Amtliche Daten
 
-Diese Quellen können Sie selbst öffnen und vergleichen.
+Elf amtliche oder öffentliche Quellen aus meinen Modellen, zum Öffnen und Vergleichen. Diese Stellen haben meine Arbeit nicht geprüft.
 
 - [SMARD.de, Bundesnetzagentur](https://www.smard.de/en): Alle 8.760 deutschen Strompreise von 2025
 - [Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2024/20241022_H2.html): Genehmigung des Wasserstoff-Kernnetzes
+- [Bundesnetzagentur](https://www.bundesnetzagentur.de/1065986): Entgelt für das Wasserstoff-Kernnetz: 25 EUR pro kWh/h und Jahr
 - [BSH](https://digitale-bibliothek.bsh.bund.de/viewer/fulltext/189920/9/): Wind, gemessen an FINO1 in der Nordsee
 - [European Hydrogen Observatory](https://observatory.clean-hydrogen.europa.eu/hy2infra/ws1-large-scale-electrolysis/pghyv-srl-apulia-green-hydrogen-valley-project-it49): EU-Projektseite zu Apulien
+- [ACER, EU-Energieregulierer](https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-Security-of-EU-electricity-supply.pdf): Kosten fehlenden Stroms in Deutschland: 12.240 EUR/MWh
+- [ENTSO-E, europäische Netzbetreiber](https://www.entsoe.eu/data/power-stats/): Höchster und niedrigster deutscher Strombedarf 2023
+- [Dänische Energieagentur](https://ens.dk/en/analyses-and-statistics/technology-catalogues): Kosten für Wind, Sonne und Batterien, über den offenen PyPSA-Datensatz
+- [Italienisches Verkehrsministerium](https://www.mit.gov.it/comunicazione/news/trasporto-ferroviario-assegnati-300-milioni-per-realizzazione-impianti-per): 300 Mio. EUR für Wasserstoff auf der Schiene, 2023
 - [US-Energieministerium](https://www.energy.gov/node/4827231): Ziele für heiße Elektrolyse-Stacks
+- [IPCC, Vereinte Nationen](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf): CO₂ aus Kohle und Gas: 94,6 und 56,1 t/TJ
 
 ## 14 Fragen, 14 Modelle
 
