@@ -1,6 +1,6 @@
 # Rajat Kumar: modelli per idrogeno e sistemi elettrici
 
-[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)
+[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)
 
 Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Senftenberg. Disponibile per dottorati e lavori nel settore dell’energia da aprile 2027.
 

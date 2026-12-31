@@ -611,7 +611,7 @@ def protect(page):
     It also links the app files, so that the website can be installed and opened without internet."""
     up = "../" if "url(../fonts" in page else ""
     page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
-    word = {"en": "Source", "de": "Quelle", "it": "Fonte"}[re.search(r'<html lang="(\w+)"', page)[1]]
+    word = {"en": "Source", "de": "Quelle", "it": "Fonte", "pa": "ਸਰੋਤ"}[re.search(r'<html lang="(\w+)"', page)[1]]
     if "modelling-projects/cv/" not in re.search(r'rel="canonical" href="([^"]*)"', page)[1]:
         page = page.replace("</body>", f"<script>{REFERENCE.replace('@WORD', word)}</script></body>")
     codes = [base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() for s in re.findall(r"<script>(.*?)</script>", page, re.S)]
@@ -633,10 +633,11 @@ if __name__ == "__main__":
     hub.parent.mkdir(exist_ok=True)
     hub.write_text(protect(build_hub()), encoding="utf-8")
     shell = (HERE / "short.html").read_text(encoding="utf-8")
+    parents = (HERE / "parents.html").read_text(encoding="utf-8").replace("@MAPSCRIPT@", shell[shell.index("<script>"):shell.index("</script>") + 9])
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(short_page(words, shell.replace("@NEWYEAR@", new_year(words["code"])).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
+        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", *(w["code"] + "/" for w in LANGUAGES)))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")

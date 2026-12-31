@@ -1,6 +1,6 @@
 # Energy and power systems modelling portfolio
 
-English · [Deutsch](README.de.md) · [Italiano](README.it.md)
+English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)
 
 **Rajat Kumar** · M.Sc. student in Power Engineering, Brandenburg University of Technology (BTU) Cottbus-Senftenberg, Germany<br>
 **Focus:** energy-system optimization, hydrogen, and electrolyzer modelling · **Tools:** Python, GAMS, MATLAB

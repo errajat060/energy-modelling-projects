@@ -6,6 +6,8 @@ from icon import ICON
 import html
 import json
 
+from punjabi import PA
+
 URL = "https://errajat060.github.io/energy-modelling-projects/"
 GIT = "https://github.com/errajat060/"
 
@@ -160,13 +162,13 @@ IT = {
         "lombardy": ("TH2ICINO e H2iseO", "500 t all’anno sono circa 1.370 kg al giorno. La valle inventata nel mio modello ne usa 349."),
     },
 }
-LANGUAGES = [DE, IT]
+LANGUAGES = [DE, IT, PA]
 SIGN_WORDS = ["Handshake, a sign for unity and strength", "Handshake", "Three people in one ring, a sign for humanity", "Humanity"]
 
 
 def alternates():
     """Tells search engines which page is which language."""
-    return "".join(f'<link rel="alternate" hreflang="{c}" href="{URL}{p}">' for c, p in (("en", ""), ("de", "de/"), ("it", "it/"), ("x-default", "")))
+    return "".join(f'<link rel="alternate" hreflang="{c}" href="{URL}{p}">' for c, p in (("en", ""), ("de", "de/"), ("it", "it/"), ("pa", "pa/"), ("x-default", "")))
 
 
 def signs(page, words=None):
@@ -178,7 +180,7 @@ def signs(page, words=None):
 
 
 def switch(current, base=""):
-    items = (("en", "English", base or "./"), ("de", "Deutsch", base + "de/"), ("it", "Italiano", base + "it/"))
+    items = (("en", "English", base or "./"), ("de", "Deutsch", base + "de/"), ("it", "Italiano", base + "it/"), ("pa", "ਪੰਜਾਬੀ", base + "pa/"))
     return "".join(f'<a href="{url}" lang="{c}" hreflang="{c}"{" aria-current=page" if c == current else ""}>{name}</a>' for c, name, url in items)
 
 
@@ -188,13 +190,14 @@ def official_links(words):
 
 def short_page(t, shell, main, projects, prices, contacts):
     esc = html.escape
-    row = lambda url, a, b: f'<li><a href="{url}"><b>{esc(a)}</b><span>{esc(b)}</span></a></li>'
+    row = (lambda url, a, b: f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>") if t["code"] == "pa" else lambda url, a, b: f'<li><a href="{url}"><b>{esc(a)}</b><span>{esc(b)}</span></a></li>'
     fill = {
         "CODE": t["code"], "LOCALE": t["locale"], "ALT": alternates(), "SWITCH": switch(t["code"], "../"), "OFFICIAL": official_links(t["official"]),
         "P14": "".join(row(f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3], *t["projects"][p[3]]) for p in projects),
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
         "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]), "ICON": ICON,
+        "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
     }
     for k, v in t.items():
         if isinstance(v, str):
@@ -206,9 +209,9 @@ def short_page(t, shell, main, projects, prices, contacts):
 
 def readme(t, projects):
     """The same short version for GitHub."""
-    link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3]
+    link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code'] + "/" if t["code"] != "pa" else ""}" if p[4] else GIT + p[3]
     part = lambda a, b, rows: f"## {a}\n\n{b}\n\n" + "\n".join(rows) + "\n\n"
-    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/)\n\n"
+    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/)\n\n"
             + part(t["data"], t["datatext"], [f"- [{t['official'][k][0]}]({u}): {t['official'][k][1]}" for k, u in OFFICIAL])
             + part(t["h14"], t["t14"], [f"- [{t['projects'][p[3]][0]}]({link(p)}) {t['projects'][p[3]][1]}" for p in projects])
             + part(t["h5"], t["t5"], [f"- [{a}]({URL}#study-{k}): {b}" for k, (a, b) in t["studies"].items()])

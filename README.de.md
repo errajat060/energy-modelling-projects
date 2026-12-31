@@ -1,6 +1,6 @@
 # Rajat Kumar: Modelle für Wasserstoff und Stromsysteme
 
-[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)
+[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)
 
 Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Offen für Promotionsstellen und Stellen im Energiebereich ab April 2027.
 

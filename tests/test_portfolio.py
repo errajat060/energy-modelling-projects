@@ -266,7 +266,7 @@ class PortfolioTests(unittest.TestCase):
             self.assertIn(f"| {name} | " + " | ".join(shown) + " |", readme)
 
     def test_languages(self):
-        """German and Italian repeat the numbers of the English page, and every project has a text."""
+        """German, Italian and Punjabi repeat the numbers of the English page, and every project has a text."""
         import sys
         sys.path.insert(0, str(ROOT / "site"))
         import build
@@ -283,7 +283,7 @@ class PortfolioTests(unittest.TestCase):
             for part, texts in source.items():
                 self.assertEqual(set(words[part]), set(texts))
                 for key, text in texts.items():
-                    self.assertLessEqual(local(" ".join(words[part][key])), english(text) , (words["code"], key))
+                    self.assertLessEqual((english if words["code"] == "pa" else local)(" ".join(words[part][key])), english(text) , (words["code"], key))
             page = (ROOT / "docs" / words["code"] / "index.html").read_text(encoding="utf-8")
             self.assertIn(f'<html lang="{words["code"]}">', page)
             self.assertNotRegex(page, r"@[A-Z_0-9]+@")
@@ -292,7 +292,7 @@ class PortfolioTests(unittest.TestCase):
         """Every page allows only its own scripts."""
         import base64
         import hashlib
-        for path in ("", "hub/", "cv/", "de/", "it/"):
+        for path in ("", "hub/", "cv/", "de/", "it/", "pa/"):
             page = (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8")
             self.assertIn("default-src 'none'", page)
             self.assertNotRegex(page, r" on[a-z]+=\"")
