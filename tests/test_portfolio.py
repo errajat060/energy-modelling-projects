@@ -64,6 +64,8 @@ class PortfolioTests(unittest.TestCase):
         for repo, (drawing, steps) in build.SCENES.items():
             ET.fromstring(f"<svg>{drawing}</svg>")
             self.assertEqual(len(steps), 3, repo)
+            self.assertEqual((ROOT / "docs" / "scenes" / f"{repo}.svg").read_text(encoding="utf-8"), build.scene_file(repo))
+            ET.fromstring(build.scene_file(repo))
             self.assertEqual(build.build().count(f'data-watch="{repo}"'), 2)  # on the card and in its reading window
             for times in re.findall(r'keyTimes="([^"]+)"', drawing):
                 values = [float(x) for x in times.split(";")]

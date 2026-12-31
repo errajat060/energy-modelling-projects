@@ -410,6 +410,17 @@ def knowledge():
     return out
 
 
+def scene_file(repo):
+    """The moving drawing as its own picture, for GitHub pages. It follows the light or dark setting."""
+    drawing, steps = SCENES[repo]
+    light = "--acc:#0F766E;--amb:#B45309;--pipe:#0284C7;--ink:#0F172A;--mute:#475569;--line:#CBD5E1;--solid:#fff;--plant:#F0F7FA;--on:#fff"
+    dark = "--acc:#22d3ee;--amb:#fbbf24;--pipe:#38bdf8;--ink:#e2e8f0;--mute:#a9b6c8;--line:#334155;--solid:#0f172a;--plant:#0b1222;--on:#04212a"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="960" height="540" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">'
+            f"<title>{html.escape(SHORT[repo])}</title><desc>{html.escape(' '.join(steps))}</desc>"
+            f"<style>svg{{{light}}}@media(prefers-color-scheme:dark){{svg{{{dark}}}}}</style>"
+            f'<rect width="320" height="180" rx="12" fill="var(--plant)"/>{drawing}</svg>\n')
+
+
 def build_hub():
     page = with_player((HERE / "hub.html").read_text(encoding="utf-8")).replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
     return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
@@ -452,4 +463,7 @@ if __name__ == "__main__":
     hub.write_text(build_hub(), encoding="utf-8")
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc></url>\n" for path in ("", "hub/", "cv/"))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
+    (out.parent / "scenes").mkdir(exist_ok=True)
+    for repo in SCENES:
+        (out.parent / "scenes" / f"{repo}.svg").write_text(scene_file(repo), encoding="utf-8")
     print(out.name, out.stat().st_size // 1000, "kB")

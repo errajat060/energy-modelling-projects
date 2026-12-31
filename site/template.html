@@ -431,5 +431,7 @@ byHash();
 
 // the Watch button on every project card and in its reading window opens the moving drawing
 @PLAYERJS
-{const M=@MOVING,P=player(M,'Read the results',p=>{if(D.open)D.close();setTimeout(()=>{if(location.hash=='#'+p.r)byHash();else location.hash=p.r},60)});document.addEventListener('click',e=>{const b=e.target.closest('[data-watch]');if(b)P.show(M.findIndex(p=>p.r==b.dataset.watch))})}
+{const M=@MOVING,P=player(M,'Read the results',p=>{if(D.open)D.close();setTimeout(()=>{if(location.hash=='#'+p.r)byHash();else location.hash=p.r},60)});document.addEventListener('click',e=>{const b=e.target.closest('[data-watch]');if(b)P.show(M.findIndex(p=>p.r==b.dataset.watch))});
+// a link that ends with #watch-name opens the drawing directly
+const direct=()=>{const i=M.findIndex(p=>location.hash=='#watch-'+p.r);if(i>=0){document.getElementById(M[i].r).scrollIntoView({behavior:'instant',block:'center'});P.show(i)}};addEventListener('hashchange',direct);direct()}
 </script></body></html>
