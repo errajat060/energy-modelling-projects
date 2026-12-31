@@ -219,6 +219,14 @@ class PortfolioTests(unittest.TestCase):
         for q in questions:
             self.assertTrue(f'id="{q["to"].lstrip("#")}"' in text, q["to"])
 
+    def test_new_year_greeting_in_three_languages(self):
+        for path, first in (("", "Happy New Year"), ("de/", "Frohes neues Jahr"), ("it/", "Buon anno")):
+            page = (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<h2 id="nyt">{first}</h2>', page)
+            self.assertTrue(all(word in page for word in ("Happy New Year", "Frohes neues Jahr", "Buon anno")), path)
+            self.assertIn('id="nyb" hidden', page)
+            self.assertNotIn("@N_", page)
+
     def test_every_idea_has_a_card_and_an_open_question(self):
         self.assertEqual(set(build.WHATIF), set(build.HUB))
         self.assertTrue(all(w.startswith("What if ") and w.endswith("?") for w in build.WHATIF.values()))
