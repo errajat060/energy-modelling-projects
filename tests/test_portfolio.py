@@ -104,6 +104,12 @@ class PortfolioTests(unittest.TestCase):
         saved = at("cavern", 0, 2) - at("cavern", 24, 2)
         self.assertIn(f"only {saved:.2f} EUR/kg", text)
 
+    def test_projects_link_to_the_new_models_and_case_studies(self):
+        page = build.build()
+        for c in build.studies() + build.cases():
+            card = page.split(f'id="{c["r"]}"', 1)[1].split("</article>", 1)[0]
+            self.assertIn(f'href="hub/#{c["a"]}"', card)
+
     def test_the_new_models_are_shown_with_limits_and_sources(self):
         page, readme = build.build(), (ROOT / "README.md").read_text(encoding="utf-8")
         for c in build.studies():

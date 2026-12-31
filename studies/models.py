@@ -1,4 +1,5 @@
 """Five small energy models. Run: python studies/models.py (needs numpy and scipy, takes about a minute).
+With --check it solves everything again and compares the numbers with results.json.
 
 They are first estimates with few inputs, not plant designs. Every input is in INPUTS with its source,
 or marked as my assumption. Prices: Bundesnetzagentur | SMARD.de, CC BY 4.0, DE-LU day-ahead 2025.
@@ -7,6 +8,7 @@ The studies wind, carrier and soec need only the standard library.
 import csv
 import json
 import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -149,6 +151,13 @@ if __name__ == "__main__":
     out["cushion"] = round(cushion(), 4)
     p = prices()
     out["check"] = {"cavern_336h": round(cavern(72, 2, p[336:672]), 6), "methanol_336h": round(methanol(12, 50, p[336:672]), 6)}
+    if "--check" in sys.argv:
+        old = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+        flat = lambda x: [z for y in (x.values() if isinstance(x, dict) else x) for z in flat(y)] if isinstance(x, (dict, list)) else [x]
+        a, b = flat(out), flat(old)
+        bad = sum(abs(x - y) > 1e-3 * max(1, abs(y)) for x, y in zip(a, b)) + abs(len(a) - len(b))
+        print(f"{len(a)} numbers solved again, {bad} differ from results.json")
+        sys.exit(bool(bad))
     (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     for n in GRID:
         print(n, *zip(out[n]["rows"], out[n]["values"]), sep="\n  ")

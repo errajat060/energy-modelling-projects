@@ -15,7 +15,8 @@ First estimates with few inputs. They have no paper and are not validated with a
 ## Run
 
 ```
-python studies/models.py      # needs numpy and scipy, writes results.json
+pip install -r studies/requirements.txt
+python studies/models.py      # writes results.json, with --check it only compares
 gams stores.gms               # cavern and methanol, two weeks
 octave checks.m               # solid oxide, carrier and wind, also runs in MATLAB
 ```
@@ -25,6 +26,8 @@ octave checks.m               # solid oxide, carrier and wind, also runs in MATL
 - The two weeks of the cavern and the methanol model give 6.628927 EUR/kg and 976.460782 EUR/t in Python (HiGHS) and in GAMS with CPLEX, HiGHS, CBC, SoPlex, CONOPT and IPOPT.
 - Solid oxide, carrier and wind give the same numbers in Python and Octave. I did not run them in MATLAB.
 - The same answer twice shows that the equations are solved correctly. It does not show that the assumptions are right.
+
+- GitHub solves all five models again at every change and compares the numbers.
 
 ## Limits and sources
 

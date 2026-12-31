@@ -74,6 +74,7 @@ OTHER_PAPER = {"risk-averse-investment-planner-gams": (GIT + "risk-averse-invest
 SKILLS = [
     ("Optimization", "Linear, mixed-integer and nonlinear models of plants and power systems, in Python, MATLAB and GAMS", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
     ("Comparing solvers", "Eight models solved again with CPLEX, HiGHS, CBC and others, with the same lowest cost each time", "Table of solvers", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
+    ("Storage and dispatch", "Two storage models over all 8760 hours of 2025, solved in Python and checked with six GAMS solvers", "Five new models", "#new"),
     ("Decisions under uncertainty", "Two-stage stochastic investment planning with CVaR in GAMS", "Risk-averse planner", GIT + "risk-averse-investment-planner-gams"),
     ("Checking results", "The same model written in Python, MATLAB and GAMS, with the answers compared by tests", "Pipeline study", GIT + "hydrogen-pipeline-vs-onsite-germany"),
     ("Studying real projects", "Published facts of six hydrogen projects in Germany and Italy, with sources and one check calculation each", "Six case studies", "#real"),
@@ -194,6 +195,9 @@ def card(topic, question, answer, repo, page, paper):
              f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>',
              f'<h3>{"Abstract" if paper else "About"}</h3><p>{esc(data["abstract"])}</p>',
              f'<h3>Key results</h3><ul class="find">{"".join(f"<li>{esc(r)}</li>" for r in data["results"])}</ul>']
+    more = [c for c in studies() + cases() if c["r"] == repo]
+    if more:
+        parts.append("<h3>More on this topic</h3>" + "".join(f'<p><a href="hub/#{c["a"]}">{esc(c["t"])}</a> {c["y"]}: {esc(c["s"])}.</p>' for c in more))
     if data["equations"]:
         parts.append("<h3>In one equation</h3>" if len(data["equations"]) == 1 else "<h3>The main equations</h3>")
         parts += [f'<div class="eq" tabindex="0" role="group" aria-label="Equation">{m}</div><p>{esc(t)}</p>' for m, t in data["equations"]]
@@ -526,7 +530,7 @@ if __name__ == "__main__":
     hub = out.parent / "hub" / "index.html"
     hub.parent.mkdir(exist_ok=True)
     hub.write_text(build_hub(), encoding="utf-8")
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc></url>\n" for path in ("", "hub/", "cv/"))
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/"))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:
