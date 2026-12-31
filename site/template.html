@@ -155,6 +155,8 @@ main{background:radial-gradient(38% 380px at 92% 560px,rgba(251,191,36,.13),tran
 @media(forced-colors:active){.nm{color:CanvasText;-webkit-text-fill-color:currentColor;background:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 @media print{.tabs,.nav,.pick,.act,.toast{display:none}.js .reveal{opacity:1;transform:none}}
+@PLAYERCSS
+#player{--acc:var(--accent);--amb:#B45309;--pipe:#0284C7;--mute:var(--soft);--solid:#fff;--plant:#F0F7FA}.btn.watch{color:var(--deep);gap:8px}.btn.watch svg{flex:none}
 </style></head><body>
 <a class="skip" href="#work">Skip to the papers</a>
 <header class="nav"><div class="wrap"><a class="me" href="#top"><span class="nm">Rajat Kumar</span><svg class="unity" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Handshake, a sign for unity and strength"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/><title>Handshake</title></svg><svg class="ring" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" role="img" aria-label="Three people in one ring, a sign for unity"><title>Unity</title><circle cx="12.00" cy="3.80" r="2.5" fill="#0F766E"/><path d="M16.10 4.90A8.2 8.2 0 0 1 19.96 13.98" stroke="#0F766E"/><circle cx="19.10" cy="16.10" r="2.5" fill="#0369A1"/><path d="M16.10 19.10A8.2 8.2 0 0 1 6.30 17.90" stroke="#0369A1"/><circle cx="4.90" cy="16.10" r="2.5" fill="#B45309"/><path d="M3.80 12.00A8.2 8.2 0 0 1 9.74 4.12" stroke="#B45309"/></svg></a><div class="bar2"><nav class="dock" aria-label="Sections">@DOCK</nav>
@@ -236,6 +238,7 @@ main{background:radial-gradient(38% 380px at 92% 560px,rgba(251,191,36,.13),tran
 <div class="wrap base"><p class="fh" id="fh">Well-known German companies in energy, industry and cars</p><ul class="firms" aria-labelledby="fh"><li>Siemens Energy</li><li>RWE</li><li>E.ON</li><li>BASF</li><li>thyssenkrupp</li><li>Bosch</li><li>Volkswagen</li><li>BMW</li><li>Mercedes-Benz</li><li>Audi</li><li>Porsche</li></ul><p class="fn">Names only, as context. I have no partnership with them, and the car is not one of their models.</p><p>An illustration, not a result of my models. My own question on this topic: <a href="https://github.com/errajat060/co2-price-investment-gams">which CO<sub>2</sub> price changes the choice of power plants?</a></p><p>This page is written in HTML, CSS and JavaScript, without a framework. A Python script builds it.</p></div></footer>
 <nav class="tabs" aria-label="Sections, bottom bar">@DOCK</nav>
 <dialog id="panel" aria-labelledby="pt"><div class="bar"><span class="meta" id="pm"></span><button type="button" class="round" id="close" aria-label="Close"><svg width="19" height="19" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></div><div class="read" id="read"></div></dialog>
+@PLAYER
 <dialog class="share" id="share" aria-labelledby="sh"><h2 id="sh">Share this project</h2><p id="sq"></p><div><a class="btn main" id="sl" target="_blank" rel="noopener">Share on LinkedIn</a><button type="button" class="btn" id="sc">Copy link</button><button type="button" class="btn" id="sx">Close</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -425,4 +428,8 @@ $('rb').onclick=()=>{burst(26);next();clock()};
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;clock()}).observe(box);document.addEventListener('visibilitychange',clock);
 put();label();clock();setTimeout(()=>{if(scrollY<200)burst(14)},1500)})();
 byHash();
+
+// the Watch button on every project card and in its reading window opens the moving drawing
+@PLAYERJS
+{const M=@MOVING,P=player(M,'Read the results',p=>{if(D.open)D.close();setTimeout(()=>{if(location.hash=='#'+p.r)byHash();else location.hash=p.r},60)});document.addEventListener('click',e=>{const b=e.target.closest('[data-watch]');if(b)P.show(M.findIndex(p=>p.r==b.dataset.watch))})}
 </script></body></html>

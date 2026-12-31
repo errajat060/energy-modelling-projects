@@ -177,7 +177,9 @@ def card(topic, question, answer, repo, page, paper):
         return f'<a class="btn" href="{url}">{text}{about}</a>'
 
     branch = "master" if repo == "offshore-wind-hydrogen-water" else "main"
-    links = [link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "View PDF")] if paper else []
+    play = '<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1.5 1.2v11.6L11.8 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+    links = [f'<button type="button" class="btn watch" data-watch="{repo}">{play}Watch{about}</button>']
+    links += [link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "View PDF")] if paper else []
     links += [link(*OTHER_PAPER[repo])] if repo in OTHER_PAPER else []
     links += [link(GIT + repo, "GitHub repo")] + ([link(f"{WEB}{repo}/", "Try it live")] if page else [])
     links.append(f'<button type="button" class="btn" data-bib="{repo}">Copy BibTeX{about}</button>')
@@ -319,6 +321,13 @@ def strip():
 
 
 SCENES = scenes()
+PLAYER = {f"@PLAYER{kind}": (HERE / f"player.{end}").read_text(encoding="utf-8") for kind, end in (("JS", "js"), ("CSS", "css"), ("", "html"))}
+
+
+def with_player(page):
+    for key, value in PLAYER.items():
+        page = page.replace(key, value)
+    return page
 
 
 def ideas():
@@ -402,7 +411,7 @@ def knowledge():
 
 
 def build_hub():
-    page = (HERE / "hub.html").read_text(encoding="utf-8").replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
+    page = with_player((HERE / "hub.html").read_text(encoding="utf-8")).replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
     return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
 
 
@@ -417,7 +426,9 @@ def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    for key, value in {"@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    page = with_player(page)
+    moving = [{"r": p[3], "s": SHORT[p[3]].replace("CO2", "CO₂"), "t": p[1], "v": SCENES[p[3]][0], "c": SCENES[p[3]][1]} for p in PROJECTS]
+    for key, value in {"@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
