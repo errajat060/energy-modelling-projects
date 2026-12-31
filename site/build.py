@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from scenes import scenes
+
 HERE = Path(__file__).resolve().parent
 GIT = "https://github.com/errajat060/"
 WEB = "https://errajat060.github.io/"
@@ -316,10 +318,13 @@ def strip():
     return "".join(f'<li><button type="button" data-k="{k}">{spark(TOOLS[r])}<span>{SHORT[r]}</span></button></li>' for k, r in enumerate(HUB))
 
 
+SCENES = scenes()
+
+
 def ideas():
     """Question, answer, links and tool of every project, for the home page and the hub."""
     known = {p[3]: p for p in PROJECTS}
-    return [{"w": WHATIF[r], "t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else "", "l": f"{WEB}{r}/" if known[r][4] else "", "d": TOOLS[r]} for r, words in HUB.items()]
+    return [{"w": WHATIF[r], "t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else "", "l": f"{WEB}{r}/" if known[r][4] else "", "d": TOOLS[r], "s": SHORT[r].replace("CO2", "CO₂"), "v": SCENES[r][0], "c": SCENES[r][1]} for r, words in HUB.items()]
 
 
 # what each public link shows: icon, name, explanation, address
@@ -398,7 +403,7 @@ def knowledge():
 
 def build_hub():
     page = (HERE / "hub.html").read_text(encoding="utf-8").replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
-    return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@HOME", HOME).replace(" %", "\u00a0%")
+    return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
 
 
 def last_change():
@@ -412,7 +417,7 @@ def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    for key, value in {"@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json(ideas()), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),

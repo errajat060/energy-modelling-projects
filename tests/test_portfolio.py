@@ -1,5 +1,6 @@
 import json
 import re
+import xml.etree.ElementTree as ET
 import sys
 import unittest
 from pathlib import Path
@@ -57,6 +58,16 @@ class PortfolioTests(unittest.TestCase):
         for tool in ("Python", "GAMS", "MATLAB"):  # the same labels as on the project cards
             count = sum(tool.lower() in build.tags(p[0], p[3]) for p in build.PROJECTS)
             self.assertTrue(any(e["x"][0].startswith(f"{count} of the 14 projects use {tool}") for e in know))
+
+    def test_every_project_has_a_moving_drawing(self):
+        self.assertEqual(set(build.SCENES), set(build.HUB))
+        for repo, (drawing, steps) in build.SCENES.items():
+            ET.fromstring(f"<svg>{drawing}</svg>")
+            self.assertEqual(len(steps), 3, repo)
+            for times in re.findall(r'keyTimes="([^"]+)"', drawing):
+                values = [float(x) for x in times.split(";")]
+                self.assertEqual(values, sorted(values), repo)
+                self.assertTrue(values[0] == 0 and values[-1] <= 1, repo)
 
     def test_github_data_covers_every_project(self):
         self.assertEqual(set(build.GITHUB), {p[3] for p in build.PROJECTS})
