@@ -19,7 +19,7 @@ def panel(ax, name, title, x, y, lines, top=None):
     for values, color, label, up, *at in lines:
         ax.plot(R[name]["rows"], values, color=color, lw=2, marker="o", ms=4, clip_on=False)
         i = at[0] if at else len(values) // 2
-        ax.annotate(label, (R[name]["rows"][i], values[i]), xytext=(4, up), textcoords="offset points", color=INK, fontsize=8.5)
+        ax.annotate(label, (R[name]["rows"][i], values[i]), xytext=(at[1] if len(at) > 1 else 4, up), textcoords="offset points", ha="right" if len(at) > 1 else "left", color=INK, fontsize=8.5)
     ax.set_title(title, loc="left", fontsize=10, fontweight="bold")
     ax.set_xlabel(x)
     ax.set_ylabel(y)
@@ -29,8 +29,8 @@ def panel(ax, name, title, x, y, lines, top=None):
 
 
 panel(axes[0], "cavern", "Salt cavern", "working gas, t (need: 1 t per hour)", "electricity, EUR/kg", [(col("cavern", 2), A, "electrolyzer 2 x the need", 14)], 5.5)
-panel(axes[1], "soec", "Solid oxide or PEM", "hours per year, the cheapest first", "energy, EUR/kg", [(col("soec", .25, 0), B, "solid oxide", -18, 5), (col("soec", .25, 1), A, "PEM", 9, 1)], 5)
-panel(axes[2], "carrier", "Liquid carrier", "distance, km", "energy, kWh/kg", [(col("carrier", 0, 0), B, "carrier, no waste heat", 26, 1), (col("carrier", 0, 1), A, "compressed gas", -14, 4), (col("carrier", 100, 0), "#0284C7", "carrier, all waste heat", -20, 4)], 19)
+panel(axes[1], "soec", "Solid oxide or PEM", "hours per year, the cheapest first", "energy, EUR/kg", [(col("soec", .25, 0), B, "solid oxide", -18, 5), (col("soec", .25, 1), A, "PEM", 5, 5, -6)], 5)
+panel(axes[2], "carrier", "Liquid carrier", "distance, km", "energy, kWh/kg", [(col("carrier", 0, 0), B, "carrier, no waste heat", 6, 5, -8), (col("carrier", 0, 1), A, "compressed gas", 6, 5, -8), (col("carrier", 100, 0), "#0284C7", "carrier, all waste heat", -20, 4)], 19)
 panel(axes[3], "methanol", "Methanol", "hydrogen buffer, hours", "electricity, EUR/t", [(col("methanol", 100), B, "reactor at full load", 10), (col("methanol", 25), A, "reactor down to 25 %", -16)], 1000)
 panel(axes[4], "wind", "Wind power without a cable", "cable, % of the wind farm", "hydrogen, thousand t per year", [(col("wind", 10, 3), A, "electrolyzer 10 %", -16, 0), (col("wind", 30, 3), B, "electrolyzer 30 %", 8, 2)], 30)
 axes[5].axis("off")
