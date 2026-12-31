@@ -10,6 +10,7 @@ Cloudflare Pages is optional. It starts when the repository has the secrets `CLO
 - `papers.json`: abstract, key results, equations and chart data of each project. The abstracts, equations and charts of the ten papers come from the papers.
 - The fonts Inter and JetBrains Mono are in `docs/fonts`, SIL Open Font License. The page loads them from this site, not from Google.
 - The charts of the reading panel are in `docs/figures`.
+- `cases.py`: the six case studies on the hub, with facts, sources, own calculation and drawing. The projects belong to other companies.
 - `template.html`: layout, style and script of the page.
 - `cv.html`: the one-page CV, with print styles for A4.
 - `icons/`: logos of LinkedIn, GitHub, ResearchGate and ORCID from [Simple Icons](https://simpleicons.org), CC0. The logos are trademarks of their owners. The handshake is from [Lucide](https://lucide.dev), ISC licence, see `icons/lucide-LICENSE.txt`. The other icons are drawn in `build.py`.
@@ -21,3 +22,7 @@ Both versions are in the same page, so there is only one address.
 - **Laptop (wider than 700 px):** the price map is a landscape drawn with WebGL 2. The height of each bar is the price. Without WebGL, or if the visitor prefers less motion, the flat map is shown.
 - **Phone:** the year builds up while you scroll, project cards are swiped sideways, and the menu is at the bottom.
 - **Opening:** the bars rise from the middle outwards, glow and cool down to their real colours. It plays once and is off for visitors who prefer less motion.
+
+## Check the site
+
+`python scripts/audit_site.py` looks for broken links inside the site, missing notes and pages that are too wide for a phone. With `--online` it also opens the outside links.

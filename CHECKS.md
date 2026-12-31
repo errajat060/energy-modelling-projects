@@ -22,4 +22,25 @@ MATLAB was not available for this rerun. Where a project has MATLAB results, the
 
 Not run again: the time step comparison of the pipeline study.
 
+## The same model with different solvers
+
+On 31 December 2026 I solved these GAMS models again, each time with another solver. The lowest cost was the same with every solver listed, to at least six digits.
+
+| Project | Solvers | Lowest cost, in the unit of the GAMS file |
+|---|---|---|
+| `electrolyzer-day-ahead-market-2025`, `model.gms` | CPLEX, HiGHS, CBC, SoPlex, CONOPT, IPOPT | 6,203,974 |
+| `hydrogen-pipeline-vs-onsite-germany`, `model.gms` | CPLEX, HiGHS, CBC, SoPlex, CONOPT, IPOPT | 121,964,633 and 223,191,460 |
+| `co2-price-investment-gams`, three CO2 prices | CPLEX, HiGHS, CBC, SoPlex, CONOPT, IPOPT | 2,067,624, 2,625,981 and 2,700,090 |
+| `italy-h2-valley-rail-refueling-opt`, published day | CPLEX, HiGHS, CBC, SoPlex, CONOPT, IPOPT | 770.70 EUR |
+| `electrolyzer-waste-heat-district-energy` | CPLEX, HiGHS, CBC, SoPlex, CONOPT, IPOPT | 1,003.22 |
+| `solar-hydrogen-microgrid-sizing` | CPLEX, HiGHS, CBC, SoPlex, CONOPT, IPOPT | 19.1586 |
+| `pem-electrolyzer-model`, planned day | CPLEX, HiGHS, CBC, SCIP | 1,940.41 EUR |
+| `metal-hydride-compressor-screening` | CPLEX, HiGHS, CBC | same in all four cases |
+
+The two nonlinear models, `high-pressure-aem-stack-design` and `alkaline-electrolysis-plant-balance`, were solved with CONOPT only. MATLAB was not available. Gurobi, Xpress and MOSEK had no licence here.
+
+The sums in the six case studies on the hub give the same numbers in Python, GAMS and Octave: [checks/case_studies.gms](checks/case_studies.gms), [checks/case_studies.m](checks/case_studies.m).
+
+## What this does not show
+
 The same answer from two programs shows that the equations were solved correctly. It does not show that the assumptions are right. None of the models is validated with a real plant.

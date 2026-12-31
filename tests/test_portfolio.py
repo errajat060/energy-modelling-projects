@@ -46,6 +46,30 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual((ROOT / "docs" / "hub" / "index.html").read_text(encoding="utf-8"), build.build_hub())
         self.assertEqual(set(build.HUB), {p[3] for p in build.PROJECTS})
 
+    def test_case_studies_have_sources_and_are_marked_as_other_peoples_work(self):
+        cases = build.cases()
+        self.assertEqual(len(cases) + len(build.ideas()), 20)
+        self.assertEqual([c["o"] for c in cases], ["Germany"] * 4 + ["Italy"] * 2)
+        names = {p["s"] for p in build.ideas()}
+        for c in cases:
+            self.assertEqual((len(c["f"]), len(c["c"])), (3, 3), c["i"])
+            self.assertTrue(c["l"] and all(url.startswith("https://") for _, url in c["l"]), c["i"])
+            self.assertIn(c["n"], names)
+            ET.fromstring(f"<svg>{c['v']}</svg>")
+        self.assertIn("These projects belong to other companies. I am not part of them.", build.build_hub())
+
+    def test_the_sums_in_the_case_studies(self):
+        self.assertEqual(round(300 / 5.6), 54)
+        hydrogen_per_iron = 3 * 2.016 / (2 * 55.845)
+        self.assertEqual(round(1000 * hydrogen_per_iron), 54)
+        self.assertEqual(round(100 * 9000 / hydrogen_per_iron / 2e6), 8)
+        self.assertEqual(round(18900 / 9040, 1), 2.1)
+        share = 3 * 1.008 / 17.031
+        self.assertEqual((round(100 * share, 1), round(2600 * share), round(35000 / 2600 / share)), (17.8, 462, 76))
+        tonnes = 250e6 * 0.0899 / 1000
+        self.assertEqual((round(tonnes, -2), round(tonnes * 53.2 / 160, -2)), (22500, 7500))
+        self.assertEqual(round(500000 / 365, -1), 1370)
+
     def test_the_hub_answers_inside_the_page(self):
         know = build.knowledge()
         self.assertTrue({p["t"] for p in build.ideas()} <= {e["h"] for e in know})
