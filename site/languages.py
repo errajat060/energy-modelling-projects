@@ -136,6 +136,7 @@ IT = {
     },
 }
 LANGUAGES = [DE, IT]
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M10 8v16M22 8v16M10 16h12' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
 SIGN_WORDS = ["Handshake, a sign for unity and strength", "Handshake", "Three people in one ring, a sign for humanity", "Humanity"]
 
 
@@ -146,7 +147,7 @@ def alternates():
 
 def signs(page, words=None):
     """The two signs next to the name, taken from the main page so that they are drawn only once."""
-    drawing = page[page.index('<svg class="unity"'):page.index('</a>', page.index('<svg class="ring"'))]
+    drawing = page[page.index('<svg class="unity"'):page.index('</svg>', page.index('<svg class="ring"')) + 6]
     for old, new in zip(SIGN_WORDS, words or SIGN_WORDS):
         drawing = drawing.replace(f'"{old}"', f'"{new}"').replace(f"<title>{old}</title>", f"<title>{new}</title>")
     return drawing
@@ -169,7 +170,7 @@ def short_page(t, shell, main, projects, prices, contacts):
         "P14": "".join(row(f"{URL.rsplit('/', 2)[0]}/{p[3]}/" if p[4] else GIT + p[3], *t["projects"][p[3]]) for p in projects),
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
-        "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]),
+        "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]), "ICON": ICON,
     }
     for k, v in t.items():
         if isinstance(v, str):
