@@ -117,6 +117,11 @@ ICON = {
 }
 DOCK = [("prices", "Prices", "year"), ("projects", "Projects", "work"), ("skills", "Skills", "skills"), ("checks", "Checks", "how"), ("contact", "Contact", "write")]
 
+ICON["hub"] = '<path d="M7 4.2v15.6c0 .9 1 1.5 1.8 1l12-7.8c.7-.5.7-1.5 0-2l-12-7.8C8 2.7 7 3.300 7 4.2Z"/>'
+ICON["months"] = '<path d="M4 6.500h9.200a3.200 3.200 0 0 1 6.100 0H21v3h-1.700a3.200 3.200 0 0 1-6.100 0H4ZM4 14.500h1.700a3.200 3.200 0 0 1 6.100 0H21v3h-9.200a3.200 3.200 0 0 1-6.100 0H4Z"/>'
+ICON["guess"] = '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 16.300a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3Zm1.300-5.100v.6h-2.600v-1.600c0-.8.6-1.200 1.500-1.700.8-.4 1.300-.8 1.300-1.500 0-.8-.6-1.300-1.500-1.300-1 0-1.600.6-1.800 1.600L7.700 8.800C8 6.700 9.700 5.300 12.100 5.300c2.500 0 4.200 1.400 4.200 3.500 0 2.300-1.700 3.300-3 4.400Z"/>'
+TOOL_LINKS = [("hub", "Interactive hub", "hub/"), ("months", "Run your own plant", "#mine"), ("guess", "Guess the number", "#guess")]
+
 
 def icon(paths, size):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paths}</svg>'
@@ -541,7 +546,7 @@ def build():
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
                        "@STUDYLIST": "".join(f'<li><a href="#{c["a"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in studies()),
-                       "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
+                       "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(f'<a href="{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in TOOL_LINKS) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
                        "@UPDATED": last_change(),
@@ -552,14 +557,17 @@ def build():
 
 
 def protect(page):
-    """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers."""
+    """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers.
+    It also links the app files, so that the website can be installed and opened without internet."""
+    up = "../" if "url(../fonts" in page else ""
+    page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
     codes = [base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() for s in re.findall(r"<script>(.*?)</script>", page, re.S)]
     rules = ("default-src 'none'; script-src " + (" ".join(f"'sha256-{c}'" for c in codes) or "'none'")
-             + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'")
+             + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
     head = '<meta charset="utf-8">'
     if page.count(head) != 1:
         raise ValueError("the page needs exactly one charset line")
-    return page.replace(head, f'{head}<meta http-equiv="Content-Security-Policy" content="{rules}"><meta name="referrer" content="strict-origin-when-cross-origin">')
+    return page.replace(head, f'{head}<meta http-equiv="Content-Security-Policy" content="{rules}"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="apple-touch-icon" href="{up}icons/180.png">')
 
 
 if __name__ == "__main__":
