@@ -219,6 +219,20 @@ class PortfolioTests(unittest.TestCase):
     def test_cv_file_is_there(self):
         self.assertTrue((ROOT / "docs" / "cv" / "Rajat_Kumar_CV.pdf").read_bytes().startswith(b"%PDF"))
 
+    def test_size_comparison(self):
+        """The comparison repeats the facts of the case studies, and GitHub shows the same numbers as the website."""
+        import sys
+        sys.path.insert(0, str(ROOT / "site"))
+        import build
+        facts = {c["i"]: " ".join(c["f"]) + c["k"] for c in build.cases()}
+        for anchor, words in {"wilhelmshaven": "350,000 t", "lingen": "5.6 t", "puglia": "22,500 t", "salcos": "9,000 t", "lombardy": "500 t"}.items():
+            self.assertIn(words, facts[anchor])
+        page, readme = (ROOT / "docs/index.html").read_text(encoding="utf-8"), (ROOT / "README.md").read_text(encoding="utf-8")
+        for name, _, *numbers, _, _ in build.sizes():
+            shown = [build.rounded(x) for x in numbers]
+            self.assertIn('data-v="' + "|".join(shown) + '"', page)
+            self.assertIn(f"| {name} | " + " | ".join(shown) + " |", readme)
+
 
 if __name__ == "__main__":
     unittest.main()

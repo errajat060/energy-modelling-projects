@@ -146,3 +146,21 @@ SOFTWARE_USE = [
     ("JavaScript, SVG and CSS", "Draw the moving pictures, sliders and search on this page, without a framework."),
     ("Playwright", "Opens the pages at phone and laptop size and looks for errors and content that is too wide."),
 ]
+
+
+# The size of the projects side by side: name, anchor, planned hydrogen in t per year, stage, where the number comes from.
+# The core grid moves hydrogen and makes none, so it is not in the list.
+IRON = 3 * 2.016 / (2 * 55.845)  # t of hydrogen per t of iron, from Fe2O3 + 3 H2
+POWER = 53.2  # kWh per kg, best load of my alkaline plant model
+SIZES = [
+    ("Ammonia for Wilhelmshaven", "wilhelmshaven", 350_000, "early engineering", "published plan, hydrogen from imported ammonia"),
+    ("Lingen", "lingen", 5.6 * 8760, "first hydrogen in 2026, value at full load all year", "5.6 t per hour for all 8,760 hours, so an upper limit"),
+    ("Puglia", "puglia", 250e6 * 0.0899 / 1000, "in planning", "250 million m³ with 0.0899 kg per m³"),
+    ("Salzgitter", "salcos", 9_000, "start planned for 2027", "published plan for the 100 MW electrolyzer"),
+    ("TH2ICINO", "lombardy", 500, "feasibility study done", "published goal"),
+]
+
+
+def sizes():
+    """Rows for the comparison: hydrogen in t, electricity in TWh and iron in t, all per year."""
+    return [(name, anchor, t, t * POWER / 1e6, t / IRON, stage, source) for name, anchor, t, stage, source in SIZES]

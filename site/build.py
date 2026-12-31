@@ -3,10 +3,11 @@
 import csv
 import html
 import json
+import math
 import re
 from pathlib import Path
 
-from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS
+from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS, IRON, POWER, sizes
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from scenes import scenes
 
@@ -417,10 +418,32 @@ def study_group():
     return f'<div class="group" id="new"><div class="head"><h3>Five new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
 
 
+def rounded(x):
+    """Three figures at most, with a comma for thousands."""
+    digits = max(0, 2 - int(math.floor(math.log10(x))))
+    return f"{float(f'{x:.3g}'):,.{digits}f}".rstrip("0").rstrip(".") if digits else f"{float(f'{x:.3g}'):,.0f}"
+
+
+def size_chart():
+    """The projects side by side, with bars from zero and a choice of three units."""
+    rows = sizes()
+    top = max(r[2] for r in rows)
+    units = [("Hydrogen", "t per year"), ("Electricity to make it", "TWh per year"), ("Iron it could make", "t per year")]
+    buttons = "".join(f'<button type="button" data-size="{i}" aria-pressed="{"true" if not i else "false"}">{a}</button>' for i, (a, _) in enumerate(units))
+    bars = "".join(
+        f'<li><p><a href="#case-{a}">{n}</a> <small>{stage}</small></p><div class="sb"><i style="width:{t / top * 100:.3f}%"></i>'
+        f'<b data-v="{rounded(t)}|{rounded(twh)}|{rounded(iron)}">{rounded(t)}</b></div></li>' for n, a, t, twh, iron, stage, _ in rows)
+    notes = "".join(f"<li>{n}: {source}.</li>" for n, _, _, _, _, _, source in rows)
+    return (f'<div class="size" id="size"><h4>How big are they?</h4><p>Planned hydrogen of the five projects that make or import it. Choose what the bars show.</p>'
+            f'<div class="chips" role="group" aria-label="Unit of the bars">{buttons}</div><p class="su" aria-live="polite">{units[0][1]}</p><ul class="sizes">{bars}</ul>'
+            f'<details><summary>Where the numbers come from</summary><ul class="find">{notes}<li>Electricity: my calculation with {POWER} kWh per kg. Wilhelmshaven would import ammonia, so that electricity would be used abroad, and making ammonia needs more.</li>'
+            f'<li>Iron: my calculation with at least {IRON * 1000:.0f} kg of hydrogen per t of iron. Real plants need more, and most of these projects are not planned for steel.</li><li>The core grid is missing because it moves hydrogen and makes none.</li></ul></details></div>')
+
+
 def case_group():
     text = "These projects belong to other companies. I am not part of them. Each card has linked sources, one calculation of my own and sliders to try."
     cards = "\n".join(case_card(c) for c in cases())
-    return f'<div class="group" id="real"><div class="head"><h3>Six real projects in Germany and Italy</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
+    return f'<div class="group" id="real"><div class="head"><h3>Six real projects in Germany and Italy</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div>\n{size_chart()}</div>'
 
 
 def cases():

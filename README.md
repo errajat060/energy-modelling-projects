@@ -121,6 +121,18 @@ These hydrogen projects belong to other companies. I am not part of them. Each c
 <tr><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#case-wilhelmshaven"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/case-wilhelmshaven.svg" width="270" alt="Moving drawing: Ammonia for Wilhelmshaven"></a><br><b>Ammonia for Wilhelmshaven</b><br>Germany</td><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#case-puglia"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/case-puglia.svg" width="270" alt="Moving drawing: Puglia Green Hydrogen Valley"></a><br><b>Puglia Green Hydrogen Valley</b><br>Italy</td><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#case-lombardy"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/case-lombardy.svg" width="270" alt="Moving drawing: TH2ICINO and H2iseO"></a><br><b>TH2ICINO and H2iseO</b><br>Italy</td></tr>
 </table>
 
+**How big are they?** Hydrogen as published or worked out from published numbers. Electricity and iron are my own calculations. [Compare them on the website](https://errajat060.github.io/energy-modelling-projects/#size)
+
+| Project | Hydrogen, t per year | Electricity to make it, TWh per year | Iron it could make, t per year | Stage |
+|---|---|---|---|---|
+| Ammonia for Wilhelmshaven | 350,000 | 18.6 | 6,460,000 | early engineering |
+| Lingen | 49,100 | 2.61 | 906,000 | first hydrogen in 2026, value at full load all year |
+| Puglia | 22,500 | 1.2 | 415,000 | in planning |
+| Salzgitter | 9,000 | 0.479 | 166,000 | start planned for 2027 |
+| TH2ICINO | 500 | 0.0266 | 9,230 | feasibility study done |
+
+Wilhelmshaven would import ammonia, so its electricity would be used abroad. The core grid moves hydrogen and makes none.
+
 | Case study | My check | Sources |
 |---|---|---|
 | [Lingen and GET H2](https://errajat060.github.io/energy-modelling-projects/hub/#case-lingen) | 300 MW divided by 5.6 t/h is about 54 kWh per kg. My small alkaline plant model needs 53.2 at its best load. | [RWE](https://www.rwe.com/en/press/rwe-generation/2026-08-04-get-h2-nukleus-gains-momentum/) |
