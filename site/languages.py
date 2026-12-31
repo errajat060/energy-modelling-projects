@@ -2,6 +2,7 @@
 
 Each text stands next to its project key, so a test can compare the numbers with the English page.
 """
+from icon import ICON
 import html
 import json
 
@@ -136,7 +137,6 @@ IT = {
     },
 }
 LANGUAGES = [DE, IT]
-ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M10 8v16M22 8v16M10 16h12' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
 SIGN_WORDS = ["Handshake, a sign for unity and strength", "Handshake", "Three people in one ring, a sign for humanity", "Humanity"]
 
 
