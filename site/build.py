@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from cases import AS_OF, CASES
+from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS
 from scenes import scenes
 
 HERE = Path(__file__).resolve().parent
@@ -381,7 +381,7 @@ def plain(text):
 
 def cases():
     """The case studies for the hub: public projects of other companies, each with sources and the own model that fits."""
-    return [{"i": i, "s": s, "o": land, "t": t, "f": facts, "k": check, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps}
+    return [{"i": i, "s": s, "o": land, "t": t, "f": facts, "k": check, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": CASE_TOOLS[i]}
             for i, s, land, t, facts, check, sources, repo, drawing, steps in CASES]
 
 
@@ -396,6 +396,7 @@ def knowledge():
         out.append({"h": p["t"], "x": list(dict.fromkeys(text)), "l": p["l"] or p["u"], "k": f"{p['g']} {paper['title']} {repo.replace('-', ' ')}"})
     for c in cases():
         out.append({"h": f"Case study: {c['s']}", "x": c["f"] + ["My check: " + c["k"]], "l": f"{HOME}hub/#case-{c['i']}", "k": f"case study real project {c['o']} {c['t']}"})
+    out.append({"h": "Which software did what", "x": [f"{name}: {text[0].lower() + text[1:]}" for name, text in SOFTWARE_USE], "l": f"{HOME}hub/#software", "k": "software solver tool program used skills"})
     out.append({"h": "What hydrogen costs in the models", "x": [
         "With all German power prices of 2025 known in advance, a flexible electrolyzer brings the cost from 6.24 to 5.84 EUR/kg.",
         "For a large consumer in south-west Germany with wind and solar power only, it is 5.49 EUR/kg by pipeline and 9.40 EUR/kg made on site.",
@@ -432,7 +433,7 @@ def scene_file(repo):
 
 def build_hub():
     page = with_player((HERE / "hub.html").read_text(encoding="utf-8")).replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
-    return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@CASES", script_json(cases())).replace("@ASOF", AS_OF).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
+    return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@CASES", script_json(cases())).replace("@ASOF", AS_OF).replace("@USE", "".join(f"<tr><th scope=\"row\">{name}</th><td>{text}</td></tr>" for name, text in SOFTWARE_USE)).replace("@GIT", GIT).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
 
 
 def last_change():

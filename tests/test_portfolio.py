@@ -58,6 +58,18 @@ class PortfolioTests(unittest.TestCase):
             ET.fromstring(f"<svg>{c['v']}</svg>")
         self.assertIn("These projects belong to other companies. I am not part of them.", build.build_hub())
 
+    def test_the_sliders_of_the_case_studies_start_at_the_published_numbers(self):
+        def start(c):
+            a, *b = c["d"]["s"]
+            return c["d"]["val"][a[3]][b[0][3] if b else 0]
+        now = {c["i"]: start(c) for c in build.cases()}
+        self.assertEqual((round(now["lingen"], 1), round(now["salcos"]), round(now["wilhelmshaven"])), (5.6, 8, 351))
+        self.assertAlmostEqual(now["core-grid"] * (.6 + .4 * 4) * 9040, 18900, delta=10)  # the table is rounded to three decimals
+        self.assertAlmostEqual(now["puglia"] / .0899, 250, delta=3)
+        for c in build.cases():
+            sizes = [len(s[2]) for s in c["d"]["s"]] + [1]
+            self.assertEqual((len(c["d"]["val"]), len(c["d"]["val"][0])), tuple(sizes[:2]), c["i"])
+
     def test_the_sums_in_the_case_studies(self):
         self.assertEqual(round(300 / 5.6), 54)
         hydrogen_per_iron = 3 * 2.016 / (2 * 55.845)

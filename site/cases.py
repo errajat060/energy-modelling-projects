@@ -102,3 +102,47 @@ CASES = [
      "500 t per year are about 1,370 kg per day. The invented valley in my own model uses 349 kg per day.",
      [("FNM Group, H2iseO", FNM), ("Hydrogen valley platform, TH2ICINO", TH2)], "italy-h2-valley-rail-refueling-opt", lombardy(), ["A hydrogen train comes down the valley.", "It fills up at the station.", "Further west, the airport plans its own hydrogen."]),
 ]
+
+
+def table(unit, sliders, value, words, note):
+    """The numbers behind the sliders of one case: a row for each step of the first slider, a column for each of the second."""
+    second = sliders[1][2] if len(sliders) > 1 else [None]
+    return {"y": unit, "s": sliders, "val": [[round(value(a, b), 3) for b in second] for a in sliders[0][2]],
+            "text": [[words(a, b, value(a, b)) for b in second] for a in sliders[0][2]], "n": note}
+
+
+IRON = 3 * 2.016 / (2 * 55.845)  # t of hydrogen per t of iron, from Fe2O3 + 3 H2
+AMMONIA = 3 * 1.008 / 17.031  # share of hydrogen in the mass of ammonia
+TRAIN_KG = list(range(40, 261, 20))
+
+TOOLS = {
+    "lingen": table("t of hydrogen per hour", [["Power", "MW", [50, 100, 150, 200, 250, 300], 5], ["Electricity need", "kWh/kg", [48, 50, 52, 54, 56, 58, 60], 3]],
+                    lambda mw, need: mw / need, lambda mw, need, v: f"{v:.1f} t of hydrogen per hour", "RWE names 5.6 t per hour at 300 MW."),
+    "salcos": table("% of 2 million t of iron", [["Hydrogen per year", "thousand t", [9, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110], 0]],
+                    lambda h2, _: min(100, h2 / IRON / 2000 * 100), lambda h2, _, v: "Enough for all the iron" if v >= 100 else f"Enough for {v:.0f} % of the iron",
+                    "This is the chemical minimum. A real plant needs more hydrogen."),
+    "core-grid": table("million EUR per converted km", [["A new km costs", "times a converted km", [1, 2, 3, 4, 5, 6, 7, 8], 3]],
+                       lambda ratio, _: 18900 / 9040 / (.6 + .4 * ratio), lambda ratio, _, v: f"About {v:.1f} million EUR per converted km and {v * ratio:.1f} per new km",
+                       "The ratio is my free choice, not a published number. The total stays at 18.9 billion EUR for 9,040 km."),
+    "wilhelmshaven": table("thousand t of hydrogen per year", [["Ammonia", "million t per year", [.2, .6, 1, 1.4, 1.8, 2.2, 2.6], 6], ["Hydrogen that arrives", "%", [60, 65, 70, 76, 80, 85, 90, 95, 100], 3]],
+                           lambda nh3, share: nh3 * 1000 * AMMONIA * share / 100, lambda nh3, share, v: f"About {v:.0f},000 t of hydrogen per year", "76 % fits the numbers that Uniper publishes."),
+    "puglia": table("thousand t of hydrogen per year", [["Hours at full load", "per year", list(range(1000, 8001, 500)), 13], ["Electricity need", "kWh/kg", [48, 50, 53, 56, 60], 2]],
+                    lambda hours, need: 160 * hours / need / 1000, lambda hours, need, v: f"About {v:.1f} thousand t, or {v / .0899:.0f} million m³ per year", "For 160 MW in total. The plan is about 250 million m³ per year."),
+    "lombardy": table("kg of hydrogen per day", [["Hydrogen per train and day", "kg", TRAIN_KG, 2], ["Trains", "", [1, 4, 7, 10, 14], 4]],
+                      lambda kg, trains: kg * trains, lambda kg, trains, v: f"{v:,.0f} kg per day. The Iseo plant can make 1,150." + (" That is enough." if v <= 1150 else " More is needed."),
+                      "The hydrogen per train is my free choice, not a published number."),
+}
+
+# what really ran on 30 and 31 December 2026, see CHECKS.md
+SOFTWARE_USE = [
+    ("Python", "Runs all 14 projects and builds this website, the sliders and the tests."),
+    ("GAMS", "Solved 10 of the 14 projects again on 31 December, and the sums of the case studies."),
+    ("CPLEX, HiGHS and CBC", "Solved the same 8 linear and mixed-integer models. The lowest cost was the same each time."),
+    ("SoPlex and IPOPT", "Solved 6 of these models again, with the same result."),
+    ("CONOPT", "Solved the 2 nonlinear models and 6 of the linear ones."),
+    ("SCIP", "Solved the hourly plan of the PEM plant, which has on and off decisions."),
+    ("Octave", "Ran the MATLAB code of the case studies, the hydrogen vessel and the iron model."),
+    ("MATLAB", "Not part of this check. MATLAB results in the projects come from earlier runs."),
+    ("JavaScript, SVG and CSS", "Draw the moving pictures, sliders and search on this page, without a framework."),
+    ("Playwright", "Opens the pages at phone and laptop size and looks for errors and content that is too wide."),
+]
