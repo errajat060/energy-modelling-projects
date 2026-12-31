@@ -1,0 +1,71 @@
+# Rajat Kumar: modelli per idrogeno e sistemi elettrici
+
+[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)
+
+Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Senftenberg. Disponibile per dottorati e lavori nel settore dell’energia da aprile 2027.
+
+**Nel mio modello il costo scende così da 6,24 a 5,84 EUR/kg, se tutti i prezzi tedeschi dell’elettricità del 2025 sono noti in anticipo.**
+
+[Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV (in inglese)](https://errajat060.github.io/energy-modelling-projects/cv/)
+
+## Dati ufficiali
+
+Potete aprire queste fonti e fare il confronto.
+
+- [SMARD.de, Bundesnetzagentur](https://www.smard.de/en): Tutti gli 8.760 prezzi tedeschi dell’elettricità del 2025
+- [Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2024/20241022_H2.html): Approvazione della rete tedesca dell’idrogeno
+- [BSH, ente marittimo tedesco](https://digitale-bibliothek.bsh.bund.de/viewer/fulltext/189920/9/): Vento misurato a FINO1 nel Mare del Nord
+- [European Hydrogen Observatory](https://observatory.clean-hydrogen.europa.eu/hy2infra/ws1-large-scale-electrolysis/pghyv-srl-apulia-green-hydrogen-valley-project-it49): Pagina UE sul progetto in Puglia
+- [Dipartimento dell’Energia USA](https://www.energy.gov/node/4827231): Obiettivi per stack di elettrolisi ad alta temperatura
+
+## 14 domande, 14 modelli
+
+Le pagine dei progetti collegate sono in inglese.
+
+- [Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) Il costo dell’idrogeno scende da 6,24 a 5,84 EUR/kg con i prezzi del 2025.
+- [L’alta pressione in uno stack AEM rende l’idrogeno più economico?](https://errajat060.github.io/high-pressure-aem-stack-design/) Non in questo modello: 6,40 EUR/kg a 35 bar, 4,71 a 1,5 bar.
+- [Come si comporta un elettrolizzatore PEM, dalla cella all’impianto?](https://github.com/errajat060/pem-electrolyzer-model) Cella, stack e impianto nel tempo in Python e MATLAB, pianificati ora per ora.
+- [Un parco eolico in mare può produrre idrogeno e l’acqua necessaria?](https://errajat060.github.io/offshore-wind-hydrogen-water/) Sì, 320 kg in quattro ore di esempio. Conta la dimensione del dissalatore, quasi per nulla la sua energia.
+- [Idrogeno via gasdotto o prodotto sul posto in Germania?](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) 5,49 contro 9,40 EUR/kg, solo con elettricità eolica e solare.
+- [Quanta elettricità serve per il ferro con idrogeno?](https://errajat060.github.io/hydrogen-dri-steel-balance/) Circa 5 kWh per kg di ferro, se reagisce il 70 % dell’idrogeno.
+- [Quanto costa un giorno di idrogeno per treni e autobus?](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/) 771 EUR di costi operativi per 349 kg, con dati inventati.
+- [Il calore di scarto di un elettrolizzatore può scaldare le case?](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) Nell’esempio una pompa di calore riduce i costi operativi del 21 %.
+- [Il calore di scarto può comprimere idrogeno senza parti in movimento?](https://errajat060.github.io/metal-hydride-compressor-screening/) Sulla carta da 10 a 122 bar con calore a 100 °C.
+- [A quale carico lavora meglio un impianto alcalino?](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) Al 53 % del carico, con 53,2 kWh/kg incluso il riscaldatore.
+- [Perché un serbatoio di idrogeno si scalda durante il riempimento?](https://errajat060.github.io/compressed-hydrogen-bunkering/) Da 300 a 385 K a 350 bar, oppure 396 K con le proprietà del gas reale.
+- [Quanto costa evitare il caso peggiore?](https://github.com/errajat060/risk-averse-investment-planner-gams) Il 3,2 % in più in media riduce il costo del caso peggiore del 3,7 %.
+- [Quali centrali si costruiscono quando la CO₂ ha un prezzo?](https://github.com/errajat060/co2-price-investment-gams) Da 0 a 80 EUR/t la lignite scompare e le emissioni calano del 96 % (dati di esempio miei).
+- [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/) 31 kW di pannelli solari per un picco di 6 kW.
+
+## Cinque nuovi piccoli modelli
+
+Prime stime con pochi dati di ingresso, senza articolo.
+
+- [Caverna salina per idrogeno](https://errajat060.github.io/energy-modelling-projects/#study-cavern): Una caverna per due settimane di consumo riduce il costo dell’elettricità da 4,75 a 2,94 EUR/kg, con un elettrolizzatore grande il doppio.
+- [Ossidi solidi o PEM](https://errajat060.github.io/energy-modelling-projects/#study-soec): Da circa 3.300 ore all’anno il tipo caldo a ossidi solidi ha costi energetici più bassi, con lo 0,25 % di usura ogni 1000 ore.
+- [Idrogeno in un vettore liquido](https://errajat060.github.io/energy-modelling-projects/#study-carrier): Senza calore di scarto non fa risparmiare energia: liberare l’idrogeno richiede 10,0 kWh/kg di calore, più di tutto il gasolio per 300 km.
+- [Metanolo da idrogeno](https://errajat060.github.io/energy-modelling-projects/#study-methanol): Un accumulo di 12 ore riduce il costo dell’elettricità da 897 a 615 EUR per t di metanolo, con un reattore sempre a pieno carico.
+- [Energia eolica senza cavo](https://errajat060.github.io/energy-modelling-projects/#study-wind): Un parco eolico da 1000 MW con un cavo da 700 MW perde circa 777 GWh all’anno, il 16 % della sua energia.
+
+## Sei progetti reali, con i miei calcoli
+
+Questi progetti appartengono ad altre aziende. Io non ne faccio parte. I calcoli sono miei, dati al 31 dicembre 2026.
+
+- [Lingen e GET H2](https://errajat060.github.io/energy-modelling-projects/#case-lingen): 300 MW divisi per 5,6 t/h sono circa 54 kWh per kg. Il mio modello di un piccolo impianto alcalino richiede 53,2.
+- [SALCOS a Salzgitter](https://errajat060.github.io/energy-modelling-projects/#case-salcos): L’ossido di ferro richiede almeno 54 kg di idrogeno per t di ferro. 9.000 t bastano per circa l’8 % di 2 milioni di t.
+- [Rete tedesca dell’idrogeno](https://errajat060.github.io/energy-modelling-projects/#case-core-grid): 18,9 miliardi di EUR per 9.040 km sono circa 2,1 milioni di EUR per km, tra condotte vecchie e nuove.
+- [Ammoniaca per Wilhelmshaven](https://errajat060.github.io/energy-modelling-projects/#case-wilhelmshaven): 2,6 milioni di t di ammoniaca contengono circa 462.000 t di idrogeno. Le 350.000 t previste sono il 76 %.
+- [Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 milioni di m³ sono circa 22.500 t. Significa circa 7.500 ore a pieno carico all’anno.
+- [TH2ICINO e H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t all’anno sono circa 1.370 kg al giorno. La valle inventata nel mio modello ne usa 349.
+
+## Come potete verificare
+
+- Cinque studi sono risolti in Python, MATLAB e GAMS, e confronto i risultati.
+- Dopo ogni modifica partono test automatici su GitHub.
+- Dieci progetti hanno un breve articolo di lavoro. È lavoro indipendente, senza revisione paritaria.
+- Strumenti di IA mi aiutano con codice e testi. I numeri vengono dal codice eseguito.
+- [Rapporto di verifica](CHECKS.md)
+
+Tradotto dall’inglese con l’aiuto dell’IA. Fa fede la pagina inglese.
+
+Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Code: MIT.

@@ -1,5 +1,7 @@
 """Builds docs/index.html, the home page of all projects. Run: python site/build.py"""
 
+import base64
+import hashlib
 import csv
 import html
 import json
@@ -8,6 +10,7 @@ import re
 from pathlib import Path
 
 from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS, IRON, POWER, sizes
+from languages import LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from scenes import scenes
 
@@ -529,7 +532,7 @@ def build():
     page = with_player(page)
     moving = [{"r": p[3], "s": SHORT[p[3]].replace("CO2", "CO₂"), "t": p[1], "v": SCENES[p[3]][0], "c": SCENES[p[3]][1]} for p in PROJECTS]
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
-    for key, value in {"@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
@@ -544,16 +547,33 @@ def build():
     return page.replace(" %", "\u00a0%")
 
 
+def protect(page):
+    """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers."""
+    codes = [base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() for s in re.findall(r"<script>(.*?)</script>", page, re.S)]
+    rules = ("default-src 'none'; script-src " + (" ".join(f"'sha256-{c}'" for c in codes) or "'none'")
+             + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'")
+    head = '<meta charset="utf-8">'
+    if page.count(head) != 1:
+        raise ValueError("the page needs exactly one charset line")
+    return page.replace(head, f'{head}<meta http-equiv="Content-Security-Policy" content="{rules}"><meta name="referrer" content="strict-origin-when-cross-origin">')
+
+
 if __name__ == "__main__":
     out = HERE.parent / "docs" / "index.html"
-    out.write_text(build(), encoding="utf-8")
+    out.write_text(protect(build()), encoding="utf-8")
     cv = out.parent / "cv" / "index.html"
     cv.parent.mkdir(exist_ok=True)
-    cv.write_text(build_cv(), encoding="utf-8")
+    cv.write_text(protect(build_cv()), encoding="utf-8")
     hub = out.parent / "hub" / "index.html"
     hub.parent.mkdir(exist_ok=True)
-    hub.write_text(build_hub(), encoding="utf-8")
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/"))
+    hub.write_text(protect(build_hub()), encoding="utf-8")
+    shell = (HERE / "short.html").read_text(encoding="utf-8")
+    for words in LANGUAGES:
+        short = out.parent / words["code"] / "index.html"
+        short.parent.mkdir(exist_ok=True)
+        short.write_text(protect(short_page(words, shell, PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
+        (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", *(w["code"] + "/" for w in LANGUAGES)))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:

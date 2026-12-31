@@ -36,14 +36,14 @@ class PortfolioTests(unittest.TestCase):
         self.assertLess(readme.index("## Three results"), readme.index("## Two GAMS projects"))
 
     def test_home_page_is_built_from_the_script(self):
-        self.assertEqual((ROOT / "docs" / "index.html").read_text(encoding="utf-8"), build.build())
+        self.assertEqual((ROOT / "docs" / "index.html").read_text(encoding="utf-8"), build.protect(build.build()))
 
     def test_cv_is_built_and_names_known_projects(self):
-        self.assertEqual((ROOT / "docs" / "cv" / "index.html").read_text(encoding="utf-8"), build.build_cv())
+        self.assertEqual((ROOT / "docs" / "cv" / "index.html").read_text(encoding="utf-8"), build.protect(build.build_cv()))
         self.assertLessEqual(set(build.CV), {p[3] for p in build.PROJECTS})
 
     def test_hub_is_built_and_shows_every_project(self):
-        self.assertEqual((ROOT / "docs" / "hub" / "index.html").read_text(encoding="utf-8"), build.build_hub())
+        self.assertEqual((ROOT / "docs" / "hub" / "index.html").read_text(encoding="utf-8"), build.protect(build.build_hub()))
         self.assertEqual(set(build.HUB), {p[3] for p in build.PROJECTS})
 
     def test_case_studies_have_sources_and_are_marked_as_other_peoples_work(self):
@@ -232,6 +232,40 @@ class PortfolioTests(unittest.TestCase):
             shown = [build.rounded(x) for x in numbers]
             self.assertIn('data-v="' + "|".join(shown) + '"', page)
             self.assertIn(f"| {name} | " + " | ".join(shown) + " |", readme)
+
+    def test_languages(self):
+        """German and Italian repeat the numbers of the English page, and every project has a text."""
+        import sys
+        sys.path.insert(0, str(ROOT / "site"))
+        import build
+
+        def english(text):
+            return set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", "")))
+
+        def local(text):
+            return set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d)\.(?=\d{3})", "", text).replace(",", ".")))
+
+        facts = lambda c: " ".join([c["s"], *c["f"], c["k"]])
+        source = {"projects": {p[3]: p[1] + p[2] for p in build.PROJECTS}, "studies": {c["i"]: facts(c) for c in build.studies()}, "cases": {c["i"]: facts(c) for c in build.cases()}}
+        for words in build.LANGUAGES:
+            for part, texts in source.items():
+                self.assertEqual(set(words[part]), set(texts))
+                for key, text in texts.items():
+                    self.assertLessEqual(local(" ".join(words[part][key])), english(text) , (words["code"], key))
+            page = (ROOT / "docs" / words["code"] / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<html lang="{words["code"]}">', page)
+            self.assertNotRegex(page, r"@[A-Z_0-9]+@")
+
+    def test_security_policy(self):
+        """Every page allows only its own scripts."""
+        import base64
+        import hashlib
+        for path in ("", "hub/", "cv/", "de/", "it/"):
+            page = (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8")
+            self.assertIn("default-src 'none'", page)
+            self.assertNotRegex(page, r" on[a-z]+=\"")
+            for script in re.findall(r"<script>(.*?)</script>", page, re.S):
+                self.assertIn(base64.b64encode(hashlib.sha256(script.encode()).digest()).decode(), page)
 
 
 if __name__ == "__main__":
