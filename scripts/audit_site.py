@@ -35,7 +35,7 @@ def outside(found):
 
 def inside(found):
     problems, count = [], 0
-    cases = set(re.findall(r'"i":"([a-z0-9-]+)"', found["hub/index.html"]))
+    cases = set(re.findall(r'"a":"((?:case|study)-[a-z0-9-]+)"', found["hub/index.html"]))
     for name, page in found.items():
         page = re.sub(r'"@id":"[^"]*"', '', page)  # names in the search data are not links
         for i in {i for i in ids(page) if ids(page).count(i) > 1}:
@@ -58,7 +58,7 @@ def inside(found):
             if not file.is_file():
                 problems.append(f"{name}: {link} does not exist")
             elif target and file.suffix == ".html":
-                known = set(re.findall(r'\sid="([^"]+)"', file.read_text(encoding="utf-8"))) | {f"case-{c}" for c in cases}
+                known = set(re.findall(r'\sid="([^"]+)"', file.read_text(encoding="utf-8"))) | set(cases)
                 if re.sub(r"^watch-", "", target) not in known:
                     problems.append(f"{name}: nothing is named {target}")
     return problems, count
@@ -68,8 +68,8 @@ def counts(found):
     hub = found["hub/index.html"]
     projects = json.loads(re.search(r"const D=(\[.*?\]),C=", hub, re.S)[1])
     cases = json.loads(re.search(r",C=(\[.*?\]),\$=", hub, re.S)[1])
-    problems = [] if (len(projects), len(cases)) == (14, 6) else [f"hub: {len(projects)} projects and {len(cases)} case studies"]
-    for words in ("MIT licence", "SMARD.de, CC BY 4.0", "working papers, not peer reviewed", "These projects belong to other companies"):
+    problems = [] if (len(projects), len(cases)) == (14, 11) else [f"hub: {len(projects)} projects and {len(cases)} new models and case studies"]
+    for words in ("MIT licence", "SMARD.de, CC BY 4.0", "working papers, not peer reviewed", "These projects belong to other companies", "First estimates, without papers"):
         if words not in hub:
             problems.append(f"hub: the note '{words}' is missing")
     return problems, len(projects) + len(cases)

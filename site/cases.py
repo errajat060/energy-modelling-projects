@@ -136,12 +136,12 @@ TOOLS = {
 # what really ran on 30 and 31 December 2026, see CHECKS.md
 SOFTWARE_USE = [
     ("Python", "Runs all 14 projects and builds this website, the sliders and the tests."),
-    ("GAMS", "Solved 10 of the 14 projects again on 31 December, and the sums of the case studies."),
-    ("CPLEX, HiGHS and CBC", "Solved the same 8 linear and mixed-integer models. The lowest cost was the same each time."),
-    ("SoPlex and IPOPT", "Solved 6 of these models again, with the same result."),
-    ("CONOPT", "Solved the 2 nonlinear models and 6 of the linear ones."),
+    ("GAMS", "Solved 10 of the 14 projects again on 31 December, the sums of the case studies and 2 of the 5 new models."),
+    ("CPLEX, HiGHS and CBC", "Solved the same 8 linear and mixed-integer models, and 2 of the new ones. The lowest cost was the same each time."),
+    ("SoPlex and IPOPT", "Solved 6 of the 8 and the 2 new ones again, with the same result."),
+    ("CONOPT", "Solved the 2 nonlinear models 6 of the linear ones and 2 of the new ones."),
     ("SCIP", "Solved the hourly plan of the PEM plant, which has on and off decisions."),
-    ("Octave", "Ran the MATLAB code of the case studies, the hydrogen vessel and the iron model."),
+    ("Octave", "Ran the MATLAB code of the case studies, of 3 new models, the hydrogen vessel and the iron model."),
     ("MATLAB", "Not part of this check. MATLAB results in the projects come from earlier runs."),
     ("JavaScript, SVG and CSS", "Draw the moving pictures, sliders and search on this page, without a framework."),
     ("Playwright", "Opens the pages at phone and laptop size and looks for errors and content that is too wide."),

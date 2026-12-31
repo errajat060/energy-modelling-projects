@@ -41,6 +41,8 @@ The two nonlinear models, `high-pressure-aem-stack-design` and `alkaline-electro
 
 The sums in the six case studies on the hub give the same numbers in Python, GAMS and Octave: [checks/case_studies.gms](checks/case_studies.gms), [checks/case_studies.m](checks/case_studies.m).
 
+The five new models in [studies](studies) were solved twice on 31 December 2026: two of them in Python and in GAMS with CPLEX, HiGHS, CBC, SoPlex, CONOPT and IPOPT, three of them in Python and Octave. The numbers agree, see [studies/README.md](studies/README.md).
+
 ## What this does not show
 
 The same answer from two programs shows that the equations were solved correctly. It does not show that the assumptions are right. None of the models is validated with a real plant.

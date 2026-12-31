@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS
+from studies import STUDIES, TOOLS as STUDY_TOOLS
 from scenes import scenes
 
 HERE = Path(__file__).resolve().parent
@@ -387,20 +388,29 @@ ARROW = '<svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" 
 
 def case_card(c):
     """The same card as for a project. The label says that the project belongs to others, and there is no paper to cite."""
-    esc, name = html.escape, "case-" + c["i"]
+    esc, name, case = html.escape, c["a"], c["y"] == "Case study"
+    word = "My check" if case else "Limits"
+    by = (f"Case study by Rajat Kumar. The project belongs to other companies, and I am not part of it. Facts as of {AS_OF}." if case else
+          f"Small model by Rajat Kumar, solved in {c['o']} on {AS_OF}. A first estimate without a paper.")
     about = f'<span class="sr"> for: {esc(c["t"])}</span>'
     links = (f'<button type="button" class="btn watch" data-watch="{name}">{PLAY}Watch{about}</button>'
-             f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/site/cases.py">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>')
+             f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/{"site/cases.py" if case else "studies/models.py"}">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>')
     sources = "".join(f'<li><a href="{url}">{esc(text)}</a></li>' for text, url in c["l"])
-    panel = (f'<h2 id="pt" tabindex="-1">{esc(c["s"])}</h2><p class="by">Case study by Rajat Kumar. The project belongs to other companies, and I am not part of it. Facts as of {AS_OF}.</p>'
+    panel = (f'<h2 id="pt" tabindex="-1">{esc(c["s"])}</h2><p class="by">{by}</p>'
              f'<div class="act">{links}</div><h3>{esc(c["t"])}</h3><ul class="find">{"".join(f"<li>{esc(x)}</li>" for x in c["f"])}</ul>'
-             f'<h3>My check</h3><p>{esc(c["k"])}</p><h3>My model that fits</h3><p><a href="{GIT}{c["r"]}">{esc(c["n"])}</a></p><h3>Sources</h3><ul class="find">{sources}</ul>')
-    return (f'<article class="card" id="{name}" data-t="real" data-k="{esc("case study real project " + c["s"] + " " + c["o"])}">'
-            f'<div class="hd"><p class="meta"><b>Case study</b><span>{c["o"]}</span></p>'
+             f'<h3>{word}</h3><p>{esc(c["k"])}</p><h3>{"My model that fits" if case else "Larger model on this topic"}</h3><p><a href="{GIT}{c["r"]}">{esc(c["n"])}</a></p><h3>Sources</h3><ul class="find">{sources}</ul>')
+    return (f'<article class="card" id="{name}" data-t="{"real" if case else "new"}" data-k="{esc(("case study real project " if case else "new small model ") + c["s"] + " " + c["o"])}">'
+            f'<div class="hd"><p class="meta"><b>{c["y"]}</b><span>{c["o"]}</span></p>'
             f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(c["t"])}">{SAVE}</button>'
             f'<button type="button" class="round" data-share title="Share" aria-label="Share: {esc(c["t"])}">{SHARE}</button></div></div><h4>{esc(c["t"])}</h4><p class="answer"><b>{esc(c["s"])}.</b> {esc(c["f"][0])}</p>'
-            f'<div class="case-pic" data-pic="{name}"></div><p class="calc"><b>My check:</b> {esc(c["k"])}</p><div class="case-tool"></div>'
-            f'<div class="act"><button type="button" class="btn main" data-open>Read the facts and sources{about}</button>{links}</div><template>{panel}</template></article>')
+            f'<div class="case-pic" data-pic="{name}"></div><p class="calc"><b>{word}:</b> {esc(c["k"])}</p><div class="case-tool"></div>'
+            f'<div class="act"><button type="button" class="btn main" data-open>Read the {"facts" if case else "results"} and sources{about}</button>{links}</div><template>{panel}</template></article>')
+
+
+def study_group():
+    text = "Small models with few inputs, solved with the real power prices of 2025 where prices matter. First estimates, without papers. Try the sliders on each card."
+    cards = "\n".join(case_card(c) for c in studies())
+    return f'<div class="group" id="new"><div class="head"><h3>Five new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
 
 
 def case_group():
@@ -411,8 +421,14 @@ def case_group():
 
 def cases():
     """The case studies for the hub: public projects of other companies, each with sources and the own model that fits."""
-    return [{"i": i, "s": s, "o": land, "t": t, "f": facts, "k": check, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": CASE_TOOLS[i], "r": repo}
+    return [{"a": "case-" + i, "y": "Case study", "i": i, "s": s, "o": land, "t": t, "f": facts, "k": check, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": CASE_TOOLS[i], "r": repo}
             for i, s, land, t, facts, check, sources, repo, drawing, steps in CASES]
+
+
+def studies():
+    """The small models in studies/, with the same fields as the case studies."""
+    return [{"a": "study-" + i, "y": "New model", "i": i, "s": s, "o": tools, "t": t, "f": facts, "k": limits, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": STUDY_TOOLS[i], "r": repo}
+            for i, s, tools, t, facts, limits, sources, repo, drawing, steps in STUDIES]
 
 
 def knowledge():
@@ -426,6 +442,8 @@ def knowledge():
         out.append({"h": p["t"], "x": list(dict.fromkeys(text)), "l": p["l"] or p["u"], "k": f"{p['g']} {paper['title']} {repo.replace('-', ' ')}"})
     for c in cases():
         out.append({"h": f"Case study: {c['s']}", "x": c["f"] + ["My check: " + c["k"]], "l": f"{HOME}hub/#case-{c['i']}", "k": f"case study real project {c['o']} {c['t']}"})
+    for c in studies():
+        out.append({"h": f"New model: {c['s']}", "x": c["f"] + ["Limits: " + c["k"]], "l": f"{HOME}hub/#{c['a']}", "k": f"new small model {c['o']} {c['t']}"})
     out.append({"h": "Which software did what", "x": [f"{name}: {text[0].lower() + text[1:]}" for name, text in SOFTWARE_USE], "l": f"{HOME}hub/#software", "k": "software solver tool program used skills"})
     out.append({"h": "What hydrogen costs in the models", "x": [
         "With all German power prices of 2025 known in advance, a flexible electrolyzer brings the cost from 6.24 to 5.84 EUR/kg.",
@@ -452,8 +470,8 @@ def knowledge():
 
 def scene_file(repo):
     """The moving drawing as its own picture, for GitHub pages. It follows the light or dark setting."""
-    if repo.startswith("case-"):
-        case = next(c for c in cases() if "case-" + c["i"] == repo)
+    if repo not in SCENES:
+        case = next(c for c in studies() + cases() if c["a"] == repo)
         name, drawing, steps = case["s"], case["v"], case["c"]
     else:
         name, (drawing, steps) = SHORT[repo], SCENES[repo]
@@ -467,7 +485,7 @@ def scene_file(repo):
 
 def build_hub():
     page = with_player((HERE / "hub.html").read_text(encoding="utf-8")).replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
-    return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@CASES", script_json(cases())).replace("@ASOF", AS_OF).replace("@USE", "".join(f"<tr><th scope=\"row\">{name}</th><td>{text}</td></tr>" for name, text in SOFTWARE_USE)).replace("@GIT", GIT).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
+    return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@CASES", script_json(studies() + cases())).replace("@ASOF", AS_OF).replace("@USE", "".join(f"<tr><th scope=\"row\">{name}</th><td>{text}</td></tr>" for name, text in SOFTWARE_USE)).replace("@GIT", GIT).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
 
 
 def last_change():
@@ -479,15 +497,16 @@ def last_change():
 def build():
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
-    chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
+    chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES) + len(STUDIES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("new", "false", "New models", len(STUDIES)) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
     page = with_player(page)
     moving = [{"r": p[3], "s": SHORT[p[3]].replace("CO2", "CO₂"), "t": p[1], "v": SCENES[p[3]][0], "c": SCENES[p[3]][1]} for p in PROJECTS]
-    moving += [{"r": "case-" + c["i"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in cases()]
-    for key, value in {"@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
+    for key, value in {"@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
+                       "@STUDYLIST": "".join(f'<li><a href="#{c["a"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in studies()),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
@@ -510,6 +529,6 @@ if __name__ == "__main__":
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc></url>\n" for path in ("", "hub/", "cv/"))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
-    for repo in [*SCENES, *("case-" + c["i"] for c in cases())]:
+    for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:
         (out.parent / "scenes" / f"{repo}.svg").write_text(scene_file(repo), encoding="utf-8")
     print(out.name, out.stat().st_size // 1000, "kB")

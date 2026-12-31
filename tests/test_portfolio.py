@@ -48,7 +48,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_case_studies_have_sources_and_are_marked_as_other_peoples_work(self):
         cases = build.cases()
-        self.assertEqual(len(cases) + len(build.ideas()), 20)
+        self.assertEqual(len(cases) + len(build.studies()) + len(build.ideas()), 25)
         self.assertEqual([c["o"] for c in cases], ["Germany"] * 4 + ["Italy"] * 2)
         names = {p["s"] for p in build.ideas()}
         for c in cases:
@@ -81,6 +81,39 @@ class PortfolioTests(unittest.TestCase):
             for _, url in c["l"]:
                 self.assertIn(url, readme)
             self.assertEqual((ROOT / "docs" / "scenes" / f"{name}.svg").read_text(encoding="utf-8"), build.scene_file(name))
+
+    def test_the_new_models_give_the_stored_and_the_published_numbers(self):
+        sys.path.insert(0, str(ROOT / "studies"))
+        import models
+        r = json.loads((ROOT / "studies" / "results.json").read_text(encoding="utf-8"))
+        at = lambda name, a, b: r[name]["values"][r[name]["rows"].index(a)][r[name]["columns"].index(b)]
+        for name in ("soec", "carrier", "wind"):  # these three need no extra package
+            for a in r[name]["rows"][::3]:
+                b = r[name]["columns"][1]
+                for new, old in zip(getattr(models, name)(a, b), at(name, a, b)):
+                    self.assertAlmostEqual(new, old, 3)
+        p = models.prices()
+        self.assertEqual(len(p), 8760)
+        self.assertAlmostEqual(at("cavern", 0, 2), 53.2 * sum(p) / 8760 / 1000, 3)  # without a store there is no choice
+        self.assertAlmostEqual(at("methanol", 0, 100), 53.2 * sum(p) / 8760 * models.H2_PER_METHANOL, 2)
+        text = " ".join(x for c in build.studies() for x in c["f"])
+        for number in (f"{at('cavern', 0, 2):.2f} to {at('cavern', 336, 2):.2f}", f"{at('soec', 5000, .25)[0]:.2f} EUR/kg for energy, PEM {at('soec', 5000, .25)[1]:.2f}",
+                       f"needs {at('carrier', 300, 0)[0]:.1f} kWh/kg and compressed gas {at('carrier', 300, 0)[1]:.1f}", f"{at('methanol', 0, 100):.0f} to {at('methanol', 12, 100):.0f}",
+                       f"about {at('wind', 70, 10)[1]:.0f} GWh", f"{at('methanol', 12, 50):.0f} EUR per t"):
+            self.assertIn(number, text)
+        saved = at("cavern", 0, 2) - at("cavern", 24, 2)
+        self.assertIn(f"only {saved:.2f} EUR/kg", text)
+
+    def test_the_new_models_are_shown_with_limits_and_sources(self):
+        page, readme = build.build(), (ROOT / "README.md").read_text(encoding="utf-8")
+        for c in build.studies():
+            self.assertEqual((page.count(f'data-watch="{c["a"]}"'), page.count(f'data-pic="{c["a"]}"')), (2, 1))
+            self.assertTrue(c["k"] and all(u.startswith("https://") for _, u in c["l"]))
+            self.assertEqual((len(c["f"]), len(c["c"])), (3, 3))
+            self.assertIn(c["f"][0], readme)
+            ET.fromstring(f"<svg>{c['v']}</svg>")
+            self.assertEqual((ROOT / "docs" / "scenes" / f"{c['a']}.svg").read_text(encoding="utf-8"), build.scene_file(c["a"]))
+        self.assertIn("CC BY 4.0", page)
 
     def test_the_sums_in_the_case_studies(self):
         self.assertEqual(round(300 / 5.6), 54)

@@ -5,7 +5,7 @@
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The hub shows the 14 projects and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources.
+The hub shows the 14 projects, 5 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -94,6 +94,23 @@ These models use illustrative or synthetic inputs. Models 8 to 12 each have a sh
 | 11 | Which sizes of solar, electrolyzer, fuel cell and tank supply an island grid? | 31 kW solar, 18 kW electrolyzer, 6 kW fuel cell and a 2.7 kg tank | [code](https://github.com/errajat060/solar-hydrogen-microgrid-sizing), [paper](https://github.com/errajat060/solar-hydrogen-microgrid-sizing/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/) |
 | 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [paper](https://github.com/errajat060/electrolyzer-waste-heat-district-energy/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) |
 | 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt), [animated page](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/) |
+
+## Five new small models
+
+First estimates with few inputs, solved on 31 December 2026. They have no paper. Inputs, sources and limits are in the [studies folder](studies).
+
+<table>
+<tr><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-cavern"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-cavern.svg" width="270" alt="Moving drawing: Salt cavern for hydrogen"></a><br><b>Salt cavern for hydrogen</b></td><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-soec"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-soec.svg" width="270" alt="Moving drawing: Solid oxide or PEM"></a><br><b>Solid oxide or PEM</b></td><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-carrier"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-carrier.svg" width="270" alt="Moving drawing: Hydrogen in a liquid carrier"></a><br><b>Hydrogen in a liquid carrier</b></td></tr>
+<tr><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-methanol"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-methanol.svg" width="270" alt="Moving drawing: Methanol from hydrogen"></a><br><b>Methanol from hydrogen</b></td><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-wind"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-wind.svg" width="270" alt="Moving drawing: Wind power without a cable"></a><br><b>Wind power without a cable</b></td></tr>
+</table>
+
+| Model | Question | Main result | Solved in |
+|---|---|---|---|
+| [Salt cavern for hydrogen](https://errajat060.github.io/energy-modelling-projects/hub/#study-cavern) | How much does a salt cavern save when power prices swing? | A cavern for two weeks of use lowers the electricity cost from 4.75 to 2.94 EUR/kg, with an electrolyzer twice as large as the need. | Python and GAMS |
+| [Solid oxide or PEM](https://errajat060.github.io/energy-modelling-projects/hub/#study-soec) | When is a hot electrolyzer cheaper to run than PEM? | From about 3,300 hours per year the solid oxide type has the lower energy cost, with 0.25 % wear per 1000 hours. | Python and Octave |
+| [Hydrogen in a liquid carrier](https://errajat060.github.io/energy-modelling-projects/hub/#study-carrier) | Does a liquid carrier save energy on the road? | Not without waste heat. Setting the hydrogen free takes 10.0 kWh/kg of heat, and that is more than all the diesel for 300 km. | Python and Octave |
+| [Methanol from hydrogen](https://errajat060.github.io/energy-modelling-projects/hub/#study-methanol) | How large should the hydrogen buffer of a methanol plant be? | A buffer of 12 hours lowers the electricity cost from 897 to 615 EUR per t of methanol, with a reactor that always runs at full load. | Python and GAMS |
+| [Wind power without a cable](https://errajat060.github.io/energy-modelling-projects/hub/#study-wind) | What can hydrogen do with wind power that the cable cannot carry? | A 1000 MW wind farm with a 700 MW cable loses about 777 GWh per year, 16 % of its power. | Python and Octave |
 
 ## Six case studies of real projects
 
