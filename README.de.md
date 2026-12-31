@@ -22,20 +22,20 @@ Diese Quellen können Sie selbst öffnen und vergleichen.
 
 Die verlinkten Projektseiten sind auf Englisch.
 
-- [Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) Die Wasserstoffkosten sinken von 6,24 auf 5,84 EUR/kg, bei den Preisen von 2025.
-- [Macht hoher Druck im AEM-Stack den Wasserstoff billiger?](https://errajat060.github.io/high-pressure-aem-stack-design/) In diesem Modell nicht: 6,40 EUR/kg bei 35 bar, 4,71 bei 1,5 bar.
+- [Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/de/) Die Wasserstoffkosten sinken von 6,24 auf 5,84 EUR/kg, bei den Preisen von 2025.
+- [Macht hoher Druck im AEM-Stack den Wasserstoff billiger?](https://errajat060.github.io/high-pressure-aem-stack-design/de/) In diesem Modell nicht: 6,40 EUR/kg bei 35 bar, 4,71 bei 1,5 bar.
 - [Wie verhält sich ein PEM-Elektrolyseur, von der Zelle bis zur Anlage?](https://github.com/errajat060/pem-electrolyzer-model) Zelle, Stack und Anlage über die Zeit in Python und MATLAB, Stunde für Stunde geplant.
-- [Kann ein Offshore-Windpark Wasserstoff und das Wasser dafür selbst herstellen?](https://errajat060.github.io/offshore-wind-hydrogen-water/) Ja, 320 kg in vier Beispielstunden. Die Größe der Entsalzung ist wichtig, ihr Energiebedarf kaum.
-- [Wasserstoff per Pipeline oder vor Ort?](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) 5,49 gegen 9,40 EUR/kg, nur mit Wind- und Solarstrom.
-- [Wie viel Strom braucht Eisen mit Wasserstoff?](https://errajat060.github.io/hydrogen-dri-steel-balance/) Etwa 5 kWh pro kg Eisen, wenn 70 % des Wasserstoffs reagieren.
-- [Was kostet Wasserstoff für Züge und Busse an einem Tag?](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/) 771 EUR Betriebskosten für 349 kg, mit erfundenen Daten.
-- [Kann die Abwärme eines Elektrolyseurs Wohnungen heizen?](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) Im Beispiel senkt eine Wärmepumpe die Betriebskosten um 21 %.
-- [Kann Abwärme Wasserstoff ohne bewegte Teile verdichten?](https://errajat060.github.io/metal-hydride-compressor-screening/) Auf dem Papier von 10 auf 122 bar mit Wärme von 100 °C.
-- [Bei welcher Last arbeitet eine alkalische Anlage am besten?](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) Bei 53 % Last, mit 53,2 kWh/kg einschließlich Heizung.
-- [Warum wird ein Wasserstoffbehälter beim Füllen heiß?](https://errajat060.github.io/compressed-hydrogen-bunkering/) Von 300 auf 385 K bei 350 bar, oder 396 K mit realen Gaseigenschaften.
+- [Kann ein Offshore-Windpark Wasserstoff und das Wasser dafür selbst herstellen?](https://errajat060.github.io/offshore-wind-hydrogen-water/de/) Ja, 320 kg in vier Beispielstunden. Die Größe der Entsalzung ist wichtig, ihr Energiebedarf kaum.
+- [Wasserstoff per Pipeline oder vor Ort?](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/de/) 5,49 gegen 9,40 EUR/kg, nur mit Wind- und Solarstrom.
+- [Wie viel Strom braucht Eisen mit Wasserstoff?](https://errajat060.github.io/hydrogen-dri-steel-balance/de/) Etwa 5 kWh pro kg Eisen, wenn 70 % des Wasserstoffs reagieren.
+- [Was kostet Wasserstoff für Züge und Busse an einem Tag?](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/de/) 771 EUR Betriebskosten für 349 kg, mit erfundenen Daten.
+- [Kann die Abwärme eines Elektrolyseurs Wohnungen heizen?](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/de/) Im Beispiel senkt eine Wärmepumpe die Betriebskosten um 21 %.
+- [Kann Abwärme Wasserstoff ohne bewegte Teile verdichten?](https://errajat060.github.io/metal-hydride-compressor-screening/de/) Auf dem Papier von 10 auf 122 bar mit Wärme von 100 °C.
+- [Bei welcher Last arbeitet eine alkalische Anlage am besten?](https://errajat060.github.io/alkaline-electrolysis-plant-balance/de/) Bei 53 % Last, mit 53,2 kWh/kg einschließlich Heizung.
+- [Warum wird ein Wasserstoffbehälter beim Füllen heiß?](https://errajat060.github.io/compressed-hydrogen-bunkering/de/) Von 300 auf 385 K bei 350 bar, oder 396 K mit realen Gaseigenschaften.
 - [Was kostet es, den schlimmsten Fall zu vermeiden?](https://github.com/errajat060/risk-averse-investment-planner-gams) Im Schnitt 3,2 % mehr senkt die Kosten im schlimmsten Fall um 3,7 %.
 - [Welche Kraftwerke werden gebaut, wenn CO₂ einen Preis bekommt?](https://github.com/errajat060/co2-price-investment-gams) Von 0 auf 80 EUR/t verschwindet die Braunkohle, und die Emissionen sinken um 96 % (eigene Beispieldaten).
-- [Wie groß muss ein Inselnetz mit Solarstrom und Wasserstoff sein?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/) 31 kW Solarmodule für eine Spitze von 6 kW.
+- [Wie groß muss ein Inselnetz mit Solarstrom und Wasserstoff sein?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/de/) 31 kW Solarmodule für eine Spitze von 6 kW.
 
 ## Fünf neue kleine Modelle
 

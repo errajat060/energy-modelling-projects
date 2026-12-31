@@ -22,20 +22,20 @@ Potete aprire queste fonti e fare il confronto.
 
 Le pagine dei progetti collegate sono in inglese.
 
-- [Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/) Il costo dell’idrogeno scende da 6,24 a 5,84 EUR/kg con i prezzi del 2025.
-- [L’alta pressione in uno stack AEM rende l’idrogeno più economico?](https://errajat060.github.io/high-pressure-aem-stack-design/) Non in questo modello: 6,40 EUR/kg a 35 bar, 4,71 a 1,5 bar.
+- [Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?](https://errajat060.github.io/electrolyzer-day-ahead-market-2025/it/) Il costo dell’idrogeno scende da 6,24 a 5,84 EUR/kg con i prezzi del 2025.
+- [L’alta pressione in uno stack AEM rende l’idrogeno più economico?](https://errajat060.github.io/high-pressure-aem-stack-design/it/) Non in questo modello: 6,40 EUR/kg a 35 bar, 4,71 a 1,5 bar.
 - [Come si comporta un elettrolizzatore PEM, dalla cella all’impianto?](https://github.com/errajat060/pem-electrolyzer-model) Cella, stack e impianto nel tempo in Python e MATLAB, pianificati ora per ora.
-- [Un parco eolico in mare può produrre idrogeno e l’acqua necessaria?](https://errajat060.github.io/offshore-wind-hydrogen-water/) Sì, 320 kg in quattro ore di esempio. Conta la dimensione del dissalatore, quasi per nulla la sua energia.
-- [Idrogeno via gasdotto o prodotto sul posto in Germania?](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/) 5,49 contro 9,40 EUR/kg, solo con elettricità eolica e solare.
-- [Quanta elettricità serve per il ferro con idrogeno?](https://errajat060.github.io/hydrogen-dri-steel-balance/) Circa 5 kWh per kg di ferro, se reagisce il 70 % dell’idrogeno.
-- [Quanto costa un giorno di idrogeno per treni e autobus?](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/) 771 EUR di costi operativi per 349 kg, con dati inventati.
-- [Il calore di scarto di un elettrolizzatore può scaldare le case?](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) Nell’esempio una pompa di calore riduce i costi operativi del 21 %.
-- [Il calore di scarto può comprimere idrogeno senza parti in movimento?](https://errajat060.github.io/metal-hydride-compressor-screening/) Sulla carta da 10 a 122 bar con calore a 100 °C.
-- [A quale carico lavora meglio un impianto alcalino?](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) Al 53 % del carico, con 53,2 kWh/kg incluso il riscaldatore.
-- [Perché un serbatoio di idrogeno si scalda durante il riempimento?](https://errajat060.github.io/compressed-hydrogen-bunkering/) Da 300 a 385 K a 350 bar, oppure 396 K con le proprietà del gas reale.
+- [Un parco eolico in mare può produrre idrogeno e l’acqua necessaria?](https://errajat060.github.io/offshore-wind-hydrogen-water/it/) Sì, 320 kg in quattro ore di esempio. Conta la dimensione del dissalatore, quasi per nulla la sua energia.
+- [Idrogeno via gasdotto o prodotto sul posto in Germania?](https://errajat060.github.io/hydrogen-pipeline-vs-onsite-germany/it/) 5,49 contro 9,40 EUR/kg, solo con elettricità eolica e solare.
+- [Quanta elettricità serve per il ferro con idrogeno?](https://errajat060.github.io/hydrogen-dri-steel-balance/it/) Circa 5 kWh per kg di ferro, se reagisce il 70 % dell’idrogeno.
+- [Quanto costa un giorno di idrogeno per treni e autobus?](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/it/) 771 EUR di costi operativi per 349 kg, con dati inventati.
+- [Il calore di scarto di un elettrolizzatore può scaldare le case?](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/it/) Nell’esempio una pompa di calore riduce i costi operativi del 21 %.
+- [Il calore di scarto può comprimere idrogeno senza parti in movimento?](https://errajat060.github.io/metal-hydride-compressor-screening/it/) Sulla carta da 10 a 122 bar con calore a 100 °C.
+- [A quale carico lavora meglio un impianto alcalino?](https://errajat060.github.io/alkaline-electrolysis-plant-balance/it/) Al 53 % del carico, con 53,2 kWh/kg incluso il riscaldatore.
+- [Perché un serbatoio di idrogeno si scalda durante il riempimento?](https://errajat060.github.io/compressed-hydrogen-bunkering/it/) Da 300 a 385 K a 350 bar, oppure 396 K con le proprietà del gas reale.
 - [Quanto costa evitare il caso peggiore?](https://github.com/errajat060/risk-averse-investment-planner-gams) Il 3,2 % in più in media riduce il costo del caso peggiore del 3,7 %.
 - [Quali centrali si costruiscono quando la CO₂ ha un prezzo?](https://github.com/errajat060/co2-price-investment-gams) Da 0 a 80 EUR/t la lignite scompare e le emissioni calano del 96 % (dati di esempio miei).
-- [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/) 31 kW di pannelli solari per un picco di 6 kW.
+- [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/it/) 31 kW di pannelli solari per un picco di 6 kW.
 
 ## Cinque nuovi piccoli modelli
 

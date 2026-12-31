@@ -167,7 +167,7 @@ def short_page(t, shell, main, projects, prices, contacts):
     row = lambda url, a, b: f'<li><a href="{url}"><b>{esc(a)}</b><span>{esc(b)}</span></a></li>'
     fill = {
         "CODE": t["code"], "LOCALE": t["locale"], "ALT": alternates(), "SWITCH": switch(t["code"], "../"), "OFFICIAL": official_links(t["official"]),
-        "P14": "".join(row(f"{URL.rsplit('/', 2)[0]}/{p[3]}/" if p[4] else GIT + p[3], *t["projects"][p[3]]) for p in projects),
+        "P14": "".join(row(f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3], *t["projects"][p[3]]) for p in projects),
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
         "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]), "ICON": ICON,
@@ -182,7 +182,7 @@ def short_page(t, shell, main, projects, prices, contacts):
 
 def readme(t, projects):
     """The same short version for GitHub."""
-    link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/" if p[4] else GIT + p[3]
+    link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3]
     part = lambda a, b, rows: f"## {a}\n\n{b}\n\n" + "\n".join(rows) + "\n\n"
     return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/)\n\n"
             + part(t["data"], t["datatext"], [f"- [{t['official'][k][0]}]({u}): {t['official'][k][1]}" for k, u in OFFICIAL])
