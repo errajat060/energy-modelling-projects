@@ -197,16 +197,27 @@ class PortfolioTests(unittest.TestCase):
             for s in tool["s"]:
                 self.assertIn(s[3], range(len(s[2])), name)
 
-    def test_quiz_answers_stand_in_the_results(self):
-        answers = [q[5] for q in build.QUIZ]
-        self.assertEqual(answers[0], sum(p < 0 for p in build.prices()))
-        known = {p[3]: p[2] for p in build.PROJECTS}
-        for q in (build.QUIZ[1], build.QUIZ[3], build.QUIZ[4]):
-            self.assertRegex(known[q[7]], rf"\b{q[5]} (%|kW)")
+    def test_path_answers_stand_in_the_results(self):
+        questions = [q for _, _, qs in build.PATH for q in qs]
+        self.assertEqual([len(qs) for _, _, qs in build.PATH], [3] * 5)
+        prices, known = build.prices(), {p[3]: p[2] for p in build.PROJECTS}
+        guesses = {q["to"]: q for q in questions if q["k"] == "guess"}
+        self.assertTrue(all(q["a"] <= q["n"] <= q["b"] for q in guesses.values()))
+        self.assertEqual(guesses["electrolyzer-day-ahead-market-2025"]["n"], sum(p < 0 for p in prices))
+        for name in ("alkaline-electrolysis-plant-balance", "electrolyzer-waste-heat-district-energy", "solar-hydrogen-microgrid-sizing"):
+            self.assertRegex(known[name], rf"\b{guesses[name]['n']} (%|kW)")
+        hours = [sum(prices[h::24]) / 365 for h in range(24)]
+        self.assertEqual((hours.index(min(hours)), hours.index(max(hours)), round(min(hours)), round(max(hours))), (12, 18, 46, 141))
         fill = json.loads((ROOT / "site" / "tools.json").read_text(encoding="utf-8"))["compressed-hydrogen-bunkering"]
         self.assertIn("(112 °C)", fill["text"][fill["s"][0][3]][fill["s"][1][3]])
-        self.assertEqual((fill["s"][0][2][fill["s"][0][3]], fill["s"][1][2][fill["s"][1][3]]), (280, 20))
-        self.assertTrue(all(q[2] <= q[5] <= q[3] for q in build.QUIZ))
+        readme = "".join(p.read_text(encoding="utf-8") for p in ROOT.parent.glob("compressed-hydrogen-bunkering/README.md"))
+        if readme:
+            self.assertIn("17 % less than", readme)
+        text = build.build()
+        for number in ("6.24", "5.84", "6.40", "4.71", "5.49", "9.40"):
+            self.assertIn(number, " ".join(known.values()) + text.split('id="guess"')[0], number)
+        for q in questions:
+            self.assertTrue(f'id="{q["to"].lstrip("#")}"' in text, q["to"])
 
     def test_every_idea_has_a_card_and_an_open_question(self):
         self.assertEqual(set(build.WHATIF), set(build.HUB))

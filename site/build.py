@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS, IRON, POWER, sizes
+from path import PATH
 from languages import ICON as SITE_ICON, LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from scenes import scenes
@@ -119,8 +120,8 @@ DOCK = [("prices", "Prices", "year"), ("projects", "Projects", "work"), ("skills
 
 ICON["hub"] = '<path d="M7 4.2v15.6c0 .9 1 1.5 1.8 1l12-7.8c.7-.5.7-1.5 0-2l-12-7.8C8 2.7 7 3.300 7 4.2Z"/>'
 ICON["months"] = '<path d="M4 6.500h9.200a3.200 3.200 0 0 1 6.100 0H21v3h-1.700a3.200 3.200 0 0 1-6.100 0H4ZM4 14.500h1.700a3.200 3.200 0 0 1 6.100 0H21v3h-9.200a3.200 3.200 0 0 1-6.100 0H4Z"/>'
-ICON["guess"] = '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 16.300a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3Zm1.300-5.100v.6h-2.600v-1.600c0-.8.6-1.200 1.500-1.700.8-.4 1.300-.8 1.300-1.500 0-.8-.6-1.300-1.500-1.300-1 0-1.600.6-1.800 1.600L7.700 8.800C8 6.700 9.700 5.300 12.100 5.300c2.500 0 4.200 1.400 4.200 3.500 0 2.300-1.700 3.300-3 4.400Z"/>'
-TOOL_LINKS = [("hub", "Interactive hub", "hub/"), ("months", "Run your own plant", "#mine"), ("guess", "Guess the number", "#guess")]
+ICON["guess"] = '<path d="M6 2.500a3.500 3.500 0 0 1 1.300 6.750V12h9.400a3.300 3.300 0 0 1 1.300 6.340V19a2 2 0 1 1-2.600-1.900V14.600H8a3.300 3.300 0 0 1-3.300-3.300V9.250A3.500 3.500 0 0 1 6 2.500Z"/>'
+TOOL_LINKS = [("hub", "Interactive hub", "hub/"), ("months", "Run your own plant", "#mine"), ("guess", "Follow the hydrogen", "#guess")]
 
 
 def icon(paths, size):
@@ -364,16 +365,6 @@ PROOF = [
 ]
 OWN = {"check": '<path d="M9.2 16.6 4.4 11.8l1.7-1.7 3.1 3.1 8.7-8.7 1.7 1.7z"/>', "cv": '<path d="M5 2h9l5 5v15H5zM13 3.5V8h4.5zM8 12h8v1.6H8zm0 4h8v1.6H8z" fill-rule="evenodd"/>'}
 
-# guessing game: question, unit, smallest, largest, step, answer, explanation, repository
-QUIZ = [
-    ("How many of the 8,760 hours of 2025 had a German power price below zero?", "hours", 0, 2000, 10, 573, "Many of them were around noon in spring and summer.", "electrolyzer-day-ahead-market-2025"),
-    ("At which load does the alkaline plant need the least electricity per kg, heater included?", "% load", 10, 100, 1, 53, "Below that load the stack cools down and needs a heater.", "alkaline-electrolysis-plant-balance"),
-    ("A vessel at 27 °C is filled with hydrogen of 7 °C, from 20 to 350 bar. How hot is it inside at the end?", "°C", 30, 200, 1, 112, "This is the ideal gas result without heat loss. With real gas data it gets hotter.", "compressed-hydrogen-bunkering"),
-    ("By how much does a heat pump lower the operating cost in the waste heat example?", "%", 0, 60, 1, 21, "It lifts the waste heat of the electrolyzer to a useful temperature. The example has four hours.", "electrolyzer-waste-heat-district-energy"),
-    ("An island grid has a peak demand of 6 kW. How much solar power does it need with hydrogen storage?", "kW", 6, 60, 1, 31, "The panels must also fill the hydrogen tank for the night.", "solar-hydrogen-microgrid-sizing"),
-]
-
-
 def proof(logo_name, name, text, url):
     if logo_name in OWN:
         path = OWN[logo_name]
@@ -383,8 +374,44 @@ def proof(logo_name, name, text, url):
     return f'<li><a href="{url}">{icon(path, 24)}<b>{name}</b><span>{text}</span></a></li>'
 
 
-def quiz():
-    return [{"q": q, "u": u, "a": a, "b": b, "s": s, "n": n, "w": w, "l": f"{WEB}{r}/"} for q, u, a, b, s, n, w, r in QUIZ]
+def path():
+    """The stops with their questions. A project becomes a link to its page."""
+    link = lambda to: to if to.startswith("#") else f"{WEB}{to}/"
+    return [{"i": key, "n": name, "q": [{**{k: v for k, v in q.items() if k != "to"}, "l": link(q["to"])} for q in questions]} for key, name, questions in PATH]
+
+
+STOP_ICONS = {
+    "power": '<path d="M13 2 4.500 13.500H11L10 22l8.500-11.500H12Z"/>',
+    "water": '<path d="M12 2.500S5 10.300 5 15a7 7 0 0 0 14 0c0-4.700-7-12.500-7-12.500Z"/><path d="M9 15.500h6M12 12.500v6" fill="none" stroke="var(--in)" stroke-width="2" stroke-linecap="round"/>',
+    "tank": '<path d="M9 2h6v2.500h-1V6h1.500A3.500 3.500 0 0 1 19 9.500v9a3.500 3.500 0 0 1-3.500 3.500h-7A3.500 3.500 0 0 1 5 18.500v-9A3.500 3.500 0 0 1 8.500 6H10V4.500H9Z"/><path d="M8.500 14.500h7" stroke="var(--in)" stroke-width="2"/>',
+    "move": '<path d="M2 6h4v3h12V6h4v12h-4v-3H6v3H2Z"/>',
+    "use": '<path d="M3 21V9l6 4V9l6 4V3h5l1 18Z"/><path d="M7 17.500h2M12 17.500h2" stroke="var(--in)" stroke-width="2.200"/>',
+}
+
+
+# what clean energy should bring to people: name, sentence, symbol (own drawings)
+VALUES = [
+    ("Dignity", "Nobody should have to ask for warmth or light.", '<circle cx="12" cy="5" r="2.700"/><path d="M4 5.500 9 11h6l5-5.500M9.500 11v10.500M14.500 11v10.500M9.500 16h5"/>'),
+    ("Health", "Clean air matters to everyone who breathes it.", '<path d="M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.200-8.500 11.200-8.500 11.200Z"/><path d="M7 12h2.500l1.500-2.500 2 4.500 1.300-2H17"/>'),
+    ("Light", "A lamp in the evening gives time to read and to learn.", '<path d="M8.500 15.500a6.500 6.500 0 1 1 7 0V18h-7ZM9.500 21.500h5"/>'),
+    ("Fairness", "The costs and the benefits should be shared.", '<path d="M12 3.500v17M7.500 20.500h9M5 6.500h14M5 6.500 2.500 13.500h5ZM19 6.500l-2.500 7h5Z"/>'),
+    ("Work", "New plants need skilled people from many trades.", '<path d="M14.500 6.500a4 4 0 0 1 5-3.800l-2.500 2.600 1.700 1.700 2.600-2.500a4 4 0 0 1-5.300 4.900L7.500 18a2.100 2.100 0 0 1-3-3l8.600-8.500Z"/>'),
+    ("Peace", "Countries that trade energy fairly need each other.", '<path d="M4 20.500C9 17 13.500 11.500 16.500 4M8 17c-3.500.3-5-1.500-5-4.500 3 0 5 1.500 5 4.500ZM12 12.500c-3.400-.4-4.700-2.400-4.200-5.300 3 .6 4.600 2.400 4.200 5.300ZM11 14c1.500 3 4 3.500 6.500 2.200-1.500-2.700-3.800-3.400-6.500-2.200ZM14.500 8.800c2 2.200 4.300 2.300 6.200.6-1.900-1.900-4.200-2.200-6.200-.6Z"/>'),
+]
+
+
+def people():
+    """Six people around a circle. Each button joins the next piece of the ring."""
+    at = [(50 + 38 * math.sin(math.radians(60 * k)), 50 - 38 * math.cos(math.radians(60 * k))) for k in range(6)]
+    arcs = "".join(f'<path data-arc="{k}" pathLength="1" d="M{x:.2f} {y:.2f}A38 38 0 0 1 {at[(k + 1) % 6][0]:.2f} {at[(k + 1) % 6][1]:.2f}"/>' for k, (x, y) in enumerate(at))
+    buttons = "".join(f'<button type="button" class="vb" style="left:{x:.2f}%;top:{y:.2f}%" aria-pressed="false" data-say="{say}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg><span>{name}</span></button>'
+                      for (x, y), (name, say, icon) in zip(at, VALUES))
+    return f'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/>{arcs}</svg>{buttons}'
+
+
+def stops():
+    return "".join(f'<li class="s{k}"><button type="button" class="st" data-stop="{k}"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{STOP_ICONS[key]}</svg></button>'
+                   f'<p aria-hidden="true"><b>{name}</b><span>3 questions</span></p></li>' for k, (key, name, _) in enumerate(PATH))
 
 
 def script_json(data):
@@ -543,7 +570,7 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
