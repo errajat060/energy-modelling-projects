@@ -59,6 +59,10 @@ class PortfolioTests(unittest.TestCase):
             count = sum(tool.lower() in build.tags(p[0], p[3]) for p in build.PROJECTS)
             self.assertTrue(any(e["x"][0].startswith(f"{count} of the 14 projects use {tool}") for e in know))
 
+    def test_names_on_the_page_are_used_once(self):
+        ids = re.findall(r'\sid="([^"]+)"', re.sub(r"<(script|template)\b.*?</\1>", "", build.build(), flags=re.S))
+        self.assertEqual(sorted({i for i in ids if ids.count(i) > 1}), [])
+
     def test_every_project_has_a_moving_drawing(self):
         self.assertEqual(set(build.SCENES), set(build.HUB))
         for repo, (drawing, steps) in build.SCENES.items():
