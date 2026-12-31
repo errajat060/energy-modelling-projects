@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS, IRON, POWER, sizes
-from languages import LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, switch
+from languages import LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from scenes import scenes
 
@@ -515,6 +515,10 @@ def scene_file(repo):
 
 def build_hub():
     page = with_player((HERE / "hub.html").read_text(encoding="utf-8")).replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
+    drawing = signs((HERE / "template.html").read_text(encoding="utf-8"))
+    for light, tone in (("#0F766E", "var(--acc)"), ("#0369A1", "var(--pipe)"), ("#B45309", "var(--amb)")):
+        drawing = re.sub(rf'(fill|stroke)="{light}"', rf'style="\1:{tone}"', drawing)
+    page = page.replace("@SIGNS", drawing)
     return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@CASES", script_json(studies() + cases())).replace("@ASOF", AS_OF).replace("@USE", "".join(f"<tr><th scope=\"row\">{name}</th><td>{text}</td></tr>" for name, text in SOFTWARE_USE)).replace("@GIT", GIT).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
 
 
@@ -571,7 +575,7 @@ if __name__ == "__main__":
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(short_page(words, shell, PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
+        short.write_text(protect(short_page(words, shell, (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", *(w["code"] + "/" for w in LANGUAGES)))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
