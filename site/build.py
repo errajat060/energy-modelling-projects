@@ -12,7 +12,8 @@ from pathlib import Path
 from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS, IRON, POWER, sizes
 from newyear import new_year
 from path import PATH
-from icon import ICON as SITE_ICON
+from year import YEAR, year_section
+from icon import ICON as SITE_ICON, h2
 from languages import LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from scenes import scenes
@@ -552,7 +553,7 @@ def build_hub():
     drawing = signs((HERE / "template.html").read_text(encoding="utf-8"))
     for light, tone in (("#0F766E", "var(--acc)"), ("#0369A1", "var(--pipe)"), ("#B45309", "var(--amb)")):
         drawing = re.sub(rf'(fill|stroke)="{light}"', rf'style="\1:{tone}"', drawing)
-    page = page.replace("@SIGNS", drawing).replace("@ICON", SITE_ICON)
+    page = page.replace("@SIGNS", drawing).replace("@H2SIGN", h2()).replace("@ICON", SITE_ICON)
     return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@CASES", script_json(studies() + cases())).replace("@ASOF", AS_OF).replace("@USE", "".join(f"<tr><th scope=\"row\">{name}</th><td>{text}</td></tr>" for name, text in SOFTWARE_USE)).replace("@GIT", GIT).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
 
 
@@ -572,7 +573,7 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@ICON": SITE_ICON, "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
@@ -615,7 +616,7 @@ if __name__ == "__main__":
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(short_page(words, shell.replace("@NEWYEAR@", new_year(words["code"])), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
+        short.write_text(protect(short_page(words, shell.replace("@NEWYEAR@", new_year(words["code"])).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", *(w["code"] + "/" for w in LANGUAGES)))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")

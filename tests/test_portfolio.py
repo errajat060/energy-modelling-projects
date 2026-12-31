@@ -227,6 +227,12 @@ class PortfolioTests(unittest.TestCase):
             self.assertIn('id="nyb" hidden', page)
             self.assertNotIn("@N_", page)
 
+    def test_dates_of_2027_stand_in_the_case_studies(self):
+        cases = {c["a"]: " ".join(c["f"]) for c in build.cases()}
+        for card, words in (("case-lombardy", ("14 hydrogen trains", "early 2027")), ("case-salcos", ("first half of 2027", "without a blast furnace")), ("case-lingen", ("300 MW from 2027",))):
+            self.assertTrue(all(word in cases[card] for word in words), card)
+        self.assertEqual({y[0] for y in build.YEAR}, {"case-lombardy", "case-salcos", "case-lingen"})
+
     def test_every_idea_has_a_card_and_an_open_question(self):
         self.assertEqual(set(build.WHATIF), set(build.HUB))
         self.assertTrue(all(w.startswith("What if ") and w.endswith("?") for w in build.WHATIF.values()))

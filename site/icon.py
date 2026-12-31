@@ -12,3 +12,10 @@ def sign(corner=7, scale=1):
 
 
 ICON = "data:image/svg+xml," + quote(sign().replace('"', "'"), safe=" ='/:.,-")
+
+
+def h2(size=30):
+    """The same two people with a small 2, for light and dark pages. It stands next to the name."""
+    people = PEOPLE.replace("#fff", "var(--h2a,#0F766E)").replace("#FDBA74", "var(--h2b,#C2410C)")
+    return (f'<svg class="h2s" width="{size}" height="{size * 22 / 31:.0f}" viewBox="5 2.5 31 22" aria-hidden="true">{people}'
+            '<path d="M29 18.3a2.5 2.5 0 1 1 4.5 1.5L29 24h5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
