@@ -70,6 +70,18 @@ class PortfolioTests(unittest.TestCase):
             sizes = [len(s[2]) for s in c["d"]["s"]] + [1]
             self.assertEqual((len(c["d"]["val"]), len(c["d"]["val"][0])), tuple(sizes[:2]), c["i"])
 
+    def test_the_case_studies_are_on_the_home_page_and_on_github(self):
+        page, readme = build.build(), (ROOT / "README.md").read_text(encoding="utf-8")
+        for c in build.cases():
+            name = f"case-{c['i']}"
+            self.assertEqual((page.count(f'data-watch="{name}"'), page.count(f'data-pic="{name}"')), (2, 1))  # on the card and in its reading window
+            self.assertIn(f"scenes/{name}.svg", readme)
+            self.assertIn("The project belongs to other companies, and I am not part of it.", page)
+            self.assertIn(c["k"], readme)
+            for _, url in c["l"]:
+                self.assertIn(url, readme)
+            self.assertEqual((ROOT / "docs" / "scenes" / f"{name}.svg").read_text(encoding="utf-8"), build.scene_file(name))
+
     def test_the_sums_in_the_case_studies(self):
         self.assertEqual(round(300 / 5.6), 54)
         hydrogen_per_iron = 3 * 2.016 / (2 * 55.845)
@@ -134,7 +146,7 @@ class PortfolioTests(unittest.TestCase):
         # its draw() once replaced the draw() of the price map
         page = build.build()
         self.assertIn("(()=>{const C=$('air')", page)
-        self.assertEqual(len(re.findall(r"^function draw\(", page.split("(()=>{const C=$('air')")[0], re.M)), 1)
+        self.assertEqual(len(re.findall(r"^function draw\(", page.replace(build.TOOLJS, "").split("(()=>{const C=$('air')")[0], re.M)), 1)
 
     def test_every_project_has_a_working_tool(self):
         tools = json.loads((ROOT / "site" / "tools.json").read_text(encoding="utf-8"))

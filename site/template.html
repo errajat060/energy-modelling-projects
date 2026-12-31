@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rajat Kumar: hydrogen and power system models</title>
-<meta name="description" content="Fourteen open models of hydrogen and power systems in Python, MATLAB and GAMS, with papers, key results and code. By Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg.">
+<meta name="description" content="Fourteen open models of hydrogen and power systems in Python, MATLAB and GAMS, with papers, key results and code, and six case studies of real hydrogen projects. By Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg.">
 <meta name="author" content="Rajat Kumar"><meta name="theme-color" content="#F8FAFC"><link rel="canonical" href="https://errajat060.github.io/energy-modelling-projects/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Rajat Kumar"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Rajat Kumar: hydrogen and power system models"><meta property="og:description" content="Fourteen questions about hydrogen and power, each with an answer, code and sources.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rajat Kumar"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Rajat Kumar: hydrogen and power system models"><meta property="og:description" content="Fourteen models and six case studies about hydrogen and power, with answers, code and sources.">
 <meta property="og:url" content="https://errajat060.github.io/energy-modelling-projects/"><meta property="og:image" content="https://errajat060.github.io/energy-modelling-projects/preview.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rajat Kumar, hydrogen and power system models, above a map of all German power prices of 2025">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Rajat Kumar: hydrogen and power system models"><meta name="twitter:description" content="Fourteen questions about hydrogen and power, each with an answer, code and sources."><meta name="twitter:image" content="https://errajat060.github.io/energy-modelling-projects/preview.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Rajat Kumar: hydrogen and power system models"><meta name="twitter:description" content="Fourteen models and six case studies about hydrogen and power, with answers, code and sources."><meta name="twitter:image" content="https://errajat060.github.io/energy-modelling-projects/preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M10 8v16M22 8v16M10 16h12' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Built by site/build.py. Fonts: Inter and JetBrains Mono, SIL Open Font License, served from this site. Prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. -->
@@ -161,7 +161,7 @@ main{background:radial-gradient(38% 380px at 92% 560px,rgba(251,191,36,.13),tran
 .drop nav .mcv{display:none}@media(max-width:430px){.bar2 .cv{display:none}.drop nav .mcv{display:flex}}@media(max-width:700px){.nav .wrap:has(.seek) .me{display:none}.bar2.seek{width:100%}}@media(prefers-reduced-motion:reduce){#find-sp:not([hidden]){animation:none}}
 @media print{.tabs,.nav,.pick,.act,.toast{display:none}.js .reveal{opacity:1;transform:none}}
 @PLAYERCSS
-#player{--acc:var(--accent);--amb:#B45309;--pipe:#0284C7;--mute:var(--soft);--solid:#fff;--plant:#F0F7FA}.btn.watch{color:var(--deep);gap:8px}.btn.watch svg{flex:none}
+#player,.case-pic{--acc:var(--accent);--amb:#B45309;--pipe:#0284C7;--mute:var(--soft);--solid:#fff;--plant:#F0F7FA}.card .case-pic{margin-top:18px}.card .land{color:var(--soft);font-weight:500}.card .tool{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}.card .calc{margin-top:16px;padding-left:14px;border-left:3px solid var(--accent)}.btn.watch{color:var(--deep);gap:8px}.btn.watch svg{flex:none}
 </style></head><body>
 <a class="skip" href="#work">Skip to the papers</a>
 <header class="nav"><div class="wrap"><a class="me" href="#top"><span class="nm">Rajat Kumar</span><svg class="unity" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Handshake, a sign for unity and strength"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/><title>Handshake</title></svg><svg class="ring" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" role="img" aria-label="Three people in one ring, a sign for unity"><title>Unity</title><circle cx="12.00" cy="3.80" r="2.5" fill="#0F766E"/><path d="M16.10 4.90A8.2 8.2 0 0 1 19.96 13.98" stroke="#0F766E"/><circle cx="19.10" cy="16.10" r="2.5" fill="#0369A1"/><path d="M16.10 19.10A8.2 8.2 0 0 1 6.30 17.90" stroke="#0369A1"/><circle cx="4.90" cy="16.10" r="2.5" fill="#B45309"/><path d="M3.80 12.00A8.2 8.2 0 0 1 9.74 4.12" stroke="#B45309"/></svg></a><div class="bar2"><nav class="dock" aria-label="Sections">@DOCK</nav>
@@ -201,8 +201,8 @@ main{background:radial-gradient(38% 380px at 92% 560px,rgba(251,191,36,.13),tran
 <div class="stage" id="is"><div class="idea" id="ii"><div><p class="cnt" id="ic"></p><h3 id="it"></h3><p id="ir"></p><p class="act" id="il"></p></div><div id="id"></div><div class="what"><p class="cnt">Your turn</p><p id="iq"></p></div></div></div>
 <div class="ctl"><button type="button" class="btn" id="ib">Back</button><button type="button" class="btn main" id="ip" aria-pressed="false">Play</button><button type="button" class="btn" id="in">Next</button></div>
 </section>
-<section class="wrap" id="work"><h2>Fourteen questions, fourteen models</h2>
-<p>Open a card to read the abstract, the key results, an equation and a chart without leaving this page.</p>
+<section class="wrap" id="work"><h2>Twenty questions about hydrogen and power</h2>
+<p>Fourteen are answered with my own models. Six are case studies of real projects by other companies. Open a card to read the abstract, the key results, an equation and a chart without leaving this page.</p>
 <div class="pick"><div class="glass" role="search"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13.2 13.2 4.8 4.8"/></svg><input id="q" type="search" placeholder="Search: tank, GAMS, Italy" aria-label="Search the papers and projects" autocomplete="off" enterkeyhint="search">
 <button type="button" class="round" id="x" aria-label="Clear the search" hidden><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m3 3 12 12M15 3 3 15"/></svg></button></div>
 <div class="chips" role="group" aria-label="Filter by software or topic">@CHIPS</div></div><p class="count" id="count" role="status"></p>
@@ -236,7 +236,7 @@ main{background:radial-gradient(38% 380px at 92% 560px,rgba(251,191,36,.13),tran
 <p>Questions from professors, engineers and students are welcome.</p>
 <p class="links">@CONTACT</p>
 <div class="addr"><p>Address of this page<br><a id="url" href="https://errajat060.github.io/energy-modelling-projects/">errajat060.github.io/energy-modelling-projects</a></p><button type="button" class="btn main" id="copy">Copy link</button></div>
-<h3 class="allh">All fourteen projects</h3><ul class="all">@ALL</ul></div></section>
+<h3 class="allh">All fourteen projects</h3><ul class="all">@ALL</ul><h3 class="allh">Six case studies of real projects</h3><ul class="all">@CASELIST</ul></div></section>
 </main>
 <footer class="air"><div class="wrap"><h2>Two ways to take CO<sub>2</sub> out of the air</h2><p>Cars that burn fuel put CO<sub>2</sub> and soot into the air, and it is easy to look away. Trees store the carbon as wood. A capture unit filters CO<sub>2</sub> from the air, and a pipe takes it deep underground.</p>
 <div class="act"><button type="button" class="btn main" id="plant">Plant a tree</button><button type="button" class="btn" id="unit">Switch capture unit off</button><button type="button" class="btn" id="halt">Pause</button></div></div>
@@ -248,6 +248,7 @@ main{background:radial-gradient(38% 380px at 92% 560px,rgba(251,191,36,.13),tran
 <dialog class="share" id="share" aria-labelledby="sh"><h2 id="sh">Share this project</h2><p id="sq"></p><div><a class="btn main" id="sl" target="_blank" rel="noopener">Share on LinkedIn</a><button type="button" class="btn" id="sc">Copy link</button><button type="button" class="btn" id="sx">Close</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
+@TOOLJS
 const P=@PRICES,$=i=>document.getElementById(i),lens=$('lens'),R=document.documentElement,c=$('c'),x=c.getContext('2d'),im=x.createImageData(365,24),N=new Intl.NumberFormat('en-GB');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,at=(d,h)=>P[d*24+h];
 // colours of the price map: paid hour cheap, paid hour dear, below zero, waiting cheap, waiting dear
@@ -398,7 +399,7 @@ $('copy').onclick=()=>copy($('url').href,'Link copied');
 // the search field that opens from the icon in the bar
 {const bar=document.querySelector('.bar2'),so=$('find-so'),sp=$('find-sp'),q=$('find-sq'),ul=$('find-sr').querySelector('ul'),low=s=>s.toLowerCase(),
 P=L.map(l=>({n:l.querySelector('h4').textContent.trim(),d:(l.querySelector('h4~p')||{textContent:''}).textContent.trim(),h:'#'+l.id,k:l.k,p:1})),
-Z=[['Interactive hub','Watch, try and ask all 14 projects','hub/','hub ask watch animation interactive slider game'],['CV','One page, with work experience and education','cv/','cv resume lebenslauf experience education job rajat kumar bio'],['Power prices of 2025','Set a price limit and see when a plant would run','','prices market smard electricity strom limit'],['Skills','Python, GAMS, MATLAB and more, with proof','','skills python gams matlab software'],['Checks','What was tested and what was not','','checks tests proof evidence limits quality'],['Contact','LinkedIn, GitHub, ResearchGate and ORCID','','contact linkedin github researchgate orcid write email']];
+Z=[['Interactive hub','Watch, try and ask 14 projects and 6 case studies','hub/','hub ask watch animation interactive slider game'],['CV','One page, with work experience and education','cv/','cv resume lebenslauf experience education job rajat kumar bio'],['Power prices of 2025','Set a price limit and see when a plant would run','','prices market smard electricity strom limit'],['Skills','Python, GAMS, MATLAB and more, with proof','','skills python gams matlab software'],['Checks','What was tested and what was not','','checks tests proof evidence limits quality'],['Contact','LinkedIn, GitHub, ResearchGate and ORCID','','contact linkedin github researchgate orcid write email']];
 const byName=n=>[...document.querySelectorAll('.dock a')].find(a=>low(a.textContent)==n);
 Z.forEach(z=>{const a=byName({'Power prices of 2025':'prices'}[z[0]]||low(z[0]));if(a&&!z[2])z[2]=a.hash});const ALL=[...P,...Z.filter(z=>z[2]).map(z=>({n:z[0],d:z[1],h:z[2],k:low(z.join(' '))}))];
 const paint=(el,s,w)=>{const r=w.length?new RegExp('('+w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'):0;(r?s.split(r):[s]).forEach((x,i)=>{if(r&&i%2){const m=document.createElement('mark');m.textContent=x;el.append(m)}else el.append(x)})};
@@ -416,7 +417,7 @@ const TB=[...document.querySelectorAll('.tabs a')],A=[...document.querySelectorA
 const DK=document.querySelectorAll('.write,.base,.map,.story canvas'),GL=[document.querySelector('.nav'),document.querySelector('.tabs')];let tq=0;function tone(){tq=0;const r=[...DK].map(e=>e.getBoundingClientRect()),y=[36,innerHeight-40];GL.forEach((g,i)=>g.classList.toggle('over',r.some(b=>b.height&&b.top<y[i]+32&&b.bottom>y[i]-32)))}addEventListener('scroll',()=>{tq=tq||requestAnimationFrame(tone)},{passive:true});addEventListener('resize',tone);tone();
 const M=document.querySelector('.drop');addEventListener('click',e=>{if(!M.contains(e.target)||e.target.closest('.drop a'))M.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&M.open){M.open=false;M.firstElementChild.focus()}});
 const V=document.querySelectorAll('.card,.bars');if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(s=>s.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});V.forEach(v=>{v.classList.add('reveal');io.observe(v)})}
-(()=>{@TOOLJS
+(()=>{
 const I=@TOOLS,B=$('ii'),st=$('is');let k=0,m,play=false,tm=0,busy=false,wide=0;const S=$('iw'),P=[...S.querySelectorAll('button')];
 function show(){const p=I[k];$('ic').textContent='Idea '+(k+1)+' of '+I.length;$('it').textContent=p.t;$('ir').textContent=p.r;$('il').textContent='';for(const[n,u]of[['Project page',p.l],['Code on GitHub',p.u]])if(u){const l=document.createElement('a');l.href=u;l.textContent=n;$('il').append(l)}m=tool($('id'),p.d);m.live(!play);$('iq').textContent=p.w;P.forEach((e,i)=>i==k?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));const c=P[k].parentNode;S.scrollTo({left:c.offsetLeft-(S.clientWidth-c.offsetWidth)/2,behavior:still||!wide?'auto':'smooth'})}
 const slide=(x,f)=>B.animate(f?[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}]:[{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-x}px)`}],{duration:f?380:200,easing:f?'cubic-bezier(.2,.8,.2,1)':'ease-in',fill:f?'none':'forwards'});
@@ -454,6 +455,7 @@ byHash();
 // the Watch button on every project card and in its reading window opens the moving drawing
 @PLAYERJS
 {const M=@MOVING,P=player(M,'Read the results',p=>{if(D.open)D.close();setTimeout(()=>{if(location.hash=='#'+p.r)byHash();else location.hash=p.r},60)});document.addEventListener('click',e=>{const b=e.target.closest('[data-watch]');if(b)P.show(M.findIndex(p=>p.r==b.dataset.watch))});
+document.querySelectorAll('[data-pic]').forEach(e=>{const p=M.find(p=>p.r==e.dataset.pic),s=P.pic(p);e.append(s);P.see.observe(s.firstChild);tool(e.closest('.card').querySelector('.case-tool'),p.d)});P.hold();
 // a link that ends with #watch-name opens the drawing directly
 const direct=()=>{const i=M.findIndex(p=>location.hash=='#watch-'+p.r);if(i>=0){document.getElementById(M[i].r).scrollIntoView({behavior:'instant',block:'center'});P.show(i)}};addEventListener('hashchange',direct);direct()}
 </script></body></html>

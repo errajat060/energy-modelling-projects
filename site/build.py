@@ -71,14 +71,17 @@ OTHER_PAPER = {"risk-averse-investment-planner-gams": (GIT + "risk-averse-invest
                "italy-h2-valley-rail-refueling-opt": (GIT + "italy-h2-valley-rail-refueling-opt/blob/main/paper/paper.md", "View draft")}
 # skill, what shows it, link text, link
 SKILLS = [
-    ("Optimization", "Linear, mixed-integer and nonlinear models in Python, MATLAB and GAMS, solved with HiGHS, CPLEX and other solvers", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
+    ("Optimization", "Linear, mixed-integer and nonlinear models of plants and power systems, in Python, MATLAB and GAMS", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
+    ("Comparing solvers", "Eight models solved again with CPLEX, HiGHS, CBC and others, with the same lowest cost each time", "Table of solvers", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
     ("Decisions under uncertainty", "Two-stage stochastic investment planning with CVaR in GAMS", "Risk-averse planner", GIT + "risk-averse-investment-planner-gams"),
     ("Checking results", "The same model written in Python, MATLAB and GAMS, with the answers compared by tests", "Pipeline study", GIT + "hydrogen-pipeline-vs-onsite-germany"),
+    ("Studying real projects", "Published facts of six hydrogen projects in Germany and Italy, with sources and one check calculation each", "Six case studies", "#real"),
     ("Thermodynamics", "Mass and energy balances, ideal gas against real gas properties", "Hydrogen vessel", GIT + "compressed-hydrogen-bunkering"),
     ("Dynamic simulation", "A complete PEM plant over time with three PI controllers", "PEM plant", GIT + "pem-electrolyzer-model"),
     ("Data", "German market prices of a whole year, downloaded by script and checked", "Price data and script", GIT + "electrolyzer-day-ahead-market-2025/tree/main/data"),
-    ("Interactive web pages", "JavaScript without a framework: the price map of 8760 hours, the slider, the search and the topic filter on this page", "Try the price tool", "#year"),
-    ("Explaining", "Short papers, lessons for beginners and pages with charts you can move", "Alkaline plant page", WEB + "alkaline-electrolysis-plant-balance/"),
+    ("Automatic tests", "Every change to a project is tested on GitHub, and a script looks for broken links and pages that are too wide for a phone", "Audit script", GIT + "energy-modelling-projects/blob/main/scripts/audit_site.py"),
+    ("Interactive web pages", "JavaScript without a framework: the price map of 8760 hours, the sliders, the search and the topic filter on this page", "Try the price tool", "#year"),
+    ("Explaining", "Short papers, lessons for beginners, moving drawings and pages with charts you can move", "Interactive hub", "hub/"),
 ]
 # software, a file that shows it. Programs without a free logo get a letter tile.
 EL = GIT + "electrolyzer-day-ahead-market-2025/blob/main/"
@@ -178,8 +181,7 @@ def card(topic, question, answer, repo, page, paper):
         return f'<a class="btn" href="{url}">{text}{about}</a>'
 
     branch = "master" if repo == "offshore-wind-hydrogen-water" else "main"
-    play = '<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1.5 1.2v11.6L11.8 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
-    links = [f'<button type="button" class="btn watch" data-watch="{repo}">{play}Watch{about}</button>']
+    links = [f'<button type="button" class="btn watch" data-watch="{repo}">{PLAY}Watch{about}</button>']
     links += [link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "View PDF")] if paper else []
     links += [link(*OTHER_PAPER[repo])] if repo in OTHER_PAPER else []
     links += [link(GIT + repo, "GitHub repo")] + ([link(f"{WEB}{repo}/", "Try it live")] if page else [])
@@ -379,9 +381,37 @@ def plain(text):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))).replace(" .", ".").replace(" ,", ",").strip()
 
 
+PLAY = '<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1.5 1.2v11.6L11.8 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+ARROW = '<svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>'
+
+
+def case_card(c):
+    """The same card as for a project. The label says that the project belongs to others, and there is no paper to cite."""
+    esc, name = html.escape, "case-" + c["i"]
+    about = f'<span class="sr"> for: {esc(c["t"])}</span>'
+    links = (f'<button type="button" class="btn watch" data-watch="{name}">{PLAY}Watch{about}</button>'
+             f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/site/cases.py">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>')
+    sources = "".join(f'<li><a href="{url}">{esc(text)}</a></li>' for text, url in c["l"])
+    panel = (f'<h2 id="pt" tabindex="-1">{esc(c["s"])}</h2><p class="by">Case study by Rajat Kumar. The project belongs to other companies, and I am not part of it. Facts as of {AS_OF}.</p>'
+             f'<div class="act">{links}</div><h3>{esc(c["t"])}</h3><ul class="find">{"".join(f"<li>{esc(x)}</li>" for x in c["f"])}</ul>'
+             f'<h3>My check</h3><p>{esc(c["k"])}</p><h3>My model that fits</h3><p><a href="{GIT}{c["r"]}">{esc(c["n"])}</a></p><h3>Sources</h3><ul class="find">{sources}</ul>')
+    return (f'<article class="card" id="{name}" data-t="real" data-k="{esc("case study real project " + c["s"] + " " + c["o"])}">'
+            f'<div class="hd"><p class="meta"><b>Case study</b><span>{c["o"]}</span></p>'
+            f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(c["t"])}">{SAVE}</button>'
+            f'<button type="button" class="round" data-share title="Share" aria-label="Share: {esc(c["t"])}">{SHARE}</button></div></div><h4>{esc(c["t"])}</h4><p class="answer"><b>{esc(c["s"])}.</b> {esc(c["f"][0])}</p>'
+            f'<div class="case-pic" data-pic="{name}"></div><p class="calc"><b>My check:</b> {esc(c["k"])}</p><div class="case-tool"></div>'
+            f'<div class="act"><button type="button" class="btn main" data-open>Read the facts and sources{about}</button>{links}</div><template>{panel}</template></article>')
+
+
+def case_group():
+    text = "These projects belong to other companies. I am not part of them. Each card has linked sources, one calculation of my own and sliders to try."
+    cards = "\n".join(case_card(c) for c in cases())
+    return f'<div class="group" id="real"><div class="head"><h3>Six real projects in Germany and Italy</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
+
+
 def cases():
     """The case studies for the hub: public projects of other companies, each with sources and the own model that fits."""
-    return [{"i": i, "s": s, "o": land, "t": t, "f": facts, "k": check, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": CASE_TOOLS[i]}
+    return [{"i": i, "s": s, "o": land, "t": t, "f": facts, "k": check, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": CASE_TOOLS[i], "r": repo}
             for i, s, land, t, facts, check, sources, repo, drawing, steps in CASES]
 
 
@@ -422,11 +452,15 @@ def knowledge():
 
 def scene_file(repo):
     """The moving drawing as its own picture, for GitHub pages. It follows the light or dark setting."""
-    drawing, steps = SCENES[repo]
+    if repo.startswith("case-"):
+        case = next(c for c in cases() if "case-" + c["i"] == repo)
+        name, drawing, steps = case["s"], case["v"], case["c"]
+    else:
+        name, (drawing, steps) = SHORT[repo], SCENES[repo]
     light = "--acc:#0F766E;--amb:#B45309;--pipe:#0284C7;--ink:#0F172A;--mute:#475569;--line:#CBD5E1;--solid:#fff;--plant:#F0F7FA;--on:#fff"
     dark = "--acc:#22d3ee;--amb:#fbbf24;--pipe:#38bdf8;--ink:#e2e8f0;--mute:#a9b6c8;--line:#334155;--solid:#0f172a;--plant:#0b1222;--on:#04212a"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="960" height="540" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">'
-            f"<title>{html.escape(SHORT[repo])}</title><desc>{html.escape(' '.join(steps))}</desc>"
+            f"<title>{html.escape(name)}</title><desc>{html.escape(' '.join(steps))}</desc>"
             f"<style>svg{{{light}}}@media(prefers-color-scheme:dark){{svg{{{dark}}}}}</style>"
             f'<rect width="320" height="180" rx="12" fill="var(--plant)"/>{drawing}</svg>\n')
 
@@ -445,13 +479,15 @@ def last_change():
 def build():
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
-    chips = button.format("all", "true", "All", len(PROJECTS)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
+    chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
     page = with_player(page)
     moving = [{"r": p[3], "s": SHORT[p[3]].replace("CO2", "CO₂"), "t": p[1], "v": SCENES[p[3]][0], "c": SCENES[p[3]][1]} for p in PROJECTS]
-    for key, value in {"@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join(group(*g) for g in GROUPS), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    moving += [{"r": "case-" + c["i"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in cases()]
+    for key, value in {"@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@QUIZ": script_json(quiz()), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
-                       "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>' for _, _, _, repo, live, _ in PROJECTS),
+                       "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
+                       "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
@@ -474,6 +510,6 @@ if __name__ == "__main__":
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc></url>\n" for path in ("", "hub/", "cv/"))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
-    for repo in SCENES:
+    for repo in [*SCENES, *("case-" + c["i"] for c in cases())]:
         (out.parent / "scenes" / f"{repo}.svg").write_text(scene_file(repo), encoding="utf-8")
     print(out.name, out.stat().st_size // 1000, "kB")
