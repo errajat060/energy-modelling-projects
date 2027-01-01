@@ -70,14 +70,15 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(build.strip(entries).count('data-k='), 33)
         self.assertIn("case studies describe projects by other companies", build.build())
 
-    def test_hero_rotation_includes_every_entry(self):
+    def test_top_list_includes_every_entry(self):
         page = build.build()
-        data = page.split("(()=>{const L=", 1)[1].split(",A=$('ra')", 1)[0]
-        entries = json.loads(data)
+        section = page.split('<section class="top-projects"', 1)[1].split('</section>', 1)[0]
         expected = {p[3] for p in build.PROJECTS} | {c["a"] for c in build.studies() + build.cases()}
-        self.assertEqual(len(entries), 33)
-        self.assertEqual({entry[0] for entry in entries}, expected)
-        self.assertTrue(all(entry[1].startswith("Case study: ") for entry in entries[-6:]))
+        for entry in expected:
+            self.assertIn(f'href="#{entry}"', section)
+        self.assertEqual(section.count('<li>'), 33)
+        self.assertIn("Case studies of other companies (6)", section)
+        self.assertNotIn('class="studio-wave"', page)
 
     def test_additional_software_links_show_the_evidence(self):
         page = build.build()
@@ -206,6 +207,23 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("c=C.getContext('2d')", page)
         self.assertNotIn("startAir3d", page)
         self.assertNotIn("Drag the scene", page)
+
+    def test_footer_links_to_profiles_and_evidence(self):
+        footer = build.build().split('<section class="footer-evidence"', 1)[1].split('</section>', 1)[0]
+        for _, name, _, url in build.PROOF:
+            with self.subTest(name=name):
+                self.assertIn(f'href="{url}"', footer)
+                self.assertIn(name, footer)
+        self.assertIn(f'href="{build.CONTACT[1][2]}"', footer)
+        self.assertIn('href="#how"', footer)
+
+    def test_audio_services_are_links_not_embedded_media(self):
+        page = build.build()
+        section = page.split('aria-labelledby="audio-services-heading"', 1)[1].split('</section>', 1)[0]
+        for url in ("https://open.spotify.com/", "https://music.apple.com/", "https://music.youtube.com/", "https://soundcloud.com/"):
+            self.assertIn(f'href="{url}"', section)
+        self.assertNotIn("<iframe", section)
+        self.assertIn("no partnership is implied", section)
 
     def test_project_topics_link_to_related_projects(self):
         projects = {p[3] for p in build.PROJECTS}

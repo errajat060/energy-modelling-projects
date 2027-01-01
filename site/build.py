@@ -473,7 +473,7 @@ def carousel_ideas():
 # what each public link shows: icon, name, explanation, address
 PROOF = [
     ("orcid", "ORCID", "My researcher ID, 0009-0009-8115-8099.", CONTACT[3][2]),
-    ("researchgate", "ResearchGate", "My research profile.", CONTACT[2][2]),
+    ("researchgate", "ResearchGate", "My profile, publications and any listed DOIs.", CONTACT[2][2]),
     ("linkedin", "LinkedIn", "Studies, work experience and posts.", CONTACT[0][2]),
     ("github", "Code on GitHub", "Every project with its full code and history.", CONTACT[1][2]),
     ("check", "Check report", "What I ran again for each project, and what I did not.", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
@@ -540,8 +540,8 @@ def plain(text):
 
 def audio_buttons(key, title):
     return [
-        f'<button type="button" class="btn listen" data-speak="{key}" data-language="pa" aria-label="ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ: {html.escape(title)}">ਪੰਜਾਬੀ ਸੁਣੋ</button>',
-        f'<button type="button" class="btn listen" data-speak="{key}" data-language="de" aria-label="Auf Deutsch anhören: {html.escape(title)}">Deutsch hören</button>',
+        f'<button type="button" class="btn listen" data-speak="{key}" data-language="pa" aria-pressed="false" aria-label="ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ: {html.escape(title)}">ਪੰਜਾਬੀ ਸੁਣੋ</button>',
+        f'<button type="button" class="btn listen" data-speak="{key}" data-language="de" aria-pressed="false" aria-label="Auf Deutsch anhören: {html.escape(title)}">Deutsch hören</button>',
     ]
 
 
@@ -690,6 +690,20 @@ def last_change():
     return f"{int(d)} {month} {y}"
 
 
+def top_projects():
+    groups = [
+        ("Project repositories", [(p[3], SHORT[p[3]]) for p in PROJECTS]),
+        ("Small models", [(c["a"], c["s"]) for c in studies()]),
+        ("Case studies of other companies", [(c["a"], c["s"]) for c in cases()]),
+    ]
+    return "".join(
+        f'<h3>{html.escape(title)} ({len(items)})</h3><ul>'
+        + "".join(f'<li><a href="#{html.escape(key, quote=True)}">{html.escape(name)}</a></li>' for key, name in items)
+        + '</ul>'
+        for title, items in groups
+    )
+
+
 def build():
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
@@ -701,7 +715,7 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS] + [[c["a"], c["y"] + ": " + c["s"], c["t"]] for c in studies() + cases()]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
@@ -709,6 +723,7 @@ def build():
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(f'<a href="{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in TOOL_LINKS) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
+                       "@FOOTPROOF": "".join(f'<li><a href="{html.escape(url, quote=True)}"><b>{html.escape(name)}</b><span>{html.escape(text)}</span></a></li>' for name, text, url in [("GitHub profile", "Repositories and public activity.", CONTACT[1][2]), *((name, text, url) for _, name, text, url in PROOF), ("Test runs", "Find the project checks.", "#how")]),
                        "@AUDIO_DATA": json.dumps(AUDIO_TEXT, ensure_ascii=False, separators=(",", ":")),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),

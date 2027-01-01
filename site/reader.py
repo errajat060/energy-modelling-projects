@@ -21,12 +21,9 @@ def button(lang, css=""):
 
 
 def reader(lang, blocks=None):
-    """The bar at the bottom, its style and its script. Only the Punjabi page needs the letter conversion."""
+    """The bar and script, including shared voice selection for the card narrator."""
     words = {**WORDS[lang], **({"blocks": blocks} if blocks else {})}
     script = (HERE / "reader.js").read_text(encoding="utf-8")
-    if lang != "pa":
-        a, b = script.index("// Few devices"), script.index("(()=>{")
-        script = (script[:a] + script[b:]).replace("devanagari(L[i])", "L[i]")
     page = (HERE / "reader.html").read_text(encoding="utf-8").replace("@READERJS@", script)
     page = page.replace("@READER@", json.dumps({"lang": lang, **{k: words[k] for k in ("play", "pause", "none", "hindi", "blocks") if k in words}}, ensure_ascii=False))
     for key in ("listen", "back", "next", "pause", "slow", "close"):

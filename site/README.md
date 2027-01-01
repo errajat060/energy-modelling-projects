@@ -13,6 +13,7 @@ Cloudflare Pages is optional. It starts when the repository has the secrets `CLO
 - `cases.py`: the six case studies on the hub, with facts, sources, own calculation and drawing. The projects belong to other companies.
 - `template.html`: layout, style and script of the page.
 - The city and carbon-capture illustration in `template.html` uses a 2D canvas; `air3d.js` is retained but is not included on the current page.
+- Card narration uses device voices. Punjabi falls back to approximate Devanagari transliteration with a Hindi voice; English prefers UK voices, and voice quality and accent depend on the device.
 - `cv.html`: the one-page CV, with print styles for A4.
 - `icons/`: logos of LinkedIn, GitHub, ResearchGate and ORCID from [Simple Icons](https://simpleicons.org), CC0. The logos are trademarks of their owners. The handshake is from [Lucide](https://lucide.dev), ISC licence, see `icons/lucide-LICENSE.txt`. The other icons are drawn in `build.py`.
 

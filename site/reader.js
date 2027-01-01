@@ -7,23 +7,32 @@ function devanagari(text){
     .replace(/[ਁ-੍]/g,c=>String.fromCharCode(c.charCodeAt(0)-256))
     .replace(/%/g,' प्रतिशत').replace(/EUR\/MWh/g,'यूरो').replace(/EUR/g,'यूरो').replace(/(\d),(\d)/g,'$1$2').normalize('NFC');
 }
+function preferredVoice(voices,lang){
+  const matching=voices.filter(v=>new RegExp('^'+lang+'([-_]|$)','i').test(v.lang));
+  const score=v=>(lang==='en'&&/^en[-_]gb$/i.test(v.lang)?100:0)+
+    (lang==='pa'&&/^pa[-_]in$/i.test(v.lang)?10:0)+
+    (/premium|enhanced|natural|neural|siri|google/i.test(v.name)?4:0)+(v.localService?1:0);
+  return matching.sort((a,b)=>score(b)-score(a))[0];
+}
 (()=>{
   const $=i=>document.getElementById(i),s=window.speechSynthesis,bar=$('rd-bar'),W=@READER@;
   if(!s||!window.SpeechSynthesisUtterance)return;
   $('rd-say').hidden=false;s.getVoices();
   let blocks=[];
   const collect=()=>{blocks=[...document.querySelectorAll(W.blocks)].filter(b=>b.getClientRects().length)};
-  const find=l=>{const v=s.getVoices().filter(v=>new RegExp('^'+l+'([-_]|$)','i').test(v.lang));const good=x=>(/premium|enhanced|natural|neural|siri|google/i.test(x.name)?2:0)+(x.localService?1:0);return v.sort((a,b)=>good(b)-good(a))[0]};
+  const find=l=>preferredVoice(s.getVoices(),l);
   let at=0,run=0,on=false,slow=false;
   const paint=()=>{$('rd-play').setAttribute('aria-label',on?W.pause:W.play);bar.classList.toggle('on',on);$('rd-where').textContent=(at+1)+' / '+blocks.length};
   const mark=()=>{document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));const b=blocks[at];b.classList.add('rd-now');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,side=b.closest('.grid');
     if(side&&side.scrollWidth>side.clientWidth+4){b.closest('.card').scrollIntoView({inline:'start',block:'nearest',behavior:'instant'})}
     const r=b.getBoundingClientRect(),y=r.top-innerHeight*.28;if(r.top<90||r.bottom>innerHeight-130)scrollBy({top:y,behavior:calm||Math.abs(y)>innerHeight*1.5?'instant':'smooth'})};
   const pause=()=>{on=false;run++;s.cancel();paint()};
+  document.addEventListener('site-card-start',()=>{if(on)pause()});
   const speak=()=>{
     const pa=find(W.lang),hi=W.lang==='pa'&&find('hi');
     if(!pa&&!hi&&s.getVoices().length){pause();$('rd-note').textContent=W.none;return}
     $('rd-note').textContent=hi&&!pa?W.hindi:'';
+    document.dispatchEvent(new Event('site-reader-start'));
     const me=++run;s.cancel();on=true;paint();mark();
     const b=blocks[at],parts=[...b.querySelectorAll(':scope>b,:scope>span')],text=parts.length?[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(W.lang==='pa'?'। ':'. '):b.getAttribute('aria-label')||b.textContent;
     const L=text.replace(/\s+/g,' ').split(/(?<=[।?!]|[^\d\s]{2}\.)\s+/).filter(x=>/[^\s।?]/.test(x));let i=0;
