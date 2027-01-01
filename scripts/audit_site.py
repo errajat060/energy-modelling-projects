@@ -68,7 +68,7 @@ def counts(found):
     hub = found["hub/index.html"]
     projects = json.loads(re.search(r"const D=(\[.*?\]),C=", hub, re.S)[1])
     cases = json.loads(re.search(r",C=(\[.*?\]),\$=", hub, re.S)[1])
-    problems = [] if (len(projects), len(cases)) == (14, 11) else [f"hub: {len(projects)} projects and {len(cases)} new models and case studies"]
+    problems = [] if (len(projects), len(cases)) == (14, 14) else [f"hub: {len(projects)} projects and {len(cases)} new models and case studies"]
     for words in ("MIT licence", "SMARD.de, CC BY 4.0", "working papers, not peer reviewed", "These projects belong to other companies", "First estimates, without papers"):
         if words not in hub:
             problems.append(f"hub: the note '{words}' is missing")

@@ -1,0 +1,22 @@
+name: Email GitHub traffic report
+on:
+  schedule:
+    - cron: "17 8 */3 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  traffic-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Send the report
+        run: python scripts/traffic_report.py
+        env:
+          GH_TRAFFIC_TOKEN: ${{ secrets.GH_TRAFFIC_TOKEN }}
+          GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TRAFFIC_REPORT_TO: ${{ secrets.TRAFFIC_REPORT_TO }}

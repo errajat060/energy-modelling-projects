@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The hub shows the 14 projects, 8 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources.
+The website shows 28 entries: 14 project repositories, 8 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -66,6 +66,19 @@ More tools: [HTML](site/template.html) · [CSS](site/tool.css) · [WebGL](site/t
 - **Sources:** every idea, number and data set names where it comes from. Own assumptions are marked.
 - **Limits next to the results:** at 350 bar the ideal gas law gives 20 % more hydrogen in a vessel than real gas data. The [project](https://github.com/errajat060/compressed-hydrogen-bunkering) shows both.
 - **AI tools** help me with code and text. The numbers come from running the code.
+
+## GitHub traffic reports by email
+
+The open-source [report script](scripts/traffic_report.py) can email a report every third day using GitHub Actions. It reports GitHub repository views and daily unique visitors for the three latest complete UTC days. GitHub's top repository paths and referrers cover its rolling 14-day window. These are repository metrics, not website page views or clicks on links in email; unique counts do not identify people.
+
+To enable delivery, add these as repository Actions secrets under **Settings → Secrets and variables → Actions**:
+
+- `GH_TRAFFIC_TOKEN`: a fine-grained token limited to this repository with **Administration: read-only** permission. The token owner needs access to repository traffic.
+- `GMAIL_SENDER`: the Gmail address used to send the report.
+- `GMAIL_APP_PASSWORD`: a Google app password for that account, not its sign-in password.
+- `TRAFFIC_REPORT_TO`: the destination email address.
+
+The schedule runs at 08:17 UTC on every third day of the month; the interval can shift at month boundaries. The [workflow](.github/workflows/traffic-report.yml) and [report source](scripts/traffic_report.py) are public. No traffic token or Gmail credential belongs in the repository.
 
 ## Official data I use
 

@@ -42,7 +42,7 @@ OFFICIAL_EN = {
 DE = {
     "code": "de", "locale": "de_DE", "name": "Deutsch",
     "title": "Rajat Kumar: Modelle für Wasserstoff und Stromsysteme",
-    "desc": "14 offene Energiemodelle, 8 neue kleine Modelle und 6 Fallstudien zu echten Wasserstoffprojekten, kurz auf Deutsch. Mit Code, Quellen und amtlichen Daten.",
+    "desc": "28 Beiträge zu Wasserstoff und Strom: 14 offene Projekte, 8 neue kleine Modelle und 6 Fallstudien zu echten Wasserstoffprojekten, kurz auf Deutsch. Mit Code, Quellen und amtlichen Daten.",
     "skip": "Direkt zum Inhalt", "langs": "Sprache", "signs": ["Handschlag, ein Zeichen für Zusammenhalt", "Handschlag", "Drei Menschen in einem Ring, ein Zeichen für Menschlichkeit", "Menschlichkeit"],
     "h1": "Wasserstoff erzeugen, wenn Strom günstig ist",
     "lead": "Wer teure Stunden meidet, senkt in meinem Modell die Kosten von 6,24 auf 5,84 EUR/kg. Alle deutschen Strompreise von 2025 sind dabei vorab bekannt.",
@@ -107,7 +107,7 @@ DE = {
 IT = {
     "code": "it", "locale": "it_IT", "name": "Italiano",
     "title": "Rajat Kumar: modelli per idrogeno e sistemi elettrici",
-    "desc": "14 modelli energetici aperti, 5 nuovi piccoli modelli e 6 casi di studio su progetti reali di idrogeno, in breve in italiano. Con codice, fonti e dati ufficiali.",
+    "desc": "28 contenuti su idrogeno ed elettricità: 14 progetti aperti, 8 nuovi piccoli modelli e 6 casi di studio su progetti reali di idrogeno. In breve, con codice, fonti e dati ufficiali.",
     "skip": "Vai al contenuto", "langs": "Lingua", "signs": ["Stretta di mano, un segno di unione", "Stretta di mano", "Tre persone in un cerchio, un segno di umanità", "Umanità"],
     "h1": "Produrre idrogeno quando l’elettricità costa poco",
     "lead": "Evitando le ore più care, nel mio modello il costo scende da 6,24 a 5,84 EUR/kg. Tutti i prezzi tedeschi dell’elettricità del 2025 sono noti in anticipo.",

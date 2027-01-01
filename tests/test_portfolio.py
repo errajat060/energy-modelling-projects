@@ -45,11 +45,27 @@ class PortfolioTests(unittest.TestCase):
     def test_home_page_is_built_from_the_script(self):
         self.assertEqual((ROOT / "docs" / "index.html").read_text(encoding="utf-8"), build.protect(build.build()))
 
+    def test_home_page_counts_all_entries_and_links_the_github_project_list(self):
+        page = build.build()
+        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases())
+        self.assertEqual(total, 28)
+        self.assertIn(f"<b>{total}</b> total entries", page)
+        self.assertIn(
+            'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
+            page,
+        )
+        self.assertIn("See all 28 entries", page)
+        self.assertIn("28 portfolio entries", build.build_hub())
+
     def test_additional_software_links_show_the_evidence(self):
         page = build.build()
         for name, path in (("HTML", "site/template.html"), ("CSS", "site/tool.css"),
                            ("WebGL", "site/template.html"), ("SVG", "site/scenes.py"),
-                           ("unittest", "tests/test_portfolio.py"), ("Git", ".github/workflows/deploy.yml")):
+                           ("unittest", "tests/test_portfolio.py"), ("Git", ".github/workflows/deploy.yml"),
+                           ("CBC solver", "CHECKS.md"), ("SoPlex solver", "CHECKS.md"),
+                           ("IPOPT solver", "CHECKS.md"), ("CONOPT solver", "CHECKS.md"),
+                           ("SCIP solver", "CHECKS.md"), ("GNU Octave", "CHECKS.md"),
+                           ("Playwright", "scripts/audit_site.py")):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / path).is_file())
                 self.assertIn(build.software("", name, build.GIT + "energy-modelling-projects/blob/main/" + path), page)
@@ -167,6 +183,23 @@ class PortfolioTests(unittest.TestCase):
             with self.subTest(card=item["a"]):
                 self.assertIn(f'href="#{item["r"]}"', build.related_links(item["r"], include_parent=True))
         self.assertIn("<summary><span>Show more</span>", build.build())
+
+    def test_project_cards_link_to_their_source_and_inspiration_notes(self):
+        page = build.build()
+        for project in build.PROJECTS:
+            repo = project[3]
+            branch = "master" if repo == "offshore-wind-hydrogen-water" else "main"
+            source = f'{build.GIT}{repo}/blob/{branch}/README.md'
+            with self.subTest(repo=repo):
+                self.assertIn(f'href="{source}">Project sources and inspiration', page)
+                self.assertIn(f'href="{source}">Open the source notes on GitHub', page)
+
+    def test_security_dashboard_links_only_to_this_repository(self):
+        page = build.build()
+        self.assertIn("Repository security dashboard", page)
+        self.assertIn("This site does not scan third-party systems.", page)
+        for path in ("security/code-scanning", "security/dependabot", "security/secret-scanning", "actions"):
+            self.assertIn(f"https://github.com/errajat060/energy-modelling-projects/{path}", page)
 
     def test_credibility_section_explains_what_is_and_is_not_verified(self):
         page = build.build()

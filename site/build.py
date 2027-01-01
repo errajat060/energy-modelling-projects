@@ -105,12 +105,19 @@ EL = GIT + "electrolyzer-day-ahead-market-2025/blob/main/"
 SOFTWARE = [
     ("python", "Python", GIT + "energy-modelling-projects/blob/main/studies/models.py"), ("", "MATLAB", EL + "matlab/model.m"),
     ("", "GAMS", GIT + "risk-averse-investment-planner-gams"), ("", "HiGHS solver", GIT + "offshore-wind-hydrogen-water"), ("", "CPLEX solver", GIT + "solar-hydrogen-microgrid-sizing"),
+    ("", "CBC solver", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
+    ("", "SoPlex solver", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
+    ("", "IPOPT solver", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
+    ("", "CONOPT solver", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
+    ("", "SCIP solver", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
+    ("", "GNU Octave", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
     ("numpy", "NumPy", GIT + "electrolyzer-waste-heat-district-energy"), ("scipy", "SciPy", GIT + "solar-hydrogen-microgrid-sizing"),
     ("pandas", "pandas", GIT + "italy-h2-valley-rail-refueling-opt"), ("plotly", "Plotly", WEB + "alkaline-electrolysis-plant-balance/"),
     ("jupyter", "Jupyter", EL + "notebook.ipynb"), ("", "Excel", EL + "results/calculator.xlsx"), ("latex", "LaTeX", EL + "paper/paper.tex"),
     ("", "HTML", GIT + "energy-modelling-projects/blob/main/site/template.html"),
     ("", "CSS", GIT + "energy-modelling-projects/blob/main/site/tool.css"),
     ("javascript", "JavaScript", GIT + "energy-modelling-projects/blob/main/site/template.html"),
+    ("", "Playwright", GIT + "energy-modelling-projects/blob/main/scripts/audit_site.py"),
     ("", "WebGL", GIT + "energy-modelling-projects/blob/main/site/template.html"),
     ("", "SVG", GIT + "energy-modelling-projects/blob/main/site/scenes.py"),
     ("", "unittest", GIT + "energy-modelling-projects/blob/main/tests/test_portfolio.py"),
@@ -254,6 +261,7 @@ def card(topic, question, answer, repo, page, paper):
     links += [link(f"{GIT}{repo}/blob/{branch}/paper/paper.pdf", "View PDF")] if paper else []
     links += [link(*OTHER_PAPER[repo])] if repo in OTHER_PAPER else []
     links += [link(GIT + repo, "GitHub repo")] + [link(f"{GIT}{repo}/actions", "Test runs")]
+    links.append(link(f"{GIT}{repo}/blob/{branch}/README.md", "Project sources and inspiration"))
     links.append(f'<button type="button" class="btn" data-bib="{repo}">Copy BibTeX{about}</button>')
     links.extend(audio_buttons(repo, question))
     keys = tags(topic, repo)
@@ -265,6 +273,7 @@ def card(topic, question, answer, repo, page, paper):
     parts = [f'<h2 id="pt" tabindex="-1">{esc(data["title"])}</h2><p class="by">Rajat Kumar, {data["date"][:4]}. Not peer reviewed.</p>',
              f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>{test}',
              f'<h3>{"Abstract" if paper else "About"}</h3><p>{esc(data["abstract"])}</p>',
+             f'<h3>Sources and inspiration</h3><p>The project README records any source or topic inspiration and explains its assumptions. <a href="{GIT}{repo}/blob/{branch}/README.md">Open the source notes on GitHub</a>.</p>',
              f'<h3>Key results</h3><ul class="find">{"".join(f"<li>{esc(r)}</li>" for r in data["results"])}</ul>']
     parts.append(related_links(repo))
     if data["equations"]:
