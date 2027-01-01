@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 45](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 7](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 16](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-45 + 10 + 7 = 62. Die 16 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 48](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 18](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+48 + 10 + 9 = 67. Die 18 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -150,6 +150,32 @@ Das ist die dritte Reihe mit Fragen aus Projekten in Deutschland und Italien: W�
 <summary>Lizenz und Unabhängigkeit</summary>
 
 Mein Code und Text: MIT-Lizenz. Strompreise und Erzeugung: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zu Speichern, Leitungen und Turbinen
+
+Das ist die vierte Reihe mit Fragen aus Projekten in Deutschland und Italien: eine Salzkaverne, das Entgelt für das Wasserstoffnetz, Windstrom für einen Chemiestandort, Wasserstoff im Gasnetz einer Stadt und eine Gasturbine mit Wasserstoff. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C16 Was eine Wasserstoffkaverne einbringt](https://errajat060.github.io/energy-modelling-projects/company-questions-4/de/#c16): In diesem Modell nicht. Mit einem Speicher für 3 Tage spart eine Wasserstoffanlage 70 Millionen EUR Stromkosten pro Jahr. Eine Kaverne mit 230 GWh spart 75 Millionen EUR, also kaum mehr. Große Kavernen nützen an anderer Stelle: Wird der gleiche Wasserstoff nur in den 1.000 teuersten Stunden des Jahres gebraucht, muss der Speicher 217 GWh fassen.
+- [C17 Ein Entgelt für das ganze Wasserstoffnetz](https://errajat060.github.io/energy-modelling-projects/company-questions-4/de/#c17): Rund 78 GW bis 2040, Einspeisung und Ausspeisung zusammen. Kommen diese Buchungen fünf Jahre später, müsste das Entgelt 28,8 EUR betragen. Für ein kg kosten Einspeisung und Ausspeisung 0,33 EUR, wenn sie 6.000 Volllaststunden im Jahr genutzt werden, und 0,98 EUR bei 2.000 Stunden.
+- [C18 Überschüssiger Windstrom als Dampf](https://errajat060.github.io/energy-modelling-projects/company-questions-4/de/#c18): Mit 100 MW Windstrom sind 42 % des Bedarfs in derselben Stunde gedeckt, mit 200 MW 62 %. Der Überschuss bringt dann am Markt 69 EUR/MWh, während der mittlere Preis bei 89 EUR liegt. Ein Elektrokessel, der daraus in billigen Stunden Dampf macht, hebt das auf 81 EUR. Mit Entgelten von 20 EUR/MWh auf seinen Strom lohnt sich der Kessel kaum noch.
+- [C19 Solarer Wasserstoff im Gasnetz einer Stadt](https://errajat060.github.io/energy-modelling-projects/company-questions-4/de/#c19): Rund 5 800 Haushalte bei 20 %. Mit dem Jahresmittel würde man nur 1 800 erwarten. Ohne den Tank für 550 kg sind es 11 000 Haushalte, mit einer Grenze von 5 % rund 25 900.
+- [C20 Eine Gasturbine mit Wasserstoff](https://errajat060.github.io/energy-modelling-projects/company-questions-4/de/#c20): Mit Erdgas läuft es rund 5 900 Stunden im Jahr. Ist die Hälfte des Volumens Wasserstoff zu 4 EUR/kg, sind es nur 2 200. Die Hälfte des Volumens ist nur 23 % der Energie, aber schon 8,9 t Wasserstoff pro Stunde. So viel wie Gas mit seinem CO₂-Preis kostet Wasserstoff erst bei 1,7 EUR/kg.
+
+[Code und Daten auf GitHub](studies/c16-c20)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, GNU Octave und mit einer anderen Methode in Python ein zweites Mal gerechnet. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
 
 </details>
 

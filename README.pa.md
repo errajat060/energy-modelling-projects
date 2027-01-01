@@ -8,8 +8,8 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
-**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 45](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 7](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 16](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
-45 + 10 + 7 = 62। ਇਟਲੀ ਦੇ 16 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 48](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 18](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+48 + 10 + 9 = 67। ਇਟਲੀ ਦੇ 18 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
@@ -150,6 +150,32 @@
 <summary>ਲਾਇਸੰਸ</summary>
 
 ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ ਤੇ ਅੰਕੜੇ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਮੌਸਮ: Copernicus ਦਾ ERA5, Open-Meteo.com ਤੋਂ, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
+
+</details>
+
+## ਹਾਈਡ੍ਰੋਜਨ ਸਾਂਭਣ, ਪਾਈਪਾਂ ਤੇ ਟਰਬਾਈਨਾਂ ਬਾਰੇ ਪੰਜ ਸਵਾਲ
+
+ਜਰਮਨੀ ਤੇ ਇਟਲੀ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ: ਜ਼ਮੀਨ ਹੇਠ ਲੂਣ ’ਚ ਬਣਿਆ ਗੋਦਾਮ, ਪਾਈਪਾਂ ਦਾ ਕਿਰਾਇਆ, ਫ਼ੈਕਟਰੀ ਲਈ ਹਵਾ ਦੀ ਬਿਜਲੀ, ਸ਼ਹਿਰ ਦੀ ਗੈਸ ’ਚ ਹਾਈਡ੍ਰੋਜਨ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਵਾਲੀ ਟਰਬਾਈਨ। ਜਵਾਬ ਮੈਂ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲਾਂ ਨਾਲ ਕੱਢੇ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ। ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ.
+
+- [C16 ਜ਼ਮੀਨ ਹੇਠਲੇ ਗੋਦਾਮ ਦੀ ਕਮਾਈ](https://errajat060.github.io/energy-modelling-projects/company-questions-4/pa/#c16): ਇਸ ਮਾਡਲ ’ਚ ਨਹੀਂ। 3 ਦਿਨਾਂ ਵਾਲੇ ਗੋਦਾਮ ਨਾਲ ਸਾਲ ਦੀ ਬਿਜਲੀ ਦੇ 70 ਮਿਲੀਅਨ ਯੂਰੋ ਬਚਦੇ। 230 GWh ਵਾਲੇ ਨਾਲ 75 ਮਿਲੀਅਨ, ਬੱਸ ਥੋੜ੍ਹੇ ਹੀ ਵੱਧ। ਵੱਡਾ ਗੋਦਾਮ ਹੋਰ ਕੰਮ ਆਉਂਦਾ: ਜੇ ਓਨੀ ਹੀ ਹਾਈਡ੍ਰੋਜਨ ਸਿਰਫ਼ ਸਾਲ ਦੇ ਸਭ ਤੋਂ ਮਹਿੰਗੇ 1,000 ਘੰਟਿਆਂ ’ਚ ਚਾਹੀਦੀ ਹੋਵੇ, ਤਾਂ 217 GWh ਸਾਂਭਣੀ ਪੈਂਦੀ।
+- [C17 ਸਾਰੀਆਂ ਪਾਈਪਾਂ ਦਾ ਇੱਕੋ ਕਿਰਾਇਆ](https://errajat060.github.io/energy-modelling-projects/company-questions-4/pa/#c17): 2040 ਤੱਕ ਲਗਭਗ 78 GW, ਪਾਉਣ ਤੇ ਕੱਢਣ ਵਾਲੀ ਮਿਲਾ ਕੇ। ਜੇ ਇਹ ਪੰਜ ਸਾਲ ਲੇਟ ਹੋਵੇ ਤਾਂ ਕਿਰਾਇਆ 28.8 ਯੂਰੋ ਚਾਹੀਦਾ। ਪਾਈਪ ਸਾਲ ’ਚ 6,000 ਘੰਟੇ ਭਰੀ ਚੱਲੇ ਤਾਂ ਇੱਕ ਕਿਲੋ ਦਾ ਕਿਰਾਇਆ 0.33 ਯੂਰੋ, 2,000 ਘੰਟੇ ਚੱਲੇ ਤਾਂ 0.98 ਯੂਰੋ।
+- [C18 ਹਵਾ ਦੀ ਵਾਧੂ ਬਿਜਲੀ ਤੋਂ ਭਾਫ਼](https://errajat060.github.io/energy-modelling-projects/company-questions-4/pa/#c18): 100 MW ਨਾਲ ਲੋੜ ਦਾ 42 % ਉਸੇ ਘੰਟੇ ਪੂਰਾ ਹੁੰਦਾ, 200 MW ਨਾਲ 62 %। ਫਿਰ ਵਾਧੂ ਬਿਜਲੀ ਮੰਡੀ ’ਚ 69 EUR/MWh ਦੀ ਵਿਕਦੀ, ਜਦਕਿ ਔਸਤ ਭਾਅ 89 ਯੂਰੋ। ਸਸਤੇ ਘੰਟਿਆਂ ’ਚ ਬਿਜਲੀ ਵਾਲਾ ਬਾਇਲਰ ਉਹਤੋਂ ਭਾਫ਼ ਬਣਾਵੇ ਤਾਂ 81 ਯੂਰੋ ਮਿਲਦੇ। ਜੇ ਬਾਇਲਰ ਦੀ ਬਿਜਲੀ ਉੱਤੇ 20 EUR/MWh ਕਿਰਾਇਆ ਲੱਗੇ ਤਾਂ ਬਾਇਲਰ ਮਸਾਂ ਹੀ ਪੁੱਗਦਾ।
+- [C19 ਸ਼ਹਿਰ ਦੀ ਗੈਸ ’ਚ ਧੁੱਪ ਵਾਲੀ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/company-questions-4/pa/#c19): 20 % ਨਾਲ ਲਗਭਗ 5,800 ਘਰ। ਸਾਲ ਦੀ ਔਸਤ ਨਾਲ ਗਿਣੀਏ ਤਾਂ ਸਿਰਫ਼ 1,800 ਲੱਗਦੇ। 550 ਕਿਲੋ ਵਾਲੀ ਟੈਂਕੀ ਤੋਂ ਬਿਨਾਂ 11,000 ਘਰ, ਤੇ ਜੇ ਹੱਦ 5 % ਹੋਵੇ ਤਾਂ ਲਗਭਗ 25,900 ਘਰ।
+- [C20 ਹਾਈਡ੍ਰੋਜਨ ਵਾਲੀ ਗੈਸ ਟਰਬਾਈਨ](https://errajat060.github.io/energy-modelling-projects/company-questions-4/pa/#c20): ਆਮ ਗੈਸ ਨਾਲ ਸਾਲ ’ਚ ਲਗਭਗ 5,900 ਘੰਟੇ। ਅੱਧੀ ਹਾਈਡ੍ਰੋਜਨ ਰਲੀ ਹੋਵੇ, 4 ਯੂਰੋ ਕਿਲੋ ਵਾਲੀ, ਤਾਂ ਸਿਰਫ਼ 2,200 ਘੰਟੇ। ਅੱਧੀ ਗੈਸ ਊਰਜਾ ਦਾ ਸਿਰਫ਼ 23 % ਬਣਦੀ, ਪਰ ਘੰਟੇ ਦੀ 8.9 ਟਨ ਹਾਈਡ੍ਰੋਜਨ ਲੱਗਦੀ। ਗੈਸ ਤੇ ਉਹਦੀ CO₂ ਦੇ ਖ਼ਰਚੇ ਦੇ ਬਰਾਬਰ ਹਾਈਡ੍ਰੋਜਨ 1.7 ਯੂਰੋ ਕਿਲੋ ਉੱਤੇ ਹੀ ਆਉਂਦੀ।
+
+[GitHub ਉੱਤੇ ਕੋਡ ਤੇ ਡੇਟਾ](studies/c16-c20)
+
+<details>
+<summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
+
+21 ਮੁਕਾਬਲੇ, 21 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ’ਚ, GNU Octave ’ਚ ਤੇ Python ਦੇ ਦੂਜੇ ਤਰੀਕੇ ਨਾਲ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। MATLAB ਹਾਲੇ ਨਹੀਂ ਚਲਾਇਆ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ</summary>
+
+ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਮੌਸਮ: Copernicus ਦਾ ERA5, Open-Meteo.com ਤੋਂ, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
 
 </details>
 

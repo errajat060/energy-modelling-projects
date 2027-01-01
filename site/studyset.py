@@ -1,6 +1,6 @@
 """Shows a set of small studies: a block for the home page and short pages, one page per language, and a README section.
 
-Used by germany.py (P31 to P35), thermo.py (TC-01 to TC-04), companies.py (C01 to C05), companies2.py (C06 to C10) and companies3.py (C11 to C15). All numbers come from the data files of the studies.
+Used by germany.py (P31 to P35), thermo.py (TC-01 to TC-04), companies.py (C01 to C05), companies2.py (C06 to C10), companies3.py (C11 to C15) and companies4.py (C16 to C20). All numbers come from the data files of the studies.
 """
 from collections import Counter
 
@@ -16,10 +16,10 @@ STYLE = ("<style>.ge{display:grid;gap:16px;grid-template-columns:repeat(auto-fit
 class Studies:
     """ids, T: texts per language, N: numbers in the texts (value, decimals), bars(i, code): label, value, decimals, unit."""
 
-    def __init__(self, ids, texts, values, checks, bars, evidence, folder, slug, anchor, figure, size, sources, related=None):
+    def __init__(self, ids, texts, values, checks, bars, evidence, folder, slug, anchor, figure, size, sources, related=None, graph=None):
         self.IDS, self.T, self.N, self.CHECKS, self.bars, self.EVIDENCE = ids, texts, values, checks, bars, evidence
         self.SRC, self.SLUG, self.anchor, self.figure, self.size, self.SOURCES = f"https://github.com/errajat060/energy-modelling-projects/blob/main/studies/{folder}/", slug, anchor, figure, size, sources
-        self.related = related or {}
+        self.related, self.graph = related or {}, graph or (lambda i, code: "")  # graph(i, code): extra HTML on the card
         self.folder, self.BADGES = folder, list(texts["en"]["ev"])
 
     def say(self, text, code):
@@ -41,7 +41,7 @@ class Studies:
         rows = "".join(f'<li{" class=o" if len(r) > 4 else ""}><span>{e(r[0])}</span><i style="width:{r[1] / top * 100:.1f}%"></i><b>{num(r[1], code, r[2])}{r[3]}</b></li>' for r in b)
         badges = "".join(f'<li class="v-{k}">{e(t["ev"][k])}</li>' for k in self.EVIDENCE[i])
         return (f'<li id="{i.lower()}"><h3><span class="gk">{i}</span> {e(name)}</h3><ul class="gv">{badges}</ul><p>{e(self.say(ask, code))}</p><p><strong>{e(self.say(found, code))}</strong></p>'
-                f'<p class="gc">{e(unit)}</p><ul class="gb">{rows}</ul>{self.link(i, code)}{fold(t["lim"], f"<p>{e(self.say(limits, code))}</p>")}</li>')
+                f'<p class="gc">{e(unit)}</p><ul class="gb">{rows}</ul>{self.graph(i, code)}{self.link(i, code)}{fold(t["lim"], f"<p>{e(self.say(limits, code))}</p>")}</li>')
 
     def tally(self):
         """Programs with the number of comparisons and of passed ones. SKIP is not counted as passed."""

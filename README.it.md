@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 45](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 7](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 16](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-45 + 10 + 7 = 62. I 16 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 48](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 18](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+48 + 10 + 9 = 67. I 18 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -150,6 +150,32 @@ Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnet
 <summary>Licenza e indipendenza</summary>
 
 Il mio codice e il mio testo: licenza MIT. Prezzi e produzione di elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande su stoccaggio, condotte e turbine
+
+È la quarta serie di domande da progetti in Germania e in Italia: una caverna salina, la tariffa per la rete dell’idrogeno, energia eolica per un sito chimico, idrogeno nella rete gas di una città e una turbina a gas con idrogeno. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C16 Quanto rende una caverna per l’idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-4/it/#c16): In questo modello no. Con uno stoccaggio per 3 giorni, un impianto risparmia 70 milioni di EUR di elettricità all’anno. Una caverna da 230 GWh ne risparmia 75 milioni, quasi lo stesso. Le grandi caverne servono ad altro: se lo stesso idrogeno serve solo nelle 1.000 ore più care dell’anno, lo stoccaggio deve contenere 217 GWh.
+- [C17 Una tariffa unica per la rete dell’idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-4/it/#c17): Circa 78 GW entro il 2040, tra ingressi e uscite. Se queste prenotazioni arrivano cinque anni dopo, la tariffa dovrebbe essere di 28,8 EUR. Per un kg, ingresso e uscita costano 0,33 EUR con 6.000 ore equivalenti all’anno e 0,98 EUR con 2.000 ore.
+- [C18 L’eccesso di energia eolica come vapore](https://errajat060.github.io/energy-modelling-projects/company-questions-4/it/#c18): Con 100 MW di eolico è coperto nella stessa ora il 42 % del fabbisogno, con 200 MW il 62 %. L’eccesso rende allora 69 EUR/MWh sul mercato, mentre il prezzo medio è di 89 EUR. Una caldaia elettrica che nelle ore economiche lo trasforma in vapore porta il valore a 81 EUR. Con oneri di 20 EUR/MWh sulla sua elettricità, la caldaia conviene a malapena.
+- [C19 Idrogeno solare nella rete gas di una città](https://errajat060.github.io/energy-modelling-projects/company-questions-4/it/#c19): Circa 5 800 famiglie con il 20 %. Con la media dell’anno se ne aspetterebbero solo 1 800. Senza il serbatoio da 550 kg ne servono 11 000, e con un limite del 5 % circa 25 900.
+- [C20 Una turbina a gas con idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-4/it/#c20): Con il gas naturale funziona circa 5 900 ore all’anno. Se metà del volume è idrogeno a 4 EUR/kg, solo 2 200. Metà del volume è appena il 23 % dell’energia, ma sono già 8,9 t di idrogeno all’ora. L’idrogeno costa quanto il gas con il suo prezzo della CO₂ solo a 1,7 EUR/kg.
+
+[Codice e dati su GitHub](studies/c16-c20)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, GNU Octave e con un altro metodo in Python. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
 
 </details>
 

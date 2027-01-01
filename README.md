@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 62 entries: 14 project repositories, the 15 studies C01 to C15 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 67 entries: 14 project repositories, the 20 studies C01 to C20 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 45](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 10](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 7](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 16](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-45 + 10 + 7 = 62. The 16 entries about Italy are part of these.
+**By topic:** [Hydrogen 48](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 10](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 9](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 18](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+48 + 10 + 9 = 67. The 18 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -176,6 +176,32 @@ This is the third set of questions from projects in Germany and Italy: heat or h
 <summary>Licence and independence</summary>
 
 My code and text: MIT licence. Power prices and generation: Bundesnetzagentur, SMARD.de, CC BY 4.0. Weather: ERA5 from Copernicus through Open-Meteo.com, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
+
+## Questions about storage, pipelines and turbines
+
+This is the fourth set of questions from projects in Germany and Italy: a salt cavern, the fee for the hydrogen network, wind power for a chemical site, hydrogen in a town gas network and a gas turbine with hydrogen. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C16 What a hydrogen cavern earns](https://errajat060.github.io/energy-modelling-projects/company-questions-4/#c16): Not in this model. With a store for 3 days, a hydrogen plant saves 70 million EUR of power costs per year. A cavern for 230 GWh saves 75 million EUR, hardly more. Large caverns are useful for something else: if the same hydrogen is needed only in the 1,000 dearest hours of the year, the store must hold 217 GWh.
+- [C17 One fee for the whole hydrogen network](https://errajat060.github.io/energy-modelling-projects/company-questions-4/#c17): About 78 GW by 2040, entries and exits together. If these bookings come five years later, the fee would have to be 28.8 EUR. For one kg, entry and exit cost 0.33 EUR if they are used for 6,000 full hours per year, and 0.98 EUR with 2,000 hours.
+- [C18 Surplus wind power as steam](https://errajat060.github.io/energy-modelling-projects/company-questions-4/#c18): With 100 MW of wind power, 42 % of the need is covered in the same hour, with 200 MW 62 %. The surplus then brings 69 EUR/MWh at the market, while the mean price is 89 EUR. An electric boiler that turns it into steam in cheap hours raises this to 81 EUR. With fees of 20 EUR/MWh on its power, the boiler is hardly worth building.
+- [C19 Solar hydrogen in a town gas network](https://errajat060.github.io/energy-modelling-projects/company-questions-4/#c19): About 5,800 homes at 20 %. With the mean of the year one would expect only 1,800. Without the tank for 550 kg it takes 11,000 homes, and with a limit of 5 % about 25,900.
+- [C20 A gas turbine with hydrogen](https://errajat060.github.io/energy-modelling-projects/company-questions-4/#c20): With natural gas it runs about 5,900 hours per year. With half the volume as hydrogen at 4 EUR/kg it runs only 2,200. Half the volume is just 23 % of the energy, but already 8.9 t of hydrogen per hour. Hydrogen costs as much as gas with its CO₂ price only at 1.7 EUR/kg.
+
+[Code and data on GitHub](studies/c16-c20)
+
+<details>
+<summary>How it was checked</summary>
+
+21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. MATLAB has not been run yet, so it is not counted as passed.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Weather: ERA5 from Copernicus through Open-Meteo.com, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
 
 </details>
 

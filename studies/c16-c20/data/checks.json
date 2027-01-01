@@ -1,0 +1,197 @@
+[
+ {
+  "study": "C16",
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks, store for 500 t",
+  "value": 4894668.121960361,
+  "python": 4894668.121960348,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C16",
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks, store for 500 t",
+  "value": 4894668.121960361,
+  "python": 4894668.121960348,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C17",
+  "program": "GAMS CPLEX",
+  "what": "GW that must be booked in 2040",
+  "value": 77.889807072,
+  "python": 77.88980707167354,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C17",
+  "program": "GAMS HIGHS",
+  "what": "GW that must be booked in 2035",
+  "value": 68.062664428,
+  "python": 68.06266442840852,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C17",
+  "program": "GAMS CPLEX",
+  "what": "fee if the bookings come five years late",
+  "value": 28.779486931,
+  "python": 28.779486931076743,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C18",
+  "program": "GAMS CPLEX",
+  "what": "EUR from the surplus of two weeks",
+  "value": 1128655.607891972,
+  "python": 1128655.6078919705,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C18",
+  "program": "GAMS HIGHS",
+  "what": "EUR from the surplus of two weeks",
+  "value": 1128655.607891972,
+  "python": 1128655.6078919705,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C19",
+  "program": "GAMS CPLEX",
+  "what": "fewest homes for two weeks in July",
+  "value": 3552.733674754,
+  "python": 3552.7336747539857,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C19",
+  "program": "GAMS HIGHS",
+  "what": "fewest homes for two weeks in July",
+  "value": 3552.733674754,
+  "python": 3552.7336747539857,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C20",
+  "program": "GAMS CPLEX",
+  "what": "EUR earned in two weeks with natural gas",
+  "value": 5493835.48541001,
+  "python": 5493835.485410001,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C20",
+  "program": "GAMS HIGHS",
+  "what": "EUR earned in two weeks with 50 % hydrogen",
+  "value": 1738716.390605412,
+  "python": 1738716.3906054122,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C16",
+  "program": "GNU Octave",
+  "what": "EUR/kg for power without a store",
+  "value": 4.823383253,
+  "python": 4.823383253424658,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C17",
+  "program": "GNU Octave",
+  "what": "GW that must be booked in 2040",
+  "value": 77.889807072,
+  "python": 77.88980707167354,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C17",
+  "program": "GNU Octave",
+  "what": "fee if the bookings come five years late",
+  "value": 28.779486931,
+  "python": 28.779486931076743,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C18",
+  "program": "GNU Octave",
+  "what": "share covered by 200 MW of wind power",
+  "value": 0.620042653,
+  "python": 0.620042653376119,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C18",
+  "program": "GNU Octave",
+  "what": "EUR/MWh of surplus with the best boiler",
+  "value": 80.761697272,
+  "python": 80.7616972719273,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C19",
+  "program": "GNU Octave",
+  "what": "fewest homes for 20 % hydrogen",
+  "value": 5780.0,
+  "python": 5780,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C20",
+  "program": "GNU Octave",
+  "what": "EUR earned in 2025 with natural gas",
+  "value": 130779065.89166756,
+  "python": 130779065.89166756,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C20",
+  "program": "GNU Octave",
+  "what": "EUR earned in 2025 with 50 % hydrogen",
+  "value": 51327139.86851089,
+  "python": 51327139.86851089,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "MATLAB",
+  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
+  "result": "SKIP"
+ },
+ {
+  "study": "C19",
+  "program": "Python, by stretches",
+  "what": "fewest homes for 20 % hydrogen",
+  "value": 5780,
+  "python": 5780,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C20",
+  "program": "Python, by hand",
+  "what": "EUR/kg at which hydrogen costs as much as gas and CO2",
+  "value": 1.705056144,
+  "python": 1.705056144,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ }
+]

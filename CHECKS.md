@@ -87,6 +87,19 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 | Python, HiGHS | 1 | 1 |
 | Python, by hand | 1 | 1 |
 
+## C16 to C20: questions about hydrogen storage, pipelines and turbines
+
+1 January 2027, see [studies/c16-c20](studies/c16-c20). 21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. MATLAB has not been run yet, so it is not counted as passed.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 6 | 6 |
+| GAMS HIGHS | 5 | 5 |
+| GNU Octave | 8 | 8 |
+| MATLAB | – | – |
+| Python, by stretches | 1 | 1 |
+| Python, by hand | 1 | 1 |
+
 ## TC-01 to TC-04: four studies on metal hydrides
 
 1 January 2027, see [studies/tc01-tc04](studies/tc01-tc04). 18 comparisons, 18 passed, 0 failed. The models were written a second time for GNU Octave and GAMS, the gas values were compared with CoolProp, and the energy balance was checked. COMSOL has not been run: the input values and steps for it are in the repository, and it is not counted as passed. There are no own lab measurements.
