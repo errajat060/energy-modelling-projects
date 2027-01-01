@@ -650,10 +650,44 @@ def build():
 REFERENCE = """document.addEventListener('copy',e=>{const s=String(getSelection()).trim(),n=e.target.closest?e.target:e.target.parentElement;if(s.length<40||!e.clipboardData||n&&n.closest('input,textarea,pre,code'))return;const c=n&&n.closest('.card[id]'),h=c&&c.querySelector('h4'),u=document.querySelector('link[rel=canonical]').href;e.clipboardData.setData('text/plain',s+'\\n\\n@WORD: Rajat Kumar, "'+(h?h.textContent.trim():'Energy and power systems modelling portfolio')+'", '+u+(h?'#'+c.id:''));e.preventDefault()})"""
 
 
+SCROLL_WORDS = {"en": ("Scroll controls", "Scroll to top", "Scroll to bottom"), "de": ("Scrollsteuerung", "Nach oben", "Nach unten"),
+                "it": ("Controlli di scorrimento", "Vai in alto", "Vai in fondo"), "pa": ("ਸਕ੍ਰੌਲ ਬਟਨ", "ਉੱਪਰ ਜਾਓ", "ਹੇਠਾਂ ਜਾਓ")}
+SCROLL_CSS = ("<style>.sx{position:fixed;z-index:19;right:max(12px,env(safe-area-inset-right));bottom:var(--sxb,18px);display:flex;flex-direction:column;align-items:center;width:48px;padding:2px 0;border-radius:24px;"
+              "background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(15,23,42,.08),0 10px 24px -10px rgba(12,74,110,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .25s,visibility .25s}"
+              ".sx[hidden]{display:none}.sx button{all:unset;box-sizing:border-box;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;color:#0F766E;cursor:pointer;transition:opacity .2s,visibility .2s,transform .2s}"
+              ".sx button:hover{background:rgba(15,118,110,.12)}.sx button:focus-visible{outline:3px solid #0369A1;outline-offset:-3px}.sx button.off{opacity:0;visibility:hidden}.sx button:active{transform:scale(.92)}"
+              ".sx svg{display:block}.sx .tk{width:44px;height:44px}.sx .bb{animation:sxb 2.6s ease-in infinite}@keyframes sxb{0%{transform:translateY(7px);opacity:0}25%{opacity:.9}100%{transform:translateY(-7px);opacity:0}}"
+              "@media(prefers-reduced-motion:reduce){.sx,.sx button{transition:none}.sx .bb{animation:none;opacity:0}}@media(forced-colors:active){.sx{border-color:CanvasText;background:Canvas}.sx button{color:ButtonText}}"
+              "@media print{.sx{display:none}}</style>")
+SCROLL_JS = ("(()=>{const x=document.getElementById('h2sx'),u=document.getElementById('h2sxu'),d=document.getElementById('h2sxd'),L=document.getElementById('h2sxl'),t=document.querySelector('.tabs'),m=matchMedia('(prefers-reduced-motion:reduce)'),C=2*Math.PI*19;"
+             "let k=0,c=0;const end=()=>document.documentElement.scrollHeight-innerHeight,go=(z,n)=>{c=n?c+1:0;scrollTo({top:z?end():0,behavior:n||m.matches?'auto':'smooth'});clearTimeout(k);k=setTimeout(()=>{if(c<8&&Math.abs(scrollY-(z?end():0))>2)go(z,1)},n?150:1200)};u.onclick=()=>go(0);d.onclick=()=>go(1);"
+             "function f(){const e=document.documentElement,r=e.scrollHeight-innerHeight,y=scrollY,p=r>0?Math.min(1,Math.max(0,y/r)):0;x.hidden=r<240;"
+             "u.classList.toggle('off',y<80);d.classList.toggle('off',r-y<80);L.setAttribute('height',String(Math.round(34*(1-p))));L.setAttribute('y',String(5+34*(1-p)));"
+             "document.getElementById('h2sxr').style.strokeDashoffset=String(C*(1-p));"
+             "const h=t&&getComputedStyle(t).display!=='none'?t.offsetHeight:0;x.style.setProperty('--sxb',h?h+14+'px':'calc(18px + env(safe-area-inset-bottom))')}"
+             "addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();setTimeout(f,600)})()")
+
+
+def scroll_control(page):
+    """A small pill on every page: jump to the top or the bottom, with a tank that fills as the reader moves down."""
+    code = re.search(r'<html lang="(\w+)"', page)[1]
+    group, top, bottom = (html.escape(w) for w in SCROLL_WORDS[code])
+    arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
+    tank = ('<svg class="tk" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><defs><clipPath id="h2sxc"><circle cx="22" cy="22" r="17"/></clipPath></defs>'
+            '<circle cx="22" cy="22" r="19" fill="none" stroke="#CBD5E1" stroke-width="2.4"/><circle id="h2sxr" cx="22" cy="22" r="19" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4" transform="rotate(-90 22 22)"/>'
+            '<g clip-path="url(#h2sxc)"><rect id="h2sxl" x="5" y="39" width="34" height="0" fill="#0369A1" opacity=".3"/><circle class="bb" cx="17" cy="33" r="1.7" fill="#0369A1"/><circle class="bb" cx="26" cy="31" r="1.2" fill="#0F766E" style="animation-delay:1.1s"/></g>'
+            '<text x="22" y="26" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#0F172A">H<tspan font-size="7" dy="2">2</tspan></text></svg>')
+    markup = (f'<div class="sx" id="h2sx" role="group" aria-label="{group}" hidden>'
+              f'<button type="button" id="h2sxu" class="off" aria-label="{top}" title="{top}">{arrow.format("m6 15 6-6 6 6")}</button>{tank}'
+              f'<button type="button" id="h2sxd" aria-label="{bottom}" title="{bottom}">{arrow.format("m6 9 6 6 6-6")}</button></div>')
+    return page.replace("</head>", SCROLL_CSS + "</head>", 1).replace("</body>", markup + f"<script>{SCROLL_JS}</script></body>", 1)
+
+
 def protect(page):
     """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers.
     The only exception is the button Check this page, which reads the public code on GitHub when somebody presses it.
     It also links the app files, so that the website can be installed and opened without internet."""
+    page = scroll_control(page)
     up = "../../" if "url(../../fonts" in page else "../" if "url(../fonts" in page else ""
     page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
     word = {"en": "Source", "de": "Quelle", "it": "Fonte", "pa": "ਸਰੋਤ"}[re.search(r'<html lang="(\w+)"', page)[1]]
