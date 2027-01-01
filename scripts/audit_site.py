@@ -41,7 +41,7 @@ def inside(found):
         for i in {i for i in ids(page) if ids(page).count(i) > 1}:
             problems.append(f"{name}: the name {i} is used twice")
         markup = re.sub(r"<script(?![^>]*src=)\b.*?</script>", "", page, flags=re.S)
-        links = re.findall(r'(?:href|src)="([^"]+)"', markup) + re.findall(re.escape(LIVE) + r'[^\s"\'<>\\`)]*', page)
+        links = re.findall(r'(?:href|src)="([^"]+)"', markup) + re.findall(re.escape(LIVE) + r'[^\s"\'<>\\`)}]*', page)
         for link in sorted(set(links)):
             link = unescape(link)
             if link.startswith(LIVE):
@@ -76,11 +76,11 @@ def counts(found):
 
 
 def phone():
-    """Pages that are wider than the screen, and errors in their scripts."""
+    """Pages that are wider than the screen, and errors in their scripts. An address with # lays out the whole page at once."""
     script = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),out=[];
-for(const f of %s)for(const w of %s){const p=await b.newPage({viewport:{width:w,height:800}});p.on('pageerror',e=>out.push(f+' at '+w+' px: '+e.message));
-await p.goto('file://%s/'+f);await p.waitForTimeout(500);const d=await p.evaluate(()=>{const W=document.documentElement;return W.scrollWidth-W.clientWidth});
-if(d>0)out.push(f+' at '+w+' px: '+d+' px too wide');await p.close()}
+for(const f of %s)await Promise.all(%s.map(async w=>{const p=await b.newPage({viewport:{width:w,height:800}});p.on('pageerror',e=>out.push(f+' at '+w+' px: '+e.message));
+await p.goto('file://%s/'+f+'#whole-page');await p.waitForTimeout(500);const d=await p.evaluate(()=>{const W=document.documentElement;return W.scrollWidth-W.clientWidth});
+if(d>0)out.push(f+' at '+w+' px: '+d+' px too wide');await p.close()}));
 await b.close();console.log(JSON.stringify(out))})().catch(e=>{console.error(e.message);process.exit(1)})""" % (json.dumps(sorted(pages())), json.dumps(WIDTHS), DOCS.as_posix())
     if not shutil.which("node"):
         return None

@@ -11,7 +11,7 @@ const data = {pa: {one: ['ਪੰਜਾਬੀ', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ
 const script = helper + '\n(()=>{const data=' + JSON.stringify(data) + ',' + audio;
 
 function setup(voices, supported = true) {
-  let handler, gesture = false, spoken = [], cancelled = 0;
+  let handler, halt, gesture = false, spoken = [], cancelled = 0;
   const listeners = {};
   const speech = {
     getVoices: () => voices,
@@ -21,7 +21,8 @@ function setup(voices, supported = true) {
   const document = {
     getElementById: () => ({textContent: ''}),
     querySelectorAll: () => [],
-    createElement: () => ({setAttribute() {}, textContent: ''}),
+    createElement: kind => { const e = {setAttribute() {}, textContent: ''}; if (kind === 'button') halt = e; return e; },
+    body: {append() {}, classList: {add() {}, remove() {}}},
     addEventListener: (type, cb) => { if (type === 'click') handler = cb; else listeners[type] = cb; },
     dispatchEvent: event => { if (listeners[event.type]) listeners[event.type](event); },
   };
@@ -32,15 +33,15 @@ function setup(voices, supported = true) {
   vm.runInContext(script, context);
   function button(language) {
     return {
-      dataset: {language, speak: 'one'}, attrs: {'aria-label': 'Listen'}, textContent: '',
-      closest: () => true,
+      dataset: {language, speak: 'one'}, attrs: {'aria-label': 'Listen'}, textContent: '', lastChild: {textContent: 'Name'}, focus() {},
+      closest: what => what === 'dialog' ? null : true,
       setAttribute(k, v) { this.attrs[k] = v; },
       getAttribute(k) { return this.attrs[k]; },
       after(status) { this.status = status; },
     };
   }
   function click(b) { gesture = true; handler({target: {closest: () => b}}); gesture = false; }
-  return {button, click, spoken, context, get cancelled() { return cancelled; }};
+  return {button, click, spoken, context, get halt() { return halt; }, get cancelled() { return cancelled; }};
 }
 
 const punjabi = {lang: 'pa-IN', name: 'Punjabi Enhanced', localService: true};
@@ -135,6 +136,20 @@ const german = {lang: 'de-DE', name: 'German Natural', localService: true};
   none.click(c);
   assert.equal(none.spoken.length, 0);
   assert.match(c.status.textContent, /No Italian voice/);
+}
+{
+  // the red button and the pressed button both stop the voice, and the name of the language comes back
+  const app = setup([german]), b = app.button('de');
+  assert.equal(app.halt.hidden, true);
+  app.click(b);
+  assert.equal(app.halt.hidden, false);
+  assert.equal(b.lastChild.textContent, 'Stop');
+  const before = app.cancelled;
+  app.halt.onclick();
+  assert.equal(app.cancelled, before + 1);
+  assert.equal(app.halt.hidden, true);
+  assert.equal(b.lastChild.textContent, 'Name');
+  assert.match(b.status.textContent, /stopped/);
 }
 for (const voices of [[], [german]]) {
   const app = setup(voices), b = app.button('pa');

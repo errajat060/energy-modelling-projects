@@ -22,6 +22,8 @@ from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
 from reader import button as listen_button, reader
+from citing import describe
+from start import CORE, LAB, TIERS, start
 from scenes import scenes
 import batch
 import topics
@@ -337,7 +339,7 @@ def group(key, name, text):
     # a first card with a chart opens the topic across the full width
     first = cards.pop(0).replace('class="card"', 'class="card lead-card"', 1) if 'class="shot"' in cards[0] else ""
     newline = "\n"
-    return f'<div class="group"><div class="head"><h3>{name}</h3><p>{text}</p></div>\n<div class="grid">\n{first}<div class="cols">\n{newline.join(cards)}\n</div></div></div>'
+    return f'<div class="group"><div class="head">{CORE}<h3>{name}</h3><p>{text}</p></div>\n<div class="grid">\n{first}<div class="cols">\n{newline.join(cards)}\n</div></div></div>'
 
 
 def json_ld():
@@ -605,7 +607,7 @@ def case_card(c):
 def study_group():
     text = "Small models with few inputs, solved with the real power prices of 2025 where prices matter. First estimates, without papers. Try the sliders on each card."
     cards = "\n".join(case_card(c) for c in studies())
-    return f'<div class="group" id="new"><div class="head"><h3>Thirteen new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
+    return f'<div class="group" id="new"><div class="head">{LAB}<h3>Thirteen new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
 
 
 def rounded(x):
@@ -633,7 +635,7 @@ def size_chart():
 def case_group():
     text = "These projects belong to other companies. I am not part of them. Each card has linked sources, one calculation of my own and sliders to try."
     cards = "\n".join(case_card(c) for c in cases())
-    return f'<div class="group" id="real"><div class="head"><h3>Six real projects in Germany and Italy</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div>\n{size_chart()}</div>'
+    return f'<div class="group" id="real"><div class="head">{LAB}<h3>Six real projects in Germany and Italy</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div>\n{size_chart()}</div>'
 
 
 def cases():
@@ -788,7 +790,7 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@HERO": hero({p[3]: p[4] for p in PROJECTS}), "@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@FLAGEN": flag("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@HERO": hero({p[3]: p[4] for p in PROJECTS}), "@START": start("en"), "@TIERS": TIERS.format(core=len(PROJECTS), papers=WORDS_EN[sum(bool(p[5] and p[4]) for p in PROJECTS)], lab=counts()["total"] - len(PROJECTS)), "@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@FLAGEN": flag("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": top_bar(),
                        "@TABS": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in TABS),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
@@ -887,7 +889,7 @@ def protect(page):
     """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers.
     The only exception is the button Check this page, which reads the public code on GitHub when somebody presses it.
     It also links the app files, so that the website can be installed and opened without internet."""
-    page = flags(handshake(scroll_control(page)))
+    page = describe(flags(handshake(scroll_control(page))))
     up = "../../" if "url(../../fonts" in page else "../" if "url(../fonts" in page else ""
     page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
     word = {"en": "Source", "de": "Quelle", "it": "Fonte", "pa": "ਸਰੋਤ"}[re.search(r'<html lang="(\w+)"', page)[1]]
@@ -946,7 +948,7 @@ if __name__ == "__main__":
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"]))), encoding="utf-8")
+        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"]))), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS, entries(words["code"])), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3) for c in batch.CODES)))

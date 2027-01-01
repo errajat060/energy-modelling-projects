@@ -6,6 +6,8 @@ Only tools that produced results are listed as used. MATLAB R2026b ran an ODE st
 import html
 import json
 from pathlib import Path
+from start import LAB
+FIGURE_HEIGHT = {"p26_p30_benchmarks.png": 380, "p26_p30_regression.png": 360}  # at a width of 1100, so that the page does not jump
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "studies" / "p26-p30" / "data"
@@ -268,7 +270,7 @@ def table(head, rows, cls="bt"):
 
 
 def figure(name, alt, caption, base):
-    return f'<figure class="bt-f"><img src="{base}figures/{name}" width="1100" alt="{e(alt)}" loading="lazy"><figcaption>{e(caption)}</figcaption></figure>'
+    return f'<figure class="bt-f"><img src="{base}figures/{name}" width="1100" height="{FIGURE_HEIGHT[name]}" alt="{e(alt)}" loading="lazy"><figcaption>{e(caption)}</figcaption></figure>'
 
 
 COUNTS = {}  # filled by build.py from the project data before any page is written
@@ -294,7 +296,7 @@ def overview(code, base):  # base is '' only on the English home page
     links = "".join(f'<li><a href="{url(SLUG[i], code, base)}">{e(i)} {e(t["names"][i])}</a>: {e(t["what"][i])}</li>' for i in IDS)
     sw = "".join(f"<li><b>{e(a)}:</b> {e(b)}</li>" for a, b in t["sw"])
     regs = [(t["regM"][k], num(v["test_r2"], code, 3), num(v["test_mae_eur_per_kg"], code, 3)) for k, v in REGRESSION["models"].items()]
-    return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="batch" lang="{code}">{STYLE}<h2>{e(t["h"])}</h2><p>{e(t["sub"])}. {e(t["intro"])}</p>{progress(code)}'
+    return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="batch" lang="{code}">{STYLE}{LAB if base == "" else ""}<h2>{e(t["h"])}</h2><p>{e(t["sub"])}. {e(t["intro"])}</p>{progress(code)}'
             f'<p class="bt-p"><span class="bt-b">{e(t["syn"])}</span><span class="bt-b">{e(t["wp"])}</span></p>'
             + table(head, rows) + f'<p class="bt-s">{e(t["unit"])} {e(t["syn"])}</p>'
             + figure("p26_p30_benchmarks.png", t["fig1"], t["fig1"] + " " + t["syn"], base)

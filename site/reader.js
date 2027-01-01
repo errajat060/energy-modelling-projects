@@ -68,7 +68,16 @@ function preferredVoice(voices,lang){
     if(side&&side.scrollWidth>side.clientWidth+4){b.closest('.card').scrollIntoView({inline:'start',block:'nearest',behavior:'instant'})}
     const r=b.getBoundingClientRect(),y=r.top-innerHeight*.28;if(r.top<90||r.bottom>innerHeight-130)scrollBy({top:y,behavior:calm||Math.abs(y)>innerHeight*1.5?'instant':'smooth'})};
   const pause=()=>{on=false;run++;s.cancel();paint()};
-  document.addEventListener('site-card-start',()=>{if(on)pause()});
+  const say=$('rd-say');
+  // the Listen button is also the Stop button
+  const label=open=>{say.classList.toggle('on',open);say.lastElementChild.textContent=open?W.stop:W.listen};
+  const close=()=>{pause();bar.hidden=true;label(false);document.body.classList.remove('reading');document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'))};
+  document.addEventListener('site-card-start',()=>{if(!bar.hidden)close()});
+  // a window that opens covers the bar, and a hidden page has no buttons: the voice waits in both cases
+  const rest=()=>{if(on)pause()};
+  document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{if(d.open)rest()}).observe(d,{attributes:true,attributeFilter:['open']}));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!bar.hidden&&!document.querySelector('dialog[open]')){close();say.focus({preventScroll:true})}});
   const speak=()=>{
     const pa=find(W.lang),hi=W.lang==='pa'&&find('hi');
     if(!pa&&!hi&&s.getVoices().length){pause();$('rd-note').textContent=W.none;return}
@@ -81,10 +90,10 @@ function preferredVoice(voices,lang){
       const u=new SpeechSynthesisUtterance(W.lang!=='pa'||pa?L[i]:devanagari(L[i])),v=pa||hi;i++;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):W.lang==='pa'?'hi-IN':W.lang;u.rate=slow?.65:.82;u.onend=next;u.onerror=()=>{if(me===run)pause()};s.speak(u)};
     next()};
   const go=n=>{at=Math.min(Math.max(n,0),blocks.length-1);if(on)speak();else{paint();mark()}};
-  $('rd-say').onclick=()=>{bar.hidden=false;document.body.classList.add('reading');collect();at=0;speak();$('rd-play').focus({preventScroll:true})};
+  say.onclick=()=>{if(!bar.hidden){close();return}bar.hidden=false;label(true);document.body.classList.add('reading');collect();at=0;speak();$('rd-play').focus({preventScroll:true})};
   $('rd-play').onclick=()=>on?pause():speak();$('rd-prev').onclick=()=>go(at-1);$('rd-next').onclick=()=>go(at+1);
   $('rd-slow').onclick=()=>{slow=!slow;$('rd-slow').setAttribute('aria-pressed',slow);if(on)speak()};
-  $('rd-close').onclick=()=>{pause();bar.hidden=true;document.body.classList.remove('reading');document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));$('rd-say').focus()};
+  $('rd-close').onclick=()=>{close();say.focus({preventScroll:true})};
   // while the reader is open, a tap on a text reads that text
   document.addEventListener('click',e=>{if($('rd-bar').hidden||e.target.closest('a,button,input,label,summary,dialog'))return;const i=blocks.findIndex(b=>b.contains(e.target));if(i>=0){at=i;speak()}});
   addEventListener('pagehide',()=>s.cancel());

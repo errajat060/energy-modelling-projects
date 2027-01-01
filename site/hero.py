@@ -490,7 +490,7 @@ def hero(live, code="en"):
     sign = '<svg{} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
     return (
         CSS.replace("@SEC", str(SECONDS))
-        + '<section class="sl-hx" id="sl-hx" aria-roledescription="carousel" aria-label="' + words["results"] + '"><ul class="sl-hv" aria-live="off">'
+        + '<section class="sl-hx" id="sl-hx" aria-roledescription="carousel" aria-label="' + words["results"] + '"><ul class="sl-hv" role="presentation" aria-live="off">'
         + "".join(slide(n, s, live, code) for n, s in enumerate(SLIDES))
         + '</ul><div class="sl-hq" hidden><button type="button" data-a="b" aria-label="' + words["back"] + '" title="' + words["back"] + '">'
         + sign.format("", "M15 5l-7 7 7 7")

@@ -6,6 +6,7 @@ from collections import Counter
 
 import batch
 from batch import CODES, e, fold, num
+from start import LAB
 
 STYLE = ("<style>.ge{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));list-style:none;padding:0;margin:18px 0}.ge>li{min-width:0;padding:20px;border:1px solid #CBD5E1;border-radius:20px;background:#fff;color:#0F172A}"
          ".ge h3{margin:0 0 6px;font-size:20px;line-height:1.25}.ge p{margin:8px 0}.ge .gk{color:#0F766E;font-weight:700}.ge ul{list-style:none;padding:0;margin:8px 0 12px}.gb li{display:grid;grid-template-columns:minmax(84px,38%) 1fr auto;gap:10px;align-items:center;margin:5px 0;font-size:15px}.gb i{display:block;height:13px;border-radius:0 4px 4px 0;background:#0F766E}.gb .o i{background:#64748B}.gb b{font-variant-numeric:tabular-nums}"
@@ -66,7 +67,7 @@ class Studies:
         t, page = self.T[code], batch.url(self.SLUG, code, base)
         rows = "".join(f'<li><a href="{page}#{i.lower()}">{i} {e(t[i][0])}</a>: {e(self.say(t[i][2], code))}</li>' for i in self.IDS)
         badges = "".join(f'<li class="v-{k}">{e(t["ev"][k])}</li>' for k in self.BADGES)
-        return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="{self.anchor}" lang="{code}">{STYLE}<h2>{e(t["h"])}</h2><p>{e(t["intro"])}</p><ul class="gv" style="list-style:none;padding:0;margin:12px 0 18px">{badges}</ul>'
+        return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="{self.anchor}" lang="{code}">{STYLE}{LAB if base == "" else ""}<h2>{e(t["h"])}</h2><p>{e(t["intro"])}</p><ul class="gv" style="list-style:none;padding:0;margin:12px 0 18px">{badges}</ul>'
                 f'<ul class="bt-l">{rows}</ul><p class="bt-p"><a href="{page}">{e(t["open"])}</a> · <a href="{self.SRC}README.md">{e(t["src"])}</a></p></section>')
 
     def main(self, code, base):

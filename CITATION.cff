@@ -8,4 +8,14 @@ authors:
 repository-code: "https://github.com/errajat060/energy-modelling-projects"
 url: "https://errajat060.github.io/energy-modelling-projects/"
 license: MIT
-date-released: 2026-12-31
+date-released: 2027-01-01
+abstract: "Open models of hydrogen and power systems in Python, MATLAB and GAMS. Each project states its question, its result, its input data and its limits. The papers are working papers and have not been peer reviewed."
+keywords:
+  - hydrogen
+  - electrolysis
+  - energy system modelling
+  - linear programming
+  - power markets
+  - Python
+  - MATLAB
+  - GAMS
