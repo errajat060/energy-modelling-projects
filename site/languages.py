@@ -180,6 +180,25 @@ def signs(page, words=None):
     return drawing
 
 
+EXTRA = {
+    "en": ("Hydrogen: see the projects", "Power: see the skills"),
+    "de": ("Wasserstoff: zu den Projekten", "Strom: zu den Fähigkeiten"),
+    "it": ("Idrogeno: vai ai progetti", "Elettricità: vai alle competenze"),
+    "pa": ("ਹਾਈਡ੍ਰੋਜਨ: ਪ੍ਰੋਜੈਕਟ ਵੇਖੋ", "ਬਿਜਲੀ: ਹੁਨਰ ਵੇਖੋ"),
+}
+DROP = "M12 3c3.5 4.6 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.5 7.6 12 3z"
+BOLT = "M13 2 5 13.5h6L10 22l9-12h-6z"
+
+
+def extra_signs(code, base=""):
+    """Two more signs, a drop for hydrogen and a bolt for power. They are links to the projects and the skills."""
+    out = ""
+    for (label, path), to, cls in zip(zip(EXTRA[code], (DROP, BOLT)), ("#work", "#skills"), ("hyd", "pwr")):
+        out += (f'<a class="sgn {cls}" href="{base}{to}" aria-label="{html.escape(label)}" title="{html.escape(label)}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" '
+                f'stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{path}"/></svg></a>')
+    return out
+
+
 def switch(current, base=""):
     items = (("en", "English", base or "./"), ("de", "Deutsch", base + "de/"), ("it", "Italiano", base + "it/"), ("pa", "ਪੰਜਾਬੀ", base + "pa/"))
     return "".join(f'<a href="{url}" lang="{c}" hreflang="{c}"{" aria-current=page" if c == current else ""}>{name}</a>' for c, name, url in items)
@@ -203,7 +222,7 @@ def short_page(t, shell, main, projects, prices, contacts):
         "P14": "".join(row(f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3], *t["projects"][p[3]]) for p in projects),
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
-        "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]), "ICON": ICON,
+        "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]) + extra_signs(t["code"], "../"), "ICON": ICON,
         "BATCH": batch.overview(t["code"], "../"), "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
     }
     for k, v in t.items():
