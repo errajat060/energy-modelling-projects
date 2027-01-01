@@ -45,7 +45,7 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 
 ## C01 to C05: five questions behind public hydrogen projects
 
-1 January 2027, see [studies/c01-c05](studies/c01-c05). 21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
+1 January 2027, see [studies/c01-c05](studies/c01-c05). 28 comparisons, 28 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. I also ran the models in MATLAB.
 
 | Program | Comparisons | Passed |
 |---|---|---|
@@ -55,24 +55,37 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 | GAMS CONOPT | 2 | 2 |
 | GAMS IPOPT | 1 | 1 |
 | GNU Octave | 7 | 7 |
-| MATLAB | – | – |
+| MATLAB | 7 | 7 |
 | Python, HiGHS | 1 | 1 |
 | Python, by hand | 1 | 1 |
 | CoolProp | 2 | 2 |
 
 ## C06 to C10: five more questions behind public projects
 
-1 January 2027, see [studies/c06-c10](studies/c06-c10). 19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
+1 January 2027, see [studies/c06-c10](studies/c06-c10). 26 comparisons, 26 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. I also ran the models in MATLAB.
 
 | Program | Comparisons | Passed |
 |---|---|---|
 | GAMS CPLEX | 4 | 4 |
 | GAMS HIGHS | 5 | 5 |
 | GNU Octave | 7 | 7 |
-| MATLAB | – | – |
+| MATLAB | 7 | 7 |
 | Python, exact mean | 1 | 1 |
 | Python, by hand | 1 | 1 |
 | CoolProp | 1 | 1 |
+
+## C11 to C15: questions behind projects of car makers and the power grid
+
+1 January 2027, see [studies/c11-c15](studies/c11-c15). 22 comparisons, 22 passed, 0 failed. The models were calculated a second time with GAMS and with another method in Python. I also ran the models in MATLAB. GNU Octave is not installed on this computer, so it is not counted as passed.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 6 | 6 |
+| GAMS HIGHS | 6 | 6 |
+| GNU Octave | – | – |
+| MATLAB | 8 | 8 |
+| Python, HiGHS | 1 | 1 |
+| Python, by hand | 1 | 1 |
 
 ## TC-01 to TC-04: four studies on metal hydrides
 

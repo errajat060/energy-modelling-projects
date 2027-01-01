@@ -8,8 +8,8 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
-**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 41](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 6](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 14](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
-41 + 10 + 6 = 57। ਇਟਲੀ ਦੇ 14 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 45](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 7](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 16](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+45 + 10 + 7 = 62। ਇਟਲੀ ਦੇ 16 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
@@ -90,7 +90,7 @@
 <details>
 <summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
 
-21 ਮੁਕਾਬਲੇ, 21 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। MATLAB ਹਾਲੇ ਨਹੀਂ ਚਲਾਇਆ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
+28 ਮੁਕਾਬਲੇ, 28 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। ਮੈਂ ਮਾਡਲ MATLAB ’ਚ ਵੀ ਗਿਣੇ।
 
 </details>
 
@@ -116,7 +116,7 @@
 <details>
 <summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
 
-19 ਮੁਕਾਬਲੇ, 19 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। MATLAB ਹਾਲੇ ਨਹੀਂ ਚਲਾਇਆ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
+26 ਮੁਕਾਬਲੇ, 26 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। ਮੈਂ ਮਾਡਲ MATLAB ’ਚ ਵੀ ਗਿਣੇ।
 
 </details>
 
@@ -124,6 +124,32 @@
 <summary>ਲਾਇਸੰਸ</summary>
 
 ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
+
+</details>
+
+## ਕਾਰਾਂ ਦੀਆਂ ਕੰਪਨੀਆਂ ਤੇ ਬਿਜਲੀ ਦੀਆਂ ਤਾਰਾਂ ਬਾਰੇ ਪੰਜ ਸਵਾਲ
+
+ਜਰਮਨੀ ਤੇ ਇਟਲੀ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ: ਕਾਰਾਂ ਦੀ ਫ਼ੈਕਟਰੀ ਲਈ ਗਰਮੀ ਜਾਂ ਹਾਈਡ੍ਰੋਜਨ, ਮਾਲ ਚੁੱਕਣ ਵਾਲੀਆਂ ਗੱਡੀਆਂ, ਹਵਾ ਦੀ ਬਿਜਲੀ, ਭਰੀਆਂ ਤਾਰਾਂ ਤੇ ਧੁੱਪ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ। ਜਵਾਬ ਮੈਂ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲਾਂ ਨਾਲ ਕੱਢੇ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ। ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ.
+
+- [C11 ਸਸਤੀ ਬਿਜਲੀ ਤੋਂ ਗਰਮੀ ਜਾਂ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/company-questions-3/pa/#c11): ਬਹੁਤੀ ਵਾਰ ਗਰਮੀ। 20 EUR/MWh ਫ਼ੀਸਾਂ ਨਾਲ ਬਿਜਲੀ ਵਾਲਾ ਬਾਇਲਰ 2025 ’ਚ 1,339 ਘੰਟੇ ਫ਼ਾਇਦੇ ’ਚ ਰਹਿੰਦਾ। ਹਾਈਡ੍ਰੋਜਨ ਦੀਆਂ ਮਸ਼ੀਨਾਂ ਬਹੁਤ ਮਹਿੰਗੀਆਂ, ਸੋ ਓਨੀ ਕਮਾਈ ਤਾਂ ਹੀ ਜੇ ਹਾਈਡ੍ਰੋਜਨ 7.1 ਯੂਰੋ ਕਿਲੋ ਵਿਕੇ। ਸਾਫ਼ ਬਿਜਲੀ ਦੀ 1 MWh ਗਰਮੀ ਬਣ ਕੇ 217 ਕਿਲੋ CO₂ ਬਚਾਉਂਦੀ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਬਣ ਕੇ 166 ਕਿਲੋ।
+- [C12 ਹਾਈਡ੍ਰੋਜਨ ਵਾਲੀਆਂ ਗੱਡੀਆਂ ਲਈ ਟੈਂਕੀ](https://errajat060.github.io/energy-modelling-projects/company-questions-3/pa/#c12): ਗੱਡੀਆਂ ਨੂੰ ਕੰਮ ਵਾਲੇ ਦਿਨ ਲਗਭਗ 338 ਕਿਲੋ ਚਾਹੀਦੀ। ਟੈਂਕੀ ਤੋਂ ਬਿਨਾਂ 2.4 MW ਦੀ ਮਸ਼ੀਨ ਲੱਗਦੀ, 100 ਕਿਲੋ ਵਾਲੀ ਟੈਂਕੀ ਨਾਲ ਸਿਰਫ਼ 0.9 MW। ਆਮ ਬਿਜਲੀ ਨਾਲ ਲੋੜ ਵੇਲੇ ਬਣਾਈਏ ਤਾਂ ਇੱਕ ਕਿਲੋ ਪਿੱਛੇ 17.5 ਕਿਲੋ CO₂, ਸਭ ਤੋਂ ਸਾਫ਼ ਘੰਟਿਆਂ ’ਚ 14.6 ਕਿਲੋ। ਗੈਸ ਤੋਂ ਬਣਾਈਏ ਤਾਂ 9.0 ਕਿਲੋ।
+- [C13 ਹਵਾ ਦੀ ਬਿਜਲੀ ਘੰਟੇ-ਘੰਟੇ](https://errajat060.github.io/energy-modelling-projects/company-questions-3/pa/#c13): ਜੇ ਲੋੜ ਸਾਲ ਦੀ ਓਨੀ ਹੀ ਹੋਵੇ ਜਿੰਨੀ ਬਿਜਲੀ ਬਣਦੀ, ਤਾਂ ਵੀ ਉਸੇ ਘੰਟੇ ਸਿਰਫ਼ 60 % ਮਿਲਦੀ। 4 ਘੰਟੇ ਵਾਲੀ ਬੈਟਰੀ ਨਾਲ 65 %। ਬੈਟਰੀ ਤਾਂ ਹੀ ਪੁੱਗਦੀ ਜੇ ਹਰ ਵਾਧੂ MWh ਘੱਟੋ-ਘੱਟ 128 ਯੂਰੋ ਦੀ ਹੋਵੇ, ਭਾਵੇਂ ਵਾਧੂ ਬਿਜਲੀ ਉਂਝ ਅਜਾਈਂ ਜਾਂਦੀ ਹੋਵੇ।
+- [C14 ਭਰੀਆਂ ਤਾਰਾਂ ਤੋਂ ਪਹਿਲਾਂ ਹਾਈਡ੍ਰੋਜਨ ਦੀਆਂ ਮਸ਼ੀਨਾਂ](https://errajat060.github.io/energy-modelling-projects/company-questions-3/pa/#c14): ਸਿਰਫ਼ ਭਰੀਆਂ ਤਾਰਾਂ ਤੋਂ ਦੱਖਣ ਵਾਲੇ ਪਾਸੇ। ਜੇ ਹਵਾ ਤੇ ਧੁੱਪ ਦੀ ਬਿਜਲੀ 2023 ਨਾਲੋਂ ਦੁੱਗਣੀ ਹੋ ਜਾਵੇ ਤਾਂ ਮਾਡਲ ’ਚ ਸਾਲ ਦੀ 3.7 TWh ਫਸਦੀ, ਤੇ ਦੱਖਣ ’ਚ 500 MW ਦੀਆਂ ਮਸ਼ੀਨਾਂ 1,435 ਘੰਟੇ ਪੂਰੀਆਂ ਚੱਲਦੀਆਂ। ਉੱਤਰ ਵਾਲੇ ਪਾਸੇ ਕੁਝ ਨਹੀਂ ਮਿਲਦਾ। 2,000 ਘੰਟਿਆਂ ਲਈ ਇਹ ਬਿਜਲੀ 2023 ਨਾਲੋਂ 2.45 ਗੁਣਾ ਚਾਹੀਦੀ।
+- [C15 ਧੁੱਪ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ: ਸਿਰਫ਼ ਸੂਰਜ ਕਾਫ਼ੀ ਨਹੀਂ](https://errajat060.github.io/energy-modelling-projects/company-questions-3/pa/#c15): ਨਹੀਂ। ਏਨੀ ਹਾਈਡ੍ਰੋਜਨ ਲਈ ਮਸ਼ੀਨਾਂ ਸਾਲ ’ਚ ਲਗਭਗ 7,900 ਘੰਟੇ ਪੂਰੀਆਂ ਚੱਲਣ। ਇੱਕ MW ਮਸ਼ੀਨ ਪਿੱਛੇ 1.7 MW ਪੈਨਲ ਹੋਣ ਤਾਂ ਸੂਰਜ ਲਗਭਗ 2,500 ਘੰਟੇ ਦਿੰਦਾ। ਫਿਰ ਹਾਈਡ੍ਰੋਜਨ 8.2 ਯੂਰੋ ਕਿਲੋ। ਬਾਕੀ ਸਾਫ਼ ਬਿਜਲੀ 80 EUR/MWh ਉੱਤੇ ਖ਼ਰੀਦੀਏ ਤਾਂ 5.6 ਯੂਰੋ ਕਿਲੋ, ਕਿਉਂਕਿ ਮਸ਼ੀਨਾਂ ਘੱਟ ਵਿਹਲੀਆਂ ਰਹਿੰਦੀਆਂ।
+
+[GitHub ਉੱਤੇ ਕੋਡ ਤੇ ਡੇਟਾ](studies/c11-c15)
+
+<details>
+<summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
+
+22 ਮੁਕਾਬਲੇ, 22 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ’ਚ ਤੇ Python ਦੇ ਦੂਜੇ ਤਰੀਕੇ ਨਾਲ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। ਮੈਂ ਮਾਡਲ MATLAB ’ਚ ਵੀ ਗਿਣੇ।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ</summary>
+
+ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ ਤੇ ਅੰਕੜੇ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਮੌਸਮ: Copernicus ਦਾ ERA5, Open-Meteo.com ਤੋਂ, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
 
 </details>
 

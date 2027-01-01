@@ -153,10 +153,67 @@
   "result": "PASS"
  },
  {
-  "study": "all",
+  "study": "C02",
   "program": "MATLAB",
-  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
-  "result": "SKIP"
+  "what": "EUR per year at 6 EUR/kg, best load of every hour",
+  "value": 53931052.78965106,
+  "python": 53931052.79110494,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C02",
+  "program": "MATLAB",
+  "what": "running hours per year",
+  "value": 4961.0,
+  "python": 4961,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C02",
+  "program": "MATLAB",
+  "what": "EUR/kg at half load",
+  "value": 4.449552632,
+  "python": 4.449552631578947,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "MATLAB",
+  "what": "break-even price of hydrogen in EUR/kg",
+  "value": 2.879488889,
+  "python": 2.8794888888888885,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C04",
+  "program": "MATLAB",
+  "what": "bar before the next compressor",
+  "value": 74.995280642,
+  "python": 74.99528064190123,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C05",
+  "program": "MATLAB",
+  "what": "TWh used by 1 GW",
+  "value": 1.425986842,
+  "python": 1.425986842105263,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C05",
+  "program": "MATLAB",
+  "what": "EUR/kg with 1 GW",
+  "value": 9.351363733,
+  "python": 9.351363733475917,
+  "tolerance": 1e-06,
+  "result": "PASS"
  },
  {
   "study": "C01",

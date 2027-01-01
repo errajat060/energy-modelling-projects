@@ -35,12 +35,12 @@ Start it in the main folder of the repository. It needs Python with NumPy, SciPy
 | GAMS CPLEX | 4 | 4 |
 | GAMS HIGHS | 5 | 5 |
 | GNU Octave | 7 | 7 |
-| MATLAB | – | – |
+| MATLAB | 7 | 7 |
 | Python, exact mean | 1 | 1 |
 | Python, by hand | 1 | 1 |
 | CoolProp | 1 | 1 |
 
-MATLAB has not been run yet, so it is not counted as passed. The MATLAB file [checks.m](models/checks.m) also runs in GNU Octave. To run it in MATLAB, open [scripts/matlab_checks.m](../../scripts/matlab_checks.m) and press Run.
+I also ran the models in MATLAB. The MATLAB file [checks.m](models/checks.m) also runs in GNU Octave. To run it in MATLAB, open [scripts/matlab_checks.m](../../scripts/matlab_checks.m) and press Run.
 
 ## Sources and licence
 

@@ -144,10 +144,67 @@
   "result": "PASS"
  },
  {
-  "study": "all",
+  "study": "C06",
   "program": "MATLAB",
-  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
-  "result": "SKIP"
+  "what": "EUR gained per year",
+  "value": 7171212.414151973,
+  "python": 7171212.414151973,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "MATLAB",
+  "what": "power price at which electrolysis equals pyrolysis",
+  "value": 49.777702785,
+  "python": 49.77770278543825,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "MATLAB",
+  "what": "hours of 2025 below this price",
+  "value": 1515.0,
+  "python": 1515,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C08",
+  "program": "MATLAB",
+  "what": "EUR for power and starts per year",
+  "value": 91051.6875,
+  "python": 91051.68749999999,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C09",
+  "program": "MATLAB",
+  "what": "MW of electrolyzers",
+  "value": 166.59,
+  "python": 166.59,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C09",
+  "program": "MATLAB",
+  "what": "EUR per t of CO2, second step",
+  "value": 438.678478996,
+  "python": 438.6784789957295,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C10",
+  "program": "MATLAB",
+  "what": "EUR/kg with one year of delay",
+  "value": 0.178521623,
+  "python": 0.17852162304647343,
+  "tolerance": 1e-07,
+  "result": "PASS"
  },
  {
   "study": "C10",

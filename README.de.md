@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 41](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 6](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 14](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-41 + 10 + 6 = 57. Die 14 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 45](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 7](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 16](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+45 + 10 + 7 = 62. Die 16 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -90,7 +90,7 @@ Unternehmen in Deutschland und Italien planen Elektrolyseure, Stahlwerke und Lei
 <details>
 <summary>Wie geprüft wurde</summary>
 
-21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+28 Vergleiche, 28 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. Ich habe die Modelle auch in MATLAB gerechnet.
 
 </details>
 
@@ -116,7 +116,7 @@ Das ist die zweite Reihe mit Fragen aus Projekten in Deutschland und Italien: St
 <details>
 <summary>Wie geprüft wurde</summary>
 
-19 Vergleiche, 19 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+26 Vergleiche, 26 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. Ich habe die Modelle auch in MATLAB gerechnet.
 
 </details>
 
@@ -124,6 +124,32 @@ Das ist die zweite Reihe mit Fragen aus Projekten in Deutschland und Italien: St
 <summary>Lizenz und Unabhängigkeit</summary>
 
 Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen hinter Projekten von Autobauern und dem Stromnetz
+
+Das ist die dritte Reihe mit Fragen aus Projekten in Deutschland und Italien: Wärme oder Wasserstoff für ein Autowerk, Kraftstoff für Gabelstapler, Windstrom für Fabriken, eine volle Stromleitung und Wasserstoff aus Solarstrom. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C11 Wärme oder Wasserstoff aus günstigem Strom](https://errajat060.github.io/energy-modelling-projects/company-questions-3/de/#c11): Meistens Wärme. Mit 20 EUR/MWh an Entgelten lohnt sich ein Elektrokessel in 1 339 Stunden des Jahres 2025. Elektrolyseure sind im Bau viel teurer. Sie verdienen nur gleich viel, wenn Wasserstoff 7,1 EUR/kg bringt. Mit sauberem Strom spart 1 MWh als Wärme 217 kg CO₂ und als Wasserstoff 166 kg.
+- [C12 Ein Puffer für Wasserstoff-Stapler](https://errajat060.github.io/energy-modelling-projects/company-questions-3/de/#c12): Die Flotte braucht etwa 338 kg pro Werktag. Ohne Puffer braucht die Anlage 2,4 MW, mit einem Puffer für 100 kg nur 0,9 MW. Mit Netzstrom verursacht 1 kg 17,5 kg CO₂, wenn es bei Bedarf erzeugt wird, und 14,6 kg in den saubersten Stunden. Wasserstoff aus Erdgas verursacht 9,0 kg.
+- [C13 Windstrom Stunde für Stunde](https://errajat060.github.io/energy-modelling-projects/company-questions-3/de/#c13): Ein Verbraucher, der im Jahr so viel Strom braucht, wie der Windpark erzeugt, bekommt nur 60 % davon in derselben Stunde. Eine Batterie für 4 Stunden erhöht das auf 65 %. Sie lohnt sich, wenn jede zusätzliche MWh mindestens 128 EUR wert ist, selbst wenn der Überschuss sonst verloren ginge.
+- [C14 Elektrolyseure vor einer vollen Stromleitung](https://errajat060.github.io/energy-modelling-projects/company-questions-3/de/#c14): Nur südlich der vollen Leitung. Mit doppelt so viel Wind- und Solarstrom wie 2023 bleiben im Modell 3,7 TWh pro Jahr stecken, und 500 MW Elektrolyseure im Süden laufen damit 1 435 Volllaststunden. Nördlich der Leitung bekommen sie nichts. Für 2.000 Stunden müssen Wind- und Solarstrom auf das 2,45-Fache von 2023 wachsen.
+- [C15 Solarer Wasserstoff braucht mehr als Sonne](https://errajat060.github.io/energy-modelling-projects/company-questions-3/de/#c15): Nein. Diese Menge braucht etwa 7 900 Volllaststunden pro Jahr. Mit 1,7 MW Solarmodulen pro MW Elektrolyseur liefert die Sonne etwa 2 500. Wasserstoff kostet dann 8,2 EUR/kg. Mit zusätzlichem erneuerbarem Strom aus dem Netz zu 80 EUR/MWh kostet er 5,6 EUR/kg, weil die Anlage seltener stillsteht.
+
+[Code und Daten auf GitHub](studies/c11-c15)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+22 Vergleiche, 22 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und mit einer anderen Methode in Python ein zweites Mal gerechnet. Ich habe die Modelle auch in MATLAB gerechnet.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise und Erzeugung: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
 
 </details>
 

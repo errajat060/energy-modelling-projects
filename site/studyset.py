@@ -1,6 +1,6 @@
 """Shows a set of small studies: a block for the home page and short pages, one page per language, and a README section.
 
-Used by germany.py (P31 to P35), thermo.py (TC-01 to TC-04), companies.py (C01 to C05) and companies2.py (C06 to C10). All numbers come from the data files of the studies.
+Used by germany.py (P31 to P35), thermo.py (TC-01 to TC-04), companies.py (C01 to C05), companies2.py (C06 to C10) and companies3.py (C11 to C15). All numbers come from the data files of the studies.
 """
 from collections import Counter
 

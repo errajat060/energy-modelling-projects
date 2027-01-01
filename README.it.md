@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 41](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 6](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 14](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-41 + 10 + 6 = 57. I 14 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 45](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 7](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 16](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+45 + 10 + 7 = 62. I 16 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -90,7 +90,7 @@ Alcune aziende in Germania e in Italia progettano elettrolizzatori, acciaierie e
 <details>
 <summary>Come è stato verificato</summary>
 
-21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+28 confronti, 28 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. Ho calcolato i modelli anche in MATLAB.
 
 </details>
 
@@ -116,7 +116,7 @@ Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnet
 <details>
 <summary>Come è stato verificato</summary>
 
-19 confronti, 19 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+26 confronti, 26 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. Ho calcolato i modelli anche in MATLAB.
 
 </details>
 
@@ -124,6 +124,32 @@ Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnet
 <summary>Licenza e indipendenza</summary>
 
 Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande dietro progetti di case automobilistiche e della rete elettrica
+
+È la terza serie di domande da progetti in Germania e in Italia: calore o idrogeno per una fabbrica di auto, carburante per carrelli elevatori, energia eolica per le fabbriche, una linea elettrica piena e idrogeno dal sole. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C11 Calore o idrogeno da elettricità economica](https://errajat060.github.io/energy-modelling-projects/company-questions-3/it/#c11): Quasi sempre calore. Con 20 EUR/MWh di oneri, una caldaia elettrica conviene in 1 339 ore del 2025. Gli elettrolizzatori costano molto di più da costruire: guadagnano altrettanto solo se l’idrogeno si vende a 7,1 EUR/kg. Con elettricità pulita, 1 MWh evita 217 kg di CO₂ come calore e 166 kg come idrogeno.
+- [C12 Una riserva per carrelli a idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-3/it/#c12): La flotta usa circa 338 kg per giorno lavorativo. Senza riserva l’impianto deve avere 2,4 MW, con una riserva da 100 kg solo 0,9 MW. Con l’elettricità di rete, 1 kg causa 17,5 kg di CO₂ se è prodotto quando serve e 14,6 kg nelle ore più pulite. L’idrogeno da gas naturale causa 9,0 kg.
+- [C13 Energia eolica ora per ora](https://errajat060.github.io/energy-modelling-projects/company-questions-3/it/#c13): Un consumatore che in un anno usa tanta elettricità quanta ne produce il parco ne riceve solo il 60 % nella stessa ora. Una batteria da 4 ore porta la quota al 65 %. Conviene se ogni MWh in più vale almeno 128 EUR, anche quando l’eccesso andrebbe altrimenti perso.
+- [C14 Elettrolizzatori davanti a una linea piena](https://errajat060.github.io/energy-modelling-projects/company-questions-3/it/#c14): Solo a sud della linea piena. Con il doppio dell’eolico e del solare del 2023, nel modello restano bloccati 3,7 TWh all’anno, e 500 MW di elettrolizzatori al Sud lavorano così 1 435 ore equivalenti. A nord della linea non ricevono nulla. Per 2.000 ore, eolico e solare devono arrivare a 2,45 volte il livello del 2023.
+- [C15 All’idrogeno solare non basta il sole](https://errajat060.github.io/energy-modelling-projects/company-questions-3/it/#c15): No. Questa quantità richiede circa 7 900 ore equivalenti all’anno. Con 1,7 MW di pannelli per ogni MW di elettrolizzatori il sole ne dà circa 2 500. L’idrogeno costa allora 8,2 EUR/kg. Con altra elettricità rinnovabile dalla rete a 80 EUR/MWh costa 5,6 EUR/kg, perché l’impianto sta fermo meno spesso.
+
+[Codice e dati su GitHub](studies/c11-c15)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+22 confronti, 22 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e con un altro metodo in Python. Ho calcolato i modelli anche in MATLAB.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi e produzione di elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
 
 </details>
 

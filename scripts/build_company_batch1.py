@@ -15,18 +15,28 @@ REFS = {"C01": ("RWE, Lingen", "DE", "Python, HiGHS, GAMS"), "C02": ("Siemens En
         "C04": ("Snam, hydrogen network in Italy", "IT", "Python, GAMS, Octave, CoolProp"), "C05": ("Enel and De Nora, two separate examples", "IT", "Python, Octave")}
 
 
-def build(folder, module, refs, catalog, script):
-    STUDY, REFS = ROOT / "studies" / folder, refs
+LICENCE = "MIT for code and text, CC BY 4.0 for the SMARD.de power prices"
+
+
+def build(folder, module, refs, catalog, script, licence=LICENCE):
+    STUDY = ROOT / "studies" / folder
     subprocess.run([sys.executable, "-B", "models.py"], cwd=STUDY, check=True, stdout=subprocess.DEVNULL)
     failed = subprocess.run([sys.executable, "-B", "check.py"], cwd=STUDY).returncode
     subprocess.run([sys.executable, "-B", "figure.py"], cwd=STUDY, check=True)
+    write(folder, module, refs, catalog, script, licence)
+    return failed
+
+
+def write(folder, module, refs, catalog, script, licence=LICENCE):
+    """Writes the catalog and the README from the saved results."""
+    STUDY, REFS = ROOT / "studies" / folder, refs
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT / "site"))
     c = getattr(importlib.import_module(module), module)
     CHECKS, IDS, SOURCES, t = c.CHECKS, c.IDS, c.SOURCES, c.T["en"]
     say = lambda s: c.say(s, "en")
     rows = [{"id": i, "title": t[i][0], "company_ref": REFS[i][0], "country": REFS[i][1], "tool": REFS[i][2], "affiliation": "Independent academic model, no affiliation or endorsement",
-             "status": t["ev"]["w"], "license": "MIT for code and text, CC BY 4.0 for the SMARD.de power prices", "question": say(t[i][1]), "result": say(t[i][2]), "limits": say(t[i][4]),
+             "status": t["ev"]["w"], "license": licence, "question": say(t[i][1]), "result": say(t[i][2]), "limits": say(t[i][4]),
              "checks": {k: sum(r["study"] == i and r["result"] == k for r in CHECKS) for k in ("PASS", "FAIL")}} for i in IDS]
     (ROOT / "data" / "companies").mkdir(parents=True, exist_ok=True)
     (ROOT / "data" / "companies" / catalog).write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -69,7 +79,6 @@ Start it in the main folder of the repository. It needs Python with NumPy, SciPy
 
 {t["licT"]}
 """, encoding="utf-8")
-    return failed
 
 
 if __name__ == "__main__":

@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 57 entries: 14 project repositories, the 10 studies C01 to C10 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 62 entries: 14 project repositories, the 15 studies C01 to C15 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 41](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 10](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 6](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 14](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-41 + 10 + 6 = 57. The 14 entries about Italy are part of these.
+**By topic:** [Hydrogen 45](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 10](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 7](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 16](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+45 + 10 + 7 = 62. The 16 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -19,7 +19,7 @@ I build small energy models, check them in more than one program and write down 
 **What you can check yourself**
 
 - Five studies are solved in Python, MATLAB and GAMS, and the answers are compared.
-- [CHECKS.md](CHECKS.md) lists what I calculated again on 30 and 31 December 2026, and what I did not.
+- [CHECKS.md](CHECKS.md) lists what I calculated again from 30 December 2026 to 1 January 2027, and what I did not.
 - Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
 
 ## Watch the projects at work
@@ -116,7 +116,7 @@ Companies in Germany and Italy are planning electrolyzers, steel plants and pipe
 <details>
 <summary>How it was checked</summary>
 
-21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
+28 comparisons, 28 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. I also ran the models in MATLAB.
 
 </details>
 
@@ -142,7 +142,7 @@ This is the second set of questions from projects in Germany and Italy: heat and
 <details>
 <summary>How it was checked</summary>
 
-19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
+26 comparisons, 26 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. I also ran the models in MATLAB.
 
 </details>
 
@@ -150,6 +150,32 @@ This is the second set of questions from projects in Germany and Italy: heat and
 <summary>Licence and independence</summary>
 
 My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
+
+## Questions behind projects of car makers and the power grid
+
+This is the third set of questions from projects in Germany and Italy: heat or hydrogen for a car plant, fuel for forklifts, wind power for factories, a full power line and hydrogen from solar power. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C11 Heat or hydrogen from cheap power](https://errajat060.github.io/energy-modelling-projects/company-questions-3/#c11): Heat, in most cases. With 20 EUR/MWh of fees, an electric boiler pays in 1,339 hours of 2025. Electrolyzers cost far more to build, so they only earn as much if hydrogen sells for 7.1 EUR/kg. With clean power, 1 MWh saves 217 kg of CO₂ as heat and 166 kg as hydrogen.
+- [C12 A buffer for hydrogen forklifts](https://errajat060.github.io/energy-modelling-projects/company-questions-3/#c12): The fleet needs about 338 kg per working day. Without a buffer the plant needs 2.4 MW, with a buffer for 100 kg only 0.9 MW. With power from the grid, 1 kg causes 17.5 kg of CO₂ if it is made when it is used, and 14.6 kg in the cleanest hours. Hydrogen from natural gas causes 9.0 kg.
+- [C13 Wind power hour by hour](https://errajat060.github.io/energy-modelling-projects/company-questions-3/#c13): A user that needs as much power in a year as the wind farm makes gets only 60 % of it in the same hour. A battery for 4 hours raises this to 65 %. It pays if each extra MWh is worth at least 128 EUR, even if the surplus would be thrown away otherwise.
+- [C14 Electrolyzers in front of a full power line](https://errajat060.github.io/energy-modelling-projects/company-questions-3/#c14): Only south of the full line. With twice the wind and solar power of 2023, 3.7 TWh per year get stuck in the model, and 500 MW of electrolyzers in the south run 1,435 full hours on it. North of the line they get none. For 2,000 hours, wind and solar power must grow to 2.45 times the level of 2023.
+- [C15 Solar hydrogen needs more than the sun](https://errajat060.github.io/energy-modelling-projects/company-questions-3/#c15): No. This amount needs about 7,900 full hours per year. With 1.7 MW of panels for each MW of electrolyzers, the sun gives about 2,500. Hydrogen then costs 8.2 EUR/kg. With extra renewable power from the grid at 80 EUR/MWh it costs 5.6 EUR/kg, because the plant stands still less often.
+
+[Code and data on GitHub](studies/c11-c15)
+
+<details>
+<summary>How it was checked</summary>
+
+22 comparisons, 22 passed, 0 failed. The models were calculated a second time with GAMS and with another method in Python. I also ran the models in MATLAB.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices and generation: Bundesnetzagentur, SMARD.de, CC BY 4.0. Weather: ERA5 from Copernicus through Open-Meteo.com, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
 
 </details>
 

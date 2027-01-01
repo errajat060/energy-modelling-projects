@@ -1,0 +1,206 @@
+[
+ {
+  "study": "C11",
+  "program": "GAMS CPLEX",
+  "what": "EUR earned in two weeks with hydrogen at 4 EUR/kg",
+  "value": 199402.55120773,
+  "python": 199402.55120773002,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C11",
+  "program": "GAMS HIGHS",
+  "what": "EUR earned in two weeks with hydrogen at 2 EUR/kg",
+  "value": 112435.638357488,
+  "python": 112435.63835748794,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C12",
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks",
+  "value": 12862.31884951,
+  "python": 12862.3188495098,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C12",
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks",
+  "value": 12862.31884951,
+  "python": 12862.3188495098,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C12",
+  "program": "GAMS CPLEX",
+  "what": "MW of the smallest plant with 100 kg of store",
+  "value": 0.850202206,
+  "python": 0.850202205882353,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C12",
+  "program": "GAMS HIGHS",
+  "what": "MW of the smallest plant with 200 kg of store",
+  "value": 0.760233718,
+  "python": 0.7602337184873951,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C13",
+  "program": "GAMS CPLEX",
+  "what": "MWh moved by the battery in two weeks",
+  "value": 607.422746742,
+  "python": 607.4227467423565,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C13",
+  "program": "GAMS HIGHS",
+  "what": "MWh moved by the battery in two weeks",
+  "value": 607.422746742,
+  "python": 607.4227467423565,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C14",
+  "program": "GAMS CPLEX",
+  "what": "MWh lost in two weeks, electrolyzers south",
+  "value": 81465.262062296,
+  "python": 81465.26206229645,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C14",
+  "program": "GAMS HIGHS",
+  "what": "MWh lost in two weeks, electrolyzers north",
+  "value": 101888.802251356,
+  "python": 101888.80225135584,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C15",
+  "program": "GAMS CPLEX",
+  "what": "EUR/kg with the best solar field, 337 hours",
+  "value": 7.986930211,
+  "python": 7.986930210804907,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C15",
+  "program": "GAMS HIGHS",
+  "what": "EUR/kg with the best solar field, 337 hours",
+  "value": 7.986930211,
+  "python": 7.986930210804907,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "GNU Octave",
+  "what": "not installed",
+  "result": "SKIP"
+ },
+ {
+  "study": "C11",
+  "program": "MATLAB",
+  "what": "EUR/kg at which hydrogen earns as much as heat",
+  "value": 7.117030932,
+  "python": 7.117030932138827,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C12",
+  "program": "MATLAB",
+  "what": "MW of the smallest plant with 200 kg of store",
+  "value": 0.760233718,
+  "python": 0.7602337184873951,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C12",
+  "program": "MATLAB",
+  "what": "g of CO2 per kWh, mean of the year",
+  "value": 309.644762568,
+  "python": 309.6447625682779,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C13",
+  "program": "MATLAB",
+  "what": "share covered in the same hour",
+  "value": 0.60406465,
+  "python": 0.6040646504432462,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C13",
+  "program": "MATLAB",
+  "what": "share covered with a battery for 4 hours",
+  "value": 0.647066509,
+  "python": 0.6470665093522916,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C14",
+  "program": "MATLAB",
+  "what": "full hours of 500 MW south of the line, twice the plants",
+  "value": 1435.305428469,
+  "python": 1435.3054284678374,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C15",
+  "program": "MATLAB",
+  "what": "EUR/kg from solar power with the planned field",
+  "value": 8.182813001,
+  "python": 8.182813000883902,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C15",
+  "program": "MATLAB",
+  "what": "EUR/kg with the best solar field",
+  "value": 7.911570588,
+  "python": 7.911570569996092,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C13",
+  "program": "Python, HiGHS",
+  "what": "MWh moved by the battery in the whole year",
+  "value": 15663.077755091637,
+  "python": 15663.077755091632,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C15",
+  "program": "Python, by hand",
+  "what": "full hours for 260 million m3 with 160 MW",
+  "value": 7886.97,
+  "python": 7886.969999999999,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ }
+]

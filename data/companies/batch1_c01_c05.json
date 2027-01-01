@@ -29,7 +29,7 @@
   "result": "Usually not. Half load saves 6 % of the electricity, but the stack wears out while making less hydrogen. Power and stack together cost 4.45 EUR/kg at half load and 3.96 EUR/kg at full load.",
   "limits": "Cell voltage and wear are values of the US Department of Energy for PEM, not of a manufacturer. Wear is counted per running hour. The stack is assumed to cost 500 EUR/kW. At 100 EUR/kW the best load would be 64 %. With the German prices of 2025 and hydrogen at 6 EUR/kg, part load was the best choice in 302 of 4,961 running hours.",
   "checks": {
-   "PASS": 3,
+   "PASS": 6,
    "FAIL": 0
   }
  },
@@ -46,7 +46,7 @@
   "result": "With gas at 35 EUR/MWh and CO₂ at 120 EUR/t, hydrogen may cost 2.9 EUR/kg. If it costs 4 EUR/kg, CO₂ has to cost 234 EUR/t, and at 5 EUR/kg 336 EUR/t.",
   "limits": "Assumed: 60 kg of hydrogen per t of iron. With gas at 25 or 50 EUR/MWh, hydrogen may cost 2.4 or 3.6 EUR/kg. In a second model I chose the years for ten-year contracts while hydrogen falls from 6 to 3.5 EUR/kg by 2043 and CO₂ rises to 350 EUR/t: the first contract is signed in 2039. These price paths are examples and not forecasts. Funding and free CO₂ allowances are left out.",
   "checks": {
-   "PASS": 7,
+   "PASS": 8,
    "FAIL": 0
   }
  },
@@ -63,7 +63,7 @@
   "result": "For 4 million t per year the model gives 0.20 EUR/kg and 491 MW of compressors, one station every 52 km. They use about 3 % of the energy in the hydrogen. At 2 million t it is 0.15 EUR/kg.",
   "limits": "One straight pipe of 48 inch, 80 bar, full all year. If it is full for only 5,000 hours, the cost is 0.27 EUR/kg. Assumed: 6 % interest, 40 years, power at 100 EUR/MWh and 15 million EUR per station on top of the machines. At 13 GW the model needs 162 MW of compressors per 1,000 km. The European Hydrogen Backbone published 190 to 330 MW, so my value is probably a little low.",
   "checks": {
-   "PASS": 6,
+   "PASS": 7,
    "FAIL": 0
   }
  },
@@ -80,7 +80,7 @@
   "result": "About 9.4 EUR/kg, although the power is free. The plant runs for only 1,426 full hours per year. With 3,000 extra hours of grid power at 80 EUR/MWh it drops to 5.9 EUR/kg.",
   "limits": "Assumed: 2,000 EUR per kW, 7 % interest, 20 years and surplus in 1,500 hours per year. When I vary these, most results are between 4.4 and 11.9 EUR/kg. Grid power only helps if it costs less than 174 EUR/MWh with all fees. In 2022 Enel and Eni announced electrolyzers in Gela and Taranto, and De Nora is building a factory for electrolyzers near Milan. They are two separate examples of the Italian market, and the model describes neither.",
   "checks": {
-   "PASS": 2,
+   "PASS": 4,
    "FAIL": 0
   }
  }
