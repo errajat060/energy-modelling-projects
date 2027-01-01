@@ -385,8 +385,8 @@ h3 time{font-size:16px;line-height:30px}h3:has(time){display:block}h3 time{displ
 .bar a,.bar button{font-family:Gurmukhi,Inter,sans-serif;font-size:16px}
 @media print{.rd-bar,.rd-note{display:none!important}body{font-size:10pt;line-height:1.5}h3,main>h2,dt{font-size:10.5pt}h3 time{font-size:9pt;line-height:1.5}h1{font-size:28pt}}</style>"""
     style = CV_STYLE.replace("</style>", style)
-    for key, value in {"url(../fonts": "url(../../fonts", "</style>": style, '<html lang="en">': '<html lang="pa">', "@HOMEcv/": "@HOMEcv/pa/", "Rajat Kumar: CV": "ਰਜੱਤ ਕੁਮਾਰ: ਪੜ੍ਹਾਈ ਤੇ ਕੰਮ",
-                       "One-page CV of Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg: energy system models in Python, GAMS and MATLAB.": "ਰਜੱਤ ਕੁਮਾਰ ਦੀ ਪੜ੍ਹਾਈ, ਨੌਕਰੀ ਤੇ ਪ੍ਰੋਜੈਕਟ, ਸੌਖੀ ਪੰਜਾਬੀ ’ਚ।",
+    for key, value in {"url(../fonts": "url(../../fonts", "</style>": style, '<html lang="en">': '<html lang="pa">', "@HOMEcv/": "@HOMEcv/pa/", "Rajat Kumar: CV": "ਰੱਜਤ ਕੁਮਾਰ: ਪੜ੍ਹਾਈ ਤੇ ਕੰਮ",
+                       "One-page CV of Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg: energy system models in Python, GAMS and MATLAB.": "ਰੱਜਤ ਕੁਮਾਰ ਦੀ ਪੜ੍ਹਾਈ, ਨੌਕਰੀ ਤੇ ਪ੍ਰੋਜੈਕਟ, ਸੌਖੀ ਪੰਜਾਬੀ ’ਚ।",
                        "Energy system models in Python, GAMS and MATLAB.": "ਪੜ੍ਹਾਈ, ਨੌਕਰੀ ਤੇ ਪ੍ਰੋਜੈਕਟ, ਸੌਖੀ ਪੰਜਾਬੀ ’ਚ।", "@TOOLBAR@": toolbar("pa"), "@COPY@": COPY_SCRIPT.replace("@W", json.dumps({"copied": CV_WORDS["pa"]["copied"]}, ensure_ascii=False)),
                        "@READER@": reader("pa", "main h1,main p,main h2,main h3,main dt,main dd"), "@WORK": work, "@COUNT": str(len(PROJECTS)), "@HOME": HOME, "@ICON": SITE_ICON}.items():
         page = page.replace(key, value)
