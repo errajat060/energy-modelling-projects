@@ -58,6 +58,13 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("See all 33 entries", page)
         self.assertIn("33 portfolio entries", build.build_hub())
 
+    def test_homepage_brand_has_accessible_humanity_symbols_for_small_screens(self):
+        page = build.build()
+        header = page.split('class="brand-symbols"', 1)[1].split("</span>", 1)[0]
+        self.assertIn('aria-label="People linked around a circle, a sign for solidarity"', header)
+        self.assertIn('aria-label="Heart, a sign for care and compassion"', header)
+        self.assertIn('grid-template-areas:"mark name" "values values"', page)
+
     def test_carousel_includes_all_models_and_distinguishes_company_case_studies(self):
         entries = build.carousel_ideas()
         self.assertEqual(len(entries), 33)

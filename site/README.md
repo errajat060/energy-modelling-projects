@@ -14,6 +14,7 @@ Cloudflare Pages is optional. It starts when the repository has the secrets `CLO
 - `template.html`: layout, style and script of the page.
 - The 33-entry list in `template.html` is a keyboard-accessible disclosure so visitors can open the complete list without taking over the phone screen.
 - The interactive energy-system map in `template.html` links each of its five stages to an existing project card; it is a guide, not a live process simulation.
+- The cover adds original solidarity and care SVGs beside the existing marks; the brand compacts on narrow phones to keep the navigation usable.
 - The city and carbon-capture illustration in `template.html` uses a 2D canvas; `air3d.js` is retained but is not included on the current page.
 - Card narration uses device voices, prefers voices whose names identify them as feminine, and reads at a slower pace. Browser voice gender metadata is inconsistent, so the preference cannot be guaranteed. Punjabi falls back to approximate Devanagari transliteration with a Hindi voice; Doaba pronunciation and accent cannot be guaranteed.
 - `cv.html`: the one-page CV, with print styles for A4.
