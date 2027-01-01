@@ -126,6 +126,13 @@ class PortfolioTests(unittest.TestCase):
         how = page[page.index('id="how"'):]
         self.assertLess(how.index("</section>"), how.index("security-board"))  # inside it, the sticky heading would cover the box
 
+    def test_company_rows_link_to_their_own_websites(self):
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        row = page.split('aria-labelledby="fh2"', 1)[1].split("</ul>", 1)[0]
+        for name in ("Enel", "Eni", "Snam", "Terna", "Edison", "A2A", "Ansaldo Energia", "De Nora", "Saipem", "Sapio"):
+            self.assertRegex(row, rf'href="https://[^"]+" target="_blank" rel="noopener">{name}</a>')
+        self.assertIn("I have no partnership with them", page)
+
     def test_happy_face_stays_upright(self):
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertNotRegex(page, r"\.ring[^{}]*\{[^}]*rotate\(")
