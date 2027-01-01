@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dkh61OALY7xBhvTic0uhDzIx6SMbSduGnQK9jg2Q03A=' 'sha256-xfxQom/R9TYFT87+T1JwFrq+If3iRVt2kIFFj02C7zw=' 'sha256-I6NizmXIk8291LIVmI24IKoMIhEvNFOyRsc0Tp6SHdo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../icons/180.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dkh61OALY7xBhvTic0uhDzIx6SMbSduGnQK9jg2Q03A=' 'sha256-+nIZR0C2TQcqjCMno8laz245KzgDLrMR+mo3MLtkt0E=' 'sha256-I6NizmXIk8291LIVmI24IKoMIhEvNFOyRsc0Tp6SHdo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../icons/180.png"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rajat Kumar: Lebenslauf</title><meta name="description" content="Lebenslauf von Rajat Kumar auf einer Seite: Masterstudium Power Engineering an der BTU Cottbus-Senftenberg, Energiemodelle in Python, GAMS und MATLAB.">
 <meta name="author" content="Rajat Kumar"><meta name="theme-color" content="#F8FAFC"><link rel="canonical" href="https://errajat060.github.io/energy-modelling-projects/cv/de/">
 <meta property="og:type" content="profile"><meta property="og:title" content="Rajat Kumar: Lebenslauf"><meta property="og:description" content="Energiemodelle in Python, GAMS und MATLAB."><meta property="og:url" content="https://errajat060.github.io/energy-modelling-projects/cv/de/"><meta property="og:image" content="https://errajat060.github.io/energy-modelling-projects/preview.png">
@@ -85,58 +85,28 @@ const c=document.getElementById('cp');if(navigator.clipboard)c.onclick=()=>navig
 <div class="rd-bar" id="rd-bar" role="region" aria-label="Vorlesen" hidden><p id="rd-note" role="status"></p><div><button type="button" id="rd-prev" aria-label="Voriger Abschnitt"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 5v14L9 12ZM5 5h3v14H5z"/></svg></button><button type="button" id="rd-play" aria-label="Pause"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p1" d="M7 4.500v15l12.500-7.500Z"/><path class="p2" d="M6 5h4.500v14H6zM13.500 5H18v14h-4.500z"/></svg></button><button type="button" id="rd-next" aria-label="Nächster Abschnitt"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5v14l10-7ZM16 5h3v14h-3z"/></svg></button><span id="rd-where"></span><button type="button" id="rd-slow" aria-pressed="false">Langsam</button><button type="button" id="rd-close" aria-label="Vorlesen schließen"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
 <script>
 // The reader for all languages. It reads the page aloud, block by block, and shows which block it is reading.
-// Few devices have a Punjabi voice, so a Hindi voice can read the same words written in Devanagari letters.
-function devanagari(text){
-  const soft={'ਖ':'ਕ','ਘ':'ਗ','ਛ':'ਚ','ਝ':'ਜ','ਠ':'ਟ','ਢ':'ਡ','ਥ':'ਤ','ਧ':'ਦ','ਫ':'ਪ','ਭ':'ਬ'};
-  return text.replace(/’ਚੋਂ/g,'ਵਿੱਚੋਂ').replace(/’ਚ/g,'ਵਿੱਚ').replace(/’ਤੇ/g,'ਤੇ').normalize('NFD').replace(/ਸ਼/g,'श').replace(/ੜ੍ਹ/g,'ढ़').replace(/ੜ/g,'ड़')
-    .replace(/ੱ([ਕ-ਹ])/g,(m,c)=>(soft[c]||c)+'੍'+c).replace(/ੱ/g,'').replace(/ੰ/g,'ं')
-    .replace(/[ਁ-੍]/g,c=>String.fromCharCode(c.charCodeAt(0)-256))
-    .replace(/%/g,' प्रतिशत').replace(/EUR\/MWh/g,'यूरो').replace(/EUR/g,'यूरो').replace(/(\d),(\d)/g,'$1$2').normalize('NFC');
-}
-const FEMALE_VOICE_NAMES={
-  en:['samantha','karen','moira','tessa','fiona','victoria','zira','aria','jenny','hazel','sonia','serena','kate','ava','amy','susan','emma','libby','eloise','nicky'],
-  de:['anna','hedda','katja','vicki','marlene','petra','yvonne','steffi','amala','katrin','kathrin'],
-  it:['alice','federica','elsa','lucia','bianca','paola','sofia','carla','sara','monica','silvia'],
-  hi:['lekha','aditi','swara','raveena','kalpana','neerja','veena','kajal'],
-  pa:['simran','jasleen','harleen','navdeep']
-};
-function isLikelyFemaleVoice(voice,lang){
-  const name=voice.name.toLowerCase();
-  if(/\b(female|woman|girl)\b/.test(name))return true;
-  return (FEMALE_VOICE_NAMES[lang]||[]).some(candidate=>new RegExp('(^|[^a-z])'+candidate+'([^a-z]|$)','i').test(name));
-}
-function preferredVoice(voices,lang){
-  const matching=voices.filter(v=>new RegExp('^'+lang+'([-_]|$)','i').test(v.lang));
-  const score=v=>(isLikelyFemaleVoice(v,lang)?100:0)+
-    (lang==='en'&&/^en[-_]gb$/i.test(v.lang)?12:0)+
-    (lang==='pa'&&/^pa[-_]in$/i.test(v.lang)?12:0)+
-    (/premium|enhanced|natural|neural/i.test(v.name)?4:0)+(v.localService?1:0);
-  return matching.sort((a,b)=>score(b)-score(a))[0];
-}
 (()=>{
   const $=i=>document.getElementById(i),s=window.speechSynthesis,bar=$('rd-bar'),W={"lang": "de", "play": "Abspielen", "pause": "Pause", "none": "Dieses Gerät hat keine deutsche Stimme. Sie lässt sich in den Einstellungen hinzufügen.", "blocks": "main>h1,main>p,main>h2:not(.screen),main h3,.job p:not(.tools),main dt,main dd"};
   if(!s||!window.SpeechSynthesisUtterance)return;
   $('rd-say').hidden=false;s.getVoices();
   let blocks=[];
   const collect=()=>{blocks=[...document.querySelectorAll(W.blocks)].filter(b=>b.getClientRects().length)};
-  const find=l=>preferredVoice(s.getVoices(),l);
+  const find=l=>{const v=s.getVoices().filter(v=>new RegExp('^'+l+'([-_]|$)','i').test(v.lang));const good=x=>(/premium|enhanced|natural|neural|siri|google/i.test(x.name)?2:0)+(x.localService?1:0);return v.sort((a,b)=>good(b)-good(a))[0]};
   let at=0,run=0,on=false,slow=false;
   const paint=()=>{$('rd-play').setAttribute('aria-label',on?W.pause:W.play);bar.classList.toggle('on',on);$('rd-where').textContent=(at+1)+' / '+blocks.length};
   const mark=()=>{document.querySelectorAll('.rd-now').forEach(e=>e.classList.remove('rd-now'));const b=blocks[at];b.classList.add('rd-now');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,side=b.closest('.grid');
     if(side&&side.scrollWidth>side.clientWidth+4){b.closest('.card').scrollIntoView({inline:'start',block:'nearest',behavior:'instant'})}
     const r=b.getBoundingClientRect(),y=r.top-innerHeight*.28;if(r.top<90||r.bottom>innerHeight-130)scrollBy({top:y,behavior:calm||Math.abs(y)>innerHeight*1.5?'instant':'smooth'})};
   const pause=()=>{on=false;run++;s.cancel();paint()};
-  document.addEventListener('site-card-start',()=>{if(on)pause()});
   const speak=()=>{
     const pa=find(W.lang),hi=W.lang==='pa'&&find('hi');
     if(!pa&&!hi&&s.getVoices().length){pause();$('rd-note').textContent=W.none;return}
     $('rd-note').textContent=hi&&!pa?W.hindi:'';
-    document.dispatchEvent(new Event('site-reader-start'));
     const me=++run;s.cancel();on=true;paint();mark();
     const b=blocks[at],parts=[...b.querySelectorAll(':scope>b,:scope>span')],text=parts.length?[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(W.lang==='pa'?'। ':'. '):b.getAttribute('aria-label')||b.textContent;
     const L=text.replace(/\s+/g,' ').split(/(?<=[।?!]|[^\d\s]{2}\.)\s+/).filter(x=>/[^\s।?]/.test(x));let i=0;
     const next=()=>{if(me!==run)return;if(i>=L.length){if(at<blocks.length-1){at++;speak()}else{at=0;pause()}return}
-      const u=new SpeechSynthesisUtterance(W.lang!=='pa'||pa?L[i]:devanagari(L[i])),v=pa||hi;i++;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):W.lang==='pa'?'hi-IN':W.lang;u.rate=slow?.65:.82;u.onend=next;u.onerror=()=>{if(me===run)pause()};s.speak(u)};
+      const u=new SpeechSynthesisUtterance(W.lang!=='pa'||pa?L[i]:L[i]),v=pa||hi;i++;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):W.lang==='pa'?'hi-IN':W.lang;u.rate=slow?.7:.92;u.onend=next;u.onerror=()=>{if(me===run)pause()};s.speak(u)};
     next()};
   const go=n=>{at=Math.min(Math.max(n,0),blocks.length-1);if(on)speak();else{paint();mark()}};
   $('rd-say').onclick=()=>{bar.hidden=false;document.body.classList.add('reading');collect();at=0;speak();$('rd-play').focus({preventScroll:true})};
