@@ -30,7 +30,7 @@ def ids(page):
 
 def outside(found):
     links = {unescape(u).rstrip(".,;") for page in found.values() for u in re.findall(r'https://[^\s"\'<>\\`){}$]+', page)}
-    return sorted(u for u in links if not u.startswith(LIVE) and u not in ("https://schema.org", "https://www.linkedin.com/sharing/share-offsite/?url="))
+    return sorted(u for u in links if not u.startswith(LIVE) and u not in ("https://schema.org", "https://www.linkedin.com/sharing/share-offsite/?url=", "https://www.google.com/search?q="))
 
 
 def inside(found):

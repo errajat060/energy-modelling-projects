@@ -71,6 +71,16 @@ class PageTests(unittest.TestCase):
             self.assertIn(word, button[0], path)
             self.assertIn('"stop": "' + word, self.pages[path])
 
+    def test_google_is_only_a_link(self):
+        """The search offers Google, but no page loads anything from Google by itself."""
+        for path in ("", "hub"):
+            page = self.pages[path]
+            self.assertIn("'https://www.google.com/search?q='+encodeURIComponent(", page)
+            self.assertIn("noopener noreferrer", page)
+        for path, page in self.pages.items():
+            self.assertNotIn("google", re.search(r'Content-Security-Policy" content="([^"]*)"', page)[1], path)
+            self.assertIsNone(re.search(r'<(?:script|iframe|link|img)[^>]*(?:src|href)="[^"]*google', page), path)
+
 
 if __name__ == "__main__":
     unittest.main()
