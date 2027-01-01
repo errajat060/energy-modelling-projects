@@ -107,6 +107,7 @@ STYLE = """[hidden]{display:none!important}
 .ans{margin-top:14px;padding:14px 16px;border-radius:12px;background:#F1F5F9;min-height:84px}.ans b{display:block}.ans div{display:flex;flex-wrap:wrap;gap:2px 16px}.ans a{display:inline-flex;align-items:center;min-height:32px;font-size:14px}
 .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.proof a{display:block;padding:14px 44px 14px 16px;border:1px solid #CBD5E1;border-radius:12px;text-decoration:none;color:#475569;position:relative;transition:border-color .16s,background .16s}.proof a:hover{border-color:#0F766E;background:#F0FDFA}.proof b{display:block;color:#0F172A}.proof a:after{content:"";position:absolute;right:18px;top:22px;width:9px;height:9px;border:solid #0F766E;border-width:2.5px 2.5px 0 0}
 @media(max-width:720px){.map ul,.proof{grid-template-columns:minmax(0,1fr)}.bar{position:static;margin-bottom:14px}.bar nav{order:-1;width:100%}.bar nav a{flex:1;padding:0 4px;font-size:14.5px}.bar .main{margin-left:0;flex:1 1 auto}.bar>a,.bar>button{flex:1 1 40%;padding:0 10px}}
+@media(max-width:359px){.bar nav{display:grid;grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.screen,.rd-bar{display:none!important}}</style>"""
 
