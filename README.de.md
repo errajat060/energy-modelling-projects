@@ -64,6 +64,56 @@ Diese Projekte gehören anderen Unternehmen. Ich bin nicht daran beteiligt. Die 
 - [Wasserstofftal in Apulien](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 Mio. m³ sind etwa 22.500 t. Das bedeutet etwa 7.500 Volllaststunden pro Jahr.
 - [TH2ICINO und H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t pro Jahr sind etwa 1.370 kg pro Tag. Das erfundene Tal in meinem Modell braucht 349 kg.
 
+## Fünf neue Wasserstoff-Standorte
+
+P26 bis P30, Deutschland und Italien. Fünf kleine lineare Programme. Jedes plant einen Elektrolyseur mit Wasserstoffspeicher über 24 Stunden, sodass ein fester Tagesbedarf zu den niedrigsten Stromkosten gedeckt wird. Drei Standorte liegen in Deutschland, zwei in Italien. Synthetische Beispieldaten, keine gemessenen Marktdaten.
+
+- [P26 Lausitz](https://errajat060.github.io/energy-modelling-projects/p26/de/): 4,09 EUR/kg, 18,9 h
+- [P27 Ruhrgebiet](https://errajat060.github.io/energy-modelling-projects/p27/de/): 5,38 EUR/kg, 20,5 h
+- [P28 Kavernen-Korridor](https://errajat060.github.io/energy-modelling-projects/p28/de/): 5,12 EUR/kg, 20,9 h
+- [P29 Süditalien, Solar und Wasserstoff](https://errajat060.github.io/energy-modelling-projects/p29/de/): 3,73 EUR/kg, 14,4 h
+- [P30 Norditalien, Hub](https://errajat060.github.io/energy-modelling-projects/p30/de/): 6,51 EUR/kg, 20,4 h
+
+[Arbeitspapier lesen](https://errajat060.github.io/energy-modelling-projects/paper-p26-p30/de/) · [Quelldateien auf GitHub](studies/p26-p30)
+
+### Eine schnelle Kopie des Modells: Regression
+
+- Ridge, Grad 2: R² 0,989
+- Ridge, Grad 3: R² 0,996
+- Gradient Boosting: R² 0,976
+
+### Verwendete Software
+
+- **GAMS 55:** Löste das lineare Programm aller fünf Standorte. Alle fünf waren optimal. Die niedrigsten Kosten stimmen mit Python auf 0,05 EUR pro Tag überein.
+- **Python 3.14, SciPy 1.18 (HiGHS):** Löste alle fünf Standorte erneut und erzeugte die Einsatzdaten.
+- **scikit-learn 1.9:** Trainierte die drei Regressionsmodelle.
+- **Matplotlib:** Zeichnete beide Abbildungen.
+- **Playwright 1.66, Chromium:** Öffnete diese Seiten im Browser zur Ansicht.
+- **MATLAB R2026b:** Nur ODE-Speicherprüfung (Endspeicher 795,2 MWh, Rampenstrafe 428,9). Die Optimization Toolbox ist nicht installiert, daher stammt kein LP-Ergebnis aus MATLAB.
+
+### Verwendeter Rechner
+
+Apple M2 MacBook, macOS 27.3.1, zwei Bildschirme (eingebaut 2560 × 1664 und extern 1920 × 1080), während der Läufe am Netzstrom.
+
+### Fähigkeiten, aus dem öffentlichen GitHub-Konto
+
+Gezählt in 16 öffentlichen Repositories von github.com/errajat060 mit der GitHub-Sprachliste. Das ist eine Liste dessen, was der Code enthält, keine Bewertung eines Kenntnisstands.
+
+- GAMS: in 13 von 16 Repositories
+- MATLAB: in 12 von 16
+- Python: in allen 16
+- TeX (Papers): in 5
+- Jupyter Notebook: in 3
+- HTML und JavaScript: in diesem Repository, für die Website
+
+Für P26 bis P30 ausgeführte Werkzeuge: GAMS 55, Python 3.14 mit SciPy 1.18 (HiGHS), scikit-learn 1.9 und Matplotlib, MATLAB R2026b (nur ODE-Prüfung), Playwright 1.66 mit Chromium, Git und die GitHub-CLI.
+
+Installiert, PyPSA einmal verwendet: PyPSA 1.4.0 mit HiGHS wurde für eine Gegenprüfung von P26 verwendet (57.236,13 EUR, GAMS 57.236,17 EUR). Pyomo, oemof.solph, pandapower, CoolProp, Cantera und CVXPY sind in einer getrennten virtuellen Umgebung installiert, aber kein Skript hat sie ausgeführt; daher sind sie nicht als verwendet aufgeführt.
+
+### Lizenz und Daten
+
+Eigener Code und Text: MIT-Lizenz. Hier werden keine Daten Dritter verwendet. Falls später deutsche Day-Ahead-Preise von SMARD.de, Bundesnetzagentur hinzukommen, werden sie mit CC BY 4.0 genannt. Es wird kein Eigentum an der Arbeit anderer beansprucht.
+
 ## Prüfen Sie es selbst
 
 - Fünf Studien sind in Python, MATLAB und GAMS gelöst, und ich vergleiche die Antworten.

@@ -8,6 +8,7 @@ import json
 
 from punjabi import PA
 
+import batch
 URL = "https://errajat060.github.io/energy-modelling-projects/"
 GIT = "https://github.com/errajat060/"
 
@@ -203,7 +204,7 @@ def short_page(t, shell, main, projects, prices, contacts):
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
         "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]), "ICON": ICON,
-        "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
+        "BATCH": batch.overview(t["code"], "../"), "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
     }
     for k, v in t.items():
         if isinstance(v, str):
@@ -222,4 +223,5 @@ def readme(t, projects):
             + part(t["h14"], t["t14"], [f"- [{t['projects'][p[3]][0]}]({link(p)}) {t['projects'][p[3]][1]}" for p in projects])
             + part(t["h5"], t["t5"], [f"- [{a}]({URL}#study-{k}): {b}" for k, (a, b) in t["studies"].items()])
             + part(t["h6"], t["t6"], [f"- [{a}]({URL}#case-{k}): {b}" for k, (a, b) in t["cases"].items()])
+            + batch.readme_section(t["code"])
             + f"## {t['hc']}\n\n" + "\n".join(f"- {x}" for x in t["checks"]) + f"\n- [{t['report']}](CHECKS.md)\n\n{t['note']}\n\n{t['prices']}: Bundesnetzagentur, SMARD.de, CC BY 4.0. Code: MIT.\n")

@@ -1,0 +1,33 @@
+{
+  "n_scenarios": 3000,
+  "target_range_eur_per_kg": [
+    0.6042668488190988,
+    8.08708653267919
+  ],
+  "models": {
+    "Ridge poly(2)": {
+      "cv_r2": 0.9892,
+      "test_r2": 0.9885,
+      "test_mae_eur_per_kg": 0.1086
+    },
+    "Ridge poly(3)": {
+      "cv_r2": 0.9959,
+      "test_r2": 0.9956,
+      "test_mae_eur_per_kg": 0.0695
+    },
+    "Gradient boosting": {
+      "cv_r2": 0.9756,
+      "test_r2": 0.9761,
+      "test_mae_eur_per_kg": 0.1648
+    }
+  },
+  "gb_feature_importance": {
+    "mean_price": 0.5003,
+    "price_amp": 0.0272,
+    "pv_peak": 0.1895,
+    "cap_MW": 0.0992,
+    "kWh_per_kg": 0.0444,
+    "storage_kg": 0.0141,
+    "demand_kg": 0.1253
+  }
+}

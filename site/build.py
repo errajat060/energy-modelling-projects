@@ -20,6 +20,7 @@ from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
 from reader import button as listen_button, reader
 from scenes import scenes
+import batch
 
 HERE = Path(__file__).resolve().parent
 GIT = "https://github.com/errajat060/"
@@ -621,6 +622,7 @@ def build():
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(f'<a href="{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in TOOL_LINKS) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
+                       "@BATCH": batch.overview("en", ""),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
@@ -650,6 +652,31 @@ def protect(page):
     return page.replace(head, f'{head}<meta http-equiv="Content-Security-Policy" content="{rules}"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="apple-touch-icon" href="{up}icons/180.png">')
 
 
+def write_batch_pages(docs, shell, parents):
+    """One page per project P26 to P30 and the paper, in four languages, in the shell of the short pages."""
+    for slug, code, title, desc, main in batch.pages():
+        base = "../" if code == "en" else "../../"
+        path = batch.url(slug, code, "")
+        words = {"de": LANGUAGES[0], "it": LANGUAGES[1], "pa": PA}.get(code)
+        src = parents if code == "pa" else shell
+        src = src.replace("@LISTEN@", listen_button(code)).replace("@READER@", "").replace("@NEWYEAR@", "").replace("@H2SIGN@", h2(28))
+        page = src[:src.index('<main id="main">')] + '<main id="main">' + main(code, base) + "</main>" + src[src.index('<footer class="w">'):src.index("</footer>") + 9] + "</body></html>"
+        page = page.replace("@URL@@CODE@/", "@URL@" + path).replace("@ALT@", batch.alternates(slug)).replace("@SWITCH@", batch.switch_for(slug, code)).replace("../fonts", base + "fonts")
+        t = {"code": code, "locale": {"en": "en_GB", "de": "de_DE", "it": "it_IT", "pa": "pa_IN"}[code], "title": title, "desc": desc,
+             "skip": batch.T[code]["skip"], "langs": batch.T[code]["langs"], "contact": batch.T[code]["contact"], "note": batch.T[code]["note"]}
+        for k, v in t.items():
+            page = page.replace("@T_" + k.upper() + "@", html.escape(v))
+        page = page.replace("@CODE@", code).replace("@LOCALE@", t["locale"]).replace("@URL@", "https://errajat060.github.io/energy-modelling-projects/").replace("@ICON@", SITE_ICON)
+        page = page.replace("@SIGNS@", signs(page_template(), (words or {"signs": None})["signs"])).replace("@CONTACTS@", "".join(f'<a href="{c[2]}">{c[1]}</a>' for c in CONTACT))
+        out = docs / batch.url(slug, code, "")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(protect(page), encoding="utf-8")
+
+
+def page_template():
+    return (HERE / "template.html").read_text(encoding="utf-8")
+
+
 if __name__ == "__main__":
     out = HERE.parent / "docs" / "index.html"
     out.write_text(protect(build()), encoding="utf-8")
@@ -671,7 +698,8 @@ if __name__ == "__main__":
         short.parent.mkdir(exist_ok=True)
         short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES)))
+    write_batch_pages(out.parent, shell, parents)
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths()))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:

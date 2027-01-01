@@ -64,6 +64,56 @@ Sono progetti di altre aziende, a cui non partecipo. Miei sono solo i calcoli, a
 - [Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 milioni di m³ sono circa 22.500 t. Significa circa 7.500 ore a pieno carico all’anno.
 - [TH2ICINO e H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t all’anno sono circa 1.370 kg al giorno. La valle inventata nel mio modello ne usa 349.
 
+## Cinque nuovi siti a idrogeno
+
+Da P26 a P30, Germania e Italia. Cinque piccoli programmi lineari. Ognuno pianifica per 24 ore un elettrolizzatore con un serbatoio di idrogeno, in modo da coprire una domanda giornaliera fissa al costo minimo dell'elettricità. Tre siti sono in Germania e due in Italia. Dati sintetici a scopo illustrativo, non dati di mercato misurati.
+
+- [P26 Lusazia](https://errajat060.github.io/energy-modelling-projects/p26/it/): 4,09 EUR/kg, 18,9 h
+- [P27 Area della Ruhr](https://errajat060.github.io/energy-modelling-projects/p27/it/): 5,38 EUR/kg, 20,5 h
+- [P28 Corridoio delle caverne](https://errajat060.github.io/energy-modelling-projects/p28/it/): 5,12 EUR/kg, 20,9 h
+- [P29 Sud Italia, fotovoltaico e idrogeno](https://errajat060.github.io/energy-modelling-projects/p29/it/): 3,73 EUR/kg, 14,4 h
+- [P30 Hub nel Nord Italia](https://errajat060.github.io/energy-modelling-projects/p30/it/): 6,51 EUR/kg, 20,4 h
+
+[Leggi l'articolo di lavoro](https://errajat060.github.io/energy-modelling-projects/paper-p26-p30/it/) · [File sorgente su GitHub](studies/p26-p30)
+
+### Una copia veloce del modello: la regressione
+
+- Ridge, grado 2: R² 0,989
+- Ridge, grado 3: R² 0,996
+- Gradient boosting: R² 0,976
+
+### Software usato
+
+- **GAMS 55:** Ha risolto il programma lineare di tutti e cinque i siti. Tutti e cinque erano ottimali. Il costo minimo coincide con Python entro 0,05 EUR al giorno.
+- **Python 3.14, SciPy 1.18 (HiGHS):** Ha risolto di nuovo i cinque siti e creato i dati di esercizio.
+- **scikit-learn 1.9:** Ha addestrato i tre modelli di regressione.
+- **Matplotlib:** Ha disegnato le due figure.
+- **Playwright 1.66, Chromium:** Ha aperto queste pagine in un browser per controllarle.
+- **MATLAB R2026b:** Solo verifica ODE dell'accumulo (accumulo finale 795,2 MWh, penalità di rampa 428,9). L'Optimization Toolbox non è installata, quindi nessun risultato LP viene da MATLAB.
+
+### Computer usato
+
+Apple M2 MacBook, macOS 27.3.1, due schermi (integrato 2560 × 1664 ed esterno 1920 × 1080), collegato alla rete elettrica durante le esecuzioni.
+
+### Competenze, dall’account GitHub pubblico
+
+Conteggiate su 16 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.
+
+- GAMS: in 13 repository su 16
+- MATLAB: in 12 su 16
+- Python: in tutti e 16
+- TeX (articoli): in 5
+- Jupyter Notebook: in 3
+- HTML e JavaScript: in questo repository, per il sito
+
+Strumenti eseguiti per P26–P30: GAMS 55, Python 3.14 con SciPy 1.18 (HiGHS), scikit-learn 1.9 e Matplotlib, MATLAB R2026b (solo verifica ODE), Playwright 1.66 con Chromium, Git e la GitHub CLI.
+
+Installati, PyPSA usato una volta: PyPSA 1.4.0 con HiGHS è stato usato per un controllo incrociato di P26 (57.236,13 EUR, GAMS 57.236,17 EUR). Pyomo, oemof.solph, pandapower, CoolProp, Cantera e CVXPY sono installati in un ambiente virtuale separato, ma nessuno script li ha eseguiti, quindi non sono elencati come usati.
+
+### Licenza e dati
+
+Codice e testo originali: licenza MIT. Qui non si usano dati di terzi. Se in seguito si aggiungeranno i prezzi day-ahead tedeschi di SMARD.de, Bundesnetzagentur, saranno indicati con CC BY 4.0. Non si rivendica la proprietà del lavoro di altri.
+
 ## Verificate voi stessi
 
 - Cinque studi sono risolti in Python, MATLAB e GAMS, e confronto i risultati.
