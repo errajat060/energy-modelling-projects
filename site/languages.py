@@ -6,6 +6,7 @@ from icon import ICON
 import html
 import topics
 import json
+import re
 
 from punjabi import PA
 
@@ -220,13 +221,38 @@ DROP = "M12 3c3.5 4.6 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.5 7.6 12 3z"
 BOLT = "M13 2 5 13.5h6L10 22l9-12h-6z"
 
 
-def extra_signs(code, base=""):
-    """Two more signs, a drop for hydrogen and a bolt for power. They are links to the projects and the skills."""
-    out = ""
+HOME = {"en": "Home", "de": "Start", "it": "Home", "pa": "ਮੁੱਖ ਪੰਨਾ"}
+HOUSE = "M4 11.5 12 4.500l8 7M6 10v9.500h4.500V14h3v5.500H18V10"
+
+
+def extra_signs(code, base):
+    """A link to the home page in the same language and two signs, a drop for hydrogen and a bolt for power, to the projects and the skills."""
+    out = (f'<a class="hm" href="{base}{"" if code == "en" else code + "/"}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+           f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{HOUSE}"/></svg>{HOME[code]}</a>')
     for (label, path), to, cls in zip(zip(EXTRA[code], (DROP, BOLT)), ("#work", "#skills"), ("hyd", "pwr")):
         out += (f'<a class="sgn {cls}" href="{base}{to}" aria-label="{html.escape(label)}" title="{html.escape(label)}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" '
                 f'stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{path}"/></svg></a>')
     return out
+
+
+FLAGS = {
+    "en": '<path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#C8102E" stroke-width="3.5" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="8" d="M30 0v40M0 20h60"/>',
+    "de": '<path d="M0 0h60v14H0z"/><path fill="#D00" d="M0 13.300h60v13.400H0z"/><path fill="#FFCE00" d="M0 26.700h60V40H0z"/>',
+    "it": '<path fill="#009246" d="M0 0h20v40H0z"/><path fill="#fff" d="M20 0h20v40H20z"/><path fill="#CE2B37" d="M40 0h20v40H40z"/>',
+    "pa": '<path fill="#FF9933" d="M0 0h60v13.400H0z"/><path fill="#fff" d="M0 13.300h60v13.400H0z"/><path fill="#138808" d="M0 26.700h60V40H0z"/><circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.400"/><path stroke="#000080" stroke-width=".8" d="M30 15v10M25 20h10m-8.500-3.500 7 7m0-7-7 7"/>',
+}
+FLAG_CSS = "<style>.fl{flex:none;display:inline-block;width:21px;height:14px;border-radius:2.5px;box-shadow:0 0 0 1px rgba(15,23,42,.22);vertical-align:-2px}[hreflang]>.fl{margin-right:7px}.drop.langs .fl,.bar .fl{margin:0}@media(max-width:720px){.bar nav a{gap:5px!important;padding:0 2px!important;font-size:14px!important}.bar nav .fl{width:18px;height:12px}}header.w strong{white-space:nowrap}@media(max-width:600px){header.w .sgn{display:none}header.w .lang a{padding:0 5px!important;font-size:14.5px!important}header.w .lang .fl{width:18px;height:12px;margin-right:5px}}@media(max-width:374px){header.w strong .unity,header.w strong .ring{display:none}}</style>"
+
+
+def flag(code):
+    """A small drawn flag. Flag emojis do not show on Windows. The name of the language stands next to it, so it is hidden from screen readers."""
+    return f'<svg class="fl" viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">{FLAGS[code]}</svg>'
+
+
+def flags(page):
+    """Puts a flag before the name in every link that changes the language."""
+    page = re.sub(r'(<a [^>]*hreflang="(en|de|it|pa)"[^>]*>)(?=(?:English|Deutsch|Italiano|ਪੰਜਾਬੀ)</a>)', lambda m: m[1] + flag(m[2]), page)
+    return page.replace("</head>", FLAG_CSS + "</head>", 1) if 'class="fl"' in page else page
 
 
 def switch(current, base=""):

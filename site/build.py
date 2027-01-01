@@ -14,7 +14,7 @@ from newyear import new_year
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
-from languages import DE, IT, LANGUAGES, OFFICIAL_EN, alternates, extra_signs, official_links, readme, short_page, signs, switch
+from languages import BOLT, DE, DROP, IT, LANGUAGES, OFFICIAL_EN, alternates, extra_signs, flag, flags, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
@@ -163,7 +163,11 @@ ICON = {
     "checks": '<path d="m4 12.8 5.3 5.3L20 7" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>',
     "contact": '<path d="M12 3C6.2 3 1.7 6.7 1.7 11.3c0 2.7 1.5 5 3.9 6.5-.2 1.3-.8 2.5-1.8 3.5 2 0 3.9-.7 5.3-2 .9.2 1.9.3 2.9.3 5.8 0 10.3-3.7 10.3-8.3S17.8 3 12 3Z"/>',
 }
-DOCK = [("prices", "Prices", "year"), ("projects", "Projects", "work"), ("skills", "Skills", "skills"), ("checks", "Checks", "how"), ("contact", "Contact", "write")]
+# The sections of the top bar and the menu, in the order of the page. The bottom bar on phones has room for five.
+DOCK = [("home", "Home", "top"), ("prices", "Prices", "year"), ("projects", "Projects", "work"), ("industry", "Industry", "companies"), ("skills", "Skills", "skills"), ("checks", "Checks", "how"), ("contact", "Contact", "write")]
+TABS = [d for d in DOCK if d[0] not in ("industry", "checks")]
+ICON["home"] = '<path d="M12 2.800 2.500 10.600c-.6.5-.2 1.400.5 1.400H4.500v7.500c0 .8.7 1.500 1.500 1.500h3.500v-5.500h5V21H18c.8 0 1.500-.7 1.500-1.500V12H21c.7 0 1.100-.9.5-1.400Z"/>'
+ICON["industry"] = '<path d="M3 21V9.500l5.500 3.500V9.500L14 13V4.500c0-.8.7-1.500 1.500-1.500h3c.8 0 1.500.7 1.500 1.500V21Z"/>'
 
 ICON["hub"] = '<path d="M7 4.2v15.6c0 .9 1 1.5 1.8 1l12-7.8c.7-.5.7-1.5 0-2l-12-7.8C8 2.7 7 3.300 7 4.2Z"/>'
 ICON["months"] = '<path d="M4 6.500h9.200a3.200 3.200 0 0 1 6.100 0H21v3h-1.700a3.200 3.200 0 0 1-6.100 0H4ZM4 14.500h1.700a3.200 3.200 0 0 1 6.100 0H21v3h-9.200a3.200 3.200 0 0 1-6.100 0H4Z"/>'
@@ -763,8 +767,9 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@SG": extra_signs("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
-                       "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@FLAGEN": flag("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+                       "@DOCK": top_bar(),
+                       "@TABS": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in TABS),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
                        "@STUDYLIST": "".join(f'<li><a href="#{c["a"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in studies()),
@@ -804,6 +809,17 @@ SCROLL_JS = ("(()=>{const x=document.getElementById('h2sx'),u=document.getElemen
              "addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();setTimeout(f,600)})()")
 
 
+def top_bar():
+    """The links of the top bar. Projects and Skills carry the two signs, a drop for hydrogen and a bolt for power."""
+    signs = {"projects": ("hyd", DROP), "skills": ("pwr", BOLT)}
+    out = ""
+    for key, name, to in DOCK:
+        cls, path = signs.get(key, ("", ""))
+        sign = f'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{path}"/></svg>' if cls else ""
+        out += f'<a{f" class={chr(34)}sgn {cls}{chr(34)}" if cls else ""} href="#{to}">{sign}<span>{name}</span></a>'
+    return out
+
+
 def scroll_control(page):
     """A small pill on every page: jump to the top or the bottom, with a tank that fills as the reader moves down."""
     code = re.search(r'<html lang="(\w+)"', page)[1]
@@ -828,6 +844,7 @@ SHAKE_CSS = ("<style>.h2s{overflow:visible}.h2s.shk .hsm{animation:hms 1.1s ease
              "@keyframes hbeat{0%,40%,80%,100%{transform:none}5%{transform:scale(.8)}18%,58%{transform:scale(1.34)}28%,68%{transform:scale(1.06)}}@keyframes blush{0%{fill:transparent;stroke:currentColor}100%{fill:#DC2626}}@keyframes ripple{0%{opacity:.7;transform:scale(.5)}100%{opacity:0;transform:scale(2)}}@keyframes float{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(-13px) scale(1.25)}}@keyframes touch{0%{opacity:0;transform:translateY(14px)}22%{opacity:1}40%,50%{opacity:1;transform:none}100%{opacity:0;transform:translateY(12px)}}"
              ".sgn{box-sizing:border-box;width:48px;height:48px;flex:none!important;margin-inline:0!important;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:radial-gradient(120% 90% at 30% 8%,rgba(255,255,255,.95),rgba(255,255,255,.42) 46%,rgba(255,255,255,.66));box-shadow:inset 0 1.5px 1px #fff,inset 0 -6px 10px -6px rgba(255,255,255,.95),0 0 0 1px rgba(15,23,42,.1),0 9px 20px -9px rgba(12,74,110,.45);-webkit-backdrop-filter:blur(9px) saturate(190%);backdrop-filter:blur(9px) saturate(190%);transition:transform .2s}"
              ".sgn svg{width:24px!important;height:24px!important}.sgn:active{transform:scale(.92)}@media(prefers-contrast:more){.sgn{background:#fff;border-color:#64748B}}"
+             ".hm{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:22px;background:#115E59;color:#fff!important;font-size:15px;font-weight:650;line-height:1;text-decoration:none!important;white-space:nowrap}.hm:hover{background:#0B4F4A}.hm:focus-visible{outline:3px solid #0369A1;outline-offset:2px}"
              "@media(prefers-reduced-motion:reduce){.h2s.shk *,.ring.popup *,.care *{animation:none!important;transition:none}.sgn{transition:none}}</style>")
 SHAKE_JS = ("(()=>{const play=s=>{s.classList.remove('shk');void s.getBoundingClientRect();s.classList.add('shk')};document.querySelectorAll('.h2s').forEach(s=>{const h=s.closest('button,a,strong')||s;h.addEventListener('pointerenter',()=>play(s));"
             "h.addEventListener('focusin',()=>play(s));s.addEventListener('pointerdown',()=>{play(s);if(navigator.vibrate)navigator.vibrate([12,60,12,60,12])})});"
@@ -849,7 +866,7 @@ def protect(page):
     """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers.
     The only exception is the button Check this page, which reads the public code on GitHub when somebody presses it.
     It also links the app files, so that the website can be installed and opened without internet."""
-    page = handshake(scroll_control(page))
+    page = flags(handshake(scroll_control(page)))
     up = "../../" if "url(../../fonts" in page else "../" if "url(../fonts" in page else ""
     page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
     word = {"en": "Source", "de": "Quelle", "it": "Fonte", "pa": "ਸਰੋਤ"}[re.search(r'<html lang="(\w+)"', page)[1]]

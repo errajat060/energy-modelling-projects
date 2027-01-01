@@ -146,6 +146,25 @@ class PortfolioTests(unittest.TestCase):
                 self.assertEqual(page.count(f"@keyframes {name}{{"), 1)
             self.assertIn(".care *{animation:none!important", page)
 
+    def test_top_bar_has_home_the_sections_and_a_language_menu_with_flags(self):
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        dock = page.split('<nav class="dock"', 1)[1].split("</nav>", 1)[0]
+        links = re.findall(r'href="#([^"]+)">.*?<span>([^<]+)</span>', dock)
+        self.assertEqual([name for _, name in links], ["Home", "Prices", "Projects", "Industry", "Skills", "Checks", "Contact"])
+        for target, _ in links:
+            self.assertEqual(page.count(f' id="{target}"'), 1, target)
+        menu = page.split('<details class="drop langs">', 1)[1].split("</details>", 1)[0]
+        for code, name in (("en", "English"), ("de", "Deutsch"), ("it", "Italiano"), ("pa", "ਪੰਜਾਬੀ")):
+            self.assertRegex(menu, rf'<a [^>]*hreflang="{code}"[^>]*><svg class="fl".*?</svg>{name}</a>')
+        bar = page.split('<nav class="tabs"', 1)[1].split("</nav>", 1)[0]
+        self.assertEqual(bar.count("<a "), 5)
+
+    def test_other_pages_link_home_in_their_own_language(self):
+        for name, link in (("company-questions-3", "../"), ("company-questions-3/de", "../../de/"), ("p26/it", "../../it/"), ("pa", "../pa/")):
+            page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<a class="hm" href="{link}">', page)
+            self.assertEqual(page.split("<body", 1)[1].count('<svg class="fl"'), 4, name)
+
     def test_sign_shakes_hands_and_two_glass_buttons_on_the_main_pages(self):
         for name in ("", "de/", "it/", "pa/"):
             with self.subTest(name=name):
