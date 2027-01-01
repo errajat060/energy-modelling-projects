@@ -13,6 +13,8 @@ from companies import companies
 from companies2 import companies2
 from companies3 import companies3
 from germany import germany
+from hero_words import SLIDES as SLIDES_IN
+from hero_words import UI
 from thermo import thermo
 
 GIT = "https://github.com/errajat060/"
@@ -368,34 +370,50 @@ SLIDES = [
 ]
 
 
-def address(key, live):
-    """Where the button of a slide leads: the page of the study, its card on this page, the page of the project or its code."""
+def address(key, live, code="en"):
+    """Where the button of a slide leads, and whether that page is in the language of the slide. It is the page of the study, its card on the English page, the page of the project or its code."""
+    base = "" if code == "en" else "../"
     if key in SETS:
-        return batch.url(SETS[key].SLUG, "en", "") + "#" + key.lower()
+        return batch.url(SETS[key].SLUG, code, base) + "#" + key.lower(), True
     if key in batch.IDS:
-        return batch.url(batch.SLUG[key], "en", "")
+        return batch.url(batch.SLUG[key], code, base), True
     if key.startswith("study-"):
-        return "#" + key
-    return f"{WEB}{key}/" if live[key] else GIT + key
+        return f"{base}#{key}", code == "en"
+    if live[key]:
+        return batch.url(WEB + key, code, ""), True
+    return GIT + key, code == "en"
 
 
-def slide(n, item, live):
-    key, topic, line, text, (value, digits, unit), title, rows, best, scene = item
+def in_language(item, code):
+    """The slide with its words in another language. The numbers stay the same."""
+    if code == "en":
+        return item
+    key, _, _, _, (value, digits, _), _, rows, best, scene = item
+    topic, line, text, unit, title, labels = SLIDES_IN[code][key]
+    if labels is None:
+        names = [r[0] for r in SETS[key].bars(key, "en")]
+        translated = SETS[key].bars(key, code)
+        labels = [translated[names.index(r[0])][0] for r in rows]
+    return key, topic, line, text, (value, digits, unit), title, [(name, *r[1:]) for name, r in zip(labels, rows, strict=True)], best, scene
+
+
+def slide(n, item, live, code="en"):
+    key, topic, line, text, (value, digits, unit), title, rows, best, scene = in_language(item, code)
+    words = UI[code]
+    link, same = address(key, live, code)
+    other = "" if same else ' hreflang="en"'
+    folder = "scenes/" if code == "en" else f"../scenes/{code}/"
     top = max(r[1] for r in rows)
     bars = "".join(
-        f'<li{" class=b" if k == best else ""}><span>{html.escape(r[0])}</span><i><u style="--w:{r[1] / top * 100:.1f}%"></u></i><b>{batch.num(r[1], "en", r[2])}{html.escape(r[3])}</b></li>'
+        f'<li{" class=b" if k == best else ""}><span>{html.escape(r[0])}</span><i><u style="--w:{r[1] / top * 100:.1f}%"></u></i><b>{batch.num(r[1], code, r[2])}{html.escape(r[3])}</b></li>'
         for k, r in enumerate(rows)
     )
-    shot = (
-        f'<img data-src="scenes/{scene}.svg" width="320" height="180" alt="" decoding="async">'
-        if scene
-        else ""
-    )
+    shot = f'<img data-src="{folder}{scene}.svg" width="320" height="180" alt="" decoding="async">' if scene else ""
     tag = "h1" if n == 0 else "h2"
     return (
         f'<li class="sl-hs{" on" if n == 0 else ""}" role="group" aria-roledescription="slide" aria-label="{n + 1} / {len(SLIDES)}"><div class="sl-ht"><p class="sl-hp">{html.escape(topic)}</p><{tag} class="sl-hl">{html.escape(line)}</{tag}>'
-        f'<p class="lead">{html.escape(text)}</p><a class="sl-ho" href="{html.escape(address(key, live), quote=True)}">Open this project<span class="sl-vh">: {html.escape(topic)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>'
-        f'<div class="sl-hc{"" if scene else " sl-big"}">{shot}<p class="sl-hk"><b data-v="{value:.{digits}f}" data-d="{digits}">{batch.num(value, "en", digits)}</b> {html.escape(unit)}</p><p class="sl-hn">{html.escape(title)}</p><ul>{bars}</ul></div></li>'
+        f'<p class="lead">{html.escape(text)}</p><a class="sl-ho" href="{html.escape(link, quote=True)}"{other}>{words["open"]}{"" if same else words["english"]}<span class="sl-vh">: {html.escape(topic)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>'
+        f'<div class="sl-hc{"" if scene else " sl-big"}">{shot}<p class="sl-hk"><b data-v="{value:.{digits}f}" data-d="{digits}">{batch.num(value, code, digits)}</b> {html.escape(unit)}</p><p class="sl-hn">{html.escape(title)}</p><ul>{bars}</ul></div></li>'
     )
 
 
@@ -408,7 +426,7 @@ CSS = """<style>
 .sl-hs.on{visibility:visible;opacity:1}
 .sl-hp{display:inline-block;margin:0 0 14px;padding:5px 13px;border:1px solid rgba(153,246,228,.45);border-radius:999px;color:#99F6E4;font-size:14px;font-weight:650}
 .top .sl-hl{margin:0 0 0 -.03em;max-width:none;color:#F8FAFC;font-size:clamp(42px,5.9vw,88px);line-height:1;letter-spacing:-.05em;font-weight:700;text-wrap:balance}
-.sl-hs .lead{margin-top:20px;max-width:36em;font-size:clamp(18px,1.5vw,21px)}
+.sl-hs .lead{color:#E2E8F0;margin-top:20px;max-width:36em;font-size:clamp(18px,1.5vw,21px)}
 .sl-ho{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:0 21px;border-radius:24px;background:#5EEAD4;color:#06251F;font-weight:700;text-decoration:none}
 .sl-ho:hover{background:#99F6E4}
 .sl-ho:focus-visible,.sl-hq button:focus-visible{outline:3px solid #67E8F9;outline-offset:3px}
@@ -418,6 +436,7 @@ CSS = """<style>
 .sl-hn{margin-top:8px;color:#B6C5D6;font-size:14px}
 .sl-hc ul{margin-top:8px}
 .sl-hc li{display:grid;grid-template-columns:minmax(92px,34%) 1fr auto;gap:10px;align-items:center;margin-top:7px;font-size:14px}
+.sl-hc li span{min-width:0;hyphens:auto;overflow-wrap:anywhere;line-height:1.3}
 .sl-hc i{display:block;height:11px;border-radius:6px;background:rgba(148,163,184,.18);overflow:hidden}
 .sl-hc u{display:block;width:var(--w);height:100%;border-radius:6px;background:#64748B;transform-origin:left}
 .sl-hc .b u{background:linear-gradient(90deg,#14B8A6,#5EEAD4)}.sl-hc li b{font-variant-numeric:tabular-nums}.sl-hc .b{color:#fff;font-weight:650}
@@ -447,14 +466,14 @@ JS = """<script>(()=>{const x=document.getElementById('sl-hx'),S=[...x.querySele
 const R=S.map((_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[R[i],R[j]]=[R[j],R[i]]}
 let k=0,play=!less,over=false,focus=false,seen=true,left=@SEC000,since=0,timer=0,count=0;
 const load=s=>{const m=s.querySelector('img[data-src]');if(m&&getComputedStyle(m).display!='none'){m.src=m.dataset.src;m.removeAttribute('data-src')}};
-function roll(s){const b=s.querySelector('.sl-hk b'),v=+b.dataset.v,d=+b.dataset.d,f=new Intl.NumberFormat('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}),t0=performance.now();cancelAnimationFrame(count);if(less){b.textContent=f.format(v);return}
+function roll(s){const b=s.querySelector('.sl-hk b'),v=+b.dataset.v,d=+b.dataset.d,f=new Intl.NumberFormat('@NUMBERS',{minimumFractionDigits:d,maximumFractionDigits:d}),t0=performance.now();cancelAnimationFrame(count);if(less){b.textContent=f.format(v);return}
 (function t(n){const p=Math.min(1,Math.max(0,(n-t0)/1100));b.textContent=f.format(v*(1-(1-p)**3));if(p<1)count=requestAnimationFrame(t)})(t0)}
 const hold=()=>over||focus||!seen||document.hidden;
 function tick(){clearTimeout(timer);x.classList.toggle('sl-hold',hold());if(!play||hold())return;since=performance.now();timer=setTimeout(()=>show(k+1),left)}
 function rest(){if(since){left=Math.max(900,left-(performance.now()-since));since=0}tick()}
-function show(n){const a=x.querySelector('.sl-hs.on'),b=a.querySelector('.sl-hk b');cancelAnimationFrame(count);b.textContent=new Intl.NumberFormat('en-GB',{minimumFractionDigits:+b.dataset.d,maximumFractionDigits:+b.dataset.d}).format(b.dataset.v);a.classList.remove('on','sl-go');
+function show(n){const a=x.querySelector('.sl-hs.on'),b=a.querySelector('.sl-hk b');cancelAnimationFrame(count);b.textContent=new Intl.NumberFormat('@NUMBERS',{minimumFractionDigits:+b.dataset.d,maximumFractionDigits:+b.dataset.d}).format(b.dataset.v);a.classList.remove('on','sl-go');
 k=(n%N+N)%N;const s=S[R[k]];load(s);load(S[R[(k+1)%N]]);s.classList.add('on','sl-go');roll(s);o.textContent=(k+1)+' / '+N;left=@SEC000;since=0;x.classList.remove('sl-run');void bar.offsetWidth;x.classList.toggle('sl-run',play);tick()}
-function set(p){play=p;x.classList.toggle('sl-still',!p);x.querySelector('.sl-hv').setAttribute('aria-live',p?'off':'polite');const b=q.querySelector('[data-a=p]');b.setAttribute('aria-label',p?'Stop the slides':'Start the slides');b.title=b.getAttribute('aria-label');if(p)show(k+1);else{clearTimeout(timer);x.classList.remove('sl-run')}}
+function set(p){play=p;x.classList.toggle('sl-still',!p);x.querySelector('.sl-hv').setAttribute('aria-live',p?'off':'polite');const b=q.querySelector('[data-a=p]');b.setAttribute('aria-label',p?'@STOP':'@START');b.title=b.getAttribute('aria-label');if(p)show(k+1);else{clearTimeout(timer);x.classList.remove('sl-run')}}
 q.hidden=false;q.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;a=='p'?set(!play):show(k+(a=='n'?1:-1))};
 x.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){over=true;rest()}});x.addEventListener('pointerleave',()=>{over=false;rest()});
 x.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');rest()});x.addEventListener('focusout',()=>{focus=false;rest()});document.addEventListener('visibilitychange',rest);
@@ -463,20 +482,23 @@ let X=0,Y=0;x.addEventListener('touchstart',e=>{X=e.touches[0].clientX;Y=e.touch
 x.classList.toggle('sl-still',!play);if(less){const b=q.querySelector('[data-a=p]');b.hidden=true}show(0)})()</script>"""
 
 
-def hero(live):
+def hero(live, code="en"):
     """live: key of each project and whether it has its own website."""
+    words = UI[code]
+    # Numbers on the German and Italian pages look like 1 435 and 5,84. The browser writes them this way in French.
+    script = JS.replace("@SEC", str(SECONDS)).replace("@NUMBERS", "en-GB" if code == "en" else "fr-FR").replace("@STOP", words["stop"]).replace("@START", words["start"])
     sign = '<svg{} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
     return (
         CSS.replace("@SEC", str(SECONDS))
-        + '<section class="sl-hx" id="sl-hx" aria-roledescription="carousel" aria-label="Results of my projects"><ul class="sl-hv" aria-live="off">'
-        + "".join(slide(n, s, live) for n, s in enumerate(SLIDES))
-        + '</ul><div class="sl-hq" hidden><button type="button" data-a="b" aria-label="Previous slide" title="Previous slide">'
+        + '<section class="sl-hx" id="sl-hx" aria-roledescription="carousel" aria-label="' + words["results"] + '"><ul class="sl-hv" aria-live="off">'
+        + "".join(slide(n, s, live, code) for n, s in enumerate(SLIDES))
+        + '</ul><div class="sl-hq" hidden><button type="button" data-a="b" aria-label="' + words["back"] + '" title="' + words["back"] + '">'
         + sign.format("", "M15 5l-7 7 7 7")
-        + '</button><button type="button" data-a="p" aria-label="Stop the slides" title="Stop the slides">'
+        + '</button><button type="button" data-a="p" aria-label="' + words["stop"] + '" title="' + words["stop"] + '">'
         + sign.format(' class="sl-pa"', "M9 5v14M15 5v14")
         + sign.format(' class="sl-pl"', "M8 5l11 7-11 7Z")
-        + '</button><button type="button" data-a="n" aria-label="Next slide" title="Next slide">'
+        + '</button><button type="button" data-a="n" aria-label="' + words["next"] + '" title="' + words["next"] + '">'
         + sign.format("", "M9 5l7 7-7 7")
         + '</button><output></output><span class="sl-hb" aria-hidden="true"><i></i></span></div></section>'
-        + JS.replace("@SEC", str(SECONDS))
+        + script
     )

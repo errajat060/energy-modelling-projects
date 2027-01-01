@@ -179,6 +179,39 @@ class PortfolioTests(unittest.TestCase):
                 path, _, anchor = link.partition("#")
                 self.assertIn(f'id="{anchor}"' if anchor else "<h1", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8"))
 
+    def test_german_and_italian_slides_show_the_same_numbers_as_the_english_ones(self):
+        import hero
+        from hero_words import DRAWING, SAME, SLIDES
+        english = lambda text: sorted(float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text))
+        other = lambda text: sorted(float(n.replace(".", "").replace(",", ".")) for n in re.findall(r"\d[\d.]*(?:,\d+)?", text.replace("\u202f", "").replace("1.900 km", "1900 km")))
+        words = lambda s: " | ".join([s[2].replace("1,900 km", "1900 km"), s[3], s[4][2], s[5]])
+        for code in ("de", "it"):
+            self.assertEqual(set(SLIDES[code]), {s[0] for s in hero.SLIDES})
+            for item in hero.SLIDES:
+                translated = hero.in_language(item, code)
+                self.assertEqual(english(words(item)), other(words(translated)), f"{code} {item[0]}")
+                self.assertEqual([r[1:] for r in item[6]], [r[1:] for r in translated[6]])
+                self.assertEqual([english(r[0]) for r in item[6]], [other(r[0]) for r in translated[6]], f"{code} {item[0]}")
+            for old, new in DRAWING.items():
+                self.assertEqual(english(old), other(new[("de", "it").index(code)]), old)
+            page = (ROOT / "docs" / code / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count('class="sl-hs'), len(hero.SLIDES))
+            self.assertEqual(page.count("<h1"), 1)
+            for text in re.findall(r'data-src="\.\./scenes/([^"]+)"', page):
+                drawing = (ROOT / "docs" / "scenes" / text).read_text(encoding="utf-8")
+                ET.fromstring(drawing)
+                known = SAME | {w[("de", "it").index(code)] for w in DRAWING.values()}
+                for word in re.findall(r"<text[^>]*>(?:<tspan[^>]*>)?([^<]+)<", drawing):
+                    self.assertIn(word, known)
+            main = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+            for link in re.findall(r'class="sl-ho" href="([^"]+)"', page):
+                if link.startswith("../#"):
+                    self.assertEqual(main.count(f'id="{link[4:]}"'), 1, link)
+                elif not link.startswith("https:"):
+                    path, _, anchor = link[3:].partition("#")
+                    self.assertTrue(path.endswith(f"/{code}/"), link)
+                    self.assertIn(f'id="{anchor}"' if anchor else "<h1", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8"))
+
     def test_top_bar_has_home_the_sections_and_a_language_menu_with_flags(self):
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         dock = page.split('<nav class="dock"', 1)[1].split("</nav>", 1)[0]

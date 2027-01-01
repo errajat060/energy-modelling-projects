@@ -12,6 +12,8 @@ from pathlib import Path
 from cases import AS_OF, CASES, SOFTWARE_USE, TOOLS as CASE_TOOLS, IRON, POWER, sizes
 from newyear import new_year
 from hero import hero
+from hero import SLIDES as HERO_SLIDES
+from hero_words import drawing
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
@@ -926,7 +928,7 @@ if __name__ == "__main__":
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"]))), encoding="utf-8")
+        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"]))), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS, entries(words["code"])), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3) for c in batch.CODES)))
@@ -934,4 +936,8 @@ if __name__ == "__main__":
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:
         (out.parent / "scenes" / f"{repo}.svg").write_text(scene_file(repo), encoding="utf-8")
+    for code in ("de", "it"):
+        (out.parent / "scenes" / code).mkdir(exist_ok=True)
+        for repo in sorted({s[8] for s in HERO_SLIDES if s[8]}):
+            (out.parent / "scenes" / code / f"{repo}.svg").write_text(drawing(scene_file(repo), code), encoding="utf-8")
     print(out.name, out.stat().st_size // 1000, "kB")
