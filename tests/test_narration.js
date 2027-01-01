@@ -101,6 +101,26 @@ const german = {lang: 'de-DE', name: 'German Natural', localService: true};
   const gb = {lang: 'en-GB', name: 'UK', localService: true};
   assert.equal(app.context.preferredVoice([{lang: 'en-US', name: 'Natural'}, gb], 'en'), gb);
 }
+{
+  assert.match(fs.readFileSync(path.join(root, 'site/reader.js'), 'utf8'), /closest\('\.sl-hs:not\(\.on\)'\)/, 'hidden slides are not read');
+  const say = setup([german]).context.pronounce;
+  for (const [lang, text, spoken] of [
+    ['en', 'Hydrogen costs 5.84 EUR/kg.', 'Hydrogen costs 5.84 euros per kilogram.'],
+    ['en', 'A 100 MW electrolyser uses 52 kWh/kg at 80 °C.', 'A 100 megawatt electrolyser uses 52 kilowatt hours per kilogram at 80 degrees Celsius.'],
+    ['en', 'It stores 1 t of CO₂ in the 2020s.', 'It stores 1 tonne of C O 2 in the 2020s.'],
+    ['de', 'Bei 1\u202f435 EUR/MWh und 52 %', 'Bei 1435 Euro pro Megawattstunde und 52 Prozent'],
+    ['de', 'Ein 100-MW-Elektrolyseur, 50–90 bar', 'Ein 100-Megawatt-Elektrolyseur, 50 bis 90 Bar'],
+    ['de', 'Rajat Kumar, 5 Mio. EUR', 'Radschat Kumar, 5 Millionen Euro'],
+    ['it', 'Costa 5,84 EUR/kg con 30 t di H₂', 'Costa 5,84 euro per chilogrammo con 30 tonnellate di H 2'],
+    ['it', 'Rajat Kumar: −20 °C, 24 h', 'Ragiat Kumar: meno 20 gradi Celsius, 24 ore'],
+    ['en', '250 million m³ per year, 90 EUR/a', '250 million cubic metres per year, 90 euros per year'],
+    ['de', 'Bei 2 Millionen t und 3 kg pro t', 'Bei 2 Millionen Tonnen und 3 Kilogramm pro Tonne'],
+    ['it', '5,0 kWh al kg, 54 kg per t di ferro', '5,0 chilowattora al chilogrammo, 54 chilogrammi per tonnellata di ferro'],
+    ['de', 'Vereinte NationenCO₂ aus Kohle', 'Vereinte Nationen C O 2 aus Kohle'],
+    ['pa', '35 EUR/MWh', '35 ਯੂਰੋ ਪ੍ਰਤੀ ਮੈਗਾਵਾਟ ਘੰਟਾ'],
+  ]) assert.equal(say(text, lang), spoken);
+  for (const text of ['GAMS, MATLAB and Python', 'a barrel at the bar', 'P31 and TC-04', 'Tests and maths']) assert.equal(say(text, 'en'), text);
+}
 for (const voices of [[], [german]]) {
   const app = setup(voices), b = app.button('pa');
   app.click(b);

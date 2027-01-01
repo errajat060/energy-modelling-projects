@@ -656,7 +656,7 @@ document.addEventListener('click',e=>{
  if(!all.length){report(b,'Device voices are still loading or unavailable. Check your voice settings and tap again.');return}
  const native=preferredVoice(all,language),fallback=language==='pa'&&!native?preferredVoice(all,'hi'):null,voice=native||fallback;
  if(!voice){report(b,language==='pa'?'No Punjabi or Hindi voice is available. Add one in your device voice settings.':'No German voice is available. Add one in your device voice settings.');return}
- const text=pair[0]+'. '+pair[1],utterance=new SpeechSynthesisUtterance(fallback?devanagari(text):text);
+ const text=pronounce(pair[0]+'. '+pair[1],language),utterance=new SpeechSynthesisUtterance(fallback?devanagari(text):text);
  utterance.voice=voice;utterance.lang=voice.lang.replace('_','-');utterance.volume=1;utterance.rate=.8;utterance.pitch=1;
  names.set(b,b.getAttribute('aria-label'));active=b;b.setAttribute('aria-pressed','true');b.setAttribute('aria-label',language==='pa'?'Stop Punjabi narration':'Stop German narration');b.textContent=labels[language][1];
  const feminine=isLikelyFemaleVoice(voice,fallback?'hi':language);
