@@ -57,14 +57,14 @@ class PortfolioTests(unittest.TestCase):
 
     def test_home_page_counts_all_entries_and_links_the_github_project_list(self):
         page = build.build()
-        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases())
-        self.assertEqual(total, 33)
+        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS)
+        self.assertEqual(total, 38)
         self.assertIn(f"<b>{total}</b> total entries", page)
         self.assertIn(
             'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
             page,
         )
-        self.assertIn("See all 33 entries", page)
+        self.assertIn("See all 38 entries", page)
         self.assertIn("33 portfolio entries", build.build_hub())
 
     def test_homepage_brand_has_accessible_humanity_symbols_for_small_screens(self):
@@ -85,11 +85,12 @@ class PortfolioTests(unittest.TestCase):
     def test_four_language_bundles_have_touch_exploration_and_quick_scroll(self):
         english = build.build()
         self.assertIn("Point or tap a cell to inspect the day and hour.", english)
-        self.assertIn("$('scroll-up').addEventListener('click'", english)
+        self.assertEqual(build.protect(english).count('id="h2sx"'), 1)
+        self.assertNotIn("quick-scroll", english)
         for language, hint, up, down in (
-            ("de", "Tippen Sie auf die Karte", "Eine Bildschirmhöhe nach oben", "Eine Bildschirmhöhe nach unten"),
-            ("it", "Tocca la mappa", "Scorri su di una schermata", "Scorri giù di una schermata"),
-            ("pa", "ਨਕਸ਼ੇ ਨੂੰ ਛੂਹੋ", "ਇੱਕ ਸਕ੍ਰੀਨ ਉੱਪਰ ਸਰਕਾਓ", "ਇੱਕ ਸਕ੍ਰੀਨ ਹੇਠਾਂ ਸਰਕਾਓ"),
+            ("de", "Tippen Sie auf die Karte", "Nach oben", "Nach unten"),
+            ("it", "Tocca la mappa", "Vai in alto", "Vai in fondo"),
+            ("pa", "ਨਕਸ਼ੇ ਨੂੰ ਛੂਹੋ", "ਉੱਪਰ ਜਾਓ", "ਹੇਠਾਂ ਜਾਓ"),
         ):
             with self.subTest(language=language):
                 page = (ROOT / "docs" / language / "index.html").read_text(encoding="utf-8")
@@ -99,6 +100,24 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn(hint, page)
                 self.assertIn(up, page)
                 self.assertIn(down, page)
+
+    def test_no_page_tells_which_computer_or_browser_was_used(self):
+        for path in [*ROOT.glob("docs/**/*.html"), *ROOT.glob("*.md"), *ROOT.glob("studies/**/*.md")]:
+            with self.subTest(path=path.name):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), "MacBook|Playwright|Computer used|macOS")
+
+    def test_sign_shakes_hands_and_two_glass_buttons_on_the_main_pages(self):
+        for name in ("", "de/", "it/", "pa/"):
+            with self.subTest(name=name):
+                page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
+                self.assertIn('class="sgn hyd"', page)
+                self.assertIn('class="sgn pwr"', page)
+                self.assertIn("@keyframes hms", page)
+                self.assertIn("@keyframes wink", page)
+                self.assertNotIn(".popup{", page)
+                self.assertNotIn("M16.10 4.90A8.2", page)
+                self.assertIn("prefers-reduced-motion:reduce){.h2s.shk", page)
+                self.assertGreaterEqual(page.count('<details class="bt-d">'), 3)
 
     def test_carousel_includes_all_models_and_distinguishes_company_case_studies(self):
         entries = build.carousel_ideas()
@@ -118,7 +137,7 @@ class PortfolioTests(unittest.TestCase):
         expected = {p[3] for p in build.PROJECTS} | {c["a"] for c in build.studies() + build.cases()}
         for entry in expected:
             self.assertIn(f'href="#{entry}"', section)
-        self.assertEqual(section.count('<li>'), 33)
+        self.assertEqual(section.count('<li>'), 38)
         self.assertIn("Case studies of other companies (6)", section)
         self.assertIn("Show full list", section)
         self.assertNotIn("<details class=\"top-projects\" open", page)

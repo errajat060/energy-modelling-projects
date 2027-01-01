@@ -14,12 +14,13 @@ from newyear import new_year
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
-from languages import DE, LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, signs, switch
+from languages import DE, LANGUAGES, OFFICIAL_EN, alternates, extra_signs, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
 from reader import button as listen_button, reader
 from scenes import scenes
+import batch
 
 HERE = Path(__file__).resolve().parent
 GIT = "https://github.com/errajat060/"
@@ -655,7 +656,7 @@ def knowledge():
     for tool in ("Python", "GAMS", "MATLAB"):
         names = [SHORT[p[3]] for p in PROJECTS if tool.lower() in tags(p[0], p[3])]
         out.append({"h": f"Projects with {tool}", "x": [f"{len(names)} of the 14 projects use {tool}.", "They are: " + "; ".join(names) + "."], "l": HOME + "#work", "k": f"software tool program language {tool} {tool}"})
-    page = (HERE / "template.html").read_text(encoding="utf-8")
+    page = count_words((HERE / "template.html").read_text(encoding="utf-8"))
     for name, text in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", page, re.S):
         text = plain(re.sub(r"<a [^>]*>(?:Read the CV|See what was run for each project)</a>", "", text).replace("@UPDATED", last_change()))
         out.append({"h": plain(name), "x": re.split(r"(?<=[.?!]) (?=[A-Z])", text), "l": HOME + "#about", "k": ""})
@@ -703,18 +704,39 @@ def last_change():
 def top_projects():
     groups = [
         ("Project repositories", [(p[3], SHORT[p[3]]) for p in PROJECTS]),
+        ("New sites P26 to P30", [(f"/{batch.url(batch.SLUG[i], 'en', '')}", batch.T["en"]["names"][i]) for i in batch.IDS]),
         ("Small models", [(c["a"], c["s"]) for c in studies()]),
         ("Case studies of other companies", [(c["a"], c["s"]) for c in cases()]),
     ]
     return "".join(
         f'<h3>{html.escape(title)} ({len(items)})</h3><ul>'
-        + "".join(f'<li><a href="#{html.escape(key, quote=True)}">{html.escape(name)}</a></li>' for key, name in items)
+        + "".join(f'<li><a href="{html.escape(key[1:] if key[0] == "/" else "#" + key, quote=True)}">{html.escape(name)}</a></li>' for key, name in items)
         + '</ul>'
         for title, items in groups
     )
 
 
+WORDS_EN = {10: "Ten", 11: "Eleven", 13: "Thirteen", 38: "Thirty-eight", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
+
+
+def counts():
+    """Every number on the home page, derived from the data."""
+    new = len(batch.IDS)
+    mine = len(PROJECTS) + new
+    return {"mine": mine, "new_models": len(STUDIES), "batch": new, "cases": len(CASES), "total": mine + len(STUDIES) + len(CASES),
+            "paged": sum(bool(p[4]) for p in PROJECTS) + new}
+
+
+def count_words(page):
+    c, w = counts(), WORDS_EN.__getitem__
+    for key, value in {"@QTOTAL": w(c["total"]), "@MINEL": w(c["mine"]), "@MINE": w(c["mine"]), "@NBATCH": w(c["batch"]).lower(), "@NEWML": w(c["new_models"]).lower(), "@NEWM": w(c["new_models"]).lower(), "@CASEL": w(c["cases"]).lower(), "@CASEN": w(c["cases"]), "@PAGED": w(c["paged"])}.items():
+        page = page.replace(key, value)
+    return page
+
+
 def build():
+    c = counts()
+    batch.COUNTS = {"total": c["total"], "new": c["batch"], "pages": c["paged"], "cases": c["cases"]}
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES) + len(STUDIES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("new", "false", "New models", len(STUDIES)) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
@@ -725,7 +747,7 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@SG": extra_signs("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
@@ -735,10 +757,12 @@ def build():
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
                        "@FOOTPROOF": "".join(f'<li><a href="{html.escape(url, quote=True)}"><b>{html.escape(name)}</b><span>{html.escape(text)}</span></a></li>' for name, text, url in [("GitHub profile", "Repositories and public activity.", CONTACT[1][2]), *((name, text, url) for _, name, text, url in PROOF), ("Test runs", "Find the project checks.", "#how")]),
                        "@AUDIO_DATA": json.dumps(AUDIO_TEXT, ensure_ascii=False, separators=(",", ":")),
+                       "@BATCH": batch.overview("en", ""),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
         page = page.replace(key, value)
+    page = count_words(page)
     return page.replace(" %", "\u00a0%")
 
 
@@ -746,10 +770,67 @@ def build():
 REFERENCE = """document.addEventListener('copy',e=>{const s=String(getSelection()).trim(),n=e.target.closest?e.target:e.target.parentElement;if(s.length<40||!e.clipboardData||n&&n.closest('input,textarea,pre,code'))return;const c=n&&n.closest('.card[id]'),h=c&&c.querySelector('h4'),u=document.querySelector('link[rel=canonical]').href;e.clipboardData.setData('text/plain',s+'\\n\\n@WORD: Rajat Kumar, "'+(h?h.textContent.trim():'Energy and power systems modelling portfolio')+'", '+u+(h?'#'+c.id:''));e.preventDefault()})"""
 
 
+SCROLL_WORDS = {"en": ("Scroll controls", "Scroll to top", "Scroll to bottom"), "de": ("Scrollsteuerung", "Nach oben", "Nach unten"),
+                "it": ("Controlli di scorrimento", "Vai in alto", "Vai in fondo"), "pa": ("ਸਕ੍ਰੌਲ ਬਟਨ", "ਉੱਪਰ ਜਾਓ", "ਹੇਠਾਂ ਜਾਓ")}
+SCROLL_CSS = ("<style>.sx{position:fixed;z-index:19;right:max(12px,env(safe-area-inset-right));bottom:var(--sxb,18px);display:flex;flex-direction:column;align-items:center;width:48px;padding:2px 0;border-radius:24px;"
+              "background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(15,23,42,.08),0 10px 24px -10px rgba(12,74,110,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .25s,visibility .25s}"
+              ".sx[hidden]{display:none}.sx button{all:unset;box-sizing:border-box;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;color:#0F766E;cursor:pointer;transition:opacity .2s,visibility .2s,transform .2s}"
+              ".sx button:hover{background:rgba(15,118,110,.12)}.sx button:focus-visible{outline:3px solid #0369A1;outline-offset:-3px}.sx button.off{display:none}.sx button:active{transform:scale(.92)}"
+              ".sx svg{display:block}.sx .tk{width:44px;height:44px}.sx .bb{animation:sxb 2.6s ease-in infinite}@keyframes sxb{0%{transform:translateY(7px);opacity:0}25%{opacity:.9}100%{transform:translateY(-7px);opacity:0}}"
+              "@media(prefers-reduced-motion:reduce){.sx,.sx button{transition:none}.sx .bb{animation:none;opacity:0}}@media(forced-colors:active){.sx{border-color:CanvasText;background:Canvas}.sx button{color:ButtonText}}"
+              "@media print{.sx{display:none}}</style>")
+SCROLL_JS = ("(()=>{const x=document.getElementById('h2sx'),u=document.getElementById('h2sxu'),d=document.getElementById('h2sxd'),L=document.getElementById('h2sxl'),t=document.querySelector('.tabs'),m=matchMedia('(prefers-reduced-motion:reduce)'),C=2*Math.PI*19;"
+             "let k=0,c=0;const end=()=>document.documentElement.scrollHeight-innerHeight,go=(z,n)=>{c=n?c+1:0;scrollTo({top:z?end():0,behavior:n||m.matches?'auto':'smooth'});clearTimeout(k);k=setTimeout(()=>{if(c<8&&Math.abs(scrollY-(z?end():0))>2)go(z,1)},n?150:1200)};u.onclick=()=>go(0);d.onclick=()=>go(1);"
+             "function f(){const e=document.documentElement,r=e.scrollHeight-innerHeight,y=scrollY,p=r>0?Math.min(1,Math.max(0,y/r)):0;x.hidden=r<240;"
+             "u.classList.toggle('off',y<80);d.classList.toggle('off',r-y<80);L.setAttribute('height',String(Math.round(34*(1-p))));L.setAttribute('y',String(5+34*(1-p)));"
+             "document.getElementById('h2sxr').style.strokeDashoffset=String(C*(1-p));"
+             "const h=t&&getComputedStyle(t).display!=='none'?t.offsetHeight:0;x.style.setProperty('--sxb',h?h+14+'px':'calc(18px + env(safe-area-inset-bottom))')}"
+             "addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();setTimeout(f,600)})()")
+
+
+def scroll_control(page):
+    """A small pill on every page: jump to the top or the bottom, with a tank that fills as the reader moves down."""
+    code = re.search(r'<html lang="(\w+)"', page)[1]
+    group, top, bottom = (html.escape(w) for w in SCROLL_WORDS[code])
+    arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
+    tank = ('<svg class="tk" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><defs><clipPath id="h2sxc"><circle cx="22" cy="22" r="17"/></clipPath></defs>'
+            '<circle cx="22" cy="22" r="19" fill="none" stroke="#CBD5E1" stroke-width="2.4"/><circle id="h2sxr" cx="22" cy="22" r="19" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4" transform="rotate(-90 22 22)"/>'
+            '<g clip-path="url(#h2sxc)"><rect id="h2sxl" x="5" y="39" width="34" height="0" fill="#0369A1" opacity=".3"/><circle class="bb" cx="17" cy="33" r="1.7" fill="#0369A1"/><circle class="bb" cx="26" cy="31" r="1.2" fill="#0F766E" style="animation-delay:1.1s"/></g>'
+            '<text x="22" y="26" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#0F172A">H<tspan font-size="7" dy="2">2</tspan></text></svg>')
+    markup = (f'<div class="sx" id="h2sx" role="group" aria-label="{group}" hidden>'
+              f'<button type="button" id="h2sxu" class="off" aria-label="{top}" title="{top}">{arrow.format("m6 15 6-6 6 6")}</button>{tank}'
+              f'<button type="button" id="h2sxd" aria-label="{bottom}" title="{bottom}">{arrow.format("m6 9 6 6 6-6")}</button></div>')
+    return page.replace("</head>", SCROLL_CSS + "</head>", 1).replace("</body>", markup + f"<script>{SCROLL_JS}</script></body>", 1)
+
+
+SHAKE_CSS = ("<style>.h2s{overflow:visible}.h2s.shk .hsm{animation:hms 1.1s ease-in-out}.h2s .hsa .hsm{transform-origin:9px 18px;--r:19deg}.h2s .hsb .hsm{transform-origin:23px 18px;--r:-19deg}.h2s.shk .hsa{animation:lean 1.1s ease-in-out;--l:1.5deg}.h2s.shk .hsb{animation:lean 1.1s ease-in-out;--l:-1.5deg}"
+             ".h2s .hsa{transform-origin:9px 27px}.h2s .hsb{transform-origin:23px 27px}.h2s.shk .hsh{animation:nod 1.1s ease-in-out}"
+             "@keyframes hms{0%,100%{transform:none}12%,46%,80%{transform:rotate(calc(-1*var(--r)))}29%,63%{transform:rotate(var(--r))}}@keyframes lean{0%,100%{transform:none}20%,80%{transform:rotate(var(--l))}}@keyframes nod{0%,100%,40%,80%{transform:none}20%,60%{transform:translateY(1px)}}"
+             ".idt .h2s{cursor:pointer;touch-action:manipulation}.ring,.unity,.solidarity,.care{overflow:visible}.ring .wk{transform-origin:15.4px 9.7px}.ring.popup .wk{animation:wink 1.3s ease-in-out .35s}@keyframes wink{0%,60%,100%{transform:none}15%,45%{transform:scaleY(.14)}}"
+             ".sgn{box-sizing:border-box;width:48px;height:48px;flex:none!important;margin-inline:0!important;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:radial-gradient(120% 90% at 30% 8%,rgba(255,255,255,.95),rgba(255,255,255,.42) 46%,rgba(255,255,255,.66));box-shadow:inset 0 1.5px 1px #fff,inset 0 -6px 10px -6px rgba(255,255,255,.95),0 0 0 1px rgba(15,23,42,.1),0 9px 20px -9px rgba(12,74,110,.45);-webkit-backdrop-filter:blur(9px) saturate(190%);backdrop-filter:blur(9px) saturate(190%);transition:transform .2s}"
+             ".sgn svg{width:24px!important;height:24px!important}.sgn:active{transform:scale(.92)}@media(prefers-contrast:more){.sgn{background:#fff;border-color:#64748B}}"
+             "@media(prefers-reduced-motion:reduce){.h2s.shk *,.ring.popup *{animation:none!important}.sgn{transition:none}}</style>")
+SHAKE_JS = ("(()=>{const play=s=>{s.classList.remove('shk');void s.getBoundingClientRect();s.classList.add('shk')};document.querySelectorAll('.h2s').forEach(s=>{const h=s.closest('button,a,strong')||s;h.addEventListener('pointerenter',()=>play(s));"
+            "h.addEventListener('focusin',()=>play(s));s.addEventListener('pointerdown',()=>{play(s);if(navigator.vibrate)navigator.vibrate([12,60,12,60,12])})});"
+            "const calm=matchMedia('(prefers-reduced-motion:reduce)'),pop=(e,d)=>{if(calm.matches)return;e.classList.remove('popup');void e.getBoundingClientRect();e.classList.add('popup');"
+            "e.animate([{transform:'scale(1)'},{transform:'scale(.55)',offset:.18},{transform:'scale(1.55) rotate(-8deg)',offset:.45},{transform:'scale(.9) rotate(5deg)',offset:.66},{transform:'scale(1.12)',offset:.83},{transform:'scale(1)'}],{duration:760,delay:d||0,easing:'ease-out'})};"
+            "const q='.h2s,.unity,.ring,.solidarity,.care,.sgn svg,.sym svg';document.querySelectorAll(q).forEach(e=>{const h=e.closest('.sgn,.sym li')||e;h.addEventListener('pointerenter',()=>pop(e));h.addEventListener('pointerdown',()=>pop(e));h.addEventListener('focusin',()=>pop(e))});"
+            "const all=s=>{const a=document.querySelectorAll(s+' .h2s');a.forEach(play);[...document.querySelectorAll(s)].forEach(r=>r.querySelectorAll(q).forEach((e,i)=>pop(e,150+i*130)))};"
+            "setTimeout(()=>all('header'),1200);const m=document.getElementById('me');if(m)m.addEventListener('click',()=>setTimeout(()=>all('.idc'),250))})()")
+
+
+def handshake(page):
+    """The two people in the sign shake hands: once after loading, and when somebody points at, focuses or taps the sign."""
+    if 'class="h2s"' not in page:
+        return page
+    return page.replace("</head>", SHAKE_CSS + "</head>", 1).replace("</body>", f"<script>{SHAKE_JS}</script></body>", 1)
+
+
 def protect(page):
     """Content security policy: only the scripts of this page may run, and nothing is loaded from other servers.
     The only exception is the button Check this page, which reads the public code on GitHub when somebody presses it.
     It also links the app files, so that the website can be installed and opened without internet."""
+    page = handshake(scroll_control(page))
     up = "../../" if "url(../../fonts" in page else "../" if "url(../fonts" in page else ""
     page = page.replace("</body>", f"<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('{up}sw.js',{{scope:'{up or './'}'}}).catch(()=>{{}})</script></body>")
     word = {"en": "Source", "de": "Quelle", "it": "Fonte", "pa": "ਸਰੋਤ"}[re.search(r'<html lang="(\w+)"', page)[1]]
@@ -762,6 +843,31 @@ def protect(page):
     if page.count(head) != 1:
         raise ValueError("the page needs exactly one charset line")
     return page.replace(head, f'{head}<meta http-equiv="Content-Security-Policy" content="{rules}"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="{up}manifest.webmanifest"><link rel="apple-touch-icon" href="{up}icons/180.png">')
+
+
+def write_batch_pages(docs, shell, parents):
+    """One page per project P26 to P30 and the paper, in four languages, in the shell of the short pages."""
+    for slug, code, title, desc, main in batch.pages():
+        base = "../" if code == "en" else "../../"
+        path = batch.url(slug, code, "")
+        words = {"de": LANGUAGES[0], "it": LANGUAGES[1], "pa": PA}.get(code)
+        src = parents if code == "pa" else shell
+        src = src.replace("@LISTEN@", listen_button(code)).replace("@READER@", "").replace("@NEWYEAR@", "").replace("@H2SIGN@", h2(28))
+        page = src[:src.index('<main id="main">')] + '<main id="main">' + main(code, base) + "</main>" + src[src.index('<footer class="w">'):src.index("</footer>") + 9] + "</body></html>"
+        page = page.replace("@URL@@CODE@/", "@URL@" + path).replace("@ALT@", batch.alternates(slug)).replace("@SWITCH@", batch.switch_for(slug, code)).replace("../fonts", base + "fonts")
+        t = {"code": code, "locale": {"en": "en_GB", "de": "de_DE", "it": "it_IT", "pa": "pa_IN"}[code], "title": title, "desc": desc,
+             "skip": batch.T[code]["skip"], "langs": batch.T[code]["langs"], "contact": batch.T[code]["contact"], "note": batch.T[code]["note"]}
+        for k, v in t.items():
+            page = page.replace("@T_" + k.upper() + "@", html.escape(v))
+        page = page.replace("@CODE@", code).replace("@LOCALE@", t["locale"]).replace("@URL@", "https://errajat060.github.io/energy-modelling-projects/").replace("@ICON@", SITE_ICON)
+        page = page.replace("@SIGNS@", signs(page_template(), (words or {"signs": None})["signs"]) + extra_signs(code, base)).replace("@CONTACTS@", "".join(f'<a href="{c[2]}">{c[1]}</a>' for c in CONTACT))
+        out = docs / batch.url(slug, code, "")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(protect(page), encoding="utf-8")
+
+
+def page_template():
+    return (HERE / "template.html").read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -785,7 +891,8 @@ if __name__ == "__main__":
         short.parent.mkdir(exist_ok=True)
         short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES)))
+    write_batch_pages(out.parent, shell, parents)
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths()))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:

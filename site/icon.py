@@ -16,6 +16,7 @@ ICON = "data:image/svg+xml," + quote(sign().replace('"', "'"), safe=" ='/:.,-")
 
 def h2(size=30):
     """The same two people with a small 2, for light and dark pages. It stands next to the name."""
-    people = PEOPLE.replace("#fff", "var(--h2a,#0F766E)").replace("#FDBA74", "var(--h2b,#C2410C)")
+    people = ('<g class="hsa" fill="var(--h2a,#0F766E)"><path d="M6 15a3 3 0 0 1 6 0v9a3 3 0 0 1-6 0Z"/><circle class="hsh" cx="9" cy="7" r="3.5"/><path class="hsm" d="M9 16h7.2v4H9Z"/></g>'
+              '<g class="hsb" fill="var(--h2b,#C2410C)"><path d="M26 15a3 3 0 0 0-6 0v9a3 3 0 0 0 6 0Z"/><circle class="hsh" cx="23" cy="7" r="3.5"/><path class="hsm" d="M23 16h-7.2v4H23Z"/></g>')
     return (f'<svg class="h2s" width="{size}" height="{size * 22 / 31:.0f}" viewBox="5 2.5 31 22" aria-hidden="true">{people}'
             '<path d="M29 18.3a2.5 2.5 0 1 1 4.5 1.5L29 24h5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>')

@@ -43,6 +43,18 @@ The sums in the six case studies on the hub give the same numbers in Python, GAM
 
 The five new models in [studies](studies) were solved twice on 31 December 2026: two of them in Python and in GAMS with CPLEX, HiGHS, CBC, SoPlex, CONOPT and IPOPT, three of them in Python and Octave. The numbers agree, see [studies/README.md](studies/README.md).
 
+## P26 to P30: five hydrogen dispatch sites
+
+Synthetic illustrative inputs, not measured market data. Each site is a 24-hour linear program, see [studies/p26-p30](studies/p26-p30).
+
+| Tool | What was run | Result |
+|---|---|---|
+| GAMS 55 (CPLEX) | `models/dispatch.gms` for P26 to P30 | all five optimal |
+| Python 3.14, SciPy 1.18 (HiGHS) | `scripts/solve_python.py` | same lowest cost as GAMS within 0.05 EUR per day |
+| PyPSA 1.4.0 with HiGHS | `scripts/pypsa_crosscheck.py`, P26 only | 57,236.13 EUR (GAMS 57,236.17 EUR) |
+| scikit-learn 1.9 | `scripts/regression.py`, 3,000 scenarios, 5-fold cross-validation | held-out R² 0.989 (ridge degree 2), 0.996 (degree 3), 0.976 (gradient boosting) |
+| MATLAB R2026b | ODE storage check only | end storage 795.2 MWh; the Optimization Toolbox is not installed, so no LP result |
+
 ## What this does not show
 
 The same answer from two programs shows that the equations were solved correctly. It does not show that the assumptions are right. None of the models is validated with a real plant.

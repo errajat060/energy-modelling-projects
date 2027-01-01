@@ -72,6 +72,60 @@
 - [ਪੂਲੀਆ, ਇਟਲੀ](https://errajat060.github.io/energy-modelling-projects/#case-puglia): ਇੱਥੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਦੋ ਕਾਰਖ਼ਾਨਿਆਂ ਦੀ ਯੋਜਨਾ ਆ, ਪਰ ਇੱਕ ਦੀ ਮਨਜ਼ੂਰੀ ’ਚ ਰੁਕਾਵਟ ਆ।
 - [ਲੋਂਬਾਰਦੀਆ, ਇਟਲੀ](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): ਇੱਥੇ ਡੀਜ਼ਲ ਵਾਲੀਆਂ ਰੇਲਾਂ ਦੀ ਥਾਂ 14 ਹਾਈਡ੍ਰੋਜਨ ਰੇਲਾਂ ਚੱਲਣਗੀਆਂ।
 
+## ਪੰਜ ਨਵੀਆਂ ਹਾਈਡ੍ਰੋਜਨ ਥਾਵਾਂ
+
+P26 ਤੋਂ P30, ਜਰਮਨੀ ਅਤੇ ਇਟਲੀ. ਪੰਜ ਛੋਟੇ ਰੇਖਿਕ ਪ੍ਰੋਗਰਾਮ। ਹਰ ਇੱਕ 24 ਘੰਟਿਆਂ ਲਈ ਹਾਈਡ੍ਰੋਜਨ ਭੰਡਾਰ ਵਾਲੇ ਇਲੈਕਟ੍ਰੋਲਾਈਜ਼ਰ ਦੀ ਯੋਜਨਾ ਬਣਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਰੋਜ਼ ਦੀ ਤੈਅ ਮੰਗ ਸਭ ਤੋਂ ਘੱਟ ਬਿਜਲੀ ਖ਼ਰਚ ਨਾਲ ਪੂਰੀ ਹੋਵੇ। ਤਿੰਨ ਥਾਵਾਂ ਜਰਮਨੀ ਵਿੱਚ ਅਤੇ ਦੋ ਇਟਲੀ ਵਿੱਚ ਹਨ। ਬਣਾਉਟੀ ਉਦਾਹਰਨ ਡੇਟਾ, ਮਾਪਿਆ ਹੋਇਆ ਬਾਜ਼ਾਰੀ ਡੇਟਾ ਨਹੀਂ।
+
+- [P26 ਲਾਉਜ਼ਿਟਸ](https://errajat060.github.io/energy-modelling-projects/p26/pa/): 4.09 EUR/kg, 18.9 h
+- [P27 ਰੂਹਰ ਖੇਤਰ](https://errajat060.github.io/energy-modelling-projects/p27/pa/): 5.38 EUR/kg, 20.5 h
+- [P28 ਗੁਫ਼ਾ ਗਲਿਆਰਾ](https://errajat060.github.io/energy-modelling-projects/p28/pa/): 5.12 EUR/kg, 20.9 h
+- [P29 ਦੱਖਣੀ ਇਟਲੀ, ਸੂਰਜੀ ਅਤੇ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/p29/pa/): 3.73 EUR/kg, 14.4 h
+- [P30 ਉੱਤਰੀ ਇਟਲੀ ਹੱਬ](https://errajat060.github.io/energy-modelling-projects/p30/pa/): 6.51 EUR/kg, 20.4 h
+
+[ਕੰਮ-ਪੇਪਰ ਪੜ੍ਹੋ](https://errajat060.github.io/energy-modelling-projects/paper-p26-p30/pa/) · [GitHub ਉੱਤੇ ਸਰੋਤ ਫ਼ਾਈਲਾਂ](studies/p26-p30)
+
+### ਮਾਡਲ ਦੀ ਤੇਜ਼ ਨਕਲ: ਰਿਗਰੈਸ਼ਨ
+
+- ਰਿਜ, ਦਰਜਾ 2: R² 0.989
+- ਰਿਜ, ਦਰਜਾ 3: R² 0.996
+- ਗਰੇਡੀਐਂਟ ਬੂਸਟਿੰਗ: R² 0.976
+
+<details>
+<summary>ਵਰਤਿਆ ਸਾਫ਼ਟਵੇਅਰ</summary>
+
+- **GAMS 55:** ਪੰਜਾਂ ਥਾਵਾਂ ਦਾ ਰੇਖਿਕ ਪ੍ਰੋਗਰਾਮ ਹੱਲ ਕੀਤਾ। ਸਾਰੇ ਪੰਜ ਸਭ ਤੋਂ ਵਧੀਆ ਨਿਕਲੇ। ਸਭ ਤੋਂ ਘੱਟ ਖ਼ਰਚ Python ਨਾਲ ਰੋਜ਼ 0.05 EUR ਦੇ ਅੰਦਰ ਮਿਲਦਾ ਹੈ।
+- **Python 3.14, SciPy 1.18 (HiGHS):** ਪੰਜੇ ਥਾਵਾਂ ਮੁੜ ਹੱਲ ਕੀਤੀਆਂ ਅਤੇ ਚਲਾਉਣ ਦਾ ਡੇਟਾ ਬਣਾਇਆ।
+- **scikit-learn 1.9:** ਤਿੰਨ ਰਿਗਰੈਸ਼ਨ ਮਾਡਲ ਸਿਖਾਏ।
+- **Matplotlib:** ਦੋਵੇਂ ਤਸਵੀਰਾਂ ਬਣਾਈਆਂ।
+- **MATLAB R2026b:** ਸਿਰਫ਼ ODE ਭੰਡਾਰ ਜਾਂਚ (ਅੰਤਿਮ ਭੰਡਾਰ 795.2 MWh, ਰੈਂਪ ਜੁਰਮਾਨਾ 428.9)। Optimization Toolbox ਲੱਗੀ ਨਹੀਂ, ਇਸ ਲਈ ਕੋਈ LP ਨਤੀਜਾ MATLAB ਤੋਂ ਨਹੀਂ।
+
+</details>
+
+<details>
+<summary>ਹੁਨਰ, ਜਨਤਕ GitHub ਖਾਤੇ ਤੋਂ</summary>
+
+github.com/errajat060 ਦੇ 16 ਜਨਤਕ ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ GitHub ਦੀ ਭਾਸ਼ਾ ਸੂਚੀ ਨਾਲ ਗਿਣਿਆ। ਇਹ ਕੋਡ ਵਿੱਚ ਕੀ ਹੈ ਉਸ ਦੀ ਸੂਚੀ ਹੈ, ਹੁਨਰ ਦੇ ਪੱਧਰ ਦੀ ਦਰਜਾਬੰਦੀ ਨਹੀਂ।
+
+- GAMS: 16 ਵਿੱਚੋਂ 13 ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ
+- MATLAB: 16 ਵਿੱਚੋਂ 12 ਵਿੱਚ
+- Python: ਸਾਰੀਆਂ 16 ਵਿੱਚ
+- TeX (ਪੇਪਰ): 5 ਵਿੱਚ
+- Jupyter Notebook: 3 ਵਿੱਚ
+- HTML ਅਤੇ JavaScript: ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ, ਵੈੱਬਸਾਈਟ ਲਈ
+
+P26 ਤੋਂ P30 ਲਈ ਚਲਾਏ ਗਏ ਸੰਦ: GAMS 55, Python 3.14 ਨਾਲ SciPy 1.18 (HiGHS), scikit-learn 1.9 ਅਤੇ Matplotlib, MATLAB R2026b (ਸਿਰਫ਼ ODE ਜਾਂਚ), Git ਅਤੇ GitHub CLI।
+
+PyPSA ਨਾਲ ਦੂਜੀ ਜਾਂਚ: PyPSA 1.4.0 ਨਾਲ HiGHS P26 ਦੀ ਇੱਕ ਦੂਜੀ ਜਾਂਚ ਲਈ ਵਰਤਿਆ ਗਿਆ (57,236.13 EUR, GAMS 57,236.17 EUR)।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ ਅਤੇ ਡੇਟਾ</summary>
+
+ਆਪਣਾ ਕੋਡ ਅਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਇੱਥੇ ਹੋਰਨਾਂ ਦਾ ਡੇਟਾ ਨਹੀਂ ਵਰਤਿਆ। ਜੇ ਬਾਅਦ ਵਿੱਚ SMARD.de, Bundesnetzagentur ਦੇ ਜਰਮਨ ਭਾਅ ਜੋੜੇ ਗਏ, ਤਾਂ ਉਨ੍ਹਾਂ ਨਾਲ CC BY 4.0 ਦਾ ਹਵਾਲਾ ਹੋਵੇਗਾ। ਹੋਰਨਾਂ ਦੇ ਕੰਮ ਉੱਤੇ ਕੋਈ ਮਾਲਕੀ ਦਾ ਦਾਅਵਾ ਨਹੀਂ।
+
+</details>
+
 ## ਕੰਮ ਦੀ ਪਰਖ ਕਿਵੇਂ ਹੁੰਦੀ ਆ
 
 - ਪੰਜ ਪ੍ਰੋਜੈਕਟਾਂ ਦਾ ਹਿਸਾਬ ਤਿੰਨ ਵੱਖਰੇ ਪ੍ਰੋਗਰਾਮਾਂ ਨਾਲ ਹੋਇਆ ਆ, ਤਾਂ ਜੋ ਜਵਾਬ ਮਿਲਾਏ ਜਾ ਸਕਣ।

@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 33 entries: 14 project repositories, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 38 entries: 14 project repositories, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -97,6 +97,60 @@ These offices did not check or approve my work.
 | [Italian Ministry of Transport](https://www.mit.gov.it/comunicazione/news/trasporto-ferroviario-assegnati-300-milioni-per-realizzazione-impianti-per) | 300 million EUR for hydrogen in rail, 2023 |
 | [US Department of Energy](https://www.energy.gov/node/4827231) | Targets for hot electrolyzer stacks |
 | [IPCC, United Nations](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | CO₂ from coal and gas: 94.6 and 56.1 t/TJ |
+
+## Five new hydrogen dispatch sites
+
+P26 to P30, Germany and Italy. Five small linear programs. Each one schedules an electrolyzer with a hydrogen store over 24 hours, so that a fixed daily demand is met at the lowest electricity cost. Three sites are in Germany and two in Italy. Synthetic illustrative inputs, not measured market data.
+
+- [P26 Lausitz](https://errajat060.github.io/energy-modelling-projects/p26/): 4.09 EUR/kg, 18.9 h
+- [P27 Ruhr area](https://errajat060.github.io/energy-modelling-projects/p27/): 5.38 EUR/kg, 20.5 h
+- [P28 Cavern corridor](https://errajat060.github.io/energy-modelling-projects/p28/): 5.12 EUR/kg, 20.9 h
+- [P29 Southern Italy, PV and hydrogen](https://errajat060.github.io/energy-modelling-projects/p29/): 3.73 EUR/kg, 14.4 h
+- [P30 Northern Italy hub](https://errajat060.github.io/energy-modelling-projects/p30/): 6.51 EUR/kg, 20.4 h
+
+[Read the working paper](https://errajat060.github.io/energy-modelling-projects/paper-p26-p30/) · [Source files on GitHub](studies/p26-p30)
+
+### A fast copy of the model: regression
+
+- Ridge, degree 2: R² 0.989
+- Ridge, degree 3: R² 0.996
+- Gradient boosting: R² 0.976
+
+<details>
+<summary>Software used</summary>
+
+- **GAMS 55:** Solved the linear program of all five sites. All five were optimal. The lowest cost matches the Python result to within 0.05 EUR per day.
+- **Python 3.14, SciPy 1.18 (HiGHS):** Solved all five sites again and made the dispatch data.
+- **scikit-learn 1.9:** Trained the three regression models.
+- **Matplotlib:** Drew both figures.
+- **MATLAB R2026b:** ODE storage check only (end storage 795.2 MWh, ramp penalty 428.9). The Optimization Toolbox is not installed, so no LP result comes from MATLAB.
+
+</details>
+
+<details>
+<summary>Skills, from the public GitHub account</summary>
+
+Counted on 16 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.
+
+- GAMS: in 13 of 16 repositories
+- MATLAB: in 12 of 16
+- Python: in all 16
+- TeX (papers): in 5
+- Jupyter Notebook: in 3
+- HTML and JavaScript: in this repository, for the website
+
+Tools run for P26 to P30: GAMS 55, Python 3.14 with SciPy 1.18 (HiGHS), scikit-learn 1.9 and Matplotlib, MATLAB R2026b (ODE check only), Git and the GitHub CLI.
+
+Second check with PyPSA: PyPSA 1.4.0 with HiGHS was used for one cross-check of P26 (57,236.13 EUR, GAMS 57,236.17 EUR).
+
+</details>
+
+<details>
+<summary>Licence and data</summary>
+
+Original code and text: MIT licence. No data of other parties is used here. If German day-ahead prices from SMARD.de, Bundesnetzagentur are added later, they will carry the attribution CC BY 4.0. No ownership of other people's work is claimed.
+
+</details>
 
 ## Two GAMS projects from the course Energy Systems Modelling
 
