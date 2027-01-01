@@ -409,7 +409,7 @@ def bars(i, code):
 
 TEAL, AMBER, INK = "#0F766E", "#B45309", "#334155"
 COLOURS = {"C16": (AMBER, TEAL), "C17": (TEAL, AMBER), "C20": ("#2A9D92", "#0F766E", "#134E4A")}
-LEFT, RIGHT, TOP, BOTTOM = 42, 352, 12, 196
+LEFT, RIGHT, TOP, BOTTOM = 50, 352, 12, 196
 
 
 def series(i):
