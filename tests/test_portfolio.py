@@ -415,7 +415,14 @@ class PortfolioTests(unittest.TestCase):
             source = ROOT / c["q"]
             self.assertTrue(source.is_file(), c["q"])
             self.assertIn(f'href="{build.GIT}energy-modelling-projects/blob/main/{c["q"]}"', page)
-            self.assertEqual(page.count(f'data-speak="{key}"'), 4)
+            self.assertEqual(page.count(f'data-speak="{key}"'), 8)
+        # every card can be heard in the same four languages
+        keys = {code: set(texts) for code, texts in build.AUDIO_TEXT.items()}
+        self.assertEqual(keys["it"], keys["de"])
+        self.assertEqual(keys["it"], keys["pa"])
+        self.assertEqual(keys["it"], keys["en"])
+        for code, known in keys.items():
+            self.assertEqual(set(re.findall(rf'data-speak="([^"]+)" data-language="{code}"', page)), known)
 
     def test_italy_study_slider_defaults_match_examples(self):
         examples = {"italy-solar": 375, "italy-rail": 304.92, "italy-bus": 120,

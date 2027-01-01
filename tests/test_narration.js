@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const helper = fs.readFileSync(path.join(root, 'site/reader.js'), 'utf8').split('(()=>{')[0];
 const template = fs.readFileSync(path.join(root, 'site/template.html'), 'utf8');
 const audio = template.split('const data=@AUDIO_DATA,')[1].split('</script>')[0];
-const data = {pa: {one: ['ਪੰਜਾਬੀ', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ']}, de: {one: ['Deutsch', 'Guten Tag']}};
+const data = {pa: {one: ['ਪੰਜਾਬੀ', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ']}, de: {one: ['Deutsch', 'Guten Tag']}, it: {one: ['Costo', '5,84 EUR/kg']}};
 const script = helper + '\n(()=>{const data=' + JSON.stringify(data) + ',' + audio;
 
 function setup(voices, supported = true) {
@@ -120,6 +120,21 @@ const german = {lang: 'de-DE', name: 'German Natural', localService: true};
     ['pa', '35 EUR/MWh', '35 ਯੂਰੋ ਪ੍ਰਤੀ ਮੈਗਾਵਾਟ ਘੰਟਾ'],
   ]) assert.equal(say(text, lang), spoken);
   for (const text of ['GAMS, MATLAB and Python', 'a barrel at the bar', 'P31 and TC-04', 'Tests and maths']) assert.equal(say(text, 'en'), text);
+}
+{
+  const italian = {lang: 'it-IT', name: 'Alice', localService: true};
+  const app = setup([german, italian]), b = app.button('it');
+  app.click(b);
+  assert.equal(app.spoken[0].voice, italian);
+  assert.equal(app.spoken[0].text, 'Costo. 5,84 euro per chilogrammo');
+  assert.equal(b.attrs['aria-label'], 'Stop Italian narration');
+  assert.match(b.status.textContent, /Playing in Italian/);
+  app.click(b);
+  assert.equal(b.attrs['aria-pressed'], 'false');
+  const none = setup([german]), c = none.button('it');
+  none.click(c);
+  assert.equal(none.spoken.length, 0);
+  assert.match(c.status.textContent, /No Italian voice/);
 }
 for (const voices of [[], [german]]) {
   const app = setup(voices), b = app.button('pa');

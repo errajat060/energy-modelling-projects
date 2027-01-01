@@ -36,6 +36,7 @@ GIT = "https://github.com/errajat060/"
 WEB = "https://errajat060.github.io/"
 AUDIO_TEXT = {
     "de": {**DE["projects"], **DE["studies"], **DE["cases"]},
+    "it": {**IT["projects"], **IT["studies"], **IT["cases"]},
     "pa": {**PA["projects"], **PA["studies"], **PA["cases"]},
 }
 # topic, question, answer, repository, has a live page, has a paper
@@ -302,7 +303,7 @@ def card(topic, question, answer, repo, page, paper):
     links += [link(GIT + repo, "GitHub repo")] + [link(f"{GIT}{repo}/actions", "Test runs")]
     links.append(link(f"{GIT}{repo}/blob/{branch}/README.md", "Project sources and inspiration"))
     links.append(f'<button type="button" class="btn" data-bib="{repo}">Copy BibTeX{about}</button>')
-    links.extend(audio_buttons(repo, question))
+    hear = audio_box(repo, question)
     keys = tags(topic, repo)
     anchor = "dispatch" if repo.startswith("italy") else "try"
     test = (f'<p class="live4"><b>Test the model live</b>' + "".join(f'<a href="{WEB}{repo}/{c}#{anchor}" lang="{l}" hreflang="{l}">{n}{about}</a>'
@@ -310,7 +311,7 @@ def card(topic, question, answer, repo, page, paper):
     shown = "".join(f"<li>{NAMES[k]}</li>" for k in keys)
     kind = "Working paper" if paper else KIND.get(repo, "Open model")
     parts = [f'<h2 id="pt" tabindex="-1">{esc(data["title"])}</h2><p class="by">Rajat Kumar, {data["date"][:4]}. Not peer reviewed.</p>',
-             f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>{test}',
+             f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>{hear}{test}',
              f'<h3>{"Abstract" if paper else "About"}</h3><p>{esc(data["abstract"])}</p>',
              f'<h3>Sources and inspiration</h3><p>The project README records any source or topic inspiration and explains its assumptions. <a href="{GIT}{repo}/blob/{branch}/README.md">Open the source notes on GitHub</a>.</p>',
              f'<h3>Key results</h3><ul class="find">{"".join(f"<li>{esc(r)}</li>" for r in data["results"])}</ul>']
@@ -327,7 +328,7 @@ def card(topic, question, answer, repo, page, paper):
             f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(question)}">{SAVE}</button>'
             f'<button type="button" class="round" data-share title="Share" aria-label="Share: {esc(question)}">{SHARE}</button></div></div><h4>{esc(question)}</h4><p class="answer">{esc(answer)}</p>'
             f'<ul class="tags" aria-label="Software and topic">{shown}</ul>{live(repo)}{preview(repo)}<div class="act">'
-            f'<button type="button" class="btn main" data-open>{"Read abstract and key results" if paper else "Read key results"}{about}</button>{"".join(links)}</div>{test}'
+            f'<button type="button" class="btn main" data-open>{"Read abstract and key results" if paper else "Read key results"}{about}</button>{"".join(links)}</div>{hear}{test}'
             f'<template>{"".join(parts)}</template></article>')
 
 
@@ -562,11 +563,15 @@ def plain(text):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))).replace(" .", ".").replace(" ,", ",").strip()
 
 
-def audio_buttons(key, title):
-    return [
-        f'<button type="button" class="btn listen" data-speak="{key}" data-language="pa" aria-pressed="false" aria-label="ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ: {html.escape(title)}">ਪੰਜਾਬੀ ਸੁਣੋ</button>',
-        f'<button type="button" class="btn listen" data-speak="{key}" data-language="de" aria-pressed="false" aria-label="Auf Deutsch anhören: {html.escape(title)}">Deutsch hören</button>',
-    ]
+SPEAKER = '<svg class="spk" aria-hidden="true"><use href="#spk"/></svg>'  # drawn once in template.html
+
+
+def audio_box(key, title):
+    """Listen to the question and the answer. The speaker turns into moving bars while a language plays."""
+    names = (("en", "English", "Listen in English"), ("de", "Deutsch", "Auf Deutsch anhören"), ("it", "Italiano", "Ascolta in italiano"), ("pa", "ਪੰਜਾਬੀ", "ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ"))
+    buttons = "".join(f'<button type="button" data-speak="{key}" data-language="{code}" lang="{code}" aria-pressed="false" aria-label="{label}: {html.escape(title)}">{SPEAKER}<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>{name}</button>'
+                      for code, name, label in names)
+    return f'<div class="live4 hear" role="group" aria-label="Listen: {html.escape(title)}"><b>{SPEAKER}Listen</b>{buttons}</div>'
 
 
 PLAY = '<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1.5 1.2v11.6L11.8 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
@@ -582,11 +587,11 @@ def case_card(c):
           f"Small model by Rajat Kumar, solved in {c['o']}" + ("." if c["i"].startswith("italy-") else f" on {AS_OF}.") + " A first estimate without a paper.")
     about = f'<span class="sr"> for: {esc(c["t"])}</span>'
     links = (f'<button type="button" class="btn watch" data-watch="{name}">{PLAY}Watch{about}</button>'
-             f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/{code}">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>'
-             + "".join(audio_buttons(c["i"], c["t"])))
+             f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/{code}">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>')
+    hear = audio_box(c["i"], c["t"])
     sources = "".join(f'<li><a href="{url}">{esc(text)}</a></li>' for text, url in c["l"])
     panel = (f'<h2 id="pt" tabindex="-1">{esc(c["s"])}</h2><p class="by">{by}</p>'
-             f'<div class="act">{links}</div><h3>{esc(c["t"])}</h3><ul class="find">{"".join(f"<li>{esc(x)}</li>" for x in c["f"])}</ul>'
+             f'<div class="act">{links}</div>{hear}<h3>{esc(c["t"])}</h3><ul class="find">{"".join(f"<li>{esc(x)}</li>" for x in c["f"])}</ul>'
              f'<h3>{word}</h3><p>{esc(c["k"])}</p><h3>{"My model that fits" if case else "Larger model on this topic"}</h3><p><a href="{GIT}{c["r"]}">{esc(c["n"])}</a></p><h3>Sources</h3><ul class="find">{sources}</ul>'
              + related_links(c["r"], include_parent=True))
     return (f'<article class="card" id="{name}" data-t="{"real" if case else "new"} {topics.topic(c["i"])}{" italy" if c["i"] in topics.ITALY else ""}" data-k="{esc(("case study real project " if case else "new small model ") + c["s"] + " " + c["o"])}">'
@@ -594,7 +599,7 @@ def case_card(c):
             f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(c["t"])}">{SAVE}</button>'
             f'<button type="button" class="round" data-share title="Share" aria-label="Share: {esc(c["t"])}">{SHARE}</button></div></div><h4>{esc(c["t"])}</h4><p class="answer"><b>{esc(c["s"])}.</b> {esc(c["f"][0])}</p>'
             f'<div class="case-pic" data-pic="{name}"></div><p class="calc"><b>{word}:</b> {esc(c["k"])}</p><div class="case-tool"></div>'
-            f'<div class="act"><button type="button" class="btn main" data-open>Read the {"facts" if case else "results"} and sources{about}</button>{links}</div><template>{panel}</template></article>')
+            f'<div class="act"><button type="button" class="btn main" data-open>Read the {"facts" if case else "results"} and sources{about}</button>{links}</div>{hear}<template>{panel}</template></article>')
 
 
 def study_group():
@@ -645,6 +650,9 @@ def studies():
             **{i: "studies/italy-hydrogen/italy_hydrogen.py" for i in ("italy-solar", "italy-rail", "italy-bus", "italy-vessel", "italy-water")}}
     return [{"a": "study-" + i, "y": "New model", "i": i, "s": s, "o": tools, "t": t, "f": facts, "k": limits, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": STUDY_TOOLS[i], "r": repo, "q": code.get(i, "studies/models.py")}
             for i, s, tools, t, facts, limits, sources, repo, drawing, steps in STUDIES]
+
+
+AUDIO_TEXT["en"] = {**{p[3]: (p[1], p[2]) for p in PROJECTS}, **{c["i"]: (c["s"], c["f"][0]) for c in cases() + studies()}}
 
 
 def knowledge():

@@ -19,6 +19,7 @@ function pronounce(text,lang){
   const unit=Object.keys(S.u).sort((a,b)=>b.length-a.length).join('|');
   const many=/^(?:$|[^\sA-Za-z-]|\s+(?:$|[^a-z\s]|(?:a|an|the|of|and|or|for|in|at|to|is|are|was|were|from|per|with|when|by|on|as|than|over|each|every|that|it|but|if|goes|go|can|need|needs)\b))/;
   text=text.replace(/([।?!])(?=\p{L})/gu,'$1 ');
+  text=text.replace(/(\d\s?)m3\b/g,'$1m³');
   for(const k in S.names)text=text.split(k).join(S.names[k]);
   text=text.replace(new RegExp('(\\d)'+gap+'(?=\\d{3}(?!\\d))','g'),'$1')
     .replace(/(\d[\s\u00a0\u202f]?%?)\s?–\s?([A-Z]{0,3}\d)/g,'$1 '+S.to+' $2')

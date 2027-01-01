@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FjLG++jFwUBZS0m0bwsN2lBlgXJtZ8RsS44rwGaS9K0=' 'sha256-H/90lnbc5/rqizGEUVrKenlDJKnlvURdRI7/GSpKG7I=' 'sha256-dkf0RneMkVH3bpX8W199dnxFGyb3BV3O/YBPdtLZPf4=' 'sha256-zKJXao2Ji7BWDaz30gGkXrnZsHp9gBaCfC4/oEs6cWg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/180.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FjLG++jFwUBZS0m0bwsN2lBlgXJtZ8RsS44rwGaS9K0=' 'sha256-Eaiuho1I6w10C6ZkeTBG3x4tQ2Rq2vO+dBWMNvFNCGs=' 'sha256-dkf0RneMkVH3bpX8W199dnxFGyb3BV3O/YBPdtLZPf4=' 'sha256-zKJXao2Ji7BWDaz30gGkXrnZsHp9gBaCfC4/oEs6cWg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/180.png"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rajat Kumar: CV</title><meta name="description" content="One-page CV of Rajat Kumar, M.Sc. student in Power Engineering at BTU Cottbus-Senftenberg: energy system models in Python, GAMS and MATLAB.">
 <meta name="author" content="Rajat Kumar"><meta name="theme-color" content="#F8FAFC"><link rel="canonical" href="https://errajat060.github.io/energy-modelling-projects/cv/">
 <meta property="og:type" content="profile"><meta property="og:title" content="Rajat Kumar: CV"><meta property="og:description" content="Energy system models in Python, GAMS and MATLAB."><meta property="og:url" content="https://errajat060.github.io/energy-modelling-projects/cv/"><meta property="og:image" content="https://errajat060.github.io/energy-modelling-projects/preview.png">
@@ -105,6 +105,7 @@ function pronounce(text,lang){
   const unit=Object.keys(S.u).sort((a,b)=>b.length-a.length).join('|');
   const many=/^(?:$|[^\sA-Za-z-]|\s+(?:$|[^a-z\s]|(?:a|an|the|of|and|or|for|in|at|to|is|are|was|were|from|per|with|when|by|on|as|than|over|each|every|that|it|but|if|goes|go|can|need|needs)\b))/;
   text=text.replace(/([।?!])(?=\p{L})/gu,'$1 ');
+  text=text.replace(/(\d\s?)m3\b/g,'$1m³');
   for(const k in S.names)text=text.split(k).join(S.names[k]);
   text=text.replace(new RegExp('(\\d)'+gap+'(?=\\d{3}(?!\\d))','g'),'$1')
     .replace(/(\d[\s\u00a0\u202f]?%?)\s?–\s?([A-Z]{0,3}\d)/g,'$1 '+S.to+' $2')
