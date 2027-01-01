@@ -81,6 +81,21 @@ class PageTests(unittest.TestCase):
             self.assertNotIn("google", re.search(r'Content-Security-Policy" content="([^"]*)"', page)[1], path)
             self.assertIsNone(re.search(r'<(?:script|iframe|link|img)[^>]*(?:src|href)="[^"]*google', page), path)
 
+    def test_hub_has_the_toolbar_of_the_home_page(self):
+        hub, home = self.pages["hub"], self.pages[""]
+        bar = hub[hub.index('<header class="nav">'):hub.index("</header>")]
+        for _, name, target in build.DOCK:
+            self.assertIn(f'href="../#{target}"', bar)
+            self.assertIn(f'id="{target}"', home)
+        self.assertEqual(len(re.findall(r'class="sg" href="../"', bar)), 2)  # handshake and happy face lead home
+        for folder in ("../", "../de/", "../it/", "../pa/", "../cv/"):
+            self.assertIn(f'href="{folder}"', bar)
+
+    def test_hub_voice_can_be_stopped(self):
+        hub = self.pages["hub"]
+        self.assertIn('<button id="hush" type="button">Stop</button>', hub)
+        self.assertEqual(hub.count("TTS.speak("), 1)  # one place speaks, so one button stops it
+
 
 if __name__ == "__main__":
     unittest.main()
