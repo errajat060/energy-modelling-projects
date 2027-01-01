@@ -1,0 +1,25 @@
+{
+  "name": "energy-modelling-projects",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iOS app of the hydrogen and energy modelling website",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "web": "node scripts/build_app.mjs",
+    "ios": "npm run web && cap sync ios",
+    "open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/browser": "8.0.6",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/haptics": "8.0.3",
+    "@capacitor/ios": "8.7.2",
+    "@capacitor/share": "8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  }
+}

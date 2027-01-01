@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.errajat060.h2hub",
+  "appName": "H2 Modelling Hub",
+  "webDir": "public",
+  "backgroundColor": "#F8FAFC",
+  "server": { "errorPath": "offline.html" },
+  "ios": { "contentInset": "never" }
+}
