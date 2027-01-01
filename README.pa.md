@@ -8,6 +8,9 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 32](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 6](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+32 + 9 + 6 = 47। ਇਟਲੀ ਦੇ 10 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
 ਮੇਰੇ ਹਿਸਾਬ ’ਚ ਵਰਤੇ ਗਿਆਰਾਂ ਸਰਕਾਰੀ ਜਾਂ ਜਨਤਕ ਸਰੋਤ। ਇਨ੍ਹਾਂ ਦਫ਼ਤਰਾਂ ਨੇ ਮੇਰੇ ਕੰਮ ਦੀ ਪਰਖ ਨਹੀਂ ਕੀਤੀ।

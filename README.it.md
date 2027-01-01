@@ -8,6 +8,9 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
+**Per tema:** [Idrogeno 32](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 6](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+32 + 9 + 6 = 47. I 10 contenuti sull’Italia sono già compresi.
+
 ## Dati ufficiali
 
 Undici fonti ufficiali o pubbliche usate nei miei modelli, da aprire e confrontare. Questi enti non hanno verificato il mio lavoro.

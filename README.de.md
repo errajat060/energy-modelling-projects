@@ -8,6 +8,9 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
+**Nach Themen:** [Wasserstoff 32](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 6](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+32 + 9 + 6 = 47. Die 10 Beiträge zu Italien sind darin enthalten.
+
 ## Amtliche Daten
 
 Elf amtliche oder öffentliche Quellen aus meinen Modellen, zum Öffnen und Vergleichen. Diese Stellen haben meine Arbeit nicht geprüft.

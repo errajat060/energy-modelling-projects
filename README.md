@@ -9,6 +9,9 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 The website shows 47 entries: 14 project repositories, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
+**By topic:** [Hydrogen 32](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 9](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 6](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 10](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+32 + 9 + 6 = 47. The 10 entries about Italy are part of these.
+
 All code is free to use under the [MIT licence](LICENSE).
 
 I build small energy models, check them in more than one program and write down what they leave out. Two of the projects come from my course Energy Systems Modelling. I did all the others on my own, outside my courses.

@@ -4,6 +4,7 @@ Each text stands next to its project key, so a test can compare the numbers with
 """
 from icon import ICON
 import html
+import topics
 import json
 
 from punjabi import PA
@@ -234,7 +235,7 @@ def official_links(words):
     return "".join(f'<li><a href="{url}"><b>{html.escape(words[k][0])}</b><span>{html.escape(words[k][1])}</span></a></li>' for k, url in OFFICIAL)
 
 
-def short_page(t, shell, main, projects, prices, contacts):
+def short_page(t, shell, main, projects, prices, contacts, entries):
     esc = html.escape
     def row(url, a, b):
         words = f"<b>{esc(a)}</b><span>{esc(b)}</span>"
@@ -245,6 +246,7 @@ def short_page(t, shell, main, projects, prices, contacts):
         return f'<li><a href="{url}">{words}</a>{test}</li>'
     fill = {
         "CODE": t["code"], "LOCALE": t["locale"], "ALT": alternates(), "SWITCH": switch(t["code"], "../"), "OFFICIAL": official_links(t["official"]),
+        "TOPICS": topics.counters(entries, t["code"]), "TOPICSUM": topics.total(entries, t["code"]), "TOPICLISTS": topic_lists(entries, t["code"]), "T_TOPIC": topics.W[t["code"]]["topic"],
         "P14": "".join(row(f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3], *t["projects"][p[3]]) for p in projects),
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
@@ -259,11 +261,18 @@ def short_page(t, shell, main, projects, prices, contacts):
     return shell.replace(" %", "\u00a0%")
 
 
-def readme(t, projects):
+def topic_lists(entries, code):
+    """One folded list per topic. The counters above open them."""
+    return "".join(f'<details class="tl" id="topic-{key}"><summary><b>{n}</b><span>{html.escape(name)}<small>{html.escape(text)}</small></span></summary><ul>{items}</ul></details>' for key, name, text, items, n in topics.groups(entries, code))
+
+
+def readme(t, projects, entries):
     """The same short version for GitHub."""
+    n, words = topics.count(entries), topics.W[t["code"]]
+    by_topic = f"**{words['topic']}:** " + " · ".join(f"[{words[k][0]} {n[k]}]({URL}{t['code']}/#topic-{k})" for k in (*topics.ORDER, "italy")) + f"<br>\n{topics.total(entries, t['code'])}\n\n"
     link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3]
     part = lambda a, b, rows: f"## {a}\n\n{b}\n\n" + "\n".join(rows) + "\n\n"
-    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/{t['code']}/)\n\n"
+    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/{t['code']}/)\n\n" + by_topic
             + part(t["data"], t["datatext"], [f"- [{t['official'][k][0]}]({u}): {t['official'][k][1]}" for k, u in OFFICIAL])
             + part(t["h14"], t["t14"], [f"- [{t['projects'][p[3]][0]}]({link(p)}) {t['projects'][p[3]][1]}" for p in projects])
             + part(t["h5"], t["t5"], [f"- [{a}]({URL}#study-{k}): {b}" for k, (a, b) in t["studies"].items()])

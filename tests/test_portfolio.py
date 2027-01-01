@@ -170,8 +170,16 @@ class PortfolioTests(unittest.TestCase):
         expected = {p[3] for p in build.PROJECTS} | {c["a"] for c in build.studies() + build.cases()}
         for entry in expected:
             self.assertIn(f'href="#{entry}"', section)
-        self.assertEqual(section.count('<li>'), 47)
-        self.assertIn("Case studies of other companies (6)", section)
+        topics = {k: section.split(f'id="topic-{k}"', 1)[1].split("</section>", 1)[0].count("<li>") for k in ("hydrogen", "thermal", "power", "italy")}
+        self.assertEqual(topics["hydrogen"] + topics["thermal"] + topics["power"], 47)
+        self.assertEqual(section.count("real project by another company"), 6 + 2)  # two of them are in Italy and appear twice
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for (key, n), name in zip(topics.items(), ("Hydrogen", "Thermal", "Power", "Italy")):
+            self.assertIn(f"[{name} {n}]", readme)
+            for folder in ("", "de/", "it/", "pa/"):
+                shown = (ROOT / "docs" / folder / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(shown.count(f'<a href="#topic-{key}"><b>{n}</b>'), 1)
+                self.assertIn("32 + 9 + 6 = 47", shown)
         self.assertIn("Show full list", section)
         self.assertNotIn("<details class=\"top-projects\" open", page)
         self.assertNotIn('class="studio-wave"', page)

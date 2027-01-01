@@ -14,13 +14,14 @@ from newyear import new_year
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
-from languages import DE, LANGUAGES, OFFICIAL_EN, alternates, extra_signs, official_links, readme, short_page, signs, switch
+from languages import DE, IT, LANGUAGES, OFFICIAL_EN, alternates, extra_signs, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
 from reader import button as listen_button, reader
 from scenes import scenes
 import batch
+import topics
 from germany import germany
 from thermo import thermo
 
@@ -84,7 +85,7 @@ ELECTROLYSIS = {"electrolyzer-day-ahead-market-2025", "high-pressure-aem-stack-d
                 "italy-h2-valley-rail-refueling-opt", "electrolyzer-waste-heat-district-energy", "alkaline-electrolysis-plant-balance", "solar-hydrogen-microgrid-sizing"}
 OPTIMIZATION = {"electrolyzer-day-ahead-market-2025", "high-pressure-aem-stack-design", "pem-electrolyzer-model", "offshore-wind-hydrogen-water", "hydrogen-pipeline-vs-onsite-germany",
                 "italy-h2-valley-rail-refueling-opt", "electrolyzer-waste-heat-district-energy", "risk-averse-investment-planner-gams", "co2-price-investment-gams", "solar-hydrogen-microgrid-sizing"}
-NAMES = {"python": "Python", "matlab": "MATLAB", "gams": "GAMS", "electrolysis": "Electrolysis", "optimization": "Optimization", "thermal": "Thermal", "power": "Power systems"}
+NAMES = {"hydrogen": "Hydrogen", "thermal": "Thermal", "power": "Power", "italy": "Italy", "python": "Python", "matlab": "MATLAB", "gams": "GAMS", "electrolysis": "Electrolysis", "optimization": "Optimization"}
 KIND = {"risk-averse-investment-planner-gams": "Course project", "co2-price-investment-gams": "Course project", "italy-h2-valley-rail-refueling-opt": "Draft paper"}
 OTHER_PAPER = {"risk-averse-investment-planner-gams": (GIT + "risk-averse-investment-planner-gams/blob/main/Rajat_Kumar_ESM_Project_Report_and_GAMS_Code.pdf", "View report"),
                "italy-h2-valley-rail-refueling-opt": (GIT + "italy-h2-valley-rail-refueling-opt/blob/main/paper/paper.md", "View draft")}
@@ -235,7 +236,7 @@ def tags(topic, repo):
     words = WORDS[repo].split()
     found = [k for k in ("python", "matlab", "gams") if k in words]
     found += ["electrolysis"] * (repo in ELECTROLYSIS) + ["optimization"] * (repo in OPTIMIZATION)
-    return found + [topic] * (topic != "hydrogen")
+    return found + [topic] + ["italy"] * (repo in topics.ITALY)
 
 
 def related_list(targets):
@@ -578,7 +579,7 @@ def case_card(c):
              f'<div class="act">{links}</div><h3>{esc(c["t"])}</h3><ul class="find">{"".join(f"<li>{esc(x)}</li>" for x in c["f"])}</ul>'
              f'<h3>{word}</h3><p>{esc(c["k"])}</p><h3>{"My model that fits" if case else "Larger model on this topic"}</h3><p><a href="{GIT}{c["r"]}">{esc(c["n"])}</a></p><h3>Sources</h3><ul class="find">{sources}</ul>'
              + related_links(c["r"], include_parent=True))
-    return (f'<article class="card" id="{name}" data-t="{"real" if case else "new"}" data-k="{esc(("case study real project " if case else "new small model ") + c["s"] + " " + c["o"])}">'
+    return (f'<article class="card" id="{name}" data-t="{"real" if case else "new"} {topics.topic(c["i"])}{" italy" if c["i"] in topics.ITALY else ""}" data-k="{esc(("case study real project " if case else "new small model ") + c["s"] + " " + c["o"])}">'
             f'<div class="hd"><p class="meta"><b>{c["y"]}</b><span>{c["o"]}</span></p>'
             f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(c["t"])}">{SAVE}</button>'
             f'<button type="button" class="round" data-share title="Share" aria-label="Share: {esc(c["t"])}">{SHARE}</button></div></div><h4>{esc(c["t"])}</h4><p class="answer"><b>{esc(c["s"])}.</b> {esc(c["f"][0])}</p>'
@@ -703,21 +704,28 @@ def last_change():
     return f"{int(d)} {month} {y}"
 
 
+def entries(code="en"):
+    """All entries of the website once: key, topic, kind, link and name in the language of the page."""
+    t = {"de": DE, "it": IT, "pa": PA}.get(code)
+    base, out = "../" if t else "", []
+    add = lambda key, kind, link, name, own=None: out.append((key, topics.topic(key, own), kind, link, name))
+    for topic, _, _, repo, live, _ in PROJECTS:
+        link = f"#{repo}" if not t else (f"{WEB}{repo}/{code}/" if live else "" if code == "pa" else GIT + repo)
+        add(repo, "project", link, t["projects"][repo][0] if t else SHORT[repo], topic)
+    for kind, group in (("thermo", thermo), ("germany", germany)):
+        for i in group.IDS:
+            add(i, kind, f"{base}{batch.url(group.SLUG, code, '')}#{i.lower()}", group.T[code][i][0])
+    for i in batch.IDS:
+        add(i, "site", base + batch.url(batch.SLUG[i], code, ""), batch.T[code]["names"][i])
+    for kind, items, words in (("model", studies(), "studies"), ("case", cases(), "cases")):
+        for c in items:
+            add(c["i"], kind, "" if code == "pa" else f'{base}#{c["a"]}', t[words][c["i"]][0] if t else c["s"])
+    return out
+
+
 def top_projects():
-    groups = [
-        ("Project repositories", [(p[3], SHORT[p[3]]) for p in PROJECTS]),
-        ("Metal hydride studies TC-01 to TC-04", [(f"/{batch.url(thermo.SLUG, 'en', '')}#{i.lower()}", thermo.T["en"][i][0]) for i in thermo.IDS]),
-        ("Germany studies P31 to P35", [(f"/{batch.url(germany.SLUG, 'en', '')}#{i.lower()}", germany.T["en"][i][0]) for i in germany.IDS]),
-        ("New sites P26 to P30", [(f"/{batch.url(batch.SLUG[i], 'en', '')}", batch.T["en"]["names"][i]) for i in batch.IDS]),
-        ("Small models", [(c["a"], c["s"]) for c in studies()]),
-        ("Case studies of other companies", [(c["a"], c["s"]) for c in cases()]),
-    ]
-    return "".join(
-        f'<h3>{html.escape(title)} ({len(items)})</h3><ul>'
-        + "".join(f'<li><a href="{html.escape(key[1:] if key[0] == "/" else "#" + key, quote=True)}">{html.escape(name)}</a></li>' for key, name in items)
-        + '</ul>'
-        for title, items in groups
-    )
+    return "".join(f'<section id="topic-{key}"><h3>{html.escape(name)} ({n})</h3><p>{html.escape(text)}</p><ul>{items}</ul></section>'
+                   for key, name, text, items, n in topics.groups(entries(), "en"))
 
 
 WORDS_EN = {10: "Ten", 11: "Eleven", 13: "Thirteen", 38: "Thirty-eight", 4: "Four", 28: "Twenty-eight", 47: "Forty-seven", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
@@ -741,7 +749,8 @@ def count_words(page):
 def build():
     c = counts()
     batch.COUNTS = {"total": c["total"], "new": c["batch"], "pages": c["paged"], "cases": c["cases"]}
-    count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
+    small = [(topics.topic(c["i"]), c["i"]) for c in studies() + cases()]
+    count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) + sum(k == t or k == "italy" and i in topics.ITALY for t, i in small) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES) + len(STUDIES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("new", "false", "New models", len(STUDIES)) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
@@ -761,7 +770,7 @@ def build():
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
                        "@FOOTPROOF": "".join(f'<li><a href="{html.escape(url, quote=True)}"><b>{html.escape(name)}</b><span>{html.escape(text)}</span></a></li>' for name, text, url in [("GitHub profile", "Repositories and public activity.", CONTACT[1][2]), *((name, text, url) for _, name, text, url in PROOF), ("Test runs", "Find the project checks.", "#how")]),
                        "@AUDIO_DATA": json.dumps(AUDIO_TEXT, ensure_ascii=False, separators=(",", ":")),
-                       "@BATCH": thermo.overview("en", "") + germany.overview("en", "") + batch.overview("en", ""),
+                       "@TOPICS": topics.counters(entries(), "en"), "@SUMTOPIC": topics.total(entries(), "en"), "@BATCH": thermo.overview("en", "") + germany.overview("en", "") + batch.overview("en", ""),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
@@ -896,8 +905,8 @@ if __name__ == "__main__":
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
-        (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
+        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"]))), encoding="utf-8")
+        (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS, entries(words["code"])), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo) for c in batch.CODES)))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
