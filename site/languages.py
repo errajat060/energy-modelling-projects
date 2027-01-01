@@ -206,6 +206,12 @@ def alternates():
     return "".join(f'<link rel="alternate" hreflang="{c}" href="{URL}{p}">' for c, p in (("en", ""), ("de", "de/"), ("it", "it/"), ("pa", "pa/"), ("x-default", "")))
 
 
+def symbols(page):
+    """The four symbols that the name shows, taken from the main page so that they are drawn only once."""
+    part = page.split('<span class="brand-symbols">', 1)[1]
+    return part[:part.index("</span>")]
+
+
 def signs(page, words=None):
     """The two signs next to the name, taken from the main page so that they are drawn only once."""
     drawing = page[page.index('<svg class="unity"'):page.index('</svg>', page.index('<svg class="ring"')) + 6]

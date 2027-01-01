@@ -17,7 +17,7 @@ from hero_words import drawing
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
-from languages import BOLT, DE, DROP, IT, LANGUAGES, OFFICIAL_EN, alternates, flag, flags, official_links, readme, short_page, signs, switch
+from languages import BOLT, DE, DROP, IT, LANGUAGES, OFFICIAL_EN, alternates, flag, flags, official_links, readme, short_page, signs, switch, symbols
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
@@ -716,10 +716,7 @@ def scene_file(repo):
 
 def with_bar(shell, code, base, own=False):
     """The toolbar of the home page in the language of this page."""
-    words = {t["code"]: t["signs"] for t in LANGUAGES}.get(code)
-    drawing = signs(page_template(), words)
-    cut = drawing.index('<svg class="ring"')
-    head, tabs = hubbar.page_bar(code, base, own, h2(), drawing[:cut], drawing[cut:], "".join(contact(*c) for c in CONTACT), flag, icon, ICON)
+    head, tabs = hubbar.page_bar(code, base, own, h2(), symbols(page_template()), "".join(contact(*c) for c in CONTACT), flag, icon, ICON)
     return shell.replace("@BAR@", head).replace("@TABBAR@", tabs + hubbar.CLOSE).replace("@BARCSS@", hubbar.LIGHT)
 
 
@@ -732,11 +729,12 @@ def hub_answers():
 
 def build_hub():
     page = with_player((HERE / "hub.html").read_text(encoding="utf-8")).replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
-    drawing = signs((HERE / "template.html").read_text(encoding="utf-8"))
+    main = (HERE / "template.html").read_text(encoding="utf-8")
+    drawing = signs(main)
     for light, tone in (("#0F766E", "var(--acc)"), ("#0369A1", "var(--pipe)"), ("#B45309", "var(--amb)")):
         drawing = re.sub(rf'(fill|stroke)="{light}"', rf'style="\1:{tone}"', drawing)
     cut = drawing.index('<svg class="ring"')
-    head, tabs, back = hubbar.toolbar(h2(), drawing[:cut], drawing[cut:], DOCK, TABS, TOOL_LINKS, "".join(contact(*c) for c in CONTACT), switch("en"), flag("en"), icon, ICON)
+    head, tabs, back = hubbar.toolbar(h2(), drawing[:cut], drawing[cut:], symbols(main), DOCK, TABS, TOOL_LINKS, "".join(contact(*c) for c in CONTACT), switch("en"), flag("en"), icon, ICON)
     for key, value in {"@HEADER": head, "@TABBAR": tabs, "@BACKHOME": back, "@CELL": cell(), "@BARCSS": hubbar.CSS + hubtalk.CSS + space.HUB, "@ARROWS": space.ARROWS, "@TONGUE": hubtalk.picker(flag), "@TALK": script_json(hubtalk.WORDS), "@SPEECH": (HERE / "reader.js").read_text(encoding="utf-8").split("\n(()=>{")[0].split("\n", 2)[2], "@LOCAL": script_json(hub_answers()), "@SKIP": script_json(hubtalk.SKIP), "@MARK": script_json(hubtalk.MARK), "@ASKBAR": hubbar.ASK, "@VOICE": hubbar.VOICE, "@ICON": SITE_ICON}.items():
         page = page.replace(key, value)
     page = page.replace("</body>", space.SLIDE + "</body>", 1)
@@ -883,7 +881,7 @@ def scroll_control(page):
     return page.replace("</head>", SCROLL_CSS + "</head>", 1).replace("</body>", markup + f"<script>{SCROLL_JS}</script></body>", 1)
 
 
-SHAKE_CSS = ("<style>.h2s{overflow:visible}.h2s.shk .hsm{animation:hms 1.1s ease-in-out}.h2s .hsa .hsm{transform-origin:9px 18px;--r:19deg}.h2s .hsb .hsm{transform-origin:23px 18px;--r:-19deg}.h2s.shk .hsa{animation:lean 1.1s ease-in-out;--l:1.5deg}.h2s.shk .hsb{animation:lean 1.1s ease-in-out;--l:-1.5deg}"
+SHAKE_CSS = ("<style>" + hubbar.WHO + ".h2s{overflow:visible}.h2s.shk .hsm{animation:hms 1.1s ease-in-out}.h2s .hsa .hsm{transform-origin:9px 18px;--r:19deg}.h2s .hsb .hsm{transform-origin:23px 18px;--r:-19deg}.h2s.shk .hsa{animation:lean 1.1s ease-in-out;--l:1.5deg}.h2s.shk .hsb{animation:lean 1.1s ease-in-out;--l:-1.5deg}"
              ".h2s .hsa{transform-origin:9px 27px}.h2s .hsb{transform-origin:23px 27px}.h2s.shk .hsh{animation:nod 1.1s ease-in-out}"
              "@keyframes hms{0%,100%{transform:none}12%,46%,80%{transform:rotate(calc(-1*var(--r)))}29%,63%{transform:rotate(var(--r))}}@keyframes lean{0%,100%{transform:none}20%,80%{transform:rotate(var(--l))}}@keyframes nod{0%,100%,40%,80%{transform:none}20%,60%{transform:translateY(1px)}}"
              ".idt .h2s{cursor:pointer;touch-action:manipulation}.ring,.unity,.solidarity,.care{overflow:visible}.ring .wk{transform-origin:15.4px 9.7px}.ring.popup .wk{animation:wink 1.3s ease-in-out .35s}.unity>path{transform-origin:12px 12px}.unity.popup>path{animation:clasp 1.15s ease-in-out .1s}.ring>path{transform-origin:12px 13.4px}.ring.popup>path{animation:laugh 1.3s ease-in-out .15s}.ring>circle{transform-origin:12px 12px}.ring.popup>circle{animation:glow 1.3s ease-out .1s}.sk path{opacity:0;fill:none;stroke-width:1.9;stroke-linecap:round;transform-origin:12px 12px}.unity .sk path{stroke:#F59E0B}.ring .sk path{stroke:#F472B6}.popup>.sk path{animation:spark 1s ease-out calc(.25s + var(--n,0)*.05s)}@keyframes clasp{0%,100%{transform:none}14%,42%,70%{transform:translateY(-2.3px) rotate(-7deg)}28%,56%,84%{transform:translateY(2.3px) rotate(6deg)}}@keyframes laugh{0%,100%{transform:none}15%,45%,75%{transform:scale(1.16,1.34)}30%,60%{transform:scale(.94,.8)}}@keyframes glow{0%,100%{fill:#FCD34D}40%{fill:#FDE68A}}@keyframes spark{0%{opacity:0;transform:scale(.72)}30%{opacity:1}100%{opacity:0;transform:scale(1.42)}}@keyframes wink{0%,60%,100%{transform:none}15%,45%{transform:scaleY(.14)}}"
@@ -894,13 +892,13 @@ SHAKE_CSS = ("<style>.h2s{overflow:visible}.h2s.shk .hsm{animation:hms 1.1s ease
              ".sgn svg{width:24px!important;height:24px!important}.sgn:active{transform:scale(.92)}@media(prefers-contrast:more){.sgn{background:#fff;border-color:#64748B}}"
              ".hm{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:22px;background:#115E59;color:#fff!important;font-size:15px;font-weight:650;line-height:1;text-decoration:none!important;white-space:nowrap}.hm:hover{background:#0B4F4A}.hm:focus-visible{outline:3px solid #0369A1;outline-offset:2px}"
              "@media(prefers-reduced-motion:reduce){.h2s.shk *,.ring.popup *,.unity.popup *,.care *{animation:none!important;transition:none}.sgn{transition:none}}</style>")
-SHAKE_JS = ("(()=>{const play=s=>{s.classList.remove('shk');void s.getBoundingClientRect();s.classList.add('shk')};document.querySelectorAll('.h2s').forEach(s=>{const h=s.closest('button,a,strong')||s;h.addEventListener('pointerenter',()=>play(s));"
+SHAKE_JS = ("(()=>{const play=s=>{s.classList.remove('shk');void s.getBoundingClientRect();s.classList.add('shk')};document.querySelectorAll('.h2s').forEach(s=>{const h=s.closest('button,a,summary,strong')||s;h.addEventListener('pointerenter',()=>play(s));"
             "h.addEventListener('focusin',()=>play(s));s.addEventListener('pointerdown',()=>{play(s);if(navigator.vibrate)navigator.vibrate([12,60,12,60,12])})});"
             "const calm=matchMedia('(prefers-reduced-motion:reduce)'),love=(e,d,tap)=>setTimeout(()=>{e.classList.remove('love','tap','red');void e.getBoundingClientRect();e.classList.add(...(tap?['love','tap','red']:['love','red']))},d||0),pop=(e,d,tap)=>{if(e.matches('.care'))return love(e,d,tap);if(calm.matches)return;e.classList.remove('popup');void e.getBoundingClientRect();e.classList.add('popup');"
             "e.animate([{transform:'scale(1)'},{transform:'scale(.55)',offset:.18},{transform:'scale(1.55) rotate(-8deg)',offset:.45},{transform:'scale(.9) rotate(5deg)',offset:.66},{transform:'scale(1.12)',offset:.83},{transform:'scale(1)'}],{duration:760,delay:d||0,easing:'ease-out'})};"
             "document.querySelectorAll('svg.care').forEach(e=>e.insertAdjacentHTML('beforeend','<circle class=\"rp\" cx=\"12\" cy=\"12\" r=\"9\"/><g class=\"lv\"><g transform=\"translate(5 3)\"><path d=\"M2.6 1c0 1.7-2.6 3.3-2.6 3.3S-2.6 2.7-2.6 1a1.35 1.35 0 0 1 2.6-.5A1.35 1.35 0 0 1 2.6 1Z\"/></g><g transform=\"translate(12 0)\"><path d=\"M2.6 1c0 1.7-2.6 3.3-2.6 3.3S-2.6 2.7-2.6 1a1.35 1.35 0 0 1 2.6-.5A1.35 1.35 0 0 1 2.6 1Z\"/></g><g transform=\"translate(19 3)\"><path d=\"M2.6 1c0 1.7-2.6 3.3-2.6 3.3S-2.6 2.7-2.6 1a1.35 1.35 0 0 1 2.6-.5A1.35 1.35 0 0 1 2.6 1Z\"/></g></g><g class=\"fg\"><path transform=\"translate(12.5 13) rotate(-14)\" d=\"M-1.9 1.4a1.9 1.9 0 0 1 3.8 0V7l5 .9a2.4 2.4 0 0 1 2 2.7l-.8 4.6a2.6 2.6 0 0 1-2.6 2.2H1.6a3 3 0 0 1-2.4-1.2l-3.8-4.9a1.5 1.5 0 0 1 2.2-2l.5.5Z\"/></g>'));document.querySelectorAll('svg.unity,svg.ring').forEach(e=>e.insertAdjacentHTML('beforeend','<g class=\"sk\">'+[-90,-38,14,166,218].map((a,n)=>{const r=a*Math.PI/180,x=Math.cos(r),y=Math.sin(r);return'<path style=\"--n:'+n+'\" d=\"M'+(12+x*10.6).toFixed(1)+' '+(12+y*10.6).toFixed(1)+'L'+(12+x*13).toFixed(1)+' '+(12+y*13).toFixed(1)+'\"/>'}).join('')+'</g>'));const q='.h2s,.unity,.ring,.solidarity,.care,.sgn svg,.sym svg';document.querySelectorAll(q).forEach(e=>{const h=e.closest('.sgn,.sym li,.vb')||e;h.addEventListener('pointerenter',()=>pop(e));h.addEventListener('pointerdown',()=>pop(e,0,1));h.addEventListener('focusin',()=>pop(e))});"
             "const all=s=>{const a=document.querySelectorAll(s+' .h2s');a.forEach(play);[...document.querySelectorAll(s)].forEach(r=>r.querySelectorAll(q).forEach((e,i)=>pop(e,150+i*130)))};"
-            "[7000,14000].forEach(t=>setTimeout(()=>{if(!document.hidden)document.querySelectorAll('header .unity,header .ring').forEach((e,i)=>pop(e,i*260))},t));setTimeout(()=>all('header'),1200);if(window.IntersectionObserver){const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){o.unobserve(x.target);love(x.target,400)}}),{threshold:1});document.querySelectorAll('svg.care').forEach(e=>{if(!e.closest('header,dialog'))o.observe(e)})}const m=document.getElementById('me');if(m)m.addEventListener('click',()=>setTimeout(()=>all('.idc'),250))})()")
+            "[7000,14000].forEach(t=>setTimeout(()=>{if(!document.hidden)document.querySelectorAll('header .unity,header .ring').forEach((e,i)=>pop(e,i*260))},t));setTimeout(()=>all('header'),1200);if(window.IntersectionObserver){const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){o.unobserve(x.target);love(x.target,400)}}),{threshold:1});document.querySelectorAll('svg.care').forEach(e=>{if(!e.closest('header,dialog'))o.observe(e)})}document.querySelectorAll('.who').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)all('.who')}));const m=document.getElementById('idb');if(m)m.addEventListener('click',()=>setTimeout(()=>all('.idc'),250))})()")
 
 
 def handshake(page):

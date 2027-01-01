@@ -87,9 +87,22 @@ class PageTests(unittest.TestCase):
         for _, name, target in build.DOCK:
             self.assertIn(f'href="../#{target}"', bar)
             self.assertIn(f'id="{target}"', home)
-        self.assertEqual(len(re.findall(r'class="sg" href="../"', bar)), 2)  # handshake and happy face lead home
+        self.assertEqual(len(re.findall(r'class="four" href="../"', bar)), 1)  # the four symbols lead home
         for folder in ("../", "../de/", "../it/", "../pa/", "../cv/"):
             self.assertIn(f'href="{folder}"', bar)
+
+    def test_the_name_shows_four_symbols(self):
+        """In every language the symbols are closed at first, and the name opens them."""
+        for path, page in self.pages.items():
+            if '<header class="nav">' not in page:
+                continue
+            bar = page[page.index('<header class="nav">'):page.index("</header>")]
+            name = re.search(r'<details class="drop who"><summary class="(?:me|brand)"[^>]*>(.*?)</summary>(.*?)</details>', bar, re.S)
+            self.assertIsNotNone(name, path)
+            self.assertIn("Rajat Kumar", name[1], path)
+            self.assertEqual(re.findall(r'<svg class="(\w+)"', name[2]), ["unity", "ring", "solidarity", "care"], path)
+            for symbol in ("unity", "ring", "solidarity", "care"):
+                self.assertEqual(bar.count(f'<svg class="{symbol}"'), 1, path)
 
     def test_hub_voice_can_be_stopped(self):
         hub = self.pages["hub"]

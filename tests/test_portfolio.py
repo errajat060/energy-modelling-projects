@@ -73,7 +73,6 @@ class PortfolioTests(unittest.TestCase):
         header = page.split('class="brand-symbols"', 1)[1].split("</span>", 1)[0]
         self.assertIn('aria-label="People linked around a circle, a sign for solidarity"', header)
         self.assertIn('aria-label="Heart, a sign for care and compassion"', header)
-        self.assertIn('grid-template-areas:"mark name" "values values"', page)
         identity = page.split('<ul class="sym">', 1)[1].split('</ul>', 1)[0]
         self.assertIn("<b>Solidarity</b>", identity)
         self.assertIn("<b>Care</b>", identity)
@@ -139,7 +138,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotRegex(page, r"\.ring[^{}]*\{[^}]*rotate\(")
 
     def test_every_heart_turns_red_and_beats_when_touched(self):
-        for folder, hearts in (("", 4), ("pa", 1)):
+        for folder, hearts in (("", 4), ("pa", 2)):
             page = (ROOT / "docs" / folder / "index.html").read_text(encoding="utf-8")
             self.assertEqual(page.count('<svg class="care"'), hearts)
             self.assertEqual(page.count('class="hp"'), hearts)
@@ -229,7 +228,7 @@ class PortfolioTests(unittest.TestCase):
     def test_other_pages_link_home_in_their_own_language(self):
         for name, link in (("company-questions-3", "../"), ("company-questions-3/de", "../../de/"), ("p26/it", "../../it/"), ("p26/pa", "../../pa/"), ("pa", "../")):
             page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
-            self.assertIn(f'<a class="sg" href="{link}"', page)
+            self.assertIn(f'<a class="four" href="{link}"', page)
             self.assertEqual(page.split("<body", 1)[1].count('<svg class="fl"'), 5, name)
 
     def test_sign_shakes_hands_and_two_glass_buttons_on_the_main_pages(self):
