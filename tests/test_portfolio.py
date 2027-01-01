@@ -19,8 +19,17 @@ import sync_repos  # noqa: E402
 class PortfolioTests(unittest.TestCase):
     def test_funding_button_needs_a_real_address(self):
         self.assertEqual(build.funding(""), "")
-        self.assertIn("Support this research", build.funding("https://www.patreon.com/example"))
-        for wrong in ("http://www.patreon.com/a", "https://patreon.example/a", 'https://ko-fi.com/a"b'):
+        self.assertIn("Support via Patreon", build.funding("https://www.patreon.com/example"))
+        self.assertIn("Support via PayPal", build.funding("https://paypal.me/example"))
+        self.assertIn(
+            "https://www.paypal.com/donate/?hosted_button_id=ABC123",
+            build.funding("https://www.paypal.com/donate/?hosted_button_id=ABC123"),
+        )
+        buttons = build.funding(("https://paypal.me/example", "https://www.patreon.com/example"))
+        self.assertIn("Support via PayPal", buttons)
+        self.assertIn("Support via Patreon", buttons)
+        for wrong in ("http://www.patreon.com/a", "https://patreon.example/a", 'https://ko-fi.com/a"b',
+                      "https://paypal.me", "https://paypal.me/example?redirect=https://example.com"):
             with self.assertRaises(ValueError):
                 build.funding(wrong)
 
@@ -64,6 +73,27 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn('aria-label="People linked around a circle, a sign for solidarity"', header)
         self.assertIn('aria-label="Heart, a sign for care and compassion"', header)
         self.assertIn('grid-template-areas:"mark name" "values values"', page)
+        identity = page.split('<ul class="sym">', 1)[1].split('</ul>', 1)[0]
+        self.assertIn("<b>Solidarity</b>", identity)
+        self.assertIn("<b>Care</b>", identity)
+
+    def test_four_language_bundles_have_touch_exploration_and_quick_scroll(self):
+        english = build.build()
+        self.assertIn("Point or tap a cell to inspect the day and hour.", english)
+        self.assertIn("$('scroll-up').addEventListener('click'", english)
+        for language, hint, up, down in (
+            ("de", "Tippen Sie auf die Karte", "Eine Bildschirmhöhe nach oben", "Eine Bildschirmhöhe nach unten"),
+            ("it", "Tocca la mappa", "Scorri su di una schermata", "Scorri giù di una schermata"),
+            ("pa", "ਨਕਸ਼ੇ ਨੂੰ ਛੂਹੋ", "ਇੱਕ ਸਕ੍ਰੀਨ ਉੱਪਰ ਸਰਕਾਓ", "ਇੱਕ ਸਕ੍ਰੀਨ ਹੇਠਾਂ ਸਰਕਾਓ"),
+        ):
+            with self.subTest(language=language):
+                page = (ROOT / "docs" / language / "index.html").read_text(encoding="utf-8")
+                self.assertIn('role="slider"', page)
+                self.assertIn('addEventListener(\'pointerdown\',pick)', page)
+                self.assertIn("ArrowRight", page)
+                self.assertIn(hint, page)
+                self.assertIn(up, page)
+                self.assertIn(down, page)
 
     def test_carousel_includes_all_models_and_distinguishes_company_case_studies(self):
         entries = build.carousel_ideas()
@@ -238,13 +268,11 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn(f'href="{build.CONTACT[1][2]}"', footer)
         self.assertIn('href="#how"', footer)
 
-    def test_audio_services_are_links_not_embedded_media(self):
+    def test_audio_service_links_are_removed(self):
         page = build.build()
-        section = page.split('aria-labelledby="audio-services-heading"', 1)[1].split('</section>', 1)[0]
         for url in ("https://open.spotify.com/", "https://music.apple.com/", "https://music.youtube.com/", "https://soundcloud.com/"):
-            self.assertIn(f'href="{url}"', section)
-        self.assertNotIn("<iframe", section)
-        self.assertIn("no partnership is implied", section)
+            self.assertNotIn(f'href="{url}"', page)
+        self.assertNotIn("Explore audio services", page)
 
     def test_project_topics_link_to_related_projects(self):
         projects = {p[3] for p in build.PROJECTS}

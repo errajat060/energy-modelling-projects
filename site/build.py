@@ -169,17 +169,28 @@ def icon(paths, size):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paths}</svg>'
 
 
-# Address of the author's own funding page (Patreon, GitHub Sponsors or Ko-fi). Empty: no funding button is shown.
-FUNDING = ""
+# Verified PayPal and Patreon URLs; buttons stay hidden until their addresses are configured.
+FUNDING = ()
 
 
-def funding(url):
-    """The funding button, only for an address on one of the three known services."""
-    if not url:
-        return ""
-    if not re.fullmatch(r"https://(www\.patreon\.com|github\.com/sponsors|ko-fi\.com)/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)?", url):
-        raise ValueError("this is not the address of a funding page: " + url)
-    return f'<a class="btn main" href="{url}">Support this research</a>'
+def funding(urls):
+    """Render voluntary support buttons only for verified addresses on known services."""
+    if isinstance(urls, str):
+        urls = (urls,) if urls else ()
+    buttons = []
+    profile = r"https://(www\.patreon\.com|github\.com/sponsors|ko-fi\.com)/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)?"
+    paypal = r"https://(paypal\.me/[A-Za-z0-9_-]+(/[0-9]+(\.[0-9]{1,2})?)?|www\.paypal\.com/donate/\?hosted_button_id=[A-Za-z0-9]+)"
+    for url in urls:
+        if not url:
+            continue
+        if re.fullmatch(profile, url):
+            provider = "Patreon" if "patreon.com" in url else "GitHub Sponsors" if "github.com" in url else "Ko-fi"
+        elif re.fullmatch(paypal, url):
+            provider = "PayPal"
+        else:
+            raise ValueError("this is not the address of a funding page: " + url)
+        buttons.append(f'<a class="btn main" href="{url}">Support via {provider}</a>')
+    return "".join(buttons)
 
 
 CONTACT = [
