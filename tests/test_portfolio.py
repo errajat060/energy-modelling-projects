@@ -77,6 +77,11 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("<b>Solidarity</b>", identity)
         self.assertIn("<b>Care</b>", identity)
 
+    def test_project_player_has_previous_and_next_controls(self):
+        page = build.build()
+        self.assertIn('id="mv-back" type="button">Previous project</button>', page)
+        self.assertIn('id="mv-next" type="button" class="mv-go">Next project</button>', page)
+
     def test_four_language_bundles_have_touch_exploration_and_quick_scroll(self):
         english = build.build()
         self.assertIn("Point or tap a cell to inspect the day and hour.", english)
