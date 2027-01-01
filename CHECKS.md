@@ -43,6 +43,20 @@ The sums in the six case studies on the hub give the same numbers in Python, GAM
 
 The five new models in [studies](studies) were solved twice on 31 December 2026: two of them in Python and in GAMS with CPLEX, HiGHS, CBC, SoPlex, CONOPT and IPOPT, three of them in Python and Octave. The numbers agree, see [studies/README.md](studies/README.md).
 
+## TC-01 to TC-04: four studies on metal hydrides
+
+1 January 2027, see [studies/tc01-tc04](studies/tc01-tc04). 18 comparisons, 18 passed, 0 failed. The models were written a second time for GNU Octave and GAMS, the gas values were compared with CoolProp, and the energy balance was checked. COMSOL has not been run: the input values and steps for it are in the repository, and it is not counted as passed. There are no own lab measurements.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CONOPT | 3 | 3 |
+| GAMS IPOPT | 3 | 3 |
+| GNU Octave | 7 | 7 |
+| Python, finer grid | 1 | 1 |
+| Python, energy balance | 2 | 2 |
+| CoolProp | 2 | 2 |
+| COMSOL | – | – |
+
 ## P31 to P35: five studies on Germany
 
 40 comparisons on 1 January 2027, none failed. Python (SciPy with HiGHS) is the reference, see [studies/p31-p35](studies/p31-p35).

@@ -72,6 +72,31 @@ Diese Projekte gehören anderen Unternehmen. Ich bin nicht daran beteiligt. Die 
 - [Wasserstofftal in Apulien](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 Mio. m³ sind etwa 22.500 t. Das bedeutet etwa 7.500 Volllaststunden pro Jahr.
 - [TH2ICINO und H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t pro Jahr sind etwa 1.370 kg pro Tag. Das erfundene Tal in meinem Modell braucht 349 kg.
 
+## Vier Studien zu Metallhydriden
+
+Manche Metalle nehmen kalt Wasserstoff auf und geben ihn warm wieder ab. Vier kleine Modelle zeigen, was damit möglich ist: Wasserstoff reinigen, verdichten, speichern und Kälte erzeugen. Arbeitspapier, nicht begutachtet.
+
+- [TC-01 Wasserstoff von N₂ und CO₂ trennen](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/de/#tc-01): Aus einem Gas, das zur Hälfte aus Wasserstoff besteht, gewinnt das Bett bei 10 bar 79 % und bei 20 bar 90 % des Wasserstoffs. Ohne Spülen begrenzt das Restgas in den Poren die Reinheit auf 98,3 %.
+- [TC-02 Wasserstoff mit Wärme verdichten](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/de/#tc-02): Bei 12 bar Lieferdruck dauert ein Zyklus 27 Minuten, bei 18 bar 58 Minuten. Jedes Kilogramm braucht in beiden Fällen etwa 4,9 kWh Wärme.
+- [TC-03 Ein Tank für Raumtemperatur](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/de/#tc-03): Eine Heizung ist nicht nötig, aber das Leeren dauert. Mit Wasser ist eine 10 mm dicke Schicht in 7 Minuten voll und in 47 Minuten leer. Mit Graphit verpresst ist sie in 28 Minuten leer, mit bloßer Luft dauert es etwa 12 Stunden.
+- [TC-04 Kälte mit einem Wasserstoffverdichter](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/de/#tc-04): Rechnerisch etwa 3,7 kWh Kälte bei 35 °C Außentemperatur und 2,7 kWh bei 45 °C. Veröffentlichte Versuche erreichten 1,8 und 0,95. Echte Anlagen verlieren unterwegs also noch viel.
+
+[Code und Daten auf GitHub](studies/tc01-tc04)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+18 Vergleiche, 18 bestanden, 0 nicht bestanden. Die Modelle wurden für GNU Octave und GAMS ein zweites Mal geschrieben, die Gaswerte mit CoolProp verglichen und die Energiebilanz geprüft. COMSOL ist noch nicht gelaufen: Eingabewerte und Schritte dafür liegen im Repository, als bestanden zählt es nicht. Eigene Labormessungen gibt es nicht.
+
+</details>
+
+<details>
+<summary>Lizenz und Daten</summary>
+
+Mein Code und Text: MIT-Lizenz. Die Stoffwerte stammen aus den genannten Artikeln. Ich stehe mit den Autoren in keiner Verbindung.
+
+</details>
+
 ## Fünf Studien zu Wasserstoff in Deutschland
 
 Was kostet das neue Wasserstoffnetz pro Kilogramm? Wann ist Strom günstiger als Gas? Fünf kleine Modelle beantworten solche Fragen mit den gemessenen deutschen Strompreisen von 2025. Arbeitspapier, nicht begutachtet.

@@ -3,18 +3,15 @@
 Every number on the page is read from studies/p31-p35/data/results.json and checks.json. Nothing is typed in by hand.
 """
 import json
-from collections import Counter
 from pathlib import Path
 
-import batch
-from batch import CODES, e, fold, num
+from batch import num
+from studyset import Studies
 
 DATA = Path(__file__).parent.parent / "studies" / "p31-p35" / "data"
 R = json.loads((DATA / "results.json").read_text(encoding="utf-8"))
 CHECKS = json.loads((DATA / "checks.json").read_text(encoding="utf-8"))
 IDS = ["P31", "P32", "P33", "P34", "P35"]
-SLUG = "p31-p35"
-SRC = "https://github.com/errajat060/energy-modelling-projects/blob/main/studies/p31-p35/"
 SMARD = "https://www.smard.de"
 BNETZA = "https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250714_Hochlauf.html"
 T27 = "https://thyssengas.com/fileadmin/user_upload/Thysssengas_Dateien/_downloads/wasserstoff/Hinweis_zu_Entgelt_gemaess_WANDA_und_KOSMO_Thyssengas_2027.pdf"
@@ -137,73 +134,18 @@ T = {
     },
 }
 
-STYLE = ("<style>.ge{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));list-style:none;padding:0;margin:18px 0}.ge>li{min-width:0;padding:20px;border:1px solid #CBD5E1;border-radius:20px;background:#fff;color:#0F172A}"
-         ".ge h3{margin:0 0 6px;font-size:20px;line-height:1.25}.ge p{margin:8px 0}.ge .gk{color:#0F766E;font-weight:700}.ge ul{list-style:none;padding:0;margin:8px 0 12px}.gb li{display:grid;grid-template-columns:minmax(84px,38%) 1fr auto;gap:10px;align-items:center;margin:5px 0;font-size:15px}.gb i{display:block;height:13px;border-radius:0 4px 4px 0;background:#0F766E}.gb .o i{background:#64748B}.gb b{font-variant-numeric:tabular-nums}"
-         ".gv{display:flex;flex-wrap:wrap;gap:6px}.gv li{font-size:13px;line-height:1.3;padding:4px 9px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;color:#334155}.gv .v-m,.gv .v-o,.gv .v-p{border-color:#0F766E;background:#F0FDFA;color:#115E59}.gv .v-a{border-color:#B45309;background:#FFFBEB;color:#92400E}.ge .gc{font-size:14px;color:#475569;margin:12px 0 2px}</style>")
-
-
-def say(text, code):
-    return text.format(**{k: num(v, code, d) for k, (v, d) in N.items()})
-
-
 def bars(i, code):
-    """Label, value, text of every bar."""
+    """Label, value, decimals, unit of every bar. A fifth entry makes the bar grey."""
     t, h = T[code], lambda n: f"{num(n, code, 0)} h"
     if i == "P31":
         return [(h(k), p31["per_kg"][str(k)]["HHV"], 2, "") for k in (2000, 4000, 6000, 8760)]
     if i == "P32":
         return [(f"{g} EUR/MWh", p32[f"{g}|80"]["power_share"] * 100, 0, " %") for g in (20, 30, 40, 50, 60)]
     if i == "P33":
-        return [(n, v["GW"], 1, "") for n, v in zip(t["bars33"], (new, used, rough, p33["methane"]["repurposed"]))]
+        return [(n, v["GW"], 1, "") for n, v in zip(t["bars33"], (new, used, rough))] + [(t["bars33"][3], p33["methane"]["repurposed"]["GW"], 1, "", "grey")]
     if i == "P34":
         return [(f"{v} EUR/kg", p34[str(v)]["aware"]["hours"], 0, " h") for v in (3, 4, 5, 6)]
     return [(h(k) if k else t["store0"], v, 2, "") for k, v in year.items()]
 
 
-def card(i, code):
-    t = T[code]; name, ask, found, unit, limits = t[i]; b = bars(i, code); top = max(x[1] for x in b)
-    rows = "".join(f'<li{" class=o" if i == "P33" and k == 3 else ""}><span>{e(n)}</span><i style="width:{v / top * 100:.1f}%"></i><b>{num(v, code, d)}{u}</b></li>' for k, (n, v, d, u) in enumerate(b))
-    badges = "".join(f'<li class="v-{k}">{e(t["ev"][k])}</li>' for k in EVIDENCE[i])
-    return (f'<li id="{i.lower()}"><h3><span class="gk">{i}</span> {e(name)}</h3><ul class="gv">{badges}</ul><p>{e(say(ask, code))}</p><p><strong>{e(say(found, code))}</strong></p>'
-            f'<p class="gc">{e(unit)}</p><ul class="gb">{rows}</ul>{fold(t["lim"], f"<p>{e(say(limits, code))}</p>")}</li>')
-
-
-def tally():
-    """Programs with the number of comparisons and of passed ones. SKIP is not counted as passed."""
-    n, ok = Counter(r["program"] for r in CHECKS), Counter(r["program"] for r in CHECKS if r["result"] == "PASS")
-    return [(p, n[p], ok[p]) for p in n]
-
-
-def more(code, base):
-    t = T[code]; res = Counter(r["result"] for r in CHECKS)
-    links = "".join(f'<li><a href="{u}">{e(s)}</a></li>' for u, s in zip((SMARD, BNETZA, T27), t["s"]))
-    return (fold(t["chk"], f'<p>{e(t["chkT"].format(n=len(CHECKS), ok=res["PASS"], bad=res["FAIL"]))}</p>' + batch.table(t["cols"], tally()))
-            + fold(t["fig"], f'<figure class="bt-f"><img src="{base}figures/p31_p35_provenance_gate.png" width="1690" height="2015" alt="{e(t["fig"])}" loading="lazy"></figure>')
-            + fold(t["lic"], f'<p>{e(t["licT"])}</p>') + fold(t["sources"], f'<ul class="bt-l">{links}</ul>'))
-
-
-def overview(code, base):
-    """The block on the home page and on the short pages: question and answer of each study. The cards are on the own page."""
-    t, page = T[code], batch.url(SLUG, code, base)
-    rows = "".join(f'<li><a href="{page}#{i.lower()}">{i} {e(t[i][0])}</a>: {e(say(t[i][2], code))}</li>' for i in IDS)
-    badges = "".join(f'<li class="v-{k}">{e(t["ev"][k])}</li>' for k in "moaw")
-    return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="germany" lang="{code}">{STYLE}<h2>{e(t["h"])}</h2><p>{e(t["intro"])}</p><ul class="gv" style="list-style:none;padding:0;margin:12px 0 18px">{badges}</ul>'
-            f'<ul class="bt-l">{rows}</ul><p class="bt-p"><a href="{page}">{e(t["open"])}</a> · <a href="{SRC}README.md">{e(t["src"])}</a></p></section>')
-
-
-def main(code, base):
-    t = T[code]
-    return (f'{batch.STYLE}{STYLE}<div class="w bt-sec"><h1>{e(t["h"])}</h1><p class="lead">{e(t["intro"])}</p><div class="go"><a href="{SRC}README.md">{e(t["src"])}</a><a href="{base}">{e(batch.T[code]["home"])}</a></div>'
-            f'<ul class="ge">{"".join(card(i, code) for i in IDS)}</ul>{more(code, base)}</div>')
-
-
-def pages():
-    return [(SLUG, c, T[c]["title"], T[c]["desc"], main) for c in CODES]
-
-
-def readme_section(code):
-    t = T[code]; link = batch.WEB + batch.url(SLUG, code, "")
-    rows = "\n".join(f"- [{i} {t[i][0]}]({link}#{i.lower()}): {say(t[i][2], code)}" for i in IDS)
-    res = Counter(r["result"] for r in CHECKS)
-    return (f'## {t["h"]}\n\n{t["intro"]} {t["ev"]["w"]}.\n\n{rows}\n\n[{t["src"]}](studies/p31-p35)\n\n<details>\n<summary>{t["chk"]}</summary>\n\n{t["chkT"].format(n=len(CHECKS), ok=res["PASS"], bad=res["FAIL"])}\n\n</details>\n\n'
-            f'<details>\n<summary>{t["lic"]}</summary>\n\n{t["licT"]}\n\n</details>\n\n')
+germany = Studies(IDS, T, N, CHECKS, bars, EVIDENCE, "p31-p35", "p31-p35", "germany", "p31_p35_provenance_gate.png", (1690, 2015), (SMARD, BNETZA, T27))

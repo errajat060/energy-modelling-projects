@@ -57,14 +57,14 @@ class PortfolioTests(unittest.TestCase):
 
     def test_home_page_counts_all_entries_and_links_the_github_project_list(self):
         page = build.build()
-        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS)
-        self.assertEqual(total, 43)
+        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS) + len(build.thermo.IDS)
+        self.assertEqual(total, 47)
         self.assertIn(f"<b>{total}</b> total entries", page)
         self.assertIn(
             'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
             page,
         )
-        self.assertIn("See all 43 entries", page)
+        self.assertIn("See all 47 entries", page)
         self.assertIn("33 portfolio entries", build.build_hub())
 
     def test_homepage_brand_has_accessible_humanity_symbols_for_small_screens(self):
@@ -106,18 +106,20 @@ class PortfolioTests(unittest.TestCase):
             with self.subTest(path=path.name):
                 self.assertNotRegex(path.read_text(encoding="utf-8"), "MacBook|Playwright|Computer used|macOS")
 
-    def test_germany_studies_show_checked_numbers_and_their_source(self):
-        g = build.germany
-        self.assertEqual({r["result"] for r in g.CHECKS}, {"PASS"})
-        self.assertEqual({r["study"][:3] for r in g.CHECKS}, set(g.IDS))
-        for code in build.batch.CODES:
-            page = (ROOT / "docs" / build.batch.url(g.SLUG, code, "") / "index.html").read_text(encoding="utf-8")
-            for i in g.IDS:
-                self.assertIn(f'id="{i.lower()}"', page)
-                self.assertIn(build.html.escape(g.say(g.T[code][i][2], code)), page)
-            for text in (g.T[code]["ev"]["w"], "CC BY 4.0", "MIT", g.BNETZA, g.SMARD):
-                self.assertIn(text, page)
-        self.assertIn(g.readme_section("en"), (ROOT / "README.md").read_text(encoding="utf-8"))
+    def test_studies_show_checked_numbers_and_their_source(self):
+        for g, skipped in ((build.germany, set()), (build.thermo, {"COMSOL"})):  # COMSOL has not been run and must never count as passed
+            self.assertEqual({r["result"] for r in g.CHECKS if r["program"] not in skipped}, {"PASS"})
+            self.assertEqual({r["program"] for r in g.CHECKS if r["result"] == "SKIP"}, skipped)
+            self.assertTrue(all(row[2] == "–" for row in g.tally() if row[0] in skipped))
+            self.assertLessEqual(set(g.IDS), {r["study"][:len(g.IDS[0])] for r in g.CHECKS})
+            for code in build.batch.CODES:
+                page = (ROOT / "docs" / build.batch.url(g.SLUG, code, "") / "index.html").read_text(encoding="utf-8")
+                for i in g.IDS:
+                    self.assertIn(f'id="{i.lower()}"', page)
+                    self.assertIn(build.html.escape(g.say(g.T[code][i][2], code)), page)
+                for text in (g.T[code]["ev"]["w"], "MIT", *g.SOURCES):
+                    self.assertIn(text, page)
+            self.assertIn(g.readme_section("en"), (ROOT / "README.md").read_text(encoding="utf-8"))
 
     def test_happy_face_stays_upright(self):
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
@@ -163,7 +165,7 @@ class PortfolioTests(unittest.TestCase):
         expected = {p[3] for p in build.PROJECTS} | {c["a"] for c in build.studies() + build.cases()}
         for entry in expected:
             self.assertIn(f'href="#{entry}"', section)
-        self.assertEqual(section.count('<li>'), 43)
+        self.assertEqual(section.count('<li>'), 47)
         self.assertIn("Case studies of other companies (6)", section)
         self.assertIn("Show full list", section)
         self.assertNotIn("<details class=\"top-projects\" open", page)

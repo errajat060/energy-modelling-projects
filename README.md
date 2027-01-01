@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 43 entries: 14 project repositories, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 47 entries: 14 project repositories, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -97,6 +97,31 @@ These offices did not check or approve my work.
 | [Italian Ministry of Transport](https://www.mit.gov.it/comunicazione/news/trasporto-ferroviario-assegnati-300-milioni-per-realizzazione-impianti-per) | 300 million EUR for hydrogen in rail, 2023 |
 | [US Department of Energy](https://www.energy.gov/node/4827231) | Targets for hot electrolyzer stacks |
 | [IPCC, United Nations](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | CO₂ from coal and gas: 94.6 and 56.1 t/TJ |
+
+## Four studies on metal hydrides
+
+Some metals soak up hydrogen when they are cold and give it back when they are warm. Four small models show what that can do: clean hydrogen, compress it, store it and make cold. Working paper, not peer reviewed.
+
+- [TC-01 Cleaning hydrogen from N₂ and CO₂](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/#tc-01): From a gas that is half hydrogen, the bed recovers 79 % at 10 bar and 90 % at 20 bar. Without flushing, the gas left in the pores limits the purity to 98.3 %.
+- [TC-02 Compressing hydrogen with heat](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/#tc-02): Delivering at 12 bar takes 27 minutes per cycle, at 18 bar 58 minutes. Each kilogram needs about 4.9 kWh of heat in both cases.
+- [TC-03 A tank that works at room temperature](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/#tc-03): No heater is needed, but emptying is slow. With water, a 10 mm layer charges in 7 minutes and empties in 47. Pressed with graphite it empties in 28 minutes, and with plain air it takes about 12 hours.
+- [TC-04 Making cold with a hydrogen compressor](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/#tc-04): On paper about 3.7 kWh of cooling at 35 °C outside and 2.7 kWh at 45 °C. Published experiments reached 1.8 and 0.95, so real systems still lose much on the way.
+
+[Code and data on GitHub](studies/tc01-tc04)
+
+<details>
+<summary>How it was checked</summary>
+
+18 comparisons, 18 passed, 0 failed. The models were written a second time for GNU Octave and GAMS, the gas values were compared with CoolProp, and the energy balance was checked. COMSOL has not been run: the input values and steps for it are in the repository, and it is not counted as passed. There are no own lab measurements.
+
+</details>
+
+<details>
+<summary>Licence and data</summary>
+
+My code and text: MIT licence. The material values belong to the cited papers. I have no link to their authors.
+
+</details>
 
 ## Five studies on hydrogen in Germany
 

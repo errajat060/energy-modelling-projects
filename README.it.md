@@ -72,6 +72,31 @@ Sono progetti di altre aziende, a cui non partecipo. Miei sono solo i calcoli, a
 - [Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 milioni di m³ sono circa 22.500 t. Significa circa 7.500 ore a pieno carico all’anno.
 - [TH2ICINO e H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t all’anno sono circa 1.370 kg al giorno. La valle inventata nel mio modello ne usa 349.
 
+## Quattro studi sugli idruri metallici
+
+Alcuni metalli assorbono idrogeno da freddi e lo restituiscono da caldi. Quattro piccoli modelli mostrano a che cosa serve: purificare l'idrogeno, comprimerlo, accumularlo e produrre freddo. Articolo di lavoro, non sottoposto a revisione.
+
+- [TC-01 Separare l'idrogeno da N₂ e CO₂](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/it/#tc-01): Da un gas composto per metà da idrogeno, il letto recupera il 79 % a 10 bar e il 90 % a 20 bar. Senza lavaggio, il gas rimasto nei pori limita la purezza al 98,3 %.
+- [TC-02 Comprimere l'idrogeno con il calore](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/it/#tc-02): Con una consegna a 12 bar un ciclo dura 27 minuti, a 18 bar 58 minuti. In entrambi i casi ogni chilogrammo richiede circa 4,9 kWh di calore.
+- [TC-03 Un serbatoio a temperatura ambiente](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/it/#tc-03): Il riscaldatore non serve, ma lo svuotamento è lento. Con l'acqua, uno strato di 10 mm si riempie in 7 minuti e si svuota in 47. Pressato con grafite si svuota in 28 minuti, con la sola aria servono circa 12 ore.
+- [TC-04 Produrre freddo con un compressore a idrogeno](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/it/#tc-04): Sulla carta circa 3,7 kWh di freddo con 35 °C all'esterno e 2,7 kWh con 45 °C. Gli esperimenti pubblicati hanno raggiunto 1,8 e 0,95: i sistemi reali perdono ancora molto.
+
+[Codice e dati su GitHub](studies/tc01-tc04)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+18 confronti, 18 superati, 0 non superati. I modelli sono stati scritti una seconda volta per GNU Octave e GAMS, i valori dei gas sono stati confrontati con CoolProp e il bilancio energetico è stato verificato. COMSOL non è stato eseguito: i dati di ingresso e i passaggi sono nel repository e non conta come superato. Non ci sono misure di laboratorio proprie.
+
+</details>
+
+<details>
+<summary>Licenza e dati</summary>
+
+Il mio codice e il mio testo: licenza MIT. I valori dei materiali provengono dagli articoli citati. Non ho legami con gli autori.
+
+</details>
+
 ## Cinque studi sull'idrogeno in Germania
 
 Quanto costa al chilogrammo la nuova rete dell'idrogeno? Quando l'elettricità conviene più del gas? Cinque piccoli modelli rispondono con i prezzi elettrici tedeschi misurati nel 2025. Articolo di lavoro, non sottoposto a revisione.

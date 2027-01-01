@@ -1,0 +1,62 @@
+[
+ {
+  "id": "TC-01",
+  "title": "Cleaning hydrogen from N₂ and CO₂",
+  "tool": "Python, GAMS, Octave",
+  "comsol": "inputs ready, not run",
+  "lab": "no own measurements",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text",
+  "result": "From a gas that is half hydrogen, the bed recovers 79 % at 10 bar and 90 % at 20 bar. Without flushing, the gas left in the pores limits the purity to 98.3 %.",
+  "limits": "Nitrogen is treated as inert. CO₂ is not: it can slow the uptake and lower the capacity of the metal. If the reaction were ten times slower, charging would take 16 instead of 5 minutes. The factor of ten is assumed. The model leaves out gas that blocks the way inside the bed, and damage over many cycles.",
+  "checks": {
+   "PASS": 8,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "TC-02",
+  "title": "Compressing hydrogen with heat",
+  "tool": "Python",
+  "comsol": "inputs ready, not run",
+  "lab": "no own measurements",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text",
+  "result": "Delivering at 12 bar takes 27 minutes per cycle, at 18 bar 58 minutes. Each kilogram needs about 4.9 kWh of heat in both cases.",
+  "limits": "A layer of 10 mm, cooled and heated by water, filled between 10 and 90 %. At 12 bar, 100 kg of alloy deliver 2.4 kg per hour, at 18 bar 1.1 kg. Tubes and vessel are left out, so a real machine needs more heat and time.",
+  "checks": {
+   "PASS": 2,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "TC-03",
+  "title": "A tank that works at room temperature",
+  "tool": "Python, Octave",
+  "comsol": "inputs ready, not run",
+  "lab": "no own measurements",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text",
+  "result": "No heater is needed, but emptying is slow. With water, a 10 mm layer charges in 7 minutes and empties in 47. Pressed with graphite it empties in 28 minutes, and with plain air it takes about 12 hours.",
+  "limits": "When charging, the metal can warm up to 67 °C, far above the water. When emptying, it can only cool to 12 °C, so just 8 degrees drive the heat in. Assumed heat transfer: 1,000 W/m²K for water and 20 W/m²K for air. The tank is a flat layer without fins.",
+  "checks": {
+   "PASS": 6,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "TC-04",
+  "title": "Making cold with a hydrogen compressor",
+  "tool": "Python, Octave",
+  "comsol": "inputs ready, not run",
+  "lab": "no own measurements",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text",
+  "result": "On paper about 3.7 kWh of cooling at 35 °C outside and 2.7 kWh at 45 °C. Published experiments reached 1.8 and 0.95, so real systems still lose much on the way.",
+  "limits": "Alloy TiFe, room at 15 °C, 5 degrees difference at each bed, compressor efficiency 55 %. Fans, pumps and pressure losses are left out. The measured systems had other alloys and conditions. I did not build or test a system.",
+  "checks": {
+   "PASS": 2,
+   "FAIL": 0
+  }
+ }
+]

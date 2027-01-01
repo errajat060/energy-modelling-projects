@@ -9,7 +9,8 @@ import json
 from punjabi import PA
 
 import batch
-import germany
+from germany import germany
+from thermo import thermo
 URL = "https://errajat060.github.io/energy-modelling-projects/"
 GIT = "https://github.com/errajat060/"
 
@@ -44,7 +45,7 @@ OFFICIAL_EN = {
 DE = {
     "code": "de", "locale": "de_DE", "name": "Deutsch",
     "title": "Rajat Kumar: Modelle für Wasserstoff und Stromsysteme",
-    "desc": "43 Beiträge zu Wasserstoff und Strom: 14 offene Projekte, 5 Studien zu Deutschland, 5 neue Standorte, 13 neue kleine Modelle und 6 Fallstudien zu echten Wasserstoffprojekten, kurz auf Deutsch. Mit Code, Quellen und amtlichen Daten.",
+    "desc": "47 Beiträge zu Wasserstoff und Strom: 14 offene Projekte, 4 Studien zu Metallhydriden, 5 Studien zu Deutschland, 5 neue Standorte, 13 neue kleine Modelle und 6 Fallstudien zu echten Wasserstoffprojekten, kurz auf Deutsch. Mit Code, Quellen und amtlichen Daten.",
     "skip": "Direkt zum Inhalt", "langs": "Sprache", "signs": ["Handschlag, ein Zeichen für Zusammenhalt", "Handschlag", "Lachendes Gesicht, ein Zeichen für Menschlichkeit", "Menschlichkeit"],
     "h1": "Wasserstoff erzeugen, wenn Strom günstig ist",
     "lead": "Wer teure Stunden meidet, senkt in meinem Modell die Kosten von 6,24 auf 5,84 EUR/kg. Alle deutschen Strompreise von 2025 sind dabei vorab bekannt.",
@@ -118,7 +119,7 @@ DE = {
 IT = {
     "code": "it", "locale": "it_IT", "name": "Italiano",
     "title": "Rajat Kumar: modelli per idrogeno e sistemi elettrici",
-    "desc": "43 contenuti su idrogeno ed elettricità: 14 progetti aperti, 5 studi sulla Germania, 5 nuovi siti, 13 nuovi piccoli modelli e 6 casi di studio su progetti reali di idrogeno. In breve, con codice, fonti e dati ufficiali.",
+    "desc": "47 contenuti su idrogeno ed elettricità: 14 progetti aperti, 4 studi sugli idruri metallici, 5 studi sulla Germania, 5 nuovi siti, 13 nuovi piccoli modelli e 6 casi di studio su progetti reali di idrogeno. In breve, con codice, fonti e dati ufficiali.",
     "skip": "Vai al contenuto", "langs": "Lingua", "signs": ["Stretta di mano, un segno di unione", "Stretta di mano", "Faccina felice, un segno di umanità", "Umanità"],
     "h1": "Produrre idrogeno quando l’elettricità costa poco",
     "lead": "Evitando le ore più care, nel mio modello il costo scende da 6,24 a 5,84 EUR/kg. Tutti i prezzi tedeschi dell’elettricità del 2025 sono noti in anticipo.",
@@ -248,7 +249,7 @@ def short_page(t, shell, main, projects, prices, contacts):
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
         "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]) + extra_signs(t["code"], "../"), "ICON": ICON,
-        "BATCH": germany.overview(t["code"], "../") + batch.overview(t["code"], "../"), "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
+        "BATCH": thermo.overview(t["code"], "../") + germany.overview(t["code"], "../") + batch.overview(t["code"], "../"), "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
     }
     for k, v in t.items():
         if isinstance(v, str):
@@ -267,5 +268,5 @@ def readme(t, projects):
             + part(t["h14"], t["t14"], [f"- [{t['projects'][p[3]][0]}]({link(p)}) {t['projects'][p[3]][1]}" for p in projects])
             + part(t["h5"], t["t5"], [f"- [{a}]({URL}#study-{k}): {b}" for k, (a, b) in t["studies"].items()])
             + part(t["h6"], t["t6"], [f"- [{a}]({URL}#case-{k}): {b}" for k, (a, b) in t["cases"].items()])
-            + germany.readme_section(t["code"]) + batch.readme_section(t["code"])
+            + thermo.readme_section(t["code"]) + germany.readme_section(t["code"]) + batch.readme_section(t["code"])
             + f"## {t['hc']}\n\n" + "\n".join(f"- {x}" for x in t["checks"]) + f"\n- [{t['report']}](CHECKS.md)\n\n{t['note']}\n\n{t['prices']}: Bundesnetzagentur, SMARD.de, CC BY 4.0. Code: MIT.\n")

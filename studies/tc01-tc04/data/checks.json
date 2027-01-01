@@ -1,0 +1,170 @@
+[
+ {
+  "study": "TC-01",
+  "program": "GAMS CONOPT",
+  "what": "recovery, hydrogen share and bar 0.5|20",
+  "value": 0.9010218564,
+  "python": 0.9010218564473227,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-01",
+  "program": "GAMS IPOPT",
+  "what": "recovery, hydrogen share and bar 0.5|20",
+  "value": 0.9010218564,
+  "python": 0.9010218564473227,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-01",
+  "program": "GAMS CONOPT",
+  "what": "recovery, hydrogen share and bar 0.75|20",
+  "value": 0.9641130839,
+  "python": 0.9641130839041698,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-01",
+  "program": "GAMS IPOPT",
+  "what": "recovery, hydrogen share and bar 0.75|20",
+  "value": 0.9641130839,
+  "python": 0.9641130839041698,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-01",
+  "program": "GAMS CONOPT",
+  "what": "recovery, hydrogen share and bar 0.8|20",
+  "value": 0.9719985421,
+  "python": 0.9719985421415012,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-01",
+  "program": "GAMS IPOPT",
+  "what": "recovery, hydrogen share and bar 0.8|20",
+  "value": 0.9719985421,
+  "python": 0.9719985421415012,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-03",
+  "program": "GNU Octave",
+  "what": "s to charge 10 mm with water",
+  "value": 406.4358691,
+  "python": 406.4079754336136,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-03",
+  "program": "GNU Octave",
+  "what": "s to release 10 mm with water",
+  "value": 2829.362857,
+  "python": 2828.3177688847227,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-03",
+  "program": "GNU Octave",
+  "what": "s to charge 20 mm with graphite",
+  "value": 420.0370679,
+  "python": 419.9446914858528,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-03",
+  "program": "GNU Octave",
+  "what": "s to release 10 mm with air",
+  "value": 42307.58655,
+  "python": 42306.86175268004,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-01",
+  "program": "GNU Octave",
+  "what": "s to charge when the reaction is ten times slower",
+  "value": 973.7385469,
+  "python": 973.1600354708346,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-01",
+  "program": "GNU Octave",
+  "what": "share of hydrogen that stays",
+  "value": 0.9048104944,
+  "python": 0.9048104944305738,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-04",
+  "program": "GNU Octave",
+  "what": "cooling per work, TiFe",
+  "value": 3.700493283,
+  "python": 3.700493283016102,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-03",
+  "program": "Python, finer grid",
+  "what": "s to charge 10 mm",
+  "value": 406.37884140071355,
+  "python": 406.4079754336136,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-03",
+  "program": "Python, energy balance",
+  "what": "J/m2 through the wall",
+  "value": 6148548.120341179,
+  "python": 6148548.120344312,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-02",
+  "program": "Python, energy balance",
+  "what": "heat in kWh per kg, wall against bed",
+  "value": 4.909444660919193,
+  "python": 4.9094446609191955,
+  "tolerance": 0.001,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-02",
+  "program": "CoolProp",
+  "what": "density of hydrogen at 16 bar and 100 C, ideal gas",
+  "value": 1.0312886354335176,
+  "python": 1.0396018892530943,
+  "tolerance": 0.02,
+  "result": "PASS"
+ },
+ {
+  "study": "TC-04",
+  "program": "CoolProp",
+  "what": "adiabatic work TiFe in J/mol, ideal gas",
+  "value": 3869.466619597842,
+  "python": 3862.6204783568596,
+  "tolerance": 0.02,
+  "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "COMSOL",
+  "what": "no licence on this computer, see models/comsol",
+  "result": "SKIP"
+ }
+]
