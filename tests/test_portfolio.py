@@ -226,17 +226,17 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(bar.count("<a "), 5)
 
     def test_other_pages_link_home_in_their_own_language(self):
-        for name, link in (("company-questions-3", "../"), ("company-questions-3/de", "../../de/"), ("p26/it", "../../it/"), ("pa", "../pa/")):
+        for name, link in (("company-questions-3", "../"), ("company-questions-3/de", "../../de/"), ("p26/it", "../../it/"), ("p26/pa", "../../pa/"), ("pa", "../")):
             page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
-            self.assertIn(f'<a class="hm" href="{link}">', page)
-            self.assertEqual(page.split("<body", 1)[1].count('<svg class="fl"'), 4, name)
+            self.assertIn(f'<a class="sg" href="{link}"', page)
+            self.assertEqual(page.split("<body", 1)[1].count('<svg class="fl"'), 5, name)
 
     def test_sign_shakes_hands_and_two_glass_buttons_on_the_main_pages(self):
         for name in ("", "de/", "it/", "pa/"):
             with self.subTest(name=name):
                 page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
-                self.assertIn('class="sgn hyd"', page)
-                self.assertIn('class="sgn pwr"', page)
+                self.assertRegex(page, r'class="(sgn )?hyd"')
+                self.assertRegex(page, r'class="(sgn )?pwr"')
                 self.assertIn("@keyframes hms", page)
                 self.assertIn("@keyframes wink", page)
                 self.assertNotIn(".popup{", page)
@@ -568,6 +568,35 @@ class PortfolioTests(unittest.TestCase):
     def test_names_on_the_page_are_used_once(self):
         ids = re.findall(r'\sid="([^"]+)"', re.sub(r"<(script|template)\b.*?</\1>", "", build.build(), flags=re.S))
         self.assertEqual(sorted({i for i in ids if ids.count(i) > 1}), [])
+
+    def test_hub_speaks_four_languages(self):
+        page = (ROOT / "docs" / "hub" / "index.html").read_text(encoding="utf-8")
+        for code in ("en", "de", "it", "pa"):
+            self.assertIn(f'data-l="{code}"', page)
+        self.assertIn("#lang=(de|it|pa|en)", page)
+
+    def test_electrolyzer_animation_can_be_paused_on_both_pages(self):
+        for name in ("", "hub/"):
+            page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count('id="electrolysis"'), 1, name)
+            self.assertIn("Pause", page[page.index('id="electrolysis"'):][:4000])
+
+    def test_language_pages_have_the_toolbar_of_the_home_page(self):
+        for name in ("de", "it", "pa", "p26/de", "p26/it", "p26/pa", "company-questions", "company-questions-3/pa"):
+            page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
+            for part in ('<header class="nav">', 'class="dock"', 'class="tabs"', 'class="drop langs"'):
+                self.assertEqual(page.count(part), 1, f"{name} {part}")
+            for bar in (page[page.index('<header class="nav">'):page.index("</header>")], page[page.index('<nav class="tabs"'):]):
+                for anchor in re.findall(r'href="#([\w-]+)"', bar.split("</nav><script")[0]):
+                    self.assertIn(f'id="{anchor}"', page, name)
+
+    def test_long_lists_are_folded_but_complete(self):
+        for name in ("", "de", "it", "pa"):
+            page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count("bt-fold\""), 6, name)
+            shown = [int(n) for n in re.findall(r'<span class="n">(\d+)</span>', page)]
+            self.assertEqual(sum(shown), 29, name)
+            self.assertEqual(len(re.findall(r"^@$", page, re.M)), 0, name)
 
     def test_every_project_has_a_moving_drawing(self):
         self.assertEqual(set(build.SCENES), set(build.HUB))

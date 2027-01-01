@@ -17,7 +17,7 @@ from hero_words import drawing
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
-from languages import BOLT, DE, DROP, IT, LANGUAGES, OFFICIAL_EN, alternates, extra_signs, flag, flags, official_links, readme, short_page, signs, switch
+from languages import BOLT, DE, DROP, IT, LANGUAGES, OFFICIAL_EN, alternates, flag, flags, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
@@ -27,6 +27,9 @@ from start import CORE, LAB, TIERS, start
 from scenes import scenes
 import batch
 import hubbar
+import hubtalk
+import space
+from cell import cell
 import topics
 from germany import germany
 from thermo import thermo
@@ -710,6 +713,22 @@ def scene_file(repo):
             f'<rect width="320" height="180" rx="12" fill="var(--plant)"/>{drawing}</svg>\n')
 
 
+def with_bar(shell, code, base, own=False):
+    """The toolbar of the home page in the language of this page."""
+    words = {t["code"]: t["signs"] for t in LANGUAGES}.get(code)
+    drawing = signs(page_template(), words)
+    cut = drawing.index('<svg class="ring"')
+    head, tabs = hubbar.page_bar(code, base, own, h2(), drawing[:cut], drawing[cut:], "".join(contact(*c) for c in CONTACT), flag, icon, ICON)
+    return shell.replace("@BAR@", head).replace("@TABBAR@", tabs + hubbar.CLOSE).replace("@BARCSS@", hubbar.LIGHT)
+
+
+def hub_answers():
+    """The answers of the hub in German, Italian and Punjabi."""
+    use = lambda tool: sum(tool in tags(p[0], p[3]) for p in PROJECTS)
+    tools = {"py": use("python"), "ga": use("gams"), "ma": use("matlab")}
+    return {t["code"]: hubtalk.answers(t["code"], t, [(p[3], p[4]) for p in PROJECTS], studies(), cases(), tools, WEB, GIT, HOME, CONTACT[0][2]) for t in (DE, IT, PA)}
+
+
 def build_hub():
     page = with_player((HERE / "hub.html").read_text(encoding="utf-8")).replace("@TOOLCSS", TOOLCSS).replace("@TOOLJS", TOOLJS)
     drawing = signs((HERE / "template.html").read_text(encoding="utf-8"))
@@ -717,8 +736,9 @@ def build_hub():
         drawing = re.sub(rf'(fill|stroke)="{light}"', rf'style="\1:{tone}"', drawing)
     cut = drawing.index('<svg class="ring"')
     head, tabs, back = hubbar.toolbar(h2(), drawing[:cut], drawing[cut:], DOCK, TABS, TOOL_LINKS, "".join(contact(*c) for c in CONTACT), switch("en"), flag("en"), icon, ICON)
-    for key, value in {"@HEADER": head, "@TABBAR": tabs, "@BACKHOME": back, "@BARCSS": hubbar.CSS, "@ASKBAR": hubbar.ASK, "@VOICE": hubbar.VOICE, "@ICON": SITE_ICON}.items():
+    for key, value in {"@HEADER": head, "@TABBAR": tabs, "@BACKHOME": back, "@CELL": cell(), "@BARCSS": hubbar.CSS + hubtalk.CSS + space.HUB, "@ARROWS": space.ARROWS, "@TONGUE": hubtalk.picker(flag), "@TALK": script_json(hubtalk.WORDS), "@SPEECH": (HERE / "reader.js").read_text(encoding="utf-8").split("\n(()=>{")[0].split("\n", 2)[2], "@LOCAL": script_json(hub_answers()), "@SKIP": script_json(hubtalk.SKIP), "@MARK": script_json(hubtalk.MARK), "@ASKBAR": hubbar.ASK, "@VOICE": hubbar.VOICE, "@ICON": SITE_ICON}.items():
         page = page.replace(key, value)
+    page = page.replace("</body>", space.SLIDE + "</body>", 1)
     return page.replace("@DATA", script_json(ideas())).replace("@KNOW", script_json(knowledge())).replace("@CASES", script_json(studies() + cases())).replace("@ASOF", AS_OF).replace("@USE", "".join(f"<tr><th scope=\"row\">{name}</th><td>{text}</td></tr>" for name, text in SOFTWARE_USE)).replace("@GIT", GIT).replace("@HOME", HOME).replace(" %", "\u00a0%").replace(" °C", "\u00a0°C")
 
 
@@ -795,7 +815,7 @@ def build():
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
     for key, value in {"@HERO": hero({p[3]: p[4] for p in PROJECTS}), "@START": start("en"), "@TIERS": TIERS.format(core=len(PROJECTS), papers=WORDS_EN[sum(bool(p[5] and p[4]) for p in PROJECTS)], lab=counts()["total"] - len(PROJECTS)), "@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@FLAGEN": flag("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@TOPPROJECTS": top_projects(), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
-                       "@DOCK": top_bar(),
+                       "@DOCK": top_bar(), "@CELL": cell("wrap"),
                        "@TABS": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in TABS),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
@@ -811,7 +831,7 @@ def build():
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
         page = page.replace(key, value)
     page = count_words(page)
-    return page.replace(" %", "\u00a0%")
+    return space.home(page).replace(" %", "\u00a0%")
 
 
 # Copied text takes its source with it. Short selections, code and input fields stay as they are.
@@ -915,15 +935,16 @@ def write_batch_pages(docs, shell, parents):
         path = batch.url(slug, code, "")
         words = {"de": LANGUAGES[0], "it": LANGUAGES[1], "pa": PA}.get(code)
         src = parents if code == "pa" else shell
-        src = src.replace("@LISTEN@", listen_button(code)).replace("@READER@", "").replace("@NEWYEAR@", "").replace("@H2SIGN@", h2(28))
-        page = src[:src.index('<main id="main">')] + '<main id="main">' + main(code, base) + "</main>" + src[src.index('<footer class="w">'):src.index("</footer>") + 9] + "</body></html>"
+        src = src.replace("@LISTEN@", listen_button(code)).replace("@READER@", "").replace("@NEWYEAR@", "")
+        src = with_bar(src, code, base)
+        page = src[:src.index('<main id="main">')] + '<main id="main">' + main(code, base) + "</main>" + src[src.index('<footer class="w">'):src.index("</script>", src.index("</footer>")) + 9] + "</body></html>"
         page = page.replace("@URL@@CODE@/", "@URL@" + path).replace("@ALT@", batch.alternates(slug)).replace("@SWITCH@", batch.switch_for(slug, code)).replace("../fonts", base + "fonts")
         t = {"code": code, "locale": {"en": "en_GB", "de": "de_DE", "it": "it_IT", "pa": "pa_IN"}[code], "title": title, "desc": desc,
              "skip": batch.T[code]["skip"], "langs": batch.T[code]["langs"], "contact": batch.T[code]["contact"], "note": batch.T[code]["note"]}
         for k, v in t.items():
             page = page.replace("@T_" + k.upper() + "@", html.escape(v))
         page = page.replace("@CODE@", code).replace("@LOCALE@", t["locale"]).replace("@URL@", "https://errajat060.github.io/energy-modelling-projects/").replace("@ICON@", SITE_ICON)
-        page = page.replace("@SIGNS@", signs(page_template(), (words or {"signs": None})["signs"]) + extra_signs(code, base)).replace("@CONTACTS@", "".join(f'<a href="{c[2]}">{c[1]}</a>' for c in CONTACT))
+        page = page.replace("@CONTACTS@", "".join(f'<a href="{c[2]}">{c[1]}</a>' for c in CONTACT))
         out = docs / batch.url(slug, code, "")
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(protect(page), encoding="utf-8")
@@ -952,7 +973,7 @@ if __name__ == "__main__":
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"]))), encoding="utf-8")
+        short.write_text(protect(space.language(short_page(words, with_bar(parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"])), words["code"], "../", True), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"])), words["code"])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS, entries(words["code"])), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3) for c in batch.CODES)))

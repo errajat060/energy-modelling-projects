@@ -58,6 +58,10 @@ def inside(found):
             if not file.is_file():
                 problems.append(f"{name}: {link} does not exist")
             elif target and file.suffix == ".html":
+                # hub/#lang=de opens the hub in that language, if the hub has a button for it
+                lang = re.fullmatch(r"lang=(\w\w)", target)
+                if lang and f'data-l="{lang[1]}"' in file.read_text(encoding="utf-8"):
+                    continue
                 known = set(re.findall(r'\sid="([^"]+)"', file.read_text(encoding="utf-8"))) | set(cases)
                 if re.sub(r"^watch-", "", target) not in known:
                     problems.append(f"{name}: nothing is named {target}")
@@ -67,7 +71,7 @@ def inside(found):
 def counts(found):
     hub = found["hub/index.html"]
     projects = json.loads(re.search(r"const D=(\[.*?\]),C=", hub, re.S)[1])
-    cases = json.loads(re.search(r",C=(\[.*?\]),\$=", hub, re.S)[1])
+    cases = json.loads(re.search(r"const D=\[.*?\],C=(\[.*?\]),\$=", hub, re.S)[1])
     problems = [] if (len(projects), len(cases)) == (14, 19) else [f"hub: {len(projects)} projects and {len(cases)} new models and case studies"]
     for words in ("MIT licence", "SMARD.de, CC BY 4.0", "working papers, not peer reviewed", "These projects belong to other companies", "First estimates, without papers"):
         if words not in hub:

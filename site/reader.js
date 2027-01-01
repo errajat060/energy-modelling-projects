@@ -90,7 +90,7 @@ function preferredVoice(voices,lang){
       const u=new SpeechSynthesisUtterance(W.lang!=='pa'||pa?L[i]:devanagari(L[i])),v=pa||hi;i++;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):W.lang==='pa'?'hi-IN':W.lang;u.rate=slow?.65:.82;u.onend=next;u.onerror=()=>{if(me===run)pause()};s.speak(u)};
     next()};
   const go=n=>{at=Math.min(Math.max(n,0),blocks.length-1);if(on)speak();else{paint();mark()}};
-  say.onclick=()=>{if(!bar.hidden){close();return}bar.hidden=false;label(true);document.body.classList.add('reading');collect();at=0;speak();$('rd-play').focus({preventScroll:true})};
+  say.onclick=()=>{if(!bar.hidden){close();return}bar.hidden=false;label(true);document.body.classList.add('reading');document.querySelectorAll('.rest').forEach(d=>d.open=true);collect();at=0;speak();$('rd-play').focus({preventScroll:true})};
   $('rd-play').onclick=()=>on?pause():speak();$('rd-prev').onclick=()=>go(at-1);$('rd-next').onclick=()=>go(at+1);
   $('rd-slow').onclick=()=>{slow=!slow;$('rd-slow').setAttribute('aria-pressed',slow);if(on)speak()};
   $('rd-close').onclick=()=>{close();say.focus({preventScroll:true})};
