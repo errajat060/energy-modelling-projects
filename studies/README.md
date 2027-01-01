@@ -65,6 +65,10 @@ octave checks.m               # solid oxide, carrier and wind, also runs in MATL
 | `farm` | 1000 | MW | my assumption |
 | `farm_loss` | 0.1 | lost in the wakes and by faults | my assumption |
 
+## Additional Italy-inspired hydrogen screening models
+
+Five illustrative models, with adjustable scenarios and clearly stated limits, are documented in [italy-hydrogen](italy-hydrogen/README.md). They use Python and were not part of the earlier GAMS or Octave comparisons described below.
+
 ## Licence
 
 Code and text: MIT. `prices_2025.csv`: Bundesnetzagentur | [SMARD.de](https://www.smard.de/en), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), only the time and price columns, unchanged values. All drawings are my own. AI tools helped with code and text.

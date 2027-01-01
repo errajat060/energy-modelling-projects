@@ -43,7 +43,7 @@ Elf Projektseiten gibt es auf Deutsch, die anderen drei auf Englisch.
 - [Welche Kraftwerke werden gebaut, wenn CO₂ einen Preis bekommt?](https://github.com/errajat060/co2-price-investment-gams) Von 0 auf 80 EUR/t verschwindet die Braunkohle, und die Emissionen sinken um 96 % (eigene Beispieldaten).
 - [Wie groß muss ein Inselnetz mit Solarstrom und Wasserstoff sein?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/de/) 31 kW Solarmodule für eine Spitze von 6 kW.
 
-## Acht neue kleine Modelle
+## Dreizehn neue kleine Modelle
 
 Erste Abschätzungen mit wenigen Eingangsdaten, noch ohne Arbeitspapier.
 
@@ -55,6 +55,11 @@ Erste Abschätzungen mit wenigen Eingangsdaten, noch ohne Arbeitspapier.
 - [Kosten für grünen Wasserstoff](https://errajat060.github.io/energy-modelling-projects/#study-green-hydrogen-cost-sensitivity): Im Beispiel kostet Wasserstoff 4,64 EUR/kg: 1,13 für die Anlage, 0,39 für den Betrieb und 3,12 für Strom.
 - [Wasserstoff in Stufen verdichten](https://errajat060.github.io/energy-modelling-projects/#study-hydrogen-compression-staging): Von 30 auf 350 bar braucht die Rechnung 1,64 kWh/kg in einer Stufe und 1,27 in drei Stufen.
 - [Batterie oder Wasserstoffspeicher](https://errajat060.github.io/energy-modelling-projects/#study-battery-vs-hydrogen-storage): Bei 2 Stunden kostet die Batterie 0,78 EUR/kWh und Wasserstoff 2,82. Bei 24 Stunden sind es 0,67 und 0,36.
+- [Solarwasserstoff in Mantova](https://errajat060.github.io/energy-modelling-projects/#study-italy-solar): Im Beispiel sind höchstens 375 t Wasserstoff pro Jahr möglich. Die Betriebsannahmen sind frei gewählt.
+- [Wasserstoffzüge in Valcamonica](https://errajat060.github.io/energy-modelling-projects/#study-italy-rail): Im Beispiel benötigen 14 Züge 304,9 t Wasserstoff pro Jahr. Die Annahmen sind frei gewählt.
+- [Wasserstoffbusse in Mantova](https://errajat060.github.io/energy-modelling-projects/#study-italy-bus): Im Beispiel benötigen sechs Busse 120 kg Wasserstoff pro Tag. Die Annahmen sind frei gewählt.
+- [Wasserstoffschiff als Beispiel](https://errajat060.github.io/energy-modelling-projects/#study-italy-vessel): Im Beispiel benötigt ein Schiff etwa 36,0 kg Wasserstoff pro Tag für den Antrieb.
+- [Wasser für Elektrolyse in Apulien](https://errajat060.github.io/energy-modelling-projects/#study-italy-water): Im Beispiel benötigt die Elektrolyse etwa 147.692 m3 Prozesswasser pro Jahr.
 
 ## Sechs echte Projekte, nachgerechnet
 

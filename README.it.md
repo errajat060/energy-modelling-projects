@@ -43,7 +43,7 @@ Undici pagine dei progetti sono in italiano, le altre tre in inglese.
 - [Quali centrali si costruiscono quando la CO₂ ha un prezzo?](https://github.com/errajat060/co2-price-investment-gams) Da 0 a 80 EUR/t la lignite scompare e le emissioni calano del 96 % (dati di esempio miei).
 - [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/it/) 31 kW di pannelli solari per un picco di 6 kW.
 
-## Otto nuovi piccoli modelli
+## Tredici nuovi piccoli modelli
 
 Prime stime con pochi dati, per ora senza articolo.
 
@@ -55,6 +55,11 @@ Prime stime con pochi dati, per ora senza articolo.
 - [Costo dell’idrogeno verde](https://errajat060.github.io/energy-modelling-projects/#study-green-hydrogen-cost-sensitivity): Nell’esempio il costo è 4,64 EUR/kg: 1,13 per l’impianto, 0,39 per l’esercizio e 3,12 per l’elettricità.
 - [Compressione dell’idrogeno a stadi](https://errajat060.github.io/energy-modelling-projects/#study-hydrogen-compression-staging): Da 30 a 350 bar servono 1,64 kWh/kg con uno stadio e 1,27 con tre.
 - [Batteria o accumulo a idrogeno](https://errajat060.github.io/energy-modelling-projects/#study-battery-vs-hydrogen-storage): A 2 ore la batteria costa 0,78 EUR/kWh e l’idrogeno 2,82. A 24 ore i valori sono 0,67 e 0,36.
+- [Idrogeno solare a Mantova](https://errajat060.github.io/energy-modelling-projects/#study-italy-solar): Nell’esempio sono possibili al massimo 375 t di idrogeno all’anno. Le ipotesi operative sono illustrative.
+- [Treni a idrogeno in Valcamonica](https://errajat060.github.io/energy-modelling-projects/#study-italy-rail): Nell’esempio 14 treni richiedono 304,9 t di idrogeno all’anno. Le ipotesi sono illustrative.
+- [Autobus a idrogeno a Mantova](https://errajat060.github.io/energy-modelling-projects/#study-italy-bus): Nell’esempio sei autobus richiedono 120 kg di idrogeno al giorno. Le ipotesi sono illustrative.
+- [Esempio di nave a idrogeno](https://errajat060.github.io/energy-modelling-projects/#study-italy-vessel): Nell’esempio una nave richiede circa 36,0 kg di idrogeno al giorno per la propulsione.
+- [Acqua per l’elettrolisi in Puglia](https://errajat060.github.io/energy-modelling-projects/#study-italy-water): Nell’esempio l’elettrolisi richiede circa 147.692 m3 di acqua di processo all’anno.
 
 ## Sei progetti reali, con i miei calcoli
 

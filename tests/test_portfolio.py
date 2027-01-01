@@ -49,26 +49,35 @@ class PortfolioTests(unittest.TestCase):
     def test_home_page_counts_all_entries_and_links_the_github_project_list(self):
         page = build.build()
         total = len(build.PROJECTS) + len(build.studies()) + len(build.cases())
-        self.assertEqual(total, 28)
+        self.assertEqual(total, 33)
         self.assertIn(f"<b>{total}</b> total entries", page)
         self.assertIn(
             'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
             page,
         )
-        self.assertIn("See all 28 entries", page)
-        self.assertIn("28 portfolio entries", build.build_hub())
+        self.assertIn("See all 33 entries", page)
+        self.assertIn("33 portfolio entries", build.build_hub())
 
     def test_carousel_includes_all_models_and_distinguishes_company_case_studies(self):
         entries = build.carousel_ideas()
-        self.assertEqual(len(entries), 28)
+        self.assertEqual(len(entries), 33)
         self.assertEqual([entry["kind"] for entry in entries].count("Project"), 14)
-        self.assertEqual([entry["kind"] for entry in entries].count("New model"), 8)
+        self.assertEqual([entry["kind"] for entry in entries].count("New model"), 13)
         self.assertEqual([entry["kind"] for entry in entries].count("Case study"), 6)
         for item, entry in zip(build.studies() + build.cases(), entries[14:]):
             self.assertEqual(entry["l"], f'hub/#{item["a"]}')
             self.assertEqual(entry["d"], item["d"])
-        self.assertEqual(build.strip(entries).count('data-k='), 28)
+        self.assertEqual(build.strip(entries).count('data-k='), 33)
         self.assertIn("case studies describe projects by other companies", build.build())
+
+    def test_hero_rotation_includes_every_entry(self):
+        page = build.build()
+        data = page.split("(()=>{const L=", 1)[1].split(",A=$('ra')", 1)[0]
+        entries = json.loads(data)
+        expected = {p[3] for p in build.PROJECTS} | {c["a"] for c in build.studies() + build.cases()}
+        self.assertEqual(len(entries), 33)
+        self.assertEqual({entry[0] for entry in entries}, expected)
+        self.assertTrue(all(entry[1].startswith("Case study: ") for entry in entries[-6:]))
 
     def test_additional_software_links_show_the_evidence(self):
         page = build.build()
@@ -95,7 +104,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_case_studies_have_sources_and_are_marked_as_other_peoples_work(self):
         cases = build.cases()
-        self.assertEqual(len(cases) + len(build.studies()) + len(build.ideas()), 28)
+        self.assertEqual(len(cases) + len(build.studies()) + len(build.ideas()), 33)
         self.assertEqual([c["o"] for c in cases], ["Germany"] * 4 + ["Italy"] * 2)
         names = {p["s"] for p in build.ideas()}
         for c in cases:
@@ -180,6 +189,23 @@ class PortfolioTests(unittest.TestCase):
             self.assertTrue(source.is_file(), c["q"])
             self.assertIn(f'href="{build.GIT}energy-modelling-projects/blob/main/{c["q"]}"', page)
             self.assertEqual(page.count(f'data-speak="{key}"'), 4)
+
+    def test_italy_study_slider_defaults_match_examples(self):
+        examples = {"italy-solar": 375, "italy-rail": 304.92, "italy-bus": 120,
+                    "italy-vessel": 36.004, "italy-water": 147692.308}
+        for item in build.studies():
+            if item["i"] in examples:
+                tool = item["d"]
+                row, col = (slider[3] for slider in tool["s"])
+                self.assertAlmostEqual(tool["val"][row][col], examples[item["i"]], places=3)
+                self.assertEqual(item["q"], "studies/italy-hydrogen/italy_hydrogen.py")
+
+    def test_company_arrows_and_previous_air_scene(self):
+        page = build.build()
+        self.assertIn('.firms a::after{content:"↗"', page)
+        self.assertIn("c=C.getContext('2d')", page)
+        self.assertNotIn("startAir3d", page)
+        self.assertNotIn("Drag the scene", page)
 
     def test_project_topics_link_to_related_projects(self):
         projects = {p[3] for p in build.PROJECTS}
@@ -369,7 +395,7 @@ class PortfolioTests(unittest.TestCase):
     def test_every_idea_has_a_card_and_an_open_question(self):
         self.assertEqual(set(build.WHATIF), set(build.HUB))
         self.assertTrue(all(w.startswith("What if ") and w.endswith("?") for w in build.WHATIF.values()))
-        self.assertEqual(build.strip(build.carousel_ideas()).count("<button"), 28)
+        self.assertEqual(build.strip(build.carousel_ideas()).count("<button"), 33)
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         for repo in build.HUB:  # the sliding text links to these cards
             self.assertIn(f'id="{repo}"', page)

@@ -89,7 +89,7 @@ OTHER_PAPER = {"risk-averse-investment-planner-gams": (GIT + "risk-averse-invest
 SKILLS = [
     ("Optimization", "Linear, mixed-integer and nonlinear models of plants and power systems, in Python, MATLAB and GAMS", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
     ("Comparing solvers", "Eight models solved again with CPLEX, HiGHS, CBC and others, with the same lowest cost each time", "Table of solvers", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
-    ("Storage and dispatch", "Two storage models over all 8760 hours of 2025, solved in Python and checked with six GAMS solvers", "Eight new models", "#new"),
+    ("Storage and dispatch", "Two storage models over all 8760 hours of 2025, solved in Python and checked with six GAMS solvers", "New models", "#new"),
     ("Decisions under uncertainty", "Two-stage stochastic investment planning with CVaR in GAMS", "Risk-averse planner", GIT + "risk-averse-investment-planner-gams"),
     ("Checking results", "The same model written in Python, MATLAB and GAMS, with the answers compared by tests", "Pipeline study", GIT + "hydrogen-pipeline-vs-onsite-germany"),
     ("Studying real projects", "Published facts of six hydrogen projects in Germany and Italy, with sources and one check calculation each", "Six case studies", "#real"),
@@ -555,7 +555,7 @@ def case_card(c):
     word = "My check" if case else "Limits"
     code = c.get("q", "site/cases.py" if case else "studies/models.py")
     by = (f"Case study by Rajat Kumar. The project belongs to other companies, and I am not part of it. Facts as of {AS_OF}." if case else
-          f"Small model by Rajat Kumar, solved in {c['o']} on {AS_OF}. A first estimate without a paper.")
+          f"Small model by Rajat Kumar, solved in {c['o']}" + ("." if c["i"].startswith("italy-") else f" on {AS_OF}.") + " A first estimate without a paper.")
     about = f'<span class="sr"> for: {esc(c["t"])}</span>'
     links = (f'<button type="button" class="btn watch" data-watch="{name}">{PLAY}Watch{about}</button>'
              f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/{code}">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>'
@@ -576,7 +576,7 @@ def case_card(c):
 def study_group():
     text = "Small models with few inputs, solved with the real power prices of 2025 where prices matter. First estimates, without papers. Try the sliders on each card."
     cards = "\n".join(case_card(c) for c in studies())
-    return f'<div class="group" id="new"><div class="head"><h3>Eight new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
+    return f'<div class="group" id="new"><div class="head"><h3>Thirteen new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
 
 
 def rounded(x):
@@ -617,7 +617,8 @@ def studies():
     """The small models in studies/, with the same fields as the case studies."""
     code = {"green-hydrogen-cost-sensitivity": "studies/green-hydrogen-cost-sensitivity/lcoh.py",
             "hydrogen-compression-staging": "studies/hydrogen-compression-staging/compression.py",
-            "battery-vs-hydrogen-storage": "studies/battery-vs-hydrogen-storage/storage.py"}
+            "battery-vs-hydrogen-storage": "studies/battery-vs-hydrogen-storage/storage.py",
+            **{i: "studies/italy-hydrogen/italy_hydrogen.py" for i in ("italy-solar", "italy-rail", "italy-bus", "italy-vessel", "italy-water")}}
     return [{"a": "study-" + i, "y": "New model", "i": i, "s": s, "o": tools, "t": t, "f": facts, "k": limits, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": STUDY_TOOLS[i], "r": repo, "q": code.get(i, "studies/models.py")}
             for i, s, tools, t, facts, limits, sources, repo, drawing, steps in STUDIES]
 
@@ -695,13 +696,12 @@ def build():
     chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES) + len(STUDIES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("new", "false", "New models", len(STUDIES)) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
     page = with_player(page)
-    page = page.replace("@AIR3D", (HERE / "air3d.js").read_text(encoding="utf-8"))
     carousel = carousel_ideas()
     moving = [{"r": p[3], "s": SHORT[p[3]].replace("CO2", "CO₂"), "t": p[1], "v": SCENES[p[3]][0], "c": SCENES[p[3]][1]} for p in PROJECTS]
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS] + [[c["a"], c["y"] + ": " + c["s"], c["t"]] for c in studies() + cases()]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),

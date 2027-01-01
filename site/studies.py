@@ -10,11 +10,12 @@ from scenes import BOX, H2, HOT, INK, MUTE, T, WATER, an, box, during, flow, pip
 
 R = json.loads((Path(__file__).parent.parent / "studies" / "results.json").read_text(encoding="utf-8"))
 MODEL_ROOT = Path(__file__).parent.parent / "studies"
-for model in ("green-hydrogen-cost-sensitivity", "hydrogen-compression-staging", "battery-vs-hydrogen-storage"):
+for model in ("green-hydrogen-cost-sensitivity", "hydrogen-compression-staging", "battery-vs-hydrogen-storage", "italy-hydrogen"):
     sys.path.insert(0, str(MODEL_ROOT / model))
 from lcoh import Plant, lcoh
 from compression import isothermal_limit, work
 from storage import BATTERY, HYDROGEN, cost_per_kwh
+from italy_hydrogen import solar_hydrogen, rail_demand, bus_demand, vessel_hydrogen, water_need
 
 SMARD = ("Prices: Bundesnetzagentur, SMARD.de, CC BY 4.0", "https://www.smard.de/en")
 
@@ -81,6 +82,11 @@ def storage_scene():
     return out + text(74, 144, "Short storage", 12, MUTE) + text(246, 144, "Long storage", 12, MUTE) + text(160, 26, "Discharge duration changes the cost", 12.5)
 
 
+def italy_scene(left, right, label):
+    return (box(16, 62, 115, 52, left, H2) + flow("M131 88H189", H2, 4, 1.5)
+            + box(189, 62, 115, 52, right, WATER) + text(160, 150, label, 12, MUTE))
+
+
 def grid(name, sliders, words, note, unit, value=lambda v: v):
     g = R[name]
     rows, columns = g["rows"], g["columns"]
@@ -114,6 +120,16 @@ TOOLS = {
         lambda hours, cycles: cost_per_kwh(HYDROGEN, hours, cycles),
         lambda hours, cycles, value: f"Hydrogen {value:.2f}; battery {cost_per_kwh(BATTERY, hours, cycles):.2f} EUR/kWh delivered",
         "Illustrative storage costs and efficiencies, not supplier quotes."),
+    "italy-solar": table("t H2/year (upper bound)", [["Solar yield", "kWh/kW/year", [1000, 1250, 1500, 1750, 2000], 2], ["Electrolyzer hours", "h/year", [2000, 3000, 4000, 5000, 6000], 2]],
+        lambda yield_, hours: solar_hydrogen(13, yield_, 10, hours), lambda a, b, v: f"At most {v:.1f} t H2/year", "Assumes perfect timing; no storage or losses are modeled."),
+    "italy-rail": table("t H2/year", [["Distance per train", "km/day", [100, 200, 300, 400, 500], 2], ["Operating days", "days/year", [200, 250, 300, 330, 365], 3]],
+        lambda km, days: rail_demand(14, km, .22, days), lambda a, b, v: f"{v:.1f} t H2/year for 14 trains", "Invented route and consumption assumptions; not a fleet forecast."),
+    "italy-bus": table("kg H2/day", [["Distance per bus", "km/day", [100, 150, 200, 250, 300], 3], ["Consumption", "kg/100 km", [6, 7, 8, 9, 10], 2]],
+        lambda km, rate: bus_demand(6, km, rate), lambda a, b, v: f"{v:.1f} kg H2/day for six buses", "Invented daily distances and consumption; no station design."),
+    "italy-vessel": table("kg H2/day", [["Electric propulsion", "kWh/day", [200, 400, 600, 800, 1000], 2], ["Fuel-cell efficiency", "%", [40, 45, 50, 55, 60], 2]],
+        lambda energy, eff: vessel_hydrogen(energy, eff / 100), lambda a, b, v: f"{v:.1f} kg H2/day", "Illustrative vessel load and efficiency; excludes auxiliary loads and storage."),
+    "italy-water": table("m3 water/year", [["Electrolyzer hours", "h/year", [2000, 3000, 4000, 5000, 6000], 2], ["Gross process water", "L/kg H2", [9, 10, 12, 15, 20], 2]],
+        lambda hours, water: water_need(160, hours, water), lambda a, b, v: f"{v:,.0f} m3/year", "Illustrative gross process water factor; excludes site-specific treatment and cooling."),
 }
 
 # id, short name, label, question, three results, limits, sources, project that fits, drawing, three steps
@@ -174,4 +190,39 @@ STUDIES = [
      "Illustrative costs and efficiencies, not supplier quotes. Charging and discharging cycles are capped to fit in a year.",
      [("Model inputs and equations", "https://github.com/errajat060/energy-modelling-projects/tree/main/studies/battery-vs-hydrogen-storage")], "solar-hydrogen-microgrid-sizing", storage_scene(),
      ["Batteries have low power-system cost and high energy capacity cost.", "Hydrogen has higher conversion loss but stores energy cheaply.", "Longer discharge times can shift the cost balance toward hydrogen."]),
+    ("italy-solar", "Mantova solar hydrogen", "Python", "How much hydrogen could solar electricity support?",
+     ["An illustrative 13 MW solar plant and 10 MW electrolyzer yield at most 375 t of hydrogen per year.",
+      "The example assumes 1,500 kWh/kW/year of solar electricity and 52 kWh/kg.",
+      "A 4,000-hour electrolyzer ceiling allows more energy than the solar plant supplies."],
+     "An upper bound with perfect timing; no storage or losses. The operating assumptions are illustrative, not project data.",
+     [("European Commission: HyMantoValley", "https://managenergy.ec.europa.eu/managenergy-discover/managenergy-news/hymantovalley-building-green-hydrogen-ecosystem-po-valley-2024-11-12_en")], "italy-h2-valley-rail-refueling-opt", italy_scene("Solar", "Electrolyzer", "Annual energy upper bound"),
+     ["Solar panels generate electricity.", "An electrolyzer uses the electricity.", "The smaller annual energy limit sets the upper bound."]),
+    ("italy-rail", "Valcamonica hydrogen trains", "Python", "How much hydrogen might 14 trains need?",
+     ["With illustrative assumptions, 14 trains need 304.9 t of hydrogen per year.",
+      "Each train travels an assumed 300 km per day for 330 days.",
+      "The assumed hydrogen consumption is 0.22 kg per km."],
+     "Distance, operating days and consumption are invented; this is not a forecast of the actual fleet.",
+     [("Italian Ministry of Transport: H2iseO", "https://mit.gov.it/comunicazione/news/trasporti-presentato-il-primo-treno-italiano-idrogeno-che-viaggera-valcamonica")], "italy-h2-valley-rail-refueling-opt", italy_scene("Hydrogen", "Trains", "Fleet demand"),
+     ["Choose train distance and operating days.", "Multiply by the assumed hydrogen consumption.", "Add the fuel required by 14 trains."]),
+    ("italy-bus", "Mantova hydrogen buses", "Python", "What is the daily fuel demand for six buses?",
+     ["With illustrative assumptions, six buses need 120 kg of hydrogen per day.",
+      "The example assumes 250 km per bus per day and 8 kg per 100 km.",
+      "Different distances and consumption change daily demand."],
+     "This is not actual route or station data; refueling capacity and storage are not designed.",
+     [("European Commission: HyMantoValley", "https://managenergy.ec.europa.eu/managenergy-discover/managenergy-news/hymantovalley-building-green-hydrogen-ecosystem-po-valley-2024-11-12_en")], "italy-h2-valley-rail-refueling-opt", italy_scene("Station", "Buses", "Daily fuel demand"),
+     ["Choose daily distance per bus.", "Apply an assumed consumption per 100 km.", "Add the requirements of six buses."]),
+    ("italy-vessel", "Mantova-inspired hydrogen vessel", "Python", "How much hydrogen might a river vessel use?",
+     ["An illustrative vessel needs about 36.0 kg of hydrogen per day for propulsion.",
+      "The example assumes 600 kWh/day of electric propulsion and 50 % fuel-cell efficiency.",
+      "Hydrogen is valued at a lower heating value of 33.33 kWh/kg."],
+     "Hypothetical vessel load and efficiency, not measured project data; auxiliary loads and storage are excluded.",
+     [("European Commission: HyMantoValley", "https://managenergy.ec.europa.eu/managenergy-discover/managenergy-news/hymantovalley-building-green-hydrogen-ecosystem-po-valley-2024-11-12_en")], "italy-h2-valley-rail-refueling-opt", italy_scene("Fuel cell", "Vessel", "Propulsion energy"),
+     ["Choose the electric propulsion demand.", "The fuel cell converts hydrogen energy to electricity.", "Efficiency determines how much hydrogen is needed."]),
+    ("italy-water", "Puglia electrolysis water", "Python", "How much process water might 160 MW of electrolysis need?",
+     ["With illustrative assumptions, 160 MW of electrolysis needs about 147,692 m3 of process water per year.",
+      "The example assumes 4,000 full-load hours and 52 kWh per kg of hydrogen.",
+      "An assumed 12 litres of gross process water are used per kg of hydrogen."],
+     "Hours and water factor are assumptions; cooling, treatment design, source and local water availability are not modeled.",
+     [("European Hydrogen Observatory: Apulia", "https://observatory.clean-hydrogen.europa.eu/hy2infra/ws1-large-scale-electrolysis/pghyv-srl-apulia-green-hydrogen-valley-project-it49")], "offshore-wind-hydrogen-water", italy_scene("Water", "Electrolyzer", "Annual process water"),
+     ["Choose annual operating hours.", "Calculate hydrogen from the assumed electricity use.", "Apply an assumed gross water factor."]),
 ]

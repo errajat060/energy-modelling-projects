@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 28 entries: 14 project repositories, 8 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 33 entries: 14 project repositories, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -130,9 +130,9 @@ These models use illustrative or synthetic inputs. Models 8 to 12 each have a sh
 | 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [paper](https://github.com/errajat060/electrolyzer-waste-heat-district-energy/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) |
 | 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt), [animated page](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/) |
 
-## Eight new small models
+## Thirteen new small models
 
-First estimates with few inputs, solved on 31 December 2026. They have no paper. Inputs, sources and limits are in the [studies folder](studies).
+First estimates with few inputs and no papers. The first eight were solved on 31 December 2026. Inputs, sources and limits are in the [studies folder](studies).
 
 <table>
 <tr><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-cavern"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-cavern.svg" width="270" alt="Moving drawing: Salt cavern for hydrogen"></a><br><b>Salt cavern for hydrogen</b></td><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-soec"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-soec.svg" width="270" alt="Moving drawing: Solid oxide or PEM"></a><br><b>Solid oxide or PEM</b></td><td width="33%" align="center"><a href="https://errajat060.github.io/energy-modelling-projects/hub/#study-carrier"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/study-carrier.svg" width="270" alt="Moving drawing: Hydrogen in a liquid carrier"></a><br><b>Hydrogen in a liquid carrier</b></td></tr>
@@ -149,8 +149,13 @@ First estimates with few inputs, solved on 31 December 2026. They have no paper.
 | [Green hydrogen cost sensitivity](https://errajat060.github.io/energy-modelling-projects/hub/#study-green-hydrogen-cost-sensitivity) | What drives the cost of green hydrogen? | The illustrative base case is 4.64 EUR/kg: 1.13 capital, 0.39 operation and 3.12 electricity. | Python; [source](https://github.com/errajat060/energy-modelling-projects/tree/main/studies/green-hydrogen-cost-sensitivity) |
 | [Hydrogen compression in stages](https://errajat060.github.io/energy-modelling-projects/hub/#study-hydrogen-compression-staging) | How much electricity does staged hydrogen compression use? | From 30 to 350 bar the ideal-gas estimate is 1.64 kWh/kg in one stage and 1.27 in three. | Python; [source](https://github.com/errajat060/energy-modelling-projects/tree/main/studies/hydrogen-compression-staging) |
 | [Battery or hydrogen storage](https://errajat060.github.io/energy-modelling-projects/hub/#study-battery-vs-hydrogen-storage) | When is hydrogen storage cheaper than a battery? | With the illustrative inputs, a 2-hour store costs 0.78 EUR/kWh delivered for a battery and 2.82 for hydrogen. | Python; [source](https://github.com/errajat060/energy-modelling-projects/tree/main/studies/battery-vs-hydrogen-storage) |
+| [Mantova solar hydrogen](https://errajat060.github.io/energy-modelling-projects/hub/#study-italy-solar) | How much hydrogen could solar electricity support? | An illustrative 13 MW solar plant and 10 MW electrolyzer yield at most 375 t of hydrogen per year. | Python |
+| [Valcamonica hydrogen trains](https://errajat060.github.io/energy-modelling-projects/hub/#study-italy-rail) | How much hydrogen might 14 trains need? | With illustrative assumptions, 14 trains need 304.9 t of hydrogen per year. | Python |
+| [Mantova hydrogen buses](https://errajat060.github.io/energy-modelling-projects/hub/#study-italy-bus) | What is the daily fuel demand for six buses? | With illustrative assumptions, six buses need 120 kg of hydrogen per day. | Python |
+| [Mantova-inspired hydrogen vessel](https://errajat060.github.io/energy-modelling-projects/hub/#study-italy-vessel) | How much hydrogen might a river vessel use? | An illustrative vessel needs about 36.0 kg of hydrogen per day for propulsion. | Python |
+| [Puglia electrolysis water](https://errajat060.github.io/energy-modelling-projects/hub/#study-italy-water) | How much process water might 160 MW of electrolysis need? | With illustrative assumptions, 160 MW of electrolysis needs about 147,692 m3 of process water per year. | Python |
 
-The three added models live in this portfolio repository under `studies/`; they are not separate GitHub repositories. Their inputs are illustrative and their folder READMEs describe assumptions and tests.
+The added models live in this portfolio repository under `studies/`; they are not separate GitHub repositories. Their inputs are illustrative and their folder READMEs describe assumptions and tests. The five [Italy-inspired models](studies/italy-hydrogen/) were run with Miniconda Python; slider scenarios vary assumptions, not hourly dispatch.
 
 ## Six case studies of real projects
 

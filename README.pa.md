@@ -43,7 +43,7 @@
 - [ਜੇ ਧੂੰਏਂ ਦੀ ਕੀਮਤ ਦੇਣੀ ਪਵੇ ਤਾਂ ਕਿਹੜੇ ਬਿਜਲੀ ਘਰ ਬਣਨਗੇ?](https://github.com/errajat060/co2-price-investment-gams) ਗੰਦੇ ਕੋਲੇ ਵਾਲੇ ਬਿਜਲੀ ਘਰ ਬੰਦ ਹੋ ਜਾਂਦੇ ਨੇ, ਤੇ ਮਿਸਾਲ ’ਚ ਧੂੰਆਂ 96 % ਘਟਦਾ ਆ।
 - [ਕੀ ਕੋਈ ਥਾਂ ਸਿਰਫ਼ ਸੂਰਜ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਨਾਲ ਚੱਲ ਸਕਦੀ ਆ?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/pa/) ਹਾਂ। ਦਿਨ ’ਚ ਸੂਰਜ ਦੀ ਬਿਜਲੀ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣਦੀ ਆ, ਤੇ ਰਾਤ ਨੂੰ ਉਹੀ ਬਿਜਲੀ ਦਿੰਦੀ ਆ। ਮਿਸਾਲ ’ਚ 31 ਕਿਲੋਵਾਟ ਦੇ ਸੋਲਰ ਪੈਨਲ ਚਾਹੀਦੇ ਨੇ।
 
-## ਅੱਠ ਨਵੇਂ ਛੋਟੇ ਪ੍ਰੋਜੈਕਟ
+## ਤੇਰਾਂ ਨਵੇਂ ਛੋਟੇ ਮਾਡਲ
 
 ਇਹ ਪਹਿਲੇ ਅੰਦਾਜ਼ੇ ਨੇ।
 
@@ -55,6 +55,11 @@
 - [ਹਰੀ ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਖ਼ਰਚਾ](https://errajat060.github.io/energy-modelling-projects/#study-green-hydrogen-cost-sensitivity): ਇਸ ਮਿਸਾਲ ’ਚ ਇੱਕ ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ 4.64 ਯੂਰੋ ਦੀ ਪੈਂਦੀ ਆ: 1.13 ਕਾਰਖ਼ਾਨੇ ਦਾ, 0.39 ਚਲਾਉਣ ਦਾ ਤੇ 3.12 ਬਿਜਲੀ ਦਾ ਖ਼ਰਚਾ।
 - [ਹਾਈਡ੍ਰੋਜਨ ਨੂੰ ਪੜਾਅਵਾਰ ਦਬਾਉਣਾ](https://errajat060.github.io/energy-modelling-projects/#study-hydrogen-compression-staging): 30 ਤੋਂ 350 ਬਾਰ ਤੱਕ ਗੈਸ ਦਬਾਉਣ ’ਚ ਇੱਕ ਪੜਾਅ ’ਤੇ 1.64 ਤੇ ਤਿੰਨ ਪੜਾਅ ’ਤੇ 1.27 kWh/kg ਬਿਜਲੀ ਲੱਗਦੀ ਆ।
 - [ਬੈਟਰੀ ਜਾਂ ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਗੋਦਾਮ](https://errajat060.github.io/energy-modelling-projects/#study-battery-vs-hydrogen-storage): 2 ਘੰਟਿਆਂ ਲਈ ਬੈਟਰੀ ਦਾ ਖ਼ਰਚਾ 0.78 ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦਾ 2.82 EUR/kWh ਆ। 24 ਘੰਟਿਆਂ ਲਈ 0.67 ਤੇ 0.36 ਆ।
+- [ਮਾਂਤੋਵਾ ’ਚ ਸੂਰਜ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/#study-italy-solar): ਮਿਸਾਲ ’ਚ ਸਾਲ ’ਚ ਵੱਧ ਤੋਂ ਵੱਧ 375 ਟਨ ਹਾਈਡ੍ਰੋਜਨ ਬਣ ਸਕਦੀ ਆ। ਅੰਕੜੇ ਮੰਨੇ ਹੋਏ ਨੇ।
+- [ਵਾਲਕਾਮੋਨਿਕਾ ਦੀਆਂ ਰੇਲਾਂ](https://errajat060.github.io/energy-modelling-projects/#study-italy-rail): ਮਿਸਾਲ ’ਚ 14 ਰੇਲਾਂ ਨੂੰ ਸਾਲ ’ਚ 304.9 ਟਨ ਹਾਈਡ੍ਰੋਜਨ ਚਾਹੀਦੀ ਆ। ਅੰਕੜੇ ਮੰਨੇ ਹੋਏ ਨੇ।
+- [ਮਾਂਤੋਵਾ ਦੀਆਂ ਬੱਸਾਂ](https://errajat060.github.io/energy-modelling-projects/#study-italy-bus): ਮਿਸਾਲ ’ਚ ਛੇ ਬੱਸਾਂ ਨੂੰ ਦਿਨ ’ਚ 120 ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ ਚਾਹੀਦੀ ਆ। ਅੰਕੜੇ ਮੰਨੇ ਹੋਏ ਨੇ।
+- [ਹਾਈਡ੍ਰੋਜਨ ਵਾਲੀ ਕਿਸ਼ਤੀ ਦੀ ਮਿਸਾਲ](https://errajat060.github.io/energy-modelling-projects/#study-italy-vessel): ਮਿਸਾਲ ’ਚ ਕਿਸ਼ਤੀ ਚਲਾਉਣ ਲਈ ਦਿਨ ’ਚ ਕਰੀਬ 36.0 ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ ਚਾਹੀਦੀ ਆ।
+- [ਪੂਲੀਆ ’ਚ ਪਾਣੀ ਦੀ ਲੋੜ](https://errajat060.github.io/energy-modelling-projects/#study-italy-water): ਮਿਸਾਲ ’ਚ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਲਈ ਸਾਲ ’ਚ ਕਰੀਬ 147,692 ਘਣ ਮੀਟਰ ਪਾਣੀ ਚਾਹੀਦਾ ਆ।
 
 ## ਛੇ ਅਸਲੀ ਪ੍ਰੋਜੈਕਟ
 
