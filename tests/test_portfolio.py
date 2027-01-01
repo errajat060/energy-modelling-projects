@@ -106,6 +106,19 @@ class PortfolioTests(unittest.TestCase):
             with self.subTest(path=path.name):
                 self.assertNotRegex(path.read_text(encoding="utf-8"), "MacBook|Playwright|Computer used|macOS")
 
+    def test_happy_face_stays_upright(self):
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertNotRegex(page, r"\.ring[^{}]*\{[^}]*rotate\(")
+
+    def test_every_heart_turns_red_and_beats_when_touched(self):
+        for folder, hearts in (("", 4), ("pa", 1)):
+            page = (ROOT / "docs" / folder / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count('<svg class="care"'), hearts)
+            self.assertEqual(page.count('class="hp"'), hearts)
+            for name in ("hbeat", "blush", "ripple", "float", "touch"):
+                self.assertEqual(page.count(f"@keyframes {name}{{"), 1)
+            self.assertIn(".care *{animation:none!important", page)
+
     def test_sign_shakes_hands_and_two_glass_buttons_on_the_main_pages(self):
         for name in ("", "de/", "it/", "pa/"):
             with self.subTest(name=name):
