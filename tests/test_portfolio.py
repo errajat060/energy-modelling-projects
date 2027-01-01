@@ -121,6 +121,11 @@ class PortfolioTests(unittest.TestCase):
                     self.assertIn(text, page)
             self.assertIn(g.readme_section("en"), (ROOT / "README.md").read_text(encoding="utf-8"))
 
+    def test_security_box_is_not_inside_the_two_column_section(self):
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        how = page[page.index('id="how"'):]
+        self.assertLess(how.index("</section>"), how.index("security-board"))  # inside it, the sticky heading would cover the box
+
     def test_happy_face_stays_upright(self):
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertNotRegex(page, r"\.ring[^{}]*\{[^}]*rotate\(")
