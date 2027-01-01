@@ -38,12 +38,12 @@ Start it in the main folder of the repository. It needs Python with NumPy, SciPy
 | GAMS CONOPT | 2 | 2 |
 | GAMS IPOPT | 1 | 1 |
 | GNU Octave | 7 | 7 |
+| MATLAB | – | – |
 | Python, HiGHS | 1 | 1 |
 | Python, by hand | 1 | 1 |
 | CoolProp | 2 | 2 |
-| MATLAB | – | – |
 
-MATLAB has not been run. The same file, [checks.m](models/checks.m), was run with GNU Octave.
+MATLAB has not been run yet, so it is not counted as passed. The MATLAB file [checks.m](models/checks.m) also runs in GNU Octave. To run it in MATLAB, open [scripts/matlab_checks.m](../../scripts/matlab_checks.m) and press Run.
 
 ## Sources and licence
 

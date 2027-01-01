@@ -57,14 +57,14 @@ class PortfolioTests(unittest.TestCase):
 
     def test_home_page_counts_all_entries_and_links_the_github_project_list(self):
         page = build.build()
-        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS) + len(build.thermo.IDS) + len(build.companies.IDS)
-        self.assertEqual(total, 52)
+        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS) + len(build.thermo.IDS) + len(build.companies.IDS) + len(build.companies2.IDS)
+        self.assertEqual(total, 57)
         self.assertIn(f"<b>{total}</b> total entries", page)
         self.assertIn(
             'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
             page,
         )
-        self.assertIn("See all 52 entries", page)
+        self.assertIn("See all 57 entries", page)
         self.assertIn("33 portfolio entries", build.build_hub())
 
     def test_homepage_brand_has_accessible_humanity_symbols_for_small_screens(self):
@@ -107,10 +107,10 @@ class PortfolioTests(unittest.TestCase):
                 self.assertNotRegex(path.read_text(encoding="utf-8"), "MacBook|Playwright|Computer used|macOS")
 
     def test_studies_show_checked_numbers_and_their_source(self):
-        for g, skipped in ((build.germany, set()), (build.thermo, {"COMSOL"}), (build.companies, {"MATLAB"})):  # COMSOL and MATLAB have not been run here and must never count as passed
+        for g, skipped in ((build.germany, set()), (build.thermo, {"COMSOL"}), (build.companies, {"MATLAB"}), (build.companies2, {"MATLAB"})):  # COMSOL and MATLAB have not been run here and must never count as passed
             self.assertEqual({r["result"] for r in g.CHECKS if r["program"] not in skipped}, {"PASS"})
-            self.assertEqual({r["program"] for r in g.CHECKS if r["result"] == "SKIP"}, skipped)
-            self.assertTrue(all(row[2] == "–" for row in g.tally() if row[0] in skipped))
+            self.assertLessEqual({r["program"] for r in g.CHECKS if r["result"] == "SKIP"}, skipped)
+            self.assertTrue(all(row[2] == "–" or row[1] == row[2] for row in g.tally() if row[0] in skipped))
             self.assertLessEqual(set(g.IDS), {r["study"][:len(g.IDS[0])] for r in g.CHECKS})
             for code in build.batch.CODES:
                 page = (ROOT / "docs" / build.batch.url(g.SLUG, code, "") / "index.html").read_text(encoding="utf-8")
@@ -172,16 +172,22 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("case studies describe projects by other companies", build.build())
 
     def test_company_studies_state_their_independence_and_use_no_logo(self):
-        c = build.companies
-        for code in build.batch.CODES:
-            page = (ROOT / "docs" / build.batch.url(c.SLUG, code, "") / "index.html").read_text(encoding="utf-8")
-            body = page.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-            self.assertEqual(body.count(f'<li class="v-n">{c.T[code]["ev"]["n"]}</li>'), 5)
-            self.assertEqual(body.count("<img"), 1)  # only my own figure
-            self.assertIn("company_batch1_gate.png", body)
-            for source in ("rwe.com", "gasworld.com", "eurometal.net", "hydrogenfuelnews.com", "smard.de"):
-                self.assertIn(source, body)
-        self.assertIn("No affiliation or endorsement", (ROOT / "studies" / "c01-c05" / "README.md").read_text(encoding="utf-8"))
+        sites = {"c01-c05": ("rwe.com", "gasworld.com", "eurometal.net", "hydrogenfuelnews.com", "smard.de"), "c06-c10": ("gasworld.com", "basf.com", "pv-magazine.com", "eni.com", "smard.de")}
+        for c in (build.companies, build.companies2):
+            for code in build.batch.CODES:
+                page = (ROOT / "docs" / build.batch.url(c.SLUG, code, "") / "index.html").read_text(encoding="utf-8")
+                body = page.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+                self.assertEqual(body.count(f'<li class="v-n">{c.T[code]["ev"]["n"]}</li>'), 5)
+                self.assertEqual(body.count("<img"), 1)  # only my own figure
+                self.assertIn(c.figure, body)
+                for source in sites[c.folder]:
+                    self.assertIn(source, body)
+            self.assertIn("No affiliation or endorsement", (ROOT / "studies" / c.folder / "README.md").read_text(encoding="utf-8"))
+
+    def test_matlab_counts_only_with_a_saved_matlab_result(self):
+        for c in (build.companies, build.companies2):
+            saved = (ROOT / "studies" / c.folder / "data" / "matlab.json").exists()
+            self.assertEqual(any(r["program"] == "MATLAB" and r["result"] == "PASS" for r in c.CHECKS), saved)
 
     def test_top_list_includes_every_entry(self):
         page = build.build()
@@ -190,7 +196,7 @@ class PortfolioTests(unittest.TestCase):
         for entry in expected:
             self.assertIn(f'href="#{entry}"', section)
         topics = {k: section.split(f'id="topic-{k}"', 1)[1].split("</section>", 1)[0].count("<li>") for k in ("hydrogen", "thermal", "power", "italy")}
-        self.assertEqual(topics["hydrogen"] + topics["thermal"] + topics["power"], 52)
+        self.assertEqual(topics["hydrogen"] + topics["thermal"] + topics["power"], 57)
         self.assertEqual(section.count("real project by another company"), 6 + 2)  # two of them are in Italy and appear twice
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for (key, n), name in zip(topics.items(), ("Hydrogen", "Thermal", "Power", "Italy")):
@@ -198,7 +204,7 @@ class PortfolioTests(unittest.TestCase):
             for folder in ("", "de/", "it/", "pa/"):
                 shown = (ROOT / "docs" / folder / "index.html").read_text(encoding="utf-8")
                 self.assertEqual(shown.count(f'<a href="#topic-{key}"><b>{n}</b>'), 1)
-                self.assertIn("37 + 9 + 6 = 52", shown)
+                self.assertIn("41 + 10 + 6 = 57", shown)
         self.assertIn("Show full list", section)
         self.assertNotIn("<details class=\"top-projects\" open", page)
         self.assertNotIn('class="studio-wave"', page)

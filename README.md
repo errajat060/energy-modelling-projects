@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 52 entries: 14 project repositories, the 5 studies C01 to C05 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 57 entries: 14 project repositories, the 10 studies C01 to C10 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 37](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 9](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 6](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 12](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-37 + 9 + 6 = 52. The 12 entries about Italy are part of these.
+**By topic:** [Hydrogen 41](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 10](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 6](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 14](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+41 + 10 + 6 = 57. The 14 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -116,7 +116,33 @@ Companies in Germany and Italy are planning electrolyzers, steel plants and pipe
 <details>
 <summary>How it was checked</summary>
 
-21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB was not available, so it is not counted as passed.
+21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
+
+## Five more questions behind public projects
+
+This is the second set of questions from projects in Germany and Italy: heat and power for a factory, hydrogen for chemistry and biofuels, a test loop and the risk in building a pipeline. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C06 A factory plant that could burn hydrogen](https://errajat060.github.io/energy-modelling-projects/company-questions-2/#c06): 10 % hydrogen by volume saves only 3 % of the CO₂, because a cubic metre of hydrogen holds much less energy than one of natural gas. The plant is cheaper than a gas boiler once power costs more than 58 EUR/MWh. At the prices of 2025 it would run 7,905 hours.
+- [C07 Electrolysis, pyrolysis or reforming](https://errajat060.github.io/energy-modelling-projects/company-questions-2/#c07): With power at 80 EUR/MWh, energy and CO₂ cost 4.32 EUR/kg for electrolysis, 3.01 EUR/kg for pyrolysis and 2.28 EUR/kg for reforming natural gas. Electrolysis is cheaper than pyrolysis only when power costs less than 50 EUR/MWh. In 2025 that was the case in 1,515 hours.
+- [C08 A hydrogen loop for tests](https://errajat060.github.io/energy-modelling-projects/company-questions-2/#c08): A tank for 321 kg holds 7 hours of full production. It lets the stacks run in cheap hours and cuts the power costs from 147,000 to 80,000 EUR per year, compared with a tank for 46 kg. The fuel cell gives back about 31 % of the power.
+- [C09 Hydrogen for a biorefinery](https://errajat060.github.io/energy-modelling-projects/company-questions-2/#c09): 12,500 to 19,000 t of hydrogen per year, depending on the feed. Made from gas, this causes up to 171,000 t of CO₂. Replacing all of it takes about 167 MW of electrolyzers and costs 439 EUR per t of CO₂, if that hydrogen costs 5.5 EUR/kg.
+- [C10 What delays cost in a pipeline project](https://errajat060.github.io/energy-modelling-projects/company-questions-2/#c10): One year of delay costs as much as 5 % higher building costs. With the overruns of past projects and up to four years of delay, 8 out of 10 results are between 0.15 and 0.29 EUR/kg. The plan was 0.17 EUR/kg.
+
+[Code and data on GitHub](studies/c06-c10)
+
+<details>
+<summary>How it was checked</summary>
+
+19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
 
 </details>
 

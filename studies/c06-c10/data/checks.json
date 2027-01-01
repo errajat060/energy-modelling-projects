@@ -1,0 +1,179 @@
+[
+ {
+  "study": "C06",
+  "program": "GAMS CPLEX",
+  "what": "EUR gained in two weeks",
+  "value": 294031.764204,
+  "python": 294031.76420449116,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C06",
+  "program": "GAMS HIGHS",
+  "what": "EUR gained in two weeks",
+  "value": 294031.764204,
+  "python": 294031.76420449116,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "GAMS CPLEX",
+  "what": "EUR/kg of the cheapest mix, 7 kg CO2 per kg",
+  "value": 2.450074087,
+  "python": 2.450074086630256,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "GAMS HIGHS",
+  "what": "EUR/kg of the cheapest mix, 5 kg CO2 per kg",
+  "value": 2.903214428,
+  "python": 2.9032144283953722,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "GAMS HIGHS",
+  "what": "cost of the small allocation test",
+  "value": 6000.0,
+  "python": 6000.0,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C08",
+  "program": "GAMS CPLEX",
+  "what": "EUR for power and starts in two weeks",
+  "value": 5044.2125,
+  "python": 5044.2125,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C08",
+  "program": "GAMS HIGHS",
+  "what": "EUR for power and starts in two weeks",
+  "value": 5044.2125,
+  "python": 5044.2125,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C09",
+  "program": "GAMS CPLEX",
+  "what": "million EUR per year, CO2 limit 90 %",
+  "value": 31.229403846,
+  "python": 31.229403846153847,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C09",
+  "program": "GAMS HIGHS",
+  "what": "million EUR per year, CO2 limit 60 %",
+  "value": 49.643,
+  "python": 49.64300000000001,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C06",
+  "program": "GNU Octave",
+  "what": "EUR gained per year",
+  "value": 7171212.414151973,
+  "python": 7171212.414151973,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "GNU Octave",
+  "what": "power price at which electrolysis equals pyrolysis",
+  "value": 49.777702785,
+  "python": 49.77770278543825,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "GNU Octave",
+  "what": "hours of 2025 below this price",
+  "value": 1515.0,
+  "python": 1515,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C08",
+  "program": "GNU Octave",
+  "what": "EUR for power and starts per year",
+  "value": 91051.6875,
+  "python": 91051.68749999999,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C09",
+  "program": "GNU Octave",
+  "what": "MW of electrolyzers",
+  "value": 166.59,
+  "python": 166.59,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C09",
+  "program": "GNU Octave",
+  "what": "EUR per t of CO2, second step",
+  "value": 438.678478996,
+  "python": 438.6784789957295,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C10",
+  "program": "GNU Octave",
+  "what": "EUR/kg with one year of delay",
+  "value": 0.178521623,
+  "python": 0.17852162304647343,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "MATLAB",
+  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
+  "result": "SKIP"
+ },
+ {
+  "study": "C10",
+  "program": "Python, exact mean",
+  "what": "EUR/kg, mean of 200,000 random runs",
+  "value": 0.21821278918736473,
+  "python": 0.2183068296500469,
+  "tolerance": 0.003,
+  "result": "PASS"
+ },
+ {
+  "study": "C07",
+  "program": "Python, by hand",
+  "what": "cost of the small allocation test, 20 PEM and 80 pyrolysis",
+  "value": 6000,
+  "python": 6000.0,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C08",
+  "program": "CoolProp",
+  "what": "kg of hydrogen in the tank between 10 and 50 bar",
+  "value": 324.6923151540078,
+  "python": 325.0753973625103,
+  "tolerance": 0.005,
+  "result": "PASS"
+ }
+]

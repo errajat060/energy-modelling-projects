@@ -8,8 +8,8 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
-**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 37](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 6](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
-37 + 9 + 6 = 52। ਇਟਲੀ ਦੇ 12 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 41](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 6](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 14](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+41 + 10 + 6 = 57। ਇਟਲੀ ਦੇ 14 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
@@ -90,7 +90,33 @@
 <details>
 <summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
 
-21 ਮੁਕਾਬਲੇ, 21 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। MATLAB ਇੱਥੇ ਹੈ ਨਹੀਂ ਸੀ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
+21 ਮੁਕਾਬਲੇ, 21 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। MATLAB ਹਾਲੇ ਨਹੀਂ ਚਲਾਇਆ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ</summary>
+
+ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
+
+</details>
+
+## ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ
+
+ਜਰਮਨੀ ਤੇ ਇਟਲੀ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ: ਫ਼ੈਕਟਰੀ ਲਈ ਬਿਜਲੀ ਤੇ ਗਰਮੀ, ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਦੇ ਤਰੀਕੇ, ਟੈਂਕੀ, ਤੇਲ ਦੀ ਫ਼ੈਕਟਰੀ ਤੇ ਪਾਈਪ ਬਣਾਉਣ ’ਚ ਦੇਰੀ। ਜਵਾਬ ਮੈਂ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲਾਂ ਨਾਲ ਕੱਢੇ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ। ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ.
+
+- [C06 ਫ਼ੈਕਟਰੀ ਦਾ ਬਿਜਲੀ ਘਰ ਜਿਹੜਾ ਹਾਈਡ੍ਰੋਜਨ ਵੀ ਬਾਲ ਸਕੇ](https://errajat060.github.io/energy-modelling-projects/company-questions-2/pa/#c06): 10 % ਹਾਈਡ੍ਰੋਜਨ ਰਲਾਉਣ ਨਾਲ ਸਿਰਫ਼ 3 % CO₂ ਬਚਦੀ, ਕਿਉਂਕਿ ਹਾਈਡ੍ਰੋਜਨ ਬਹੁਤ ਹਲਕੀ ਆ ਤੇ ਓਨੀ ਥਾਂ ’ਚ ਊਰਜਾ ਘੱਟ ਹੁੰਦੀ। ਬਿਜਲੀ 58 EUR/MWh ਤੋਂ ਮਹਿੰਗੀ ਹੋਵੇ ਤਾਂ ਬਿਜਲੀ ਘਰ ਆਮ ਬਾਇਲਰ ਨਾਲੋਂ ਸਸਤਾ ਪੈਂਦਾ। 2025 ਦੇ ਭਾਅ ਨਾਲ ਇਹ 7,905 ਘੰਟੇ ਚੱਲਦਾ।
+- [C07 ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਦੇ ਤਿੰਨ ਤਰੀਕੇ](https://errajat060.github.io/energy-modelling-projects/company-questions-2/pa/#c07): ਬਿਜਲੀ 80 EUR/MWh ਹੋਵੇ ਤਾਂ ਪਾਣੀ ਤੋਂ 4.32 ਯੂਰੋ ਕਿਲੋ, ਗੈਸ ਨੂੰ ਵੰਡ ਕੇ 3.01 ਯੂਰੋ ਤੇ ਆਮ ਤਰੀਕੇ ਨਾਲ ਗੈਸ ਤੋਂ 2.28 ਯੂਰੋ। ਪਾਣੀ ਵਾਲਾ ਤਰੀਕਾ ਗੈਸ ਵੰਡਣ ਨਾਲੋਂ ਤਾਂ ਹੀ ਸਸਤਾ ਜੇ ਬਿਜਲੀ 50 EUR/MWh ਤੋਂ ਘੱਟ ਹੋਵੇ। 2025 ’ਚ ਇਹ 1,515 ਘੰਟੇ ਸੀ।
+- [C08 ਤਜਰਬਿਆਂ ਲਈ ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਚੱਕਰ](https://errajat060.github.io/energy-modelling-projects/company-questions-2/pa/#c08): 321 ਕਿਲੋ ਵਾਲੀ ਟੈਂਕੀ ’ਚ 7 ਘੰਟੇ ਦੀ ਪੂਰੀ ਹਾਈਡ੍ਰੋਜਨ ਆ ਜਾਂਦੀ। ਇਹਦੇ ਨਾਲ ਮਸ਼ੀਨਾਂ ਸਸਤੀ ਬਿਜਲੀ ਵੇਲੇ ਚੱਲਦੀਆਂ। 46 ਕਿਲੋ ਵਾਲੀ ਟੈਂਕੀ ਨਾਲੋਂ ਬਿਜਲੀ ਦਾ ਸਾਲ ਦਾ ਖ਼ਰਚਾ 147 ਹਜ਼ਾਰ ਤੋਂ ਘਟ ਕੇ 80 ਹਜ਼ਾਰ ਯੂਰੋ। ਲਗਭਗ 31 % ਬਿਜਲੀ ਵਾਪਸ ਮਿਲ ਜਾਂਦੀ।
+- [C09 ਤੇਲ ਦੀ ਨਵੀਂ ਫ਼ੈਕਟਰੀ ਲਈ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/company-questions-2/pa/#c09): ਸਾਲ ਦੀ 12,500 ਤੋਂ 19,000 ਟਨ ਹਾਈਡ੍ਰੋਜਨ। ਗੈਸ ਤੋਂ ਬਣਾਈਏ ਤਾਂ 171 ਹਜ਼ਾਰ ਟਨ ਤੱਕ CO₂ ਨਿਕਲਦੀ। ਸਾਰੀ ਬਦਲਣ ਲਈ ਲਗਭਗ 167 MW ਦੀਆਂ ਮਸ਼ੀਨਾਂ ਚਾਹੀਦੀਆਂ। ਜੇ ਸਾਫ਼ ਹਾਈਡ੍ਰੋਜਨ 5.5 ਯੂਰੋ ਕਿਲੋ ਹੋਵੇ ਤਾਂ ਇੱਕ ਟਨ CO₂ ਬਚਾਉਣ ਦੇ 439 ਯੂਰੋ।
+- [C10 ਪਾਈਪ ਬਣਾਉਣ ’ਚ ਦੇਰੀ ਕਿੰਨੇ ਦੀ ਪੈਂਦੀ](https://errajat060.github.io/energy-modelling-projects/company-questions-2/pa/#c10): ਇੱਕ ਸਾਲ ਦੀ ਦੇਰੀ ਓਨੀ ਹੀ ਮਹਿੰਗੀ ਜਿੰਨਾ 5 % ਵੱਧ ਖ਼ਰਚਾ। ਪੁਰਾਣੇ ਕੰਮਾਂ ਵਾਂਗ ਖ਼ਰਚਾ ਵਧੇ ਤੇ ਚਾਰ ਸਾਲ ਤੱਕ ਦੇਰੀ ਹੋਵੇ ਤਾਂ 10 ’ਚੋਂ 8 ਜਵਾਬ 0.15 ਤੋਂ 0.29 ਯੂਰੋ ਕਿਲੋ ਦੇ ਵਿੱਚ। ਸੋਚਿਆ 0.17 ਯੂਰੋ ਸੀ।
+
+[GitHub ਉੱਤੇ ਕੋਡ ਤੇ ਡੇਟਾ](studies/c06-c10)
+
+<details>
+<summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
+
+19 ਮੁਕਾਬਲੇ, 19 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। MATLAB ਹਾਲੇ ਨਹੀਂ ਚਲਾਇਆ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
 
 </details>
 

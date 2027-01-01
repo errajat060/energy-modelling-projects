@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 37](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 6](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-37 + 9 + 6 = 52. I 12 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 41](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 6](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 14](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+41 + 10 + 6 = 57. I 14 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -90,7 +90,33 @@ Alcune aziende in Germania e in Italia progettano elettrolizzatori, acciaierie e
 <details>
 <summary>Come è stato verificato</summary>
 
-21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. MATLAB non era disponibile e quindi non è contato come superato.
+21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Altre cinque domande dietro progetti pubblici
+
+È la seconda serie di domande da progetti in Germania e in Italia: elettricità e calore per una fabbrica, idrogeno per la chimica e i biocarburanti, un circuito di prova e il rischio nella costruzione di una condotta. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C06 Una centrale di fabbrica che potrebbe bruciare idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-2/it/#c06): Il 10 % di idrogeno in volume fa risparmiare solo il 3 % di CO₂, perché un metro cubo di idrogeno contiene molta meno energia di uno di gas naturale. L’impianto conviene rispetto a una caldaia a gas quando l’elettricità costa più di 58 EUR/MWh. Con i prezzi del 2025 funzionerebbe 7 905 ore.
+- [C07 Elettrolisi, pirolisi o reforming](https://errajat060.github.io/energy-modelling-projects/company-questions-2/it/#c07): Con l’elettricità a 80 EUR/MWh, energia e CO₂ costano 4,32 EUR/kg con l’elettrolisi, 3,01 EUR/kg con la pirolisi e 2,28 EUR/kg con il reforming del gas naturale. L’elettrolisi costa meno della pirolisi solo se l’elettricità costa meno di 50 EUR/MWh. Nel 2025 è successo in 1 515 ore.
+- [C08 Un circuito di idrogeno per le prove](https://errajat060.github.io/energy-modelling-projects/company-questions-2/it/#c08): Un serbatoio per 321 kg contiene 7 ore di piena produzione. Così gli stack lavorano nelle ore economiche e il costo dell’elettricità scende da 147.000 a 80.000 EUR all’anno, rispetto a un serbatoio per 46 kg. La cella a combustibile restituisce circa il 31 % dell’elettricità.
+- [C09 Idrogeno per una bioraffineria](https://errajat060.github.io/energy-modelling-projects/company-questions-2/it/#c09): Da 12 500 a 19 000 t di idrogeno all’anno, secondo la materia prima. Prodotto dal gas, causa fino a 171.000 t di CO₂. Per sostituirlo tutto servono circa 167 MW di elettrolizzatori. Costa 439 EUR per t di CO₂, se questo idrogeno costa 5,5 EUR/kg.
+- [C10 Quanto costano i ritardi in una condotta](https://errajat060.github.io/energy-modelling-projects/company-questions-2/it/#c10): Un anno di ritardo costa come il 5 % in più sulla costruzione. Con gli aumenti di costo dei progetti passati e fino a quattro anni di ritardo, 8 risultati su 10 sono tra 0,15 e 0,29 EUR/kg. Il piano era 0,17 EUR/kg.
+
+[Codice e dati su GitHub](studies/c06-c10)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+19 confronti, 19 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
 
 </details>
 

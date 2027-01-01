@@ -1,6 +1,6 @@
 """Shows a set of small studies: a block for the home page and short pages, one page per language, and a README section.
 
-Used by germany.py (P31 to P35), thermo.py (TC-01 to TC-04) and companies.py (C01 to C05). All numbers come from the data files of the studies.
+Used by germany.py (P31 to P35), thermo.py (TC-01 to TC-04), companies.py (C01 to C05) and companies2.py (C06 to C10). All numbers come from the data files of the studies.
 """
 from collections import Counter
 
@@ -50,7 +50,9 @@ class Studies:
 
     def check_text(self, code):
         res = Counter(r["result"] for r in self.CHECKS)
-        return self.T[code]["chkT"].format(n=len(self.CHECKS) - res["SKIP"], ok=res["PASS"], bad=res["FAIL"])
+        run = any(r["program"] == "MATLAB" and r["result"] == "PASS" for r in self.CHECKS)
+        extra = " " + self.T[code]["chkM"][run] if "chkM" in self.T[code] else ""
+        return self.T[code]["chkT"].format(n=len(self.CHECKS) - res["SKIP"], ok=res["PASS"], bad=res["FAIL"]) + extra
 
     def more(self, code, base):
         t = self.T[code]

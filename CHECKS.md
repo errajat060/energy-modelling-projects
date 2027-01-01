@@ -45,7 +45,7 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 
 ## C01 to C05: five questions behind public hydrogen projects
 
-1 January 2027, see [studies/c01-c05](studies/c01-c05). 21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB was not available, so it is not counted as passed.
+1 January 2027, see [studies/c01-c05](studies/c01-c05). 21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
 
 | Program | Comparisons | Passed |
 |---|---|---|
@@ -55,10 +55,24 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 | GAMS CONOPT | 2 | 2 |
 | GAMS IPOPT | 1 | 1 |
 | GNU Octave | 7 | 7 |
+| MATLAB | – | – |
 | Python, HiGHS | 1 | 1 |
 | Python, by hand | 1 | 1 |
 | CoolProp | 2 | 2 |
+
+## C06 to C10: five more questions behind public projects
+
+1 January 2027, see [studies/c06-c10](studies/c06-c10). 19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 4 | 4 |
+| GAMS HIGHS | 5 | 5 |
+| GNU Octave | 7 | 7 |
 | MATLAB | – | – |
+| Python, exact mean | 1 | 1 |
+| Python, by hand | 1 | 1 |
+| CoolProp | 1 | 1 |
 
 ## TC-01 to TC-04: four studies on metal hydrides
 

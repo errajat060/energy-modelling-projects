@@ -46,6 +46,6 @@ a = ax[2, 1]; a.axis("off")
 n = {k: sum(r["result"] == k for r in CHECKS) for k in ("PASS", "FAIL", "SKIP")}
 a.text(0, .93, "How to read this", fontweight="bold", fontsize=11.5, va="top")
 a.text(0, .82, "Five small models by one student. Working paper, not peer reviewed.\n\nThe questions come from public hydrogen projects.\nNo affiliation with any company and no endorsement.\nNo company data beyond public facts.\n\n"
-       f"Second calculation with GAMS, GNU Octave and CoolProp:\n{n['PASS']} comparisons passed, {n['FAIL']} failed.\n\nAssumed inputs are listed with each study.", va="top", linespacing=1.55, color="#334155")
+       f"Second calculation with {'GAMS, GNU Octave, MATLAB and CoolProp' if any(r['program'] == 'MATLAB' and r['result'] == 'PASS' for r in CHECKS) else 'GAMS, GNU Octave and CoolProp'}:\n{n['PASS']} comparisons passed, {n['FAIL']} failed.\n\nAssumed inputs are listed with each study.", va="top", linespacing=1.55, color="#334155")
 fig.tight_layout(h_pad=3, w_pad=3)
 fig.savefig(HERE.parent.parent/"docs"/"figures"/"company_batch1_gate.png", dpi=150)

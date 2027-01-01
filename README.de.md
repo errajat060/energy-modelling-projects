@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 37](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 6](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-37 + 9 + 6 = 52. Die 12 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 41](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 6](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 14](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+41 + 10 + 6 = 57. Die 14 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -90,7 +90,33 @@ Unternehmen in Deutschland und Italien planen Elektrolyseure, Stahlwerke und Lei
 <details>
 <summary>Wie geprüft wurde</summary>
 
-21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. MATLAB war nicht verfügbar und zählt deshalb nicht als bestanden.
+21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fünf weitere Fragen hinter öffentlichen Projekten
+
+Das ist die zweite Reihe mit Fragen aus Projekten in Deutschland und Italien: Strom und Wärme für eine Fabrik, Wasserstoff für Chemie und Biokraftstoffe, ein Testkreislauf und das Risiko beim Bau einer Leitung. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C06 Ein Fabrikkraftwerk, das Wasserstoff verbrennen könnte](https://errajat060.github.io/energy-modelling-projects/company-questions-2/de/#c06): 10 % Wasserstoff nach Volumen sparen nur 3 % CO₂, weil ein Kubikmeter Wasserstoff viel weniger Energie enthält als einer mit Erdgas. Die Anlage ist günstiger als ein Gaskessel, sobald Strom mehr als 58 EUR/MWh kostet. Mit den Preisen von 2025 würde sie 7 905 Stunden laufen.
+- [C07 Elektrolyse, Pyrolyse oder Reformierung](https://errajat060.github.io/energy-modelling-projects/company-questions-2/de/#c07): Bei Strom zu 80 EUR/MWh kosten Energie und CO₂ 4,32 EUR/kg mit Elektrolyse, 3,01 EUR/kg mit Pyrolyse und 2,28 EUR/kg mit der Reformierung von Erdgas. Elektrolyse ist nur günstiger als Pyrolyse, wenn Strom weniger als 50 EUR/MWh kostet. Das war 2025 in 1 515 Stunden so.
+- [C08 Ein Wasserstoffkreislauf für Tests](https://errajat060.github.io/energy-modelling-projects/company-questions-2/de/#c08): Ein Tank für 321 kg fasst 7 Stunden volle Produktion. Damit laufen die Stacks in günstigen Stunden, und die Stromkosten sinken von 147.000 auf 80.000 EUR pro Jahr, verglichen mit einem Tank für 46 kg. Die Brennstoffzelle gibt etwa 31 % des Stroms zurück.
+- [C09 Wasserstoff für eine Bioraffinerie](https://errajat060.github.io/energy-modelling-projects/company-questions-2/de/#c09): 12 500 bis 19 000 t Wasserstoff pro Jahr, je nach Rohstoff. Aus Gas hergestellt verursacht das bis zu 171.000 t CO₂. Um alles zu ersetzen, braucht es etwa 167 MW Elektrolyseure. Das kostet 439 EUR pro t CO₂, wenn dieser Wasserstoff 5,5 EUR/kg kostet.
+- [C10 Was Verzögerungen beim Leitungsbau kosten](https://errajat060.github.io/energy-modelling-projects/company-questions-2/de/#c10): Ein Jahr Verzögerung kostet so viel wie 5 % höhere Baukosten. Mit den Kostensteigerungen früherer Projekte und bis zu vier Jahren Verzögerung liegen 8 von 10 Ergebnissen zwischen 0,15 und 0,29 EUR/kg. Geplant waren 0,17 EUR/kg.
+
+[Code und Daten auf GitHub](studies/c06-c10)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+19 Vergleiche, 19 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
 
 </details>
 

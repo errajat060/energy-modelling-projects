@@ -1,0 +1,87 @@
+[
+ {
+  "id": "C06",
+  "title": "A factory plant that could burn hydrogen",
+  "company_ref": "E.ON, heat and power plant in Neuss",
+  "country": "DE",
+  "tool": "Python, GAMS, Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de power prices",
+  "question": "E.ON and a cardboard factory in Neuss started a plant with 22 MW of power and 59 MW of heat in 2025. It runs on natural gas and can take 10 % hydrogen. When should such a plant run, and how much CO₂ do 10 % save?",
+  "result": "10 % hydrogen by volume saves only 3 % of the CO₂, because a cubic metre of hydrogen holds much less energy than one of natural gas. The plant is cheaper than a gas boiler once power costs more than 58 EUR/MWh. At the prices of 2025 it would run 7,905 hours.",
+  "limits": "Assumed: gas at 35 EUR/MWh, CO₂ at 80 EUR/t, a plant that uses 91 % of its fuel, a boiler with 92 %, steady heat demand, half load as the lowest load and 5,000 EUR per start. With these starts the plant starts 53 times per year, without start costs 231 times. Hydrogen would cost the same as gas with CO₂ at 1.7 EUR/kg. Grid fees and taxes are left out.",
+  "checks": {
+   "PASS": 3,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C07",
+  "title": "Electrolysis, pyrolysis or reforming",
+  "company_ref": "BASF, Ludwigshafen",
+  "country": "DE",
+  "tool": "Python, HiGHS, GAMS, Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de power prices",
+  "question": "BASF runs a 54 MW electrolyzer in Ludwigshafen and a test plant that splits methane into hydrogen and solid carbon. Which way has the lowest energy costs?",
+  "result": "With power at 80 EUR/MWh, energy and CO₂ cost 4.32 EUR/kg for electrolysis, 3.01 EUR/kg for pyrolysis and 2.28 EUR/kg for reforming natural gas. Electrolysis is cheaper than pyrolysis only when power costs less than 50 EUR/MWh. In 2025 that was the case in 1,515 hours.",
+  "limits": "BASF says that pyrolysis needs about one fifth of the electricity. Processes with plasma need up to 39 kWh/kg, and then the limit is 143 EUR/MWh. If the carbon sells for 200 EUR/t, it is 36 EUR/MWh. Assumed: gas at 35 EUR/MWh, CO₂ at 80 EUR/t and a yield of 90 %. Where the power comes from matters: with the German mix of 2025, electrolysis causes 18.6 kg of CO₂ per kg and reforming 9.0 kg. Both are equal at 166 g of CO₂ per kWh.",
+  "checks": {
+   "PASS": 6,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C08",
+  "title": "A hydrogen loop for tests",
+  "company_ref": "Bosch, 2.5 MW in Bamberg",
+  "country": "DE",
+  "tool": "Python, GAMS, Octave, CoolProp",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de power prices",
+  "question": "Bosch runs two electrolyzer stacks with 2.5 MW in Bamberg. The hydrogen goes into a tank with up to 50 bar and to a fuel cell, which sends power back. What does a larger tank bring?",
+  "result": "A tank for 321 kg holds 7 hours of full production. It lets the stacks run in cheap hours and cuts the power costs from 147,000 to 80,000 EUR per year, compared with a tank for 46 kg. The fuel cell gives back about 31 % of the power.",
+  "limits": "The volume of the real tank is not public, so 100 m³ is assumed. Also assumed: tests on working days from 8 to 16 h that use as much hydrogen as one stack makes, a fuel cell with 50 % efficiency and 25 EUR per start. Starts wear out the stacks: if one costs 100 EUR instead of nothing, the best plan has 340 instead of 685 starts, and power costs 10 % more. Prices are market prices of 2025 without fees.",
+  "checks": {
+   "PASS": 4,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C09",
+  "title": "Hydrogen for a biorefinery",
+  "company_ref": "Eni, biorefinery in Livorno",
+  "country": "IT",
+  "tool": "Python, HiGHS, GAMS, Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de power prices",
+  "question": "Eni is turning its refinery in Livorno into a biorefinery for 500,000 t of feed per year, with hydrogen made from natural gas. How much hydrogen is that, and what would it cost to avoid the CO₂?",
+  "result": "12,500 to 19,000 t of hydrogen per year, depending on the feed. Made from gas, this causes up to 171,000 t of CO₂. Replacing all of it takes about 167 MW of electrolyzers and costs 439 EUR per t of CO₂, if that hydrogen costs 5.5 EUR/kg.",
+  "limits": "The hydrogen demand of 2.5 to 3.8 % comes from a data sheet of the process, not from Eni. Assumed: the electrolyzers run 5,000 full hours and the plant uses a feed mix that needs less hydrogen. Choosing such a feed is the first step in the model, at 83 EUR per t of CO₂. This number depends on my assumption that the easier feed costs 15 EUR/t more.",
+  "checks": {
+   "PASS": 4,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C10",
+  "title": "What delays cost in a pipeline project",
+  "company_ref": "Saipem, hydrogen pipelines",
+  "country": "IT",
+  "tool": "Python, Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de power prices",
+  "question": "Saipem had its plans for hydrogen pipelines under the sea certified. Building long pipelines is risky. What is worse for the price of transport: a year of delay or higher building costs?",
+  "result": "One year of delay costs as much as 5 % higher building costs. With the overruns of past projects and up to four years of delay, 8 out of 10 results are between 0.15 and 0.29 EUR/kg. The plan was 0.17 EUR/kg.",
+  "limits": "The pipeline is the one from study C04: 1,900 km, 2 million t per year, without electricity. Overruns come from about 200 public oil and gas projects: 18 % on average with a spread of 29 %. For 400 pipelines the average was only 7 %. Assumed: 6 % interest, five years of building, a pipe that fills up over ten years, and a delay of zero to four years. In 82 % of the random runs the result was above the plan. This says nothing about a real project or about Saipem.",
+  "checks": {
+   "PASS": 2,
+   "FAIL": 0
+  }
+ }
+]

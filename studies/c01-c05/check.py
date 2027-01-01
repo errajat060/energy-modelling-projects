@@ -1,6 +1,7 @@
-"""Calculates C01 to C05 a second time with GAMS, Octave or MATLAB, CoolProp and another method in Python. Writes data/checks.json.
+"""Calculates C01 to C05 a second time with GAMS, Octave, MATLAB, CoolProp and another method in Python. Writes data/checks.json.
 
 Every line is a real comparison of two numbers. A missing program is reported as SKIP, never as PASS.
+MATLAB: run scripts/matlab_checks.m in MATLAB. It saves data/matlab.json, and this file compares it.
 """
 import json
 import shutil
@@ -15,7 +16,7 @@ import numpy as np
 import models as m
 
 HERE = Path(__file__).parent
-OCTAVE, GAMS = shutil.which("matlab") or shutil.which("octave"), shutil.which("gams")
+OCTAVE, GAMS = shutil.which("octave"), shutil.which("gams")
 WEEKS = 336                                     # hours that fit into the free GAMS licence
 
 
@@ -61,18 +62,25 @@ def main():
                 add(j[0], f"GAMS {j[3].upper()}", j[4], f.result(), j[5], j[6])
     else:
         skip("GAMS", "not installed")
-    if OCTAVE:
-        name = "MATLAB" if "matlab" in OCTAVE else "GNU Octave"
-        r = subprocess.run([OCTAVE, "-batch", "run('models/checks.m')"] if name == "MATLAB" else [OCTAVE, "--no-gui", "--quiet", "models/checks.m"], cwd=HERE, capture_output=True, text=True)
-        v = [float(x) for x in r.stdout.split()[-7:]] if r.returncode == 0 else [None] * 7
-        flex, one = res["C02"]["value"]["6"]["flex"], res["C05"]["size"]["1"]
-        ref = [("C02", "EUR per year at 6 EUR/kg, best load of every hour", flex["margin"], 1e-6), ("C02", "running hours per year", flex["hours"], 1e-9), ("C02", "EUR/kg at half load", res["C02"]["steady"]["0.5"]["total"], 1e-7),
-               ("C03", "break-even price of hydrogen in EUR/kg", res["C03"]["breakeven_h2"]["35|120"], 1e-7), ("C04", "bar before the next compressor", res["C04"]["flows"]["4"]["p2_bar"], 1e-6),
-               ("C05", "TWh used by 1 GW", one["twh"], 1e-6), ("C05", "EUR/kg with 1 GW", one["eur_kg"], 1e-6)]
+    flex, one = res["C02"]["value"]["6"]["flex"], res["C05"]["size"]["1"]
+    ref = [("C02", "EUR per year at 6 EUR/kg, best load of every hour", flex["margin"], 1e-6), ("C02", "running hours per year", flex["hours"], 1e-9), ("C02", "EUR/kg at half load", res["C02"]["steady"]["0.5"]["total"], 1e-7),
+           ("C03", "break-even price of hydrogen in EUR/kg", res["C03"]["breakeven_h2"]["35|120"], 1e-7), ("C04", "bar before the next compressor", res["C04"]["flows"]["4"]["p2_bar"], 1e-6),
+           ("C05", "TWh used by 1 GW", one["twh"], 1e-6), ("C05", "EUR/kg with 1 GW", one["eur_kg"], 1e-6)]
+
+    def seven(name, v):
         for (s, what, reference, tol), x in zip(ref, v):
             add(s, name, what, x, reference, tol)
+
+    if OCTAVE:
+        r = subprocess.run([OCTAVE, "--no-gui", "--quiet", "models/checks.m"], cwd=HERE, capture_output=True, text=True)
+        seven("GNU Octave", [float(x) for x in r.stdout.split()[-7:]] if r.returncode == 0 else [None] * 7)
     else:
-        skip("MATLAB or Octave", "not installed")
+        skip("GNU Octave", "not installed")
+    saved = HERE / "data" / "matlab.json"
+    if saved.exists():
+        seven("MATLAB", json.loads(saved.read_text())["values"])
+    else:
+        skip("MATLAB", "not run yet, start scripts/matlab_checks.m in MATLAB")
     add("C01", "Python, HiGHS", "t of store, whole year, 600 MW wind", m.store_lp(600, 2.0, cf), m.store(600, 2.0, cf), 1e-6)
     b = res["C03"]["blend"]
     add("C03", "Python, by hand", "cost of the small blending test, 60 gas and 40 hydrogen", 60 * 45 + 40 * 95, b["cost"], 1e-9)
@@ -85,8 +93,6 @@ def main():
         add("C04", "CoolProp", "MW of one compressor station, real gas", q * work / m.ETA / 1e6, m.compressor(q, p2), .02)
     except ImportError:
         skip("CoolProp", "not installed")
-    if not (OCTAVE and "matlab" in OCTAVE):
-        skip("MATLAB", "not installed on this computer, the same file was run with Octave")
     (HERE / "data" / "checks.json").write_text(json.dumps(rows, indent=1) + "\n")
     for r in rows:
         print(f'{r["result"]:5}{r["study"]:5}{r["program"]:18}{r["what"]:60}{r.get("value", "")} {r.get("python", "")}')

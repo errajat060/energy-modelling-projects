@@ -111,7 +111,7 @@
   "study": "C02",
   "program": "GNU Octave",
   "what": "EUR/kg at half load",
-  "value": 4.44955263,
+  "value": 4.449552632,
   "python": 4.449552631578947,
   "tolerance": 1e-07,
   "result": "PASS"
@@ -120,7 +120,7 @@
   "study": "C03",
   "program": "GNU Octave",
   "what": "break-even price of hydrogen in EUR/kg",
-  "value": 2.87948889,
+  "value": 2.879488889,
   "python": 2.8794888888888885,
   "tolerance": 1e-07,
   "result": "PASS"
@@ -129,7 +129,7 @@
   "study": "C04",
   "program": "GNU Octave",
   "what": "bar before the next compressor",
-  "value": 74.99528064,
+  "value": 74.995280642,
   "python": 74.99528064190123,
   "tolerance": 1e-06,
   "result": "PASS"
@@ -138,7 +138,7 @@
   "study": "C05",
   "program": "GNU Octave",
   "what": "TWh used by 1 GW",
-  "value": 1.42598684,
+  "value": 1.425986842,
   "python": 1.425986842105263,
   "tolerance": 1e-06,
   "result": "PASS"
@@ -147,10 +147,16 @@
   "study": "C05",
   "program": "GNU Octave",
   "what": "EUR/kg with 1 GW",
-  "value": 9.35136373,
+  "value": 9.351363733,
   "python": 9.351363733475917,
   "tolerance": 1e-06,
   "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "MATLAB",
+  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
+  "result": "SKIP"
  },
  {
   "study": "C01",
@@ -187,11 +193,5 @@
   "python": 13.514467501666248,
   "tolerance": 0.02,
   "result": "PASS"
- },
- {
-  "study": "all",
-  "program": "MATLAB",
-  "what": "not installed on this computer, the same file was run with Octave",
-  "result": "SKIP"
  }
 ]
