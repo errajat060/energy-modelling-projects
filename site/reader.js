@@ -7,11 +7,24 @@ function devanagari(text){
     .replace(/[ਁ-੍]/g,c=>String.fromCharCode(c.charCodeAt(0)-256))
     .replace(/%/g,' प्रतिशत').replace(/EUR\/MWh/g,'यूरो').replace(/EUR/g,'यूरो').replace(/(\d),(\d)/g,'$1$2').normalize('NFC');
 }
+const FEMALE_VOICE_NAMES={
+  en:['samantha','karen','moira','tessa','fiona','victoria','zira','aria','jenny','hazel','sonia','serena','kate','ava','amy','susan','emma','libby','eloise','nicky'],
+  de:['anna','hedda','katja','vicki','marlene','petra','yvonne','steffi','amala','katrin','kathrin'],
+  it:['alice','federica','elsa','lucia','bianca','paola','sofia','carla','sara','monica','silvia'],
+  hi:['lekha','aditi','swara','raveena','kalpana','neerja','veena','kajal'],
+  pa:['simran','jasleen','harleen','navdeep']
+};
+function isLikelyFemaleVoice(voice,lang){
+  const name=voice.name.toLowerCase();
+  if(/\b(female|woman|girl)\b/.test(name))return true;
+  return (FEMALE_VOICE_NAMES[lang]||[]).some(candidate=>new RegExp('(^|[^a-z])'+candidate+'([^a-z]|$)','i').test(name));
+}
 function preferredVoice(voices,lang){
   const matching=voices.filter(v=>new RegExp('^'+lang+'([-_]|$)','i').test(v.lang));
-  const score=v=>(lang==='en'&&/^en[-_]gb$/i.test(v.lang)?100:0)+
-    (lang==='pa'&&/^pa[-_]in$/i.test(v.lang)?10:0)+
-    (/premium|enhanced|natural|neural|siri|google/i.test(v.name)?4:0)+(v.localService?1:0);
+  const score=v=>(isLikelyFemaleVoice(v,lang)?100:0)+
+    (lang==='en'&&/^en[-_]gb$/i.test(v.lang)?12:0)+
+    (lang==='pa'&&/^pa[-_]in$/i.test(v.lang)?12:0)+
+    (/premium|enhanced|natural|neural/i.test(v.name)?4:0)+(v.localService?1:0);
   return matching.sort((a,b)=>score(b)-score(a))[0];
 }
 (()=>{
@@ -37,7 +50,7 @@ function preferredVoice(voices,lang){
     const b=blocks[at],parts=[...b.querySelectorAll(':scope>b,:scope>span')],text=parts.length?[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(W.lang==='pa'?'। ':'. '):b.getAttribute('aria-label')||b.textContent;
     const L=text.replace(/\s+/g,' ').split(/(?<=[।?!]|[^\d\s]{2}\.)\s+/).filter(x=>/[^\s।?]/.test(x));let i=0;
     const next=()=>{if(me!==run)return;if(i>=L.length){if(at<blocks.length-1){at++;speak()}else{at=0;pause()}return}
-      const u=new SpeechSynthesisUtterance(W.lang!=='pa'||pa?L[i]:devanagari(L[i])),v=pa||hi;i++;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):W.lang==='pa'?'hi-IN':W.lang;u.rate=slow?.7:.92;u.onend=next;u.onerror=()=>{if(me===run)pause()};s.speak(u)};
+      const u=new SpeechSynthesisUtterance(W.lang!=='pa'||pa?L[i]:devanagari(L[i])),v=pa||hi;i++;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):W.lang==='pa'?'hi-IN':W.lang;u.rate=slow?.65:.82;u.onend=next;u.onerror=()=>{if(me===run)pause()};s.speak(u)};
     next()};
   const go=n=>{at=Math.min(Math.max(n,0),blocks.length-1);if(on)speak();else{paint();mark()}};
   $('rd-say').onclick=()=>{bar.hidden=false;document.body.classList.add('reading');collect();at=0;speak();$('rd-play').focus({preventScroll:true})};

@@ -70,10 +70,29 @@ const german = {lang: 'de-DE', name: 'German Natural', localService: true};
   assert.equal(app.spoken[0].voice, hindi);
   assert.match(app.spoken[0].text, /[\u0900-\u097f]/);
   assert.doesNotMatch(app.spoken[0].text, /[\u0a00-\u0a7f]/);
-  assert.match(b.status.textContent, /approximate/);
+  assert.match(b.status.textContent, /approximation/);
+  assert.match(b.status.textContent, /Doaba accent/);
   app.spoken[0].onerror();
   assert.equal(b.attrs['aria-pressed'], 'false');
   assert.match(b.status.textContent, /could not play/);
+}
+{
+  const female = [
+    {lang: 'en-US', name: 'Samantha'},
+    {lang: 'de-DE', name: 'Anna'},
+    {lang: 'it-IT', name: 'Alice'},
+    {lang: 'pa-IN', name: 'Punjabi Female'},
+    {lang: 'hi-IN', name: 'Lekha'},
+  ];
+  for (const [lang, voice] of [['en', female[0]], ['de', female[1]], ['it', female[2]], ['pa', female[3]], ['hi', female[4]]]) {
+    const app = setup([{lang: voice.lang, name: 'Default Voice'}, voice]);
+    assert.equal(app.context.preferredVoice([ {lang: voice.lang, name: 'Default Voice'}, voice ], lang), voice);
+  }
+}
+{
+  const app = setup([hindi]), b = app.button('pa');
+  app.click(b);
+  assert.equal(app.spoken[0].rate, .8);
 }
 {
   const app = setup([hindi, {lang: 'de-DE', name: 'German'}, german]), b = app.button('de');

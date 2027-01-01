@@ -72,13 +72,27 @@ class PortfolioTests(unittest.TestCase):
 
     def test_top_list_includes_every_entry(self):
         page = build.build()
-        section = page.split('<section class="top-projects"', 1)[1].split('</section>', 1)[0]
+        section = page.split('<details class="top-projects"', 1)[1].split('</details>', 1)[0]
         expected = {p[3] for p in build.PROJECTS} | {c["a"] for c in build.studies() + build.cases()}
         for entry in expected:
             self.assertIn(f'href="#{entry}"', section)
         self.assertEqual(section.count('<li>'), 33)
         self.assertIn("Case studies of other companies (6)", section)
+        self.assertIn("Show full list", section)
+        self.assertNotIn("<details class=\"top-projects\" open", page)
         self.assertNotIn('class="studio-wave"', page)
+
+    def test_energy_map_opens_the_matching_project_cards(self):
+        page = build.build()
+        section = page.split('class="wrap system-map"', 1)[1].split('</section>', 1)[0]
+        targets = ("electrolyzer-day-ahead-market-2025", "alkaline-electrolysis-plant-balance",
+                   "solar-hydrogen-microgrid-sizing", "hydrogen-pipeline-vs-onsite-germany",
+                   "hydrogen-dri-steel-balance")
+        for target in targets:
+            with self.subTest(target=target):
+                self.assertIn(f'href="#{target}"', section)
+                self.assertIn(f'id="{target}"', page)
+        self.assertIn("not a live process simulation", section)
 
     def test_additional_software_links_show_the_evidence(self):
         page = build.build()
