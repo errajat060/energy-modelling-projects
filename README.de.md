@@ -43,7 +43,7 @@ Elf Projektseiten gibt es auf Deutsch, die anderen drei auf Englisch.
 - [Welche Kraftwerke werden gebaut, wenn CO₂ einen Preis bekommt?](https://github.com/errajat060/co2-price-investment-gams) Von 0 auf 80 EUR/t verschwindet die Braunkohle, und die Emissionen sinken um 96 % (eigene Beispieldaten).
 - [Wie groß muss ein Inselnetz mit Solarstrom und Wasserstoff sein?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/de/) 31 kW Solarmodule für eine Spitze von 6 kW.
 
-## Fünf neue kleine Modelle
+## Acht neue kleine Modelle
 
 Erste Abschätzungen mit wenigen Eingangsdaten, noch ohne Arbeitspapier.
 
@@ -52,6 +52,9 @@ Erste Abschätzungen mit wenigen Eingangsdaten, noch ohne Arbeitspapier.
 - [Wasserstoff in einem flüssigen Träger](https://errajat060.github.io/energy-modelling-projects/#study-carrier): Ohne Abwärme spart er keine Energie: Das Freisetzen braucht 10,0 kWh/kg Wärme, mehr als der ganze Diesel für 300 km.
 - [Methanol aus Wasserstoff](https://errajat060.github.io/energy-modelling-projects/#study-methanol): Ein Puffer für 12 Stunden senkt die Stromkosten von 897 auf 615 EUR pro t Methanol, bei einem Reaktor mit ständiger Volllast.
 - [Windstrom ohne Kabel](https://errajat060.github.io/energy-modelling-projects/#study-wind): Ein Windpark mit 1000 MW und einem Kabel für 700 MW verliert etwa 777 GWh pro Jahr, 16 % seines Stroms.
+- [Kosten für grünen Wasserstoff](https://errajat060.github.io/energy-modelling-projects/#study-green-hydrogen-cost-sensitivity): Im Beispiel kostet Wasserstoff 4,64 EUR/kg: 1,13 für die Anlage, 0,39 für den Betrieb und 3,12 für Strom.
+- [Wasserstoff in Stufen verdichten](https://errajat060.github.io/energy-modelling-projects/#study-hydrogen-compression-staging): Von 30 auf 350 bar braucht die Rechnung 1,64 kWh/kg in einer Stufe und 1,27 in drei Stufen.
+- [Batterie oder Wasserstoffspeicher](https://errajat060.github.io/energy-modelling-projects/#study-battery-vs-hydrogen-storage): Bei 2 Stunden kostet die Batterie 0,78 EUR/kWh und Wasserstoff 2,82. Bei 24 Stunden sind es 0,67 und 0,36.
 
 ## Sechs echte Projekte, nachgerechnet
 

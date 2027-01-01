@@ -14,7 +14,7 @@ from newyear import new_year
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
-from languages import LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, signs, switch
+from languages import DE, LANGUAGES, OFFICIAL_EN, alternates, official_links, readme, short_page, signs, switch
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
@@ -24,6 +24,10 @@ from scenes import scenes
 HERE = Path(__file__).resolve().parent
 GIT = "https://github.com/errajat060/"
 WEB = "https://errajat060.github.io/"
+AUDIO_TEXT = {
+    "de": {**DE["projects"], **DE["studies"], **DE["cases"]},
+    "pa": {**PA["projects"], **PA["studies"], **PA["cases"]},
+}
 # topic, question, answer, repository, has a live page, has a paper
 PROJECTS = [
     ("hydrogen", "What is a flexible electrolyzer worth on the German power market?", "The hydrogen cost falls from 6.24 to 5.84 EUR/kg at the prices of 2025.", "electrolyzer-day-ahead-market-2025", 1, 1),
@@ -85,7 +89,7 @@ OTHER_PAPER = {"risk-averse-investment-planner-gams": (GIT + "risk-averse-invest
 SKILLS = [
     ("Optimization", "Linear, mixed-integer and nonlinear models of plants and power systems, in Python, MATLAB and GAMS", "Electrolyzer sizing over 8760 hours", GIT + "electrolyzer-day-ahead-market-2025"),
     ("Comparing solvers", "Eight models solved again with CPLEX, HiGHS, CBC and others, with the same lowest cost each time", "Table of solvers", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
-    ("Storage and dispatch", "Two storage models over all 8760 hours of 2025, solved in Python and checked with six GAMS solvers", "Five new models", "#new"),
+    ("Storage and dispatch", "Two storage models over all 8760 hours of 2025, solved in Python and checked with six GAMS solvers", "Eight new models", "#new"),
     ("Decisions under uncertainty", "Two-stage stochastic investment planning with CVaR in GAMS", "Risk-averse planner", GIT + "risk-averse-investment-planner-gams"),
     ("Checking results", "The same model written in Python, MATLAB and GAMS, with the answers compared by tests", "Pipeline study", GIT + "hydrogen-pipeline-vs-onsite-germany"),
     ("Studying real projects", "Published facts of six hydrogen projects in Germany and Italy, with sources and one check calculation each", "Six case studies", "#real"),
@@ -99,12 +103,19 @@ SKILLS = [
 # software, a file that shows it. Programs without a free logo get a letter tile.
 EL = GIT + "electrolyzer-day-ahead-market-2025/blob/main/"
 SOFTWARE = [
-    ("python", "Python", EL + "python/model.py"), ("", "MATLAB", EL + "matlab/model.m"),
+    ("python", "Python", GIT + "energy-modelling-projects/blob/main/studies/models.py"), ("", "MATLAB", EL + "matlab/model.m"),
     ("", "GAMS", GIT + "risk-averse-investment-planner-gams"), ("", "HiGHS solver", GIT + "offshore-wind-hydrogen-water"), ("", "CPLEX solver", GIT + "solar-hydrogen-microgrid-sizing"),
     ("numpy", "NumPy", GIT + "electrolyzer-waste-heat-district-energy"), ("scipy", "SciPy", GIT + "solar-hydrogen-microgrid-sizing"),
     ("pandas", "pandas", GIT + "italy-h2-valley-rail-refueling-opt"), ("plotly", "Plotly", WEB + "alkaline-electrolysis-plant-balance/"),
     ("jupyter", "Jupyter", EL + "notebook.ipynb"), ("", "Excel", EL + "results/calculator.xlsx"), ("latex", "LaTeX", EL + "paper/paper.tex"),
+    ("", "HTML", GIT + "energy-modelling-projects/blob/main/site/template.html"),
+    ("", "CSS", GIT + "energy-modelling-projects/blob/main/site/tool.css"),
     ("javascript", "JavaScript", GIT + "energy-modelling-projects/blob/main/site/template.html"),
+    ("", "WebGL", GIT + "energy-modelling-projects/blob/main/site/template.html"),
+    ("", "SVG", GIT + "energy-modelling-projects/blob/main/site/scenes.py"),
+    ("", "unittest", GIT + "energy-modelling-projects/blob/main/tests/test_portfolio.py"),
+    ("", "Git", GIT + "energy-modelling-projects/blob/main/.github/workflows/deploy.yml"),
+    ("", "VS Code", "https://github.dev/errajat060/energy-modelling-projects"),
     ("githubactions", "GitHub Actions", GIT + "energy-modelling-projects/tree/main/.github/workflows"),
 ]
 GROUPS = [
@@ -112,6 +123,23 @@ GROUPS = [
     ("thermal", "Thermal projects", "Heat balances, waste heat and temperature."),
     ("power", "Power system projects", "Which plants to build, and for which demand."),
 ]
+
+RELATED = {
+    "electrolyzer-day-ahead-market-2025": ("high-pressure-aem-stack-design", "pem-electrolyzer-model", "study-green-hydrogen-cost-sensitivity"),
+    "high-pressure-aem-stack-design": ("electrolyzer-day-ahead-market-2025", "metal-hydride-compressor-screening", "study-hydrogen-compression-staging"),
+    "pem-electrolyzer-model": ("alkaline-electrolysis-plant-balance", "electrolyzer-waste-heat-district-energy", "hydrogen-pipeline-vs-onsite-germany"),
+    "offshore-wind-hydrogen-water": ("hydrogen-pipeline-vs-onsite-germany", "solar-hydrogen-microgrid-sizing", "study-wind"),
+    "hydrogen-pipeline-vs-onsite-germany": ("solar-hydrogen-microgrid-sizing", "electrolyzer-day-ahead-market-2025", "study-cavern"),
+    "hydrogen-dri-steel-balance": ("electrolyzer-day-ahead-market-2025", "co2-price-investment-gams", "study-methanol"),
+    "italy-h2-valley-rail-refueling-opt": ("solar-hydrogen-microgrid-sizing", "hydrogen-pipeline-vs-onsite-germany", "study-battery-vs-hydrogen-storage"),
+    "electrolyzer-waste-heat-district-energy": ("alkaline-electrolysis-plant-balance", "metal-hydride-compressor-screening", "study-carrier"),
+    "metal-hydride-compressor-screening": ("compressed-hydrogen-bunkering", "electrolyzer-waste-heat-district-energy", "study-hydrogen-compression-staging"),
+    "alkaline-electrolysis-plant-balance": ("pem-electrolyzer-model", "electrolyzer-day-ahead-market-2025", "study-green-hydrogen-cost-sensitivity"),
+    "compressed-hydrogen-bunkering": ("metal-hydride-compressor-screening", "hydrogen-pipeline-vs-onsite-germany", "study-hydrogen-compression-staging"),
+    "risk-averse-investment-planner-gams": ("co2-price-investment-gams", "hydrogen-pipeline-vs-onsite-germany", "study-battery-vs-hydrogen-storage"),
+    "co2-price-investment-gams": ("risk-averse-investment-planner-gams", "hydrogen-dri-steel-balance", "solar-hydrogen-microgrid-sizing"),
+    "solar-hydrogen-microgrid-sizing": ("offshore-wind-hydrogen-water", "hydrogen-pipeline-vs-onsite-germany", "study-battery-vs-hydrogen-storage"),
+}
 
 
 # simple signs for the tab bar on a phone, drawn for this page
@@ -190,6 +218,16 @@ def tags(topic, repo):
     return found + [topic] * (topic != "hydrogen")
 
 
+def related_links(repo, include_parent=False):
+    names = {project[3]: SHORT[project[3]] for project in PROJECTS}
+    supplements = studies() + cases()
+    names.update({item["a"]: item["s"] for item in supplements})
+    targets = ([repo] if include_parent else []) + list(RELATED[repo])
+    targets += [item["a"] for item in supplements if item["r"] == repo]
+    links = "".join(f'<li><a href="{"hub/" if target.startswith(("study-", "case-")) else ""}#{target}">{html.escape(names[target])}</a></li>' for target in dict.fromkeys(targets))
+    return f'<h3>Related projects and studies</h3><ul class="find related">{links}</ul>'
+
+
 def bibtex(repo, paper):
     data = PAPERS[repo]
     year, month, _ = data["date"].split("-")
@@ -217,6 +255,7 @@ def card(topic, question, answer, repo, page, paper):
     links += [link(*OTHER_PAPER[repo])] if repo in OTHER_PAPER else []
     links += [link(GIT + repo, "GitHub repo")] + [link(f"{GIT}{repo}/actions", "Test runs")]
     links.append(f'<button type="button" class="btn" data-bib="{repo}">Copy BibTeX{about}</button>')
+    links.extend(audio_buttons(repo, question))
     keys = tags(topic, repo)
     anchor = "dispatch" if repo.startswith("italy") else "try"
     test = (f'<p class="live4"><b>Test the model live</b>' + "".join(f'<a href="{WEB}{repo}/{c}#{anchor}" lang="{l}" hreflang="{l}">{n}{about}</a>'
@@ -227,9 +266,7 @@ def card(topic, question, answer, repo, page, paper):
              f'<div class="act">{"".join(links)}<a class="btn" href="{CONTACT[2][2]}">ResearchGate</a></div>{test}',
              f'<h3>{"Abstract" if paper else "About"}</h3><p>{esc(data["abstract"])}</p>',
              f'<h3>Key results</h3><ul class="find">{"".join(f"<li>{esc(r)}</li>" for r in data["results"])}</ul>']
-    more = [c for c in studies() + cases() if c["r"] == repo]
-    if more:
-        parts.append("<h3>More on this topic</h3>" + "".join(f'<p><a href="hub/#{c["a"]}">{esc(c["t"])}</a> {c["y"]}: {esc(c["s"])}.</p>' for c in more))
+    parts.append(related_links(repo))
     if data["equations"]:
         parts.append("<h3>In one equation</h3>" if len(data["equations"]) == 1 else "<h3>The main equations</h3>")
         parts += [f'<div class="eq" tabindex="0" role="group" aria-label="Equation">{m}</div><p>{esc(t)}</p>' for m, t in data["equations"]]
@@ -465,6 +502,13 @@ def plain(text):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))).replace(" .", ".").replace(" ,", ",").strip()
 
 
+def audio_buttons(key, title):
+    return [
+        f'<button type="button" class="btn listen" data-speak="{key}" data-language="pa" aria-label="ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ: {html.escape(title)}">ਪੰਜਾਬੀ ਸੁਣੋ</button>',
+        f'<button type="button" class="btn listen" data-speak="{key}" data-language="de" aria-label="Auf Deutsch anhören: {html.escape(title)}">Deutsch hören</button>',
+    ]
+
+
 PLAY = '<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1.5 1.2v11.6L11.8 7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
 ARROW = '<svg class="ar" width="36" height="36" viewBox="-8 -8 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>'
 
@@ -473,15 +517,18 @@ def case_card(c):
     """The same card as for a project. The label says that the project belongs to others, and there is no paper to cite."""
     esc, name, case = html.escape, c["a"], c["y"] == "Case study"
     word = "My check" if case else "Limits"
+    code = c.get("q", "site/cases.py" if case else "studies/models.py")
     by = (f"Case study by Rajat Kumar. The project belongs to other companies, and I am not part of it. Facts as of {AS_OF}." if case else
           f"Small model by Rajat Kumar, solved in {c['o']} on {AS_OF}. A first estimate without a paper.")
     about = f'<span class="sr"> for: {esc(c["t"])}</span>'
     links = (f'<button type="button" class="btn watch" data-watch="{name}">{PLAY}Watch{about}</button>'
-             f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/{"site/cases.py" if case else "studies/models.py"}">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>')
+             f'<a class="btn" href="{GIT}energy-modelling-projects/blob/main/{code}">View code{about}</a><a class="btn" href="hub/#{name}">Open in the hub{about}</a>'
+             + "".join(audio_buttons(c["i"], c["t"])))
     sources = "".join(f'<li><a href="{url}">{esc(text)}</a></li>' for text, url in c["l"])
     panel = (f'<h2 id="pt" tabindex="-1">{esc(c["s"])}</h2><p class="by">{by}</p>'
              f'<div class="act">{links}</div><h3>{esc(c["t"])}</h3><ul class="find">{"".join(f"<li>{esc(x)}</li>" for x in c["f"])}</ul>'
-             f'<h3>{word}</h3><p>{esc(c["k"])}</p><h3>{"My model that fits" if case else "Larger model on this topic"}</h3><p><a href="{GIT}{c["r"]}">{esc(c["n"])}</a></p><h3>Sources</h3><ul class="find">{sources}</ul>')
+             f'<h3>{word}</h3><p>{esc(c["k"])}</p><h3>{"My model that fits" if case else "Larger model on this topic"}</h3><p><a href="{GIT}{c["r"]}">{esc(c["n"])}</a></p><h3>Sources</h3><ul class="find">{sources}</ul>'
+             + related_links(c["r"], include_parent=True))
     return (f'<article class="card" id="{name}" data-t="{"real" if case else "new"}" data-k="{esc(("case study real project " if case else "new small model ") + c["s"] + " " + c["o"])}">'
             f'<div class="hd"><p class="meta"><b>{c["y"]}</b><span>{c["o"]}</span></p>'
             f'<div class="do"><button type="button" class="round" data-save aria-pressed="false" title="Save" aria-label="Save: {esc(c["t"])}">{SAVE}</button>'
@@ -493,7 +540,7 @@ def case_card(c):
 def study_group():
     text = "Small models with few inputs, solved with the real power prices of 2025 where prices matter. First estimates, without papers. Try the sliders on each card."
     cards = "\n".join(case_card(c) for c in studies())
-    return f'<div class="group" id="new"><div class="head"><h3>Five new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
+    return f'<div class="group" id="new"><div class="head"><h3>Eight new models</h3><p>{text}</p></div>\n<div class="grid">\n<div class="cols">\n{cards}\n</div></div></div>'
 
 
 def rounded(x):
@@ -532,7 +579,10 @@ def cases():
 
 def studies():
     """The small models in studies/, with the same fields as the case studies."""
-    return [{"a": "study-" + i, "y": "New model", "i": i, "s": s, "o": tools, "t": t, "f": facts, "k": limits, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": STUDY_TOOLS[i], "r": repo}
+    code = {"green-hydrogen-cost-sensitivity": "studies/green-hydrogen-cost-sensitivity/lcoh.py",
+            "hydrogen-compression-staging": "studies/hydrogen-compression-staging/compression.py",
+            "battery-vs-hydrogen-storage": "studies/battery-vs-hydrogen-storage/storage.py"}
+    return [{"a": "study-" + i, "y": "New model", "i": i, "s": s, "o": tools, "t": t, "f": facts, "k": limits, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": STUDY_TOOLS[i], "r": repo, "q": code.get(i, "studies/models.py")}
             for i, s, tools, t, facts, limits, sources, repo, drawing, steps in STUDIES]
 
 
@@ -621,6 +671,7 @@ def build():
                        "@DROP": "".join(f'<a href="#{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in DOCK) + "<hr>" + "".join(f'<a href="{to}">{icon(ICON[k], 20)}{name}</a>' for k, name, to in TOOL_LINKS) + "<hr>" + "".join(contact(*c) for c in CONTACT),
                        "@SOFTWARE": "".join(software(*s) for s in SOFTWARE),
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
+                       "@AUDIO_DATA": json.dumps(AUDIO_TEXT, ensure_ascii=False, separators=(",", ":")),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():

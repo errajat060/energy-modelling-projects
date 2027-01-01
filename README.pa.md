@@ -43,7 +43,7 @@
 - [ਜੇ ਧੂੰਏਂ ਦੀ ਕੀਮਤ ਦੇਣੀ ਪਵੇ ਤਾਂ ਕਿਹੜੇ ਬਿਜਲੀ ਘਰ ਬਣਨਗੇ?](https://github.com/errajat060/co2-price-investment-gams) ਗੰਦੇ ਕੋਲੇ ਵਾਲੇ ਬਿਜਲੀ ਘਰ ਬੰਦ ਹੋ ਜਾਂਦੇ ਨੇ, ਤੇ ਮਿਸਾਲ ’ਚ ਧੂੰਆਂ 96 % ਘਟਦਾ ਆ।
 - [ਕੀ ਕੋਈ ਥਾਂ ਸਿਰਫ਼ ਸੂਰਜ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਨਾਲ ਚੱਲ ਸਕਦੀ ਆ?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/pa/) ਹਾਂ। ਦਿਨ ’ਚ ਸੂਰਜ ਦੀ ਬਿਜਲੀ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣਦੀ ਆ, ਤੇ ਰਾਤ ਨੂੰ ਉਹੀ ਬਿਜਲੀ ਦਿੰਦੀ ਆ। ਮਿਸਾਲ ’ਚ 31 ਕਿਲੋਵਾਟ ਦੇ ਸੋਲਰ ਪੈਨਲ ਚਾਹੀਦੇ ਨੇ।
 
-## ਪੰਜ ਨਵੇਂ ਛੋਟੇ ਪ੍ਰੋਜੈਕਟ
+## ਅੱਠ ਨਵੇਂ ਛੋਟੇ ਪ੍ਰੋਜੈਕਟ
 
 ਇਹ ਪਹਿਲੇ ਅੰਦਾਜ਼ੇ ਨੇ।
 
@@ -52,6 +52,9 @@
 - [ਤੇਲ ਵਰਗੇ ਤਰਲ ’ਚ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/#study-carrier): ਇਸ ਤਰ੍ਹਾਂ ਗੈਸ ਟਰੱਕ ’ਤੇ ਸੌਖੀ ਜਾਂਦੀ ਆ, ਪਰ ਵਾਪਸ ਕੱਢਣ ਲਈ ਬਹੁਤ ਗਰਮੀ ਲੱਗਦੀ ਆ।
 - [ਹਾਈਡ੍ਰੋਜਨ ਤੋਂ ਮੀਥੇਨੌਲ](https://errajat060.github.io/energy-modelling-projects/#study-methanol): ਮੀਥੇਨੌਲ ਇੱਕ ਤਰਲ ਬਾਲਣ ਆ। 12 ਘੰਟਿਆਂ ਦਾ ਛੋਟਾ ਗੋਦਾਮ ਬਿਜਲੀ ਦਾ ਖ਼ਰਚਾ ਕਾਫ਼ੀ ਘਟਾ ਦਿੰਦਾ ਆ।
 - [ਜਦੋਂ ਹਵਾ ਦੀ ਬਿਜਲੀ ਲਈ ਤਾਰ ਛੋਟੀ ਪੈ ਜਾਵੇ](https://errajat060.github.io/energy-modelling-projects/#study-wind): ਤੇਜ਼ ਹਵਾ ’ਚ ਤਾਰ ਸਾਰੀ ਬਿਜਲੀ ਨਹੀਂ ਲਿਜਾ ਸਕਦੀ। ਮਿਸਾਲ ’ਚ 16 % ਬਿਜਲੀ ਬੇਕਾਰ ਜਾਂਦੀ ਆ। ਉਸ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣ ਸਕਦੀ ਆ।
+- [ਹਰੀ ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਖ਼ਰਚਾ](https://errajat060.github.io/energy-modelling-projects/#study-green-hydrogen-cost-sensitivity): ਇਸ ਮਿਸਾਲ ’ਚ ਇੱਕ ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ 4.64 ਯੂਰੋ ਦੀ ਪੈਂਦੀ ਆ: 1.13 ਕਾਰਖ਼ਾਨੇ ਦਾ, 0.39 ਚਲਾਉਣ ਦਾ ਤੇ 3.12 ਬਿਜਲੀ ਦਾ ਖ਼ਰਚਾ।
+- [ਹਾਈਡ੍ਰੋਜਨ ਨੂੰ ਪੜਾਅਵਾਰ ਦਬਾਉਣਾ](https://errajat060.github.io/energy-modelling-projects/#study-hydrogen-compression-staging): 30 ਤੋਂ 350 ਬਾਰ ਤੱਕ ਗੈਸ ਦਬਾਉਣ ’ਚ ਇੱਕ ਪੜਾਅ ’ਤੇ 1.64 ਤੇ ਤਿੰਨ ਪੜਾਅ ’ਤੇ 1.27 kWh/kg ਬਿਜਲੀ ਲੱਗਦੀ ਆ।
+- [ਬੈਟਰੀ ਜਾਂ ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਗੋਦਾਮ](https://errajat060.github.io/energy-modelling-projects/#study-battery-vs-hydrogen-storage): 2 ਘੰਟਿਆਂ ਲਈ ਬੈਟਰੀ ਦਾ ਖ਼ਰਚਾ 0.78 ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦਾ 2.82 EUR/kWh ਆ। 24 ਘੰਟਿਆਂ ਲਈ 0.67 ਤੇ 0.36 ਆ।
 
 ## ਛੇ ਅਸਲੀ ਪ੍ਰੋਜੈਕਟ
 

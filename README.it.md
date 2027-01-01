@@ -43,7 +43,7 @@ Undici pagine dei progetti sono in italiano, le altre tre in inglese.
 - [Quali centrali si costruiscono quando la CO₂ ha un prezzo?](https://github.com/errajat060/co2-price-investment-gams) Da 0 a 80 EUR/t la lignite scompare e le emissioni calano del 96 % (dati di esempio miei).
 - [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://errajat060.github.io/solar-hydrogen-microgrid-sizing/it/) 31 kW di pannelli solari per un picco di 6 kW.
 
-## Cinque nuovi piccoli modelli
+## Otto nuovi piccoli modelli
 
 Prime stime con pochi dati, per ora senza articolo.
 
@@ -52,6 +52,9 @@ Prime stime con pochi dati, per ora senza articolo.
 - [Idrogeno in un vettore liquido](https://errajat060.github.io/energy-modelling-projects/#study-carrier): Senza calore di scarto non fa risparmiare energia: liberare l’idrogeno richiede 10,0 kWh/kg di calore, più di tutto il gasolio per 300 km.
 - [Metanolo da idrogeno](https://errajat060.github.io/energy-modelling-projects/#study-methanol): Un accumulo di 12 ore riduce il costo dell’elettricità da 897 a 615 EUR per t di metanolo, con un reattore sempre a pieno carico.
 - [Energia eolica senza cavo](https://errajat060.github.io/energy-modelling-projects/#study-wind): Un parco eolico da 1000 MW con un cavo da 700 MW perde circa 777 GWh all’anno, il 16 % della sua energia.
+- [Costo dell’idrogeno verde](https://errajat060.github.io/energy-modelling-projects/#study-green-hydrogen-cost-sensitivity): Nell’esempio il costo è 4,64 EUR/kg: 1,13 per l’impianto, 0,39 per l’esercizio e 3,12 per l’elettricità.
+- [Compressione dell’idrogeno a stadi](https://errajat060.github.io/energy-modelling-projects/#study-hydrogen-compression-staging): Da 30 a 350 bar servono 1,64 kWh/kg con uno stadio e 1,27 con tre.
+- [Batteria o accumulo a idrogeno](https://errajat060.github.io/energy-modelling-projects/#study-battery-vs-hydrogen-storage): A 2 ore la batteria costa 0,78 EUR/kWh e l’idrogeno 2,82. A 24 ore i valori sono 0,67 e 0,36.
 
 ## Sei progetti reali, con i miei calcoli
 

@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The hub shows the 14 projects, 5 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources.
+The hub shows the 14 projects, 8 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -42,6 +42,8 @@ Each picture shows how the system works. Click one for the large version with th
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/python/model.py) [![MATLAB](https://img.shields.io/badge/MATLAB-e16737)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/matlab/model.m) [![GAMS](https://img.shields.io/badge/GAMS-1f5fa8)](https://github.com/errajat060/risk-averse-investment-planner-gams) [![HiGHS solver](https://img.shields.io/badge/HiGHS%20solver-2e7d32)](https://github.com/errajat060/offshore-wind-hydrogen-water) [![CPLEX solver](https://img.shields.io/badge/CPLEX%20solver-052FAD)](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://github.com/errajat060/electrolyzer-waste-heat-district-energy) [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](https://github.com/errajat060/solar-hydrogen-microgrid-sizing) [![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt) [![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) [![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/notebook.ipynb) [![Excel](https://img.shields.io/badge/Excel-217346)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/results/calculator.xlsx) [![LaTeX](https://img.shields.io/badge/LaTeX-008080?logo=latex&logoColor=white)](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/paper/paper.tex) [![JavaScript](https://img.shields.io/badge/JavaScript-323330?logo=javascript&logoColor=white)](https://github.com/errajat060/energy-modelling-projects/blob/main/site/template.html) [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](https://github.com/errajat060/energy-modelling-projects/tree/main/.github/workflows)
 
 Each badge opens a project or a file that shows it.
+
+More tools: [HTML](site/template.html) · [CSS](site/tool.css) · [WebGL](site/template.html) · [SVG](site/scenes.py) · [unittest](tests/test_portfolio.py) · [Git](.github/workflows/deploy.yml) · [VS Code browser editor](https://github.dev/errajat060/energy-modelling-projects). See also the [Python energy models](studies/models.py).
 
 | Skill | What I did | See it |
 |---|---|---|
@@ -115,7 +117,7 @@ These models use illustrative or synthetic inputs. Models 8 to 12 each have a sh
 | 12 | What is the waste heat of an electrolyzer worth for district heating? | A heat pump lowers the operating cost by 21 % | [code](https://github.com/errajat060/electrolyzer-waste-heat-district-energy), [paper](https://github.com/errajat060/electrolyzer-waste-heat-district-energy/blob/main/paper/paper.pdf), [animated page](https://errajat060.github.io/electrolyzer-waste-heat-district-energy/) |
 | 13 | What does a day of hydrogen for trains and buses cost in a hydrogen valley? | 771 EUR of operating cost for 349 kg with a 150 kg tank, 2289 EUR without renewable power (invented data) | [code](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt), [animated page](https://errajat060.github.io/italy-h2-valley-rail-refueling-opt/) |
 
-## Five new small models
+## Eight new small models
 
 First estimates with few inputs, solved on 31 December 2026. They have no paper. Inputs, sources and limits are in the [studies folder](studies).
 
@@ -131,6 +133,11 @@ First estimates with few inputs, solved on 31 December 2026. They have no paper.
 | [Hydrogen in a liquid carrier](https://errajat060.github.io/energy-modelling-projects/hub/#study-carrier) | Does a liquid carrier save energy on the road? | Not without waste heat. Setting the hydrogen free takes 10.0 kWh/kg of heat, and that is more than all the diesel for 300 km. | Python and Octave |
 | [Methanol from hydrogen](https://errajat060.github.io/energy-modelling-projects/hub/#study-methanol) | How large should the hydrogen buffer of a methanol plant be? | A buffer of 12 hours lowers the electricity cost from 897 to 615 EUR per t of methanol, with a reactor that always runs at full load. | Python and GAMS |
 | [Wind power without a cable](https://errajat060.github.io/energy-modelling-projects/hub/#study-wind) | What can hydrogen do with wind power that the cable cannot carry? | A 1000 MW wind farm with a 700 MW cable loses about 777 GWh per year, 16 % of its power. | Python and Octave |
+| [Green hydrogen cost sensitivity](https://errajat060.github.io/energy-modelling-projects/hub/#study-green-hydrogen-cost-sensitivity) | What drives the cost of green hydrogen? | The illustrative base case is 4.64 EUR/kg: 1.13 capital, 0.39 operation and 3.12 electricity. | Python; [source](https://github.com/errajat060/energy-modelling-projects/tree/main/studies/green-hydrogen-cost-sensitivity) |
+| [Hydrogen compression in stages](https://errajat060.github.io/energy-modelling-projects/hub/#study-hydrogen-compression-staging) | How much electricity does staged hydrogen compression use? | From 30 to 350 bar the ideal-gas estimate is 1.64 kWh/kg in one stage and 1.27 in three. | Python; [source](https://github.com/errajat060/energy-modelling-projects/tree/main/studies/hydrogen-compression-staging) |
+| [Battery or hydrogen storage](https://errajat060.github.io/energy-modelling-projects/hub/#study-battery-vs-hydrogen-storage) | When is hydrogen storage cheaper than a battery? | With the illustrative inputs, a 2-hour store costs 0.78 EUR/kWh delivered for a battery and 2.82 for hydrogen. | Python; [source](https://github.com/errajat060/energy-modelling-projects/tree/main/studies/battery-vs-hydrogen-storage) |
+
+The three added models live in this portfolio repository under `studies/`; they are not separate GitHub repositories. Their inputs are illustrative and their folder READMEs describe assumptions and tests.
 
 ## Six case studies of real projects
 

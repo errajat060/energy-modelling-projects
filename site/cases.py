@@ -136,7 +136,7 @@ TOOLS = {
 # what really ran on 30 and 31 December 2026, see CHECKS.md
 SOFTWARE_USE = [
     ("Python", "Runs all 14 projects and builds this website, the sliders and the tests."),
-    ("GAMS", "Solved 10 of the 14 projects again on 31 December, the sums of the case studies and 2 of the 5 new models."),
+    ("GAMS", "Solved 10 of the 14 projects again on 31 December, the sums of the case studies and 2 of the original 5 new models."),
     ("CPLEX, HiGHS and CBC", "Solved the same 8 linear and mixed-integer models, and 2 of the new ones. The lowest cost was the same each time."),
     ("SoPlex and IPOPT", "Solved 6 of the 8 and the 2 new ones again, with the same result."),
     ("CONOPT", "Solved the 2 nonlinear models 6 of the linear ones and 2 of the new ones."),

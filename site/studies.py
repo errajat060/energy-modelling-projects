@@ -1,12 +1,21 @@
 """Five small models, solved on 31 December 2026. The numbers come from studies/results.json, see studies/README.md.
 Same fields as the case studies in cases.py. The last sentence of each one names what the model leaves out."""
 import json
+import sys
+from dataclasses import replace
 from pathlib import Path
 
 from cases import table
 from scenes import BOX, H2, HOT, INK, MUTE, T, WATER, an, box, during, flow, pipe, sea, tank, text, turbine, turn
 
 R = json.loads((Path(__file__).parent.parent / "studies" / "results.json").read_text(encoding="utf-8"))
+MODEL_ROOT = Path(__file__).parent.parent / "studies"
+for model in ("green-hydrogen-cost-sensitivity", "hydrogen-compression-staging", "battery-vs-hydrogen-storage"):
+    sys.path.insert(0, str(MODEL_ROOT / model))
+from lcoh import Plant, lcoh
+from compression import isothermal_limit, work
+from storage import BATTERY, HYDROGEN, cost_per_kwh
+
 SMARD = ("Prices: Bundesnetzagentur, SMARD.de, CC BY 4.0", "https://www.smard.de/en")
 
 
@@ -46,6 +55,32 @@ def wind():
     return out + during(pipe("M144 84H196") + flow("M144 84H196", HOT, 3, 1.4) + box(196, 62, 104, 42, "Electrolyzer", H2) + flow("M248 58V10", H2, 3, 1.5) + text(262, 32, "Hydrogen", 12, H2, "start"), .333, 1)
 
 
+def lcoh_scene():
+    out = box(12, 72, 82, 44, "Electricity", HOT) + pipe("M94 94H132") + flow("M94 94H132", HOT, 4, 1.5)
+    out += box(132, 62, 76, 64, "Electrolyzer", H2) + pipe("M208 94H246") + flow("M208 94H246", H2, 4, 1.5)
+    out += box(246, 72, 62, 44, "H₂", H2) + text(160, 34, "52 kWh/kg", 13, MUTE)
+    out += during(text(160, 156, "Power price sets the largest share", 12.5, HOT), 0, .5)
+    return out + during(text(160, 156, "Base case: 4.64 EUR/kg", 12.5, H2), .5, 1)
+
+
+def compression_scene():
+    out = box(12, 70, 56, 42, "30 bar", MUTE) + flow("M68 91H94", H2, 3, 1.2)
+    for i, x in enumerate((94, 164, 234)):
+        out += box(x, 68, 54, 46, f"Stage {i + 1}", H2 if i == 2 else HOT)
+        if i < 2:
+            out += flow(f"M{x + 54} 91H{x + 70}", H2, 3, 1)
+            out += text(x + 62, 126, "cool", 10, WATER)
+    out += flow("M288 91H309", H2, 3, 1)
+    return out + text(160, 156, "More stages, less electricity", 13, MUTE)
+
+
+def storage_scene():
+    out = box(18, 58, 112, 58, "Battery", H2) + box(190, 58, 112, 58, "H₂ tank + fuel cell", HOT)
+    out += during(flow("M130 88H190", H2, 4, 1.4), 0, .4)
+    out += during(flow("M190 98H130", HOT, 4, 1.4), .4, 1)
+    return out + text(74, 144, "Short storage", 12, MUTE) + text(246, 144, "Long storage", 12, MUTE) + text(160, 26, "Discharge duration changes the cost", 12.5)
+
+
 def grid(name, sliders, words, note, unit, value=lambda v: v):
     g = R[name]
     rows, columns = g["rows"], g["columns"]
@@ -64,6 +99,21 @@ TOOLS = {
                      lambda a, b, v: f"{v:.0f} EUR per t of methanol for electricity", "Below 100 % the reactor may also run up to 120 %. Plant and CO₂ cost extra.", "EUR of electricity per t"),
     "wind": grid("wind", [["Cable", "% of the wind farm", R["wind"]["rows"], 3], ["Electrolyzer", "% of the wind farm", R["wind"]["columns"], 1]],
                  lambda a, b, v: (f"{v[3]:.1f} thousand t per year from {v[2] / v[1] * 100:.0f} % of the lost power" if v[1] else "The cable carries everything"), "For 1000 MW of turbines.", "thousand t of hydrogen per year", lambda v: v[3]),
+    "green-hydrogen-cost-sensitivity": table(
+        "EUR/kg", [["Power price", "EUR/MWh", [30, 45, 60, 75, 90], 2], ["Full-load hours", "h/year", [2000, 4000, 6000, 8000], 1]],
+        lambda price, hours: lcoh(replace(Plant(), power_price=price, hours=hours))["total"],
+        lambda price, hours, value: f"LCOH {value:.2f} EUR/kg at {price} EUR/MWh and {hours:,} hours",
+        "Illustrative inputs only. The model excludes taxes, network fees and project-specific financing."),
+    "hydrogen-compression-staging": table(
+        "kWh/kg", [["Inlet pressure", "bar", [1, 10, 30, 50], 2], ["Compression stages", "", [1, 2, 3, 4, 6], 2]],
+        lambda inlet, stages: work(inlet, 350, stages),
+        lambda inlet, stages, value: f"{value:.2f} kWh/kg, versus {isothermal_limit(inlet, 350):.2f} kWh/kg isothermal limit",
+        "Ideal-gas estimate at 300 K and 75 % efficiency; it underestimates high-pressure real-gas work."),
+    "battery-vs-hydrogen-storage": table(
+        "EUR/kWh delivered", [["Discharge time", "h", [2, 4, 8, 24, 100, 500], 2], ["Cycles per year", "", [10, 50, 100, 200], 1]],
+        lambda hours, cycles: cost_per_kwh(HYDROGEN, hours, cycles),
+        lambda hours, cycles, value: f"Hydrogen {value:.2f}; battery {cost_per_kwh(BATTERY, hours, cycles):.2f} EUR/kWh delivered",
+        "Illustrative storage costs and efficiencies, not supplier quotes."),
 }
 
 # id, short name, label, question, three results, limits, sources, project that fits, drawing, three steps
@@ -103,4 +153,25 @@ STUDIES = [
      "All turbines see the same wind, so the model gives more power at full load than a real wind farm. No costs.",
      [("BSH, wind at FINO1", "https://digitale-bibliothek.bsh.bund.de/viewer/fulltext/189920/9/")], "offshore-wind-hydrogen-water", wind(),
      ["In strong wind the farm makes more power than the cable can carry.", "An electrolyzer at sea takes the rest.", "It turns this power into hydrogen."]),
+    ("green-hydrogen-cost-sensitivity", "Green hydrogen cost sensitivity", "Python, standard library", "What drives the cost of green hydrogen?",
+     ["The illustrative base case is 4.64 EUR/kg: 1.13 capital, 0.39 operation and 3.12 electricity.",
+      "Raising electricity use by 20 % increases cost by 0.93 EUR/kg; raising the power price by 20 % adds 0.62 EUR/kg.",
+      "At 2,000 full-load hours the cost is 6.17 EUR/kg; at 8,000 hours it is 3.88 EUR/kg."],
+     "An educational estimate with illustrative inputs, not plant data. Taxes, network fees and project-specific financing are excluded.",
+     [("Model inputs and equations", "https://github.com/errajat060/energy-modelling-projects/tree/main/studies/green-hydrogen-cost-sensitivity")], "electrolyzer-day-ahead-market-2025", lcoh_scene(),
+     ["Capital, operation and electricity make up the hydrogen cost.", "The power price and electricity use have a strong effect.", "More full-load hours spread the fixed plant cost over more hydrogen."]),
+    ("hydrogen-compression-staging", "Hydrogen compression in stages", "Python, standard library", "How much electricity does staged hydrogen compression use?",
+     ["From 30 to 350 bar the ideal-gas estimate is 1.64 kWh/kg in one stage and 1.27 in three.",
+      "Six cooled stages use 1.20 kWh/kg, approaching the 1.13 kWh/kg isothermal limit.",
+      "At 350 bar real hydrogen is non-ideal, so this ideal-gas model underestimates work."],
+     "A screening calculation at 300 K and 75 % efficiency. It is not a compressor design and does not model real-gas properties.",
+     [("Model equations and code", "https://github.com/errajat060/energy-modelling-projects/tree/main/studies/hydrogen-compression-staging")], "compressed-hydrogen-bunkering", compression_scene(),
+     ["A compressor raises the hydrogen pressure.", "Cooling between stages reduces the work and outlet temperature.", "The ideal-gas estimate is a lower bound at high pressure."]),
+    ("battery-vs-hydrogen-storage", "Battery or hydrogen storage", "Python, standard library", "When is hydrogen storage cheaper than a battery?",
+     ["With the illustrative inputs, a 2-hour store costs 0.78 EUR/kWh delivered for a battery and 2.82 for hydrogen.",
+      "At 24 hours the estimates are 0.67 EUR/kWh for a battery and 0.36 for hydrogen.",
+      "At 50 cycles a year, hydrogen becomes cheaper above about 10 hours of discharge."],
+     "Illustrative costs and efficiencies, not supplier quotes. Charging and discharging cycles are capped to fit in a year.",
+     [("Model inputs and equations", "https://github.com/errajat060/energy-modelling-projects/tree/main/studies/battery-vs-hydrogen-storage")], "solar-hydrogen-microgrid-sizing", storage_scene(),
+     ["Batteries have low power-system cost and high energy capacity cost.", "Hydrogen has higher conversion loss but stores energy cheaply.", "Longer discharge times can shift the cost balance toward hydrogen."]),
 ]

@@ -45,6 +45,17 @@ class PortfolioTests(unittest.TestCase):
     def test_home_page_is_built_from_the_script(self):
         self.assertEqual((ROOT / "docs" / "index.html").read_text(encoding="utf-8"), build.protect(build.build()))
 
+    def test_additional_software_links_show_the_evidence(self):
+        page = build.build()
+        for name, path in (("HTML", "site/template.html"), ("CSS", "site/tool.css"),
+                           ("WebGL", "site/template.html"), ("SVG", "site/scenes.py"),
+                           ("unittest", "tests/test_portfolio.py"), ("Git", ".github/workflows/deploy.yml")):
+            with self.subTest(name=name):
+                self.assertTrue((ROOT / path).is_file())
+                self.assertIn(build.software("", name, build.GIT + "energy-modelling-projects/blob/main/" + path), page)
+        self.assertIn(build.software("python", "Python", build.GIT + "energy-modelling-projects/blob/main/studies/models.py"), page)
+        self.assertIn(build.software("", "VS Code", "https://github.dev/errajat060/energy-modelling-projects"), page)
+
     def test_cv_is_built_and_names_known_projects(self):
         self.assertEqual((ROOT / "docs" / "cv" / "index.html").read_text(encoding="utf-8"), build.protect(build.build_cv()))
         self.assertLessEqual(set(build.CV), {p[3] for p in build.PROJECTS})
@@ -55,7 +66,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_case_studies_have_sources_and_are_marked_as_other_peoples_work(self):
         cases = build.cases()
-        self.assertEqual(len(cases) + len(build.studies()) + len(build.ideas()), 25)
+        self.assertEqual(len(cases) + len(build.studies()) + len(build.ideas()), 28)
         self.assertEqual([c["o"] for c in cases], ["Germany"] * 4 + ["Italy"] * 2)
         names = {p["s"] for p in build.ideas()}
         for c in cases:
@@ -127,6 +138,41 @@ class PortfolioTests(unittest.TestCase):
             ET.fromstring(f"<svg>{c['v']}</svg>")
             self.assertEqual((ROOT / "docs" / "scenes" / f"{c['a']}.svg").read_text(encoding="utf-8"), build.scene_file(c["a"]))
         self.assertIn("CC BY 4.0", page)
+
+    def test_added_study_sliders_match_the_standalone_models(self):
+        studies = {c["i"]: c for c in build.studies()}
+        self.assertAlmostEqual(studies["green-hydrogen-cost-sensitivity"]["d"]["val"][2][1], 4.643, places=3)
+        self.assertAlmostEqual(studies["hydrogen-compression-staging"]["d"]["val"][2][2], 1.271, places=3)
+        self.assertAlmostEqual(studies["battery-vs-hydrogen-storage"]["d"]["val"][2][1], 0.806, places=3)
+        page = build.build()
+        for key in ("green-hydrogen-cost-sensitivity", "hydrogen-compression-staging", "battery-vs-hydrogen-storage"):
+            c = studies[key]
+            source = ROOT / c["q"]
+            self.assertTrue(source.is_file(), c["q"])
+            self.assertIn(f'href="{build.GIT}energy-modelling-projects/blob/main/{c["q"]}"', page)
+            self.assertEqual(page.count(f'data-speak="{key}"'), 4)
+
+    def test_project_topics_link_to_related_projects(self):
+        projects = {p[3] for p in build.PROJECTS}
+        supplements = build.studies() + build.cases()
+        anchors = projects | {c["a"] for c in supplements}
+        self.assertEqual(set(build.RELATED), projects)
+        for repo, targets in build.RELATED.items():
+            with self.subTest(repo=repo):
+                self.assertGreaterEqual(len(targets), 2)
+                self.assertTrue(set(targets) <= anchors)
+                links = build.related_links(repo)
+                self.assertTrue(all(f'href="{"hub/" if target.startswith(("study-", "case-")) else ""}#{target}"' in links for target in targets))
+        for item in supplements:
+            with self.subTest(card=item["a"]):
+                self.assertIn(f'href="#{item["r"]}"', build.related_links(item["r"], include_parent=True))
+        self.assertIn("<summary><span>Show more</span>", build.build())
+
+    def test_credibility_section_explains_what_is_and_is_not_verified(self):
+        page = build.build()
+        self.assertIn("Credibility, with evidence", page)
+        self.assertIn("not peer reviewed", page)
+        self.assertIn("Test runs for all 14 projects", page)
 
     def test_the_sums_in_the_case_studies(self):
         self.assertEqual(round(300 / 5.6), 54)
