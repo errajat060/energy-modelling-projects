@@ -1,0 +1,197 @@
+[
+ {
+  "study": "C01",
+  "program": "GAMS CPLEX",
+  "what": "t of store, two weeks, 600 MW wind",
+  "value": 51.1608,
+  "python": 51.16080033834521,
+  "tolerance": 1e-05,
+  "result": "PASS"
+ },
+ {
+  "study": "C01",
+  "program": "GAMS HIGHS",
+  "what": "t of store, two weeks, 600 MW wind",
+  "value": 51.1608,
+  "python": 51.16080033834521,
+  "tolerance": 1e-05,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "GAMS HIGHS",
+  "what": "cost of the small blending test",
+  "value": 6500.0,
+  "python": 6500.0,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "GAMS CPLEX",
+  "what": "million EUR saved, CO2 price rises to 250",
+  "value": 151.992946,
+  "python": 151.99294601950365,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "GAMS CPLEX",
+  "what": "million EUR saved, CO2 price rises to 350",
+  "value": 676.813412,
+  "python": 676.8134124993445,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "GAMS CBC",
+  "what": "million EUR saved, CO2 price rises to 350",
+  "value": 676.813412,
+  "python": 676.8134124993445,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "GAMS HIGHS",
+  "what": "million EUR saved, CO2 price rises to 450",
+  "value": 1228.153783,
+  "python": 1228.1537833639782,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C04",
+  "program": "GAMS CONOPT",
+  "what": "EUR/kg at 2 Mt per year",
+  "value": 0.145031864,
+  "python": 0.14503186429325945,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C04",
+  "program": "GAMS CONOPT",
+  "what": "EUR/kg at 4 Mt per year",
+  "value": 0.202049806,
+  "python": 0.20204980632685215,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C04",
+  "program": "GAMS IPOPT",
+  "what": "EUR/kg at 4 Mt per year",
+  "value": 0.202049806,
+  "python": 0.20204980632685215,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C02",
+  "program": "GNU Octave",
+  "what": "EUR per year at 6 EUR/kg, best load of every hour",
+  "value": 53931052.78965106,
+  "python": 53931052.79110494,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C02",
+  "program": "GNU Octave",
+  "what": "running hours per year",
+  "value": 4961.0,
+  "python": 4961,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C02",
+  "program": "GNU Octave",
+  "what": "EUR/kg at half load",
+  "value": 4.44955263,
+  "python": 4.449552631578947,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "GNU Octave",
+  "what": "break-even price of hydrogen in EUR/kg",
+  "value": 2.87948889,
+  "python": 2.8794888888888885,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C04",
+  "program": "GNU Octave",
+  "what": "bar before the next compressor",
+  "value": 74.99528064,
+  "python": 74.99528064190123,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C05",
+  "program": "GNU Octave",
+  "what": "TWh used by 1 GW",
+  "value": 1.42598684,
+  "python": 1.425986842105263,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C05",
+  "program": "GNU Octave",
+  "what": "EUR/kg with 1 GW",
+  "value": 9.35136373,
+  "python": 9.351363733475917,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C01",
+  "program": "Python, HiGHS",
+  "what": "t of store, whole year, 600 MW wind",
+  "value": 179.4362820910066,
+  "python": 179.43628209100734,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C03",
+  "program": "Python, by hand",
+  "what": "cost of the small blending test, 60 gas and 40 hydrogen",
+  "value": 6500,
+  "python": 6500.0,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C04",
+  "program": "CoolProp",
+  "what": "density at 80 bar and 15 C",
+  "value": 6.41733969485988,
+  "python": 6.434003768343425,
+  "tolerance": 0.005,
+  "result": "PASS"
+ },
+ {
+  "study": "C04",
+  "program": "CoolProp",
+  "what": "MW of one compressor station, real gas",
+  "value": 13.54284507280002,
+  "python": 13.514467501666248,
+  "tolerance": 0.02,
+  "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "MATLAB",
+  "what": "not installed on this computer, the same file was run with Octave",
+  "result": "SKIP"
+ }
+]

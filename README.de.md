@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 32](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 6](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-32 + 9 + 6 = 47. Die 10 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 37](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 6](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+37 + 9 + 6 = 52. Die 12 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -74,6 +74,32 @@ Diese Projekte gehören anderen Unternehmen. Ich bin nicht daran beteiligt. Die 
 - [Ammoniak für Wilhelmshaven](https://errajat060.github.io/energy-modelling-projects/#case-wilhelmshaven): 2,6 Mio. t Ammoniak enthalten etwa 462.000 t Wasserstoff. Die geplanten 350.000 t sind 76 % davon.
 - [Wasserstofftal in Apulien](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 Mio. m³ sind etwa 22.500 t. Das bedeutet etwa 7.500 Volllaststunden pro Jahr.
 - [TH2ICINO und H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t pro Jahr sind etwa 1.370 kg pro Tag. Das erfundene Tal in meinem Modell braucht 349 kg.
+
+## Fünf Fragen hinter öffentlichen Wasserstoffprojekten
+
+Unternehmen in Deutschland und Italien planen Elektrolyseure, Stahlwerke und Leitungen. Aus jedem Projekt habe ich eine Frage genommen und mit einem eigenen kleinen Modell beantwortet. Ich stehe mit diesen Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C01 Windstrom für einen gleichmäßigen Abnehmer](https://errajat060.github.io/energy-modelling-projects/company-questions/de/#c01): Mit einem Windpark von 600 MW werden 81 % des Bedarfs direkt gedeckt. Für den Rest braucht das Modell einen Speicher von etwa 282 t, das reicht für 6 Tage. Mit 300 MW Wind sind es 444 t.
+- [C02 Volllast oder Teillast](https://errajat060.github.io/energy-modelling-projects/company-questions/de/#c02): Meistens nicht. Halbe Last spart 6 % Strom, aber der Stack altert und liefert dabei weniger Wasserstoff. Strom und Stack kosten zusammen 4,45 EUR/kg bei halber und 3,96 EUR/kg bei voller Last.
+- [C03 Von Erdgas zu Wasserstoff im Stahlwerk](https://errajat060.github.io/energy-modelling-projects/company-questions/de/#c03): Bei Gas zu 35 EUR/MWh und CO₂ zu 120 EUR/t darf Wasserstoff 2,9 EUR/kg kosten. Kostet er 4 EUR/kg, muss CO₂ 234 EUR/t kosten, bei 5 EUR/kg 336 EUR/t.
+- [C04 Eine lange Wasserstoffleitung durch Italien](https://errajat060.github.io/energy-modelling-projects/company-questions/de/#c04): Für 4 Millionen t pro Jahr ergibt das Modell 0,20 EUR/kg und Verdichter mit 491 MW, alle 52 km eine Station. Sie brauchen etwa 3 % der Energie im Wasserstoff. Bei 2 Millionen t sind es 0,15 EUR/kg.
+- [C05 Wasserstoff aus Überschussstrom in Italien](https://errajat060.github.io/energy-modelling-projects/company-questions/de/#c05): Etwa 9,4 EUR/kg, obwohl der Strom nichts kostet. Die Anlage läuft nur 1 426 Volllaststunden pro Jahr. Mit 3.000 zusätzlichen Stunden Netzstrom zu 80 EUR/MWh sinken die Kosten auf 5,9 EUR/kg.
+
+[Code und Daten auf GitHub](studies/c01-c05)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und GNU Octave ein zweites Mal gerechnet, und Wasserstoff wurde mit CoolProp verglichen. MATLAB war nicht verfügbar und zählt deshalb nicht als bestanden.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
 
 ## Vier Studien zu Metallhydriden
 

@@ -8,8 +8,8 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
-**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 32](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 6](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
-32 + 9 + 6 = 47। ਇਟਲੀ ਦੇ 10 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 37](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 6](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+37 + 9 + 6 = 52। ਇਟਲੀ ਦੇ 12 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
@@ -74,6 +74,32 @@
 - [ਵਿਲਹੈਲਮਸਹਾਫ਼ਨ ਬੰਦਰਗਾਹ, ਜਰਮਨੀ](https://errajat060.github.io/energy-modelling-projects/#case-wilhelmshaven): ਜਹਾਜ਼ਾਂ ਰਾਹੀਂ ਅਮੋਨੀਆ ਲਿਆ ਕੇ ਉਸ ’ਚੋਂ ਹਾਈਡ੍ਰੋਜਨ ਕੱਢਣ ਦੀ ਯੋਜਨਾ ਆ।
 - [ਪੂਲੀਆ, ਇਟਲੀ](https://errajat060.github.io/energy-modelling-projects/#case-puglia): ਇੱਥੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਦੋ ਕਾਰਖ਼ਾਨਿਆਂ ਦੀ ਯੋਜਨਾ ਆ, ਪਰ ਇੱਕ ਦੀ ਮਨਜ਼ੂਰੀ ’ਚ ਰੁਕਾਵਟ ਆ।
 - [ਲੋਂਬਾਰਦੀਆ, ਇਟਲੀ](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): ਇੱਥੇ ਡੀਜ਼ਲ ਵਾਲੀਆਂ ਰੇਲਾਂ ਦੀ ਥਾਂ 14 ਹਾਈਡ੍ਰੋਜਨ ਰੇਲਾਂ ਚੱਲਣਗੀਆਂ।
+
+## ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਸਵਾਲ
+
+ਜਰਮਨੀ ਤੇ ਇਟਲੀ ਦੀਆਂ ਕੰਪਨੀਆਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਵਾਲੀਆਂ ਮਸ਼ੀਨਾਂ, ਸਟੀਲ ਦੇ ਕਾਰਖ਼ਾਨੇ ਤੇ ਪਾਈਪਾਂ ਬਣਾ ਰਹੀਆਂ। ਮੈਂ ਹਰ ਕੰਮ ’ਚੋਂ ਇੱਕ ਸਵਾਲ ਲਿਆ ਤੇ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲ ਨਾਲ ਜਵਾਬ ਕੱਢਿਆ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ। ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ.
+
+- [C01 ਹਵਾ ਦੀ ਬਿਜਲੀ ਤੇ ਪੱਕਾ ਗਾਹਕ](https://errajat060.github.io/energy-modelling-projects/company-questions/pa/#c01): 600 MW ਦੀਆਂ ਪੌਣ-ਚੱਕੀਆਂ ਹੋਣ ਤਾਂ 81 % ਲੋੜ ਸਿੱਧੀ ਪੂਰੀ ਹੋ ਜਾਂਦੀ। ਬਾਕੀ ਲਈ ਲਗਭਗ 282 ਟਨ ਦਾ ਭੰਡਾਰ ਚਾਹੀਦਾ, ਜਿਹੜਾ 6 ਦਿਨ ਚੱਲਦਾ। 300 MW ਨਾਲ 444 ਟਨ ਚਾਹੀਦਾ।
+- [C02 ਮਸ਼ੀਨ ਪੂਰੀ ਚਲਾਈਏ ਜਾਂ ਹੌਲੀ](https://errajat060.github.io/energy-modelling-projects/company-questions/pa/#c02): ਬਹੁਤੀ ਵਾਰ ਨਹੀਂ। ਅੱਧੀ ਰਫ਼ਤਾਰ ਨਾਲ 6 % ਬਿਜਲੀ ਬਚਦੀ, ਪਰ ਮਸ਼ੀਨ ਓਨੀ ਹੀ ਘਸਦੀ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਘੱਟ ਬਣਦੀ। ਬਿਜਲੀ ਤੇ ਘਸਾਈ ਮਿਲਾ ਕੇ ਅੱਧੀ ਰਫ਼ਤਾਰ ਉੱਤੇ 4.45 ਯੂਰੋ ਤੇ ਪੂਰੀ ਉੱਤੇ 3.96 ਯੂਰੋ ਕਿਲੋ ਦਾ ਖ਼ਰਚਾ।
+- [C03 ਸਟੀਲ ਦੇ ਕਾਰਖ਼ਾਨੇ ’ਚ ਗੈਸ ਦੀ ਥਾਂ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/company-questions/pa/#c03): ਗੈਸ 35 EUR/MWh ਤੇ CO₂ 120 ਯੂਰੋ ਟਨ ਹੋਵੇ ਤਾਂ ਹਾਈਡ੍ਰੋਜਨ 2.9 ਯੂਰੋ ਕਿਲੋ ਤੱਕ ਚੱਲ ਸਕਦੀ। ਜੇ ਇਹ 4 ਯੂਰੋ ਕਿਲੋ ਹੋਵੇ ਤਾਂ CO₂ 234 ਯੂਰੋ ਟਨ ਹੋਣੀ ਚਾਹੀਦੀ, ਤੇ 5 ਯੂਰੋ ਉੱਤੇ 336 ਯੂਰੋ।
+- [C04 ਇਟਲੀ ’ਚ ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਲੰਮੀ ਪਾਈਪ](https://errajat060.github.io/energy-modelling-projects/company-questions/pa/#c04): ਸਾਲ ਦੀ 40 ਲੱਖ ਟਨ ਲਈ 0.20 ਯੂਰੋ ਕਿਲੋ ਪਿੱਛੇ, ਤੇ ਹਰ 52 ਕਿਲੋਮੀਟਰ ਬਾਅਦ ਇੱਕ ਪੰਪ-ਘਰ, ਕੁੱਲ 491 MW। ਪੰਪ ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਲਗਭਗ 3 % ਊਰਜਾ ਖਾਂਦੇ। 20 ਲੱਖ ਟਨ ਹੋਵੇ ਤਾਂ 0.15 ਯੂਰੋ।
+- [C05 ਇਟਲੀ ਦੀ ਵਾਧੂ ਬਿਜਲੀ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/company-questions/pa/#c05): ਲਗਭਗ 9.4 ਯੂਰੋ ਕਿਲੋ, ਭਾਵੇਂ ਬਿਜਲੀ ਮੁਫ਼ਤ ਆ। ਮਸ਼ੀਨ ਸਾਲ ’ਚ ਸਿਰਫ਼ 1,426 ਘੰਟੇ ਪੂਰੀ ਚੱਲਦੀ। 3,000 ਘੰਟੇ ਹੋਰ ਬਿਜਲੀ 80 EUR/MWh ਉੱਤੇ ਖ਼ਰੀਦੀਏ ਤਾਂ 5.9 ਯੂਰੋ ਕਿਲੋ।
+
+[GitHub ਉੱਤੇ ਕੋਡ ਤੇ ਡੇਟਾ](studies/c01-c05)
+
+<details>
+<summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
+
+21 ਮੁਕਾਬਲੇ, 21 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਅੰਕੜੇ CoolProp ਨਾਲ ਮਿਲਾਏ। MATLAB ਇੱਥੇ ਹੈ ਨਹੀਂ ਸੀ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ</summary>
+
+ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
+
+</details>
 
 ## ਹਾਈਡ੍ਰੋਜਨ ਪੀਣ ਵਾਲੀਆਂ ਧਾਤਾਂ ਬਾਰੇ ਚਾਰ ਅਧਿਐਨ
 

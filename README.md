@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 47 entries: 14 project repositories, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 52 entries: 14 project repositories, the 5 studies C01 to C05 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 32](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 9](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 6](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 10](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-32 + 9 + 6 = 47. The 10 entries about Italy are part of these.
+**By topic:** [Hydrogen 37](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 9](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 6](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 12](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+37 + 9 + 6 = 52. The 12 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -100,6 +100,32 @@ These offices did not check or approve my work.
 | [Italian Ministry of Transport](https://www.mit.gov.it/comunicazione/news/trasporto-ferroviario-assegnati-300-milioni-per-realizzazione-impianti-per) | 300 million EUR for hydrogen in rail, 2023 |
 | [US Department of Energy](https://www.energy.gov/node/4827231) | Targets for hot electrolyzer stacks |
 | [IPCC, United Nations](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | CO₂ from coal and gas: 94.6 and 56.1 t/TJ |
+
+## Five questions behind public hydrogen projects
+
+Companies in Germany and Italy are planning electrolyzers, steel plants and pipelines. I took one question from each project and answered it with a small model of my own. I have no affiliation with these companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C01 Wind power for a steady customer](https://errajat060.github.io/energy-modelling-projects/company-questions/#c01): With a 600 MW wind farm, 81 % of the demand is met directly. For the rest the model needs a store of about 282 t, enough for 6 days. With a 300 MW wind farm it is 444 t.
+- [C02 Full load or part load](https://errajat060.github.io/energy-modelling-projects/company-questions/#c02): Usually not. Half load saves 6 % of the electricity, but the stack wears out while making less hydrogen. Power and stack together cost 4.45 EUR/kg at half load and 3.96 EUR/kg at full load.
+- [C03 From natural gas to hydrogen in a steel plant](https://errajat060.github.io/energy-modelling-projects/company-questions/#c03): With gas at 35 EUR/MWh and CO₂ at 120 EUR/t, hydrogen may cost 2.9 EUR/kg. If it costs 4 EUR/kg, CO₂ has to cost 234 EUR/t, and at 5 EUR/kg 336 EUR/t.
+- [C04 A long hydrogen pipeline through Italy](https://errajat060.github.io/energy-modelling-projects/company-questions/#c04): For 4 million t per year the model gives 0.20 EUR/kg and 491 MW of compressors, one station every 52 km. They use about 3 % of the energy in the hydrogen. At 2 million t it is 0.15 EUR/kg.
+- [C05 Hydrogen from surplus power in Italy](https://errajat060.github.io/energy-modelling-projects/company-questions/#c05): About 9.4 EUR/kg, although the power is free. The plant runs for only 1,426 full hours per year. With 3,000 extra hours of grid power at 80 EUR/MWh it drops to 5.9 EUR/kg.
+
+[Code and data on GitHub](studies/c01-c05)
+
+<details>
+<summary>How it was checked</summary>
+
+21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and hydrogen was compared with CoolProp. MATLAB was not available, so it is not counted as passed.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
 
 ## Four studies on metal hydrides
 

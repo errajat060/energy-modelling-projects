@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 32](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 6](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-32 + 9 + 6 = 47. I 10 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 37](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 6](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+37 + 9 + 6 = 52. I 12 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -74,6 +74,32 @@ Sono progetti di altre aziende, a cui non partecipo. Miei sono solo i calcoli, a
 - [Ammoniaca per Wilhelmshaven](https://errajat060.github.io/energy-modelling-projects/#case-wilhelmshaven): 2,6 milioni di t di ammoniaca contengono circa 462.000 t di idrogeno. Le 350.000 t previste sono il 76 %.
 - [Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 milioni di m³ sono circa 22.500 t. Significa circa 7.500 ore a pieno carico all’anno.
 - [TH2ICINO e H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t all’anno sono circa 1.370 kg al giorno. La valle inventata nel mio modello ne usa 349.
+
+## Cinque domande dietro progetti pubblici sull’idrogeno
+
+Alcune aziende in Germania e in Italia progettano elettrolizzatori, acciaierie e condotte. Da ogni progetto ho preso una domanda e ho risposto con un mio piccolo modello. Non ho legami con queste aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C01 Energia eolica per un cliente costante](https://errajat060.github.io/energy-modelling-projects/company-questions/it/#c01): Con un parco eolico da 600 MW il 81 % della domanda è coperto direttamente. Per il resto il modello richiede un deposito di circa 282 t, sufficiente per 6 giorni. Con 300 MW di eolico sono 444 t.
+- [C02 Pieno carico o carico parziale](https://errajat060.github.io/energy-modelling-projects/company-questions/it/#c02): Di solito no. A metà carico si risparmia il 6 % di elettricità, ma lo stack si usura producendo meno idrogeno. Elettricità e stack insieme costano 4,45 EUR/kg a metà carico e 3,96 EUR/kg a pieno carico.
+- [C03 Dal gas naturale all’idrogeno in acciaieria](https://errajat060.github.io/energy-modelling-projects/company-questions/it/#c03): Con il gas a 35 EUR/MWh e la CO₂ a 120 EUR/t, l’idrogeno può costare 2,9 EUR/kg. Se costa 4 EUR/kg, la CO₂ deve costare 234 EUR/t, e a 5 EUR/kg 336 EUR/t.
+- [C04 Una lunga condotta di idrogeno attraverso l’Italia](https://errajat060.github.io/energy-modelling-projects/company-questions/it/#c04): Per 4 milioni di t all’anno il modello dà 0,20 EUR/kg e 491 MW di compressori, con una stazione ogni 52 km. Usano circa il 3 % dell’energia dell’idrogeno. Con 2 milioni di t sono 0,15 EUR/kg.
+- [C05 Idrogeno dall’elettricità in eccesso in Italia](https://errajat060.github.io/energy-modelling-projects/company-questions/it/#c05): Circa 9,4 EUR/kg, anche se l’elettricità è gratuita. L’impianto lavora solo 1 426 ore equivalenti all’anno. Con 3.000 ore in più di elettricità di rete a 80 EUR/MWh si scende a 5,9 EUR/kg.
+
+[Codice e dati su GitHub](studies/c01-c05)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e GNU Octave, e l’idrogeno è stato confrontato con CoolProp. MATLAB non era disponibile e quindi non è contato come superato.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
 
 ## Quattro studi sugli idruri metallici
 

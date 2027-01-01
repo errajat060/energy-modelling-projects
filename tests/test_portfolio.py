@@ -57,14 +57,14 @@ class PortfolioTests(unittest.TestCase):
 
     def test_home_page_counts_all_entries_and_links_the_github_project_list(self):
         page = build.build()
-        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS) + len(build.thermo.IDS)
-        self.assertEqual(total, 47)
+        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS) + len(build.thermo.IDS) + len(build.companies.IDS)
+        self.assertEqual(total, 52)
         self.assertIn(f"<b>{total}</b> total entries", page)
         self.assertIn(
             'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
             page,
         )
-        self.assertIn("See all 47 entries", page)
+        self.assertIn("See all 52 entries", page)
         self.assertIn("33 portfolio entries", build.build_hub())
 
     def test_homepage_brand_has_accessible_humanity_symbols_for_small_screens(self):
@@ -107,7 +107,7 @@ class PortfolioTests(unittest.TestCase):
                 self.assertNotRegex(path.read_text(encoding="utf-8"), "MacBook|Playwright|Computer used|macOS")
 
     def test_studies_show_checked_numbers_and_their_source(self):
-        for g, skipped in ((build.germany, set()), (build.thermo, {"COMSOL"})):  # COMSOL has not been run and must never count as passed
+        for g, skipped in ((build.germany, set()), (build.thermo, {"COMSOL"}), (build.companies, {"MATLAB"})):  # COMSOL and MATLAB have not been run here and must never count as passed
             self.assertEqual({r["result"] for r in g.CHECKS if r["program"] not in skipped}, {"PASS"})
             self.assertEqual({r["program"] for r in g.CHECKS if r["result"] == "SKIP"}, skipped)
             self.assertTrue(all(row[2] == "–" for row in g.tally() if row[0] in skipped))
@@ -171,6 +171,18 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(build.strip(entries).count('data-k='), 33)
         self.assertIn("case studies describe projects by other companies", build.build())
 
+    def test_company_studies_state_their_independence_and_use_no_logo(self):
+        c = build.companies
+        for code in build.batch.CODES:
+            page = (ROOT / "docs" / build.batch.url(c.SLUG, code, "") / "index.html").read_text(encoding="utf-8")
+            body = page.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+            self.assertEqual(body.count(f'<li class="v-n">{c.T[code]["ev"]["n"]}</li>'), 5)
+            self.assertEqual(body.count("<img"), 1)  # only my own figure
+            self.assertIn("company_batch1_gate.png", body)
+            for source in ("rwe.com", "gasworld.com", "eurometal.net", "hydrogenfuelnews.com", "smard.de"):
+                self.assertIn(source, body)
+        self.assertIn("No affiliation or endorsement", (ROOT / "studies" / "c01-c05" / "README.md").read_text(encoding="utf-8"))
+
     def test_top_list_includes_every_entry(self):
         page = build.build()
         section = page.split('<details class="top-projects"', 1)[1].split('</details>', 1)[0]
@@ -178,7 +190,7 @@ class PortfolioTests(unittest.TestCase):
         for entry in expected:
             self.assertIn(f'href="#{entry}"', section)
         topics = {k: section.split(f'id="topic-{k}"', 1)[1].split("</section>", 1)[0].count("<li>") for k in ("hydrogen", "thermal", "power", "italy")}
-        self.assertEqual(topics["hydrogen"] + topics["thermal"] + topics["power"], 47)
+        self.assertEqual(topics["hydrogen"] + topics["thermal"] + topics["power"], 52)
         self.assertEqual(section.count("real project by another company"), 6 + 2)  # two of them are in Italy and appear twice
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for (key, n), name in zip(topics.items(), ("Hydrogen", "Thermal", "Power", "Italy")):
@@ -186,7 +198,7 @@ class PortfolioTests(unittest.TestCase):
             for folder in ("", "de/", "it/", "pa/"):
                 shown = (ROOT / "docs" / folder / "index.html").read_text(encoding="utf-8")
                 self.assertEqual(shown.count(f'<a href="#topic-{key}"><b>{n}</b>'), 1)
-                self.assertIn("32 + 9 + 6 = 47", shown)
+                self.assertIn("37 + 9 + 6 = 52", shown)
         self.assertIn("Show full list", section)
         self.assertNotIn("<details class=\"top-projects\" open", page)
         self.assertNotIn('class="studio-wave"', page)
