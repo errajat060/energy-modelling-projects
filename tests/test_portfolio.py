@@ -146,6 +146,39 @@ class PortfolioTests(unittest.TestCase):
                 self.assertEqual(page.count(f"@keyframes {name}{{"), 1)
             self.assertIn(".care *{animation:none!important", page)
 
+    def test_slides_show_published_results_and_open_the_right_page(self):
+        import batch
+        import build
+        import hero
+        from studies import STUDIES
+        facts = {"study-" + x[0]: " ".join(str(v) for v in x) for x in STUDIES}
+        for topic, question, answer, repo, live, paper in build.PROJECTS:
+            facts[repo] = " ".join([question, answer, json.dumps(build.PAPERS[repo], ensure_ascii=False)])
+        number = lambda text: {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
+        for key, topic, line, text, (value, digits, unit), title, rows, best, scene in hero.SLIDES:
+            self.assertLessEqual(len(line), 44, line)
+            self.assertLess(best, len(rows), line)
+            if scene:
+                self.assertTrue((ROOT / "docs" / "scenes" / f"{scene}.svg").is_file(), scene)
+            if key in hero.SETS:
+                study = hero.SETS[key]
+                known = number(" ".join(study.say(t, "en") for t in study.T["en"][key]) + " ".join(f"{r[0]} {batch.num(r[1], 'en', r[2])}" for r in study.bars(key, "en")))
+            elif key in batch.IDS:
+                known = {round(v["eur_per_kg_power"], 2) for v in hero.SITES.values()} | {70.0}
+            else:
+                known = number(facts[key]) | ({200.0, 100.0} if key == "study-wind" else set())
+            shown = number(text + " " + " ".join(batch.num(r[1], "en", r[2]) for r in rows)) | {round(value, digits)}
+            self.assertEqual(shown - known, set(), f"{line}: numbers that are not in the results of {key}")
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('class="sl-hs'), len(hero.SLIDES))
+        self.assertEqual(page.count("<h1"), 1)
+        for link in re.findall(r'class="sl-ho" href="([^"]+)"', page):
+            if link.startswith("#"):
+                self.assertEqual(page.count(f'id="{link[1:]}"'), 1, link)
+            elif not link.startswith("https:"):
+                path, _, anchor = link.partition("#")
+                self.assertIn(f'id="{anchor}"' if anchor else "<h1", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8"))
+
     def test_top_bar_has_home_the_sections_and_a_language_menu_with_flags(self):
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         dock = page.split('<nav class="dock"', 1)[1].split("</nav>", 1)[0]
