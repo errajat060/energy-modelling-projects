@@ -733,6 +733,16 @@ def top_projects():
 WORDS_EN = {57: "Fifty-seven", 10: "Ten", 11: "Eleven", 13: "Thirteen", 38: "Thirty-eight", 4: "Four", 28: "Twenty-eight", 47: "Forty-seven", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
 
 
+def badge():
+    """Small sign for the README files of the projects. They load it from the website, so the number is always current."""
+    text = f"{counts()['total']} entries"
+    left, right = 58, 12 + round(len(text) * 5.7)
+    word = lambda x, w, s: f'<text x="{x}" y="15" fill="#010101" fill-opacity=".3" textLength="{w}">{s}</text><text x="{x}" y="14" textLength="{w}">{s}</text>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{left + right}" height="20" role="img" aria-label="Portfolio: {text}"><title>Portfolio: {text}</title>'
+            f'<clipPath id="r"><rect width="{left + right}" height="20" rx="3"/></clipPath><g clip-path="url(#r)"><path fill="#555" d="M0 0h{left}v20H0z"/><path fill="#1f5fa8" d="M{left} 0h{right}v20H{left}z"/></g>'
+            f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">{word(left / 2, left - 12, "portfolio")}{word(left + right / 2, right - 12, text)}</g></svg>\n')
+
+
 def counts():
     """Every number on the home page, derived from the data."""
     new = len(batch.IDS)
@@ -911,6 +921,7 @@ if __name__ == "__main__":
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS, entries(words["code"])), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2) for c in batch.CODES)))
+    (out.parent / "badge.svg").write_text(badge(), encoding="utf-8")
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:

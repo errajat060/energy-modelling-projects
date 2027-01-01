@@ -184,6 +184,11 @@ class PortfolioTests(unittest.TestCase):
                     self.assertIn(source, body)
             self.assertIn("No affiliation or endorsement", (ROOT / "studies" / c.folder / "README.md").read_text(encoding="utf-8"))
 
+    def test_badge_shows_the_current_number(self):
+        badge = (ROOT / "docs" / "badge.svg").read_text(encoding="utf-8")
+        self.assertIn(f"{build.counts()['total']} entries", badge)
+        self.assertEqual(badge, build.badge())
+
     def test_matlab_counts_only_with_a_saved_matlab_result(self):
         for c in (build.companies, build.companies2):
             saved = (ROOT / "studies" / c.folder / "data" / "matlab.json").exists()
