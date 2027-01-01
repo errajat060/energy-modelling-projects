@@ -561,7 +561,7 @@ def knowledge():
         out.append({"h": f"Projects with {tool}", "x": [f"{len(names)} of the 14 projects use {tool}.", "They are: " + "; ".join(names) + "."], "l": HOME + "#work", "k": f"software tool program language {tool} {tool}"})
     page = (HERE / "template.html").read_text(encoding="utf-8")
     for name, text in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", page, re.S):
-        text = plain(re.sub(r"<a [^>]*>(?:Read the CV|See what was run for each project)</a>", "", text).replace("@UPDATED", last_change()))
+        text = plain(re.sub(r"<a [^>]*>(?:Read the CV|See what was run for each project)</a>", "", text).replace("@UPDATED", last_change()).replace("@MINEL", WORDS_EN[counts()["mine"]]))
         out.append({"h": plain(name), "x": re.split(r"(?<=[.?!]) (?=[A-Z])", text), "l": HOME + "#about", "k": ""})
     cv = (HERE / "cv.html").read_text(encoding="utf-8").replace("@COUNT", str(len(PROJECTS)))
     for part in re.split(r"<h2[^>]*>", cv)[1:]:
@@ -604,7 +604,20 @@ def last_change():
     return f"{int(d)} {month} {y}"
 
 
+WORDS_EN = {10: "Ten", 11: "Eleven", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
+
+
+def counts():
+    """Every number on the home page, derived from the data."""
+    new = len(batch.IDS)
+    mine = len(PROJECTS) + new
+    return {"mine": mine, "new_models": len(STUDIES), "batch": new, "cases": len(CASES), "total": mine + len(STUDIES) + len(CASES),
+            "paged": sum(bool(p[4]) for p in PROJECTS) + new}
+
+
 def build():
+    c = counts()
+    batch.COUNTS = {"total": c["total"], "new": c["batch"], "pages": c["paged"], "cases": c["cases"]}
     count = {k: sum(k in tags(p[0], p[3]) for p in PROJECTS) for k in NAMES}
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES) + len(STUDIES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("new", "false", "New models", len(STUDIES)) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
@@ -626,6 +639,9 @@ def build():
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
+        page = page.replace(key, value)
+    w = WORDS_EN.__getitem__
+    for key, value in {"@QTOTAL": w(c["total"]), "@MINEL": w(c["mine"]), "@MINE": w(c["mine"]), "@NBATCH": w(c["batch"]).lower(), "@NEWML": w(c["new_models"]).lower(), "@NEWM": w(c["new_models"]).lower(), "@CASEL": w(c["cases"]).lower(), "@CASEN": w(c["cases"]), "@PAGED": w(c["paged"])}.items():
         page = page.replace(key, value)
     return page.replace(" %", "\u00a0%")
 

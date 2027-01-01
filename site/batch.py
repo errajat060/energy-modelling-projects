@@ -274,6 +274,21 @@ def figure(name, alt, caption, base):
     return f'<figure class="bt-f"><img src="{base}figures/{name}" width="1100" alt="{e(alt)}" loading="lazy"><figcaption>{e(caption)}</figcaption></figure>'
 
 
+COUNTS = {}  # filled by build.py from the project data before any page is written
+
+PROGRESS = {
+    "en": ("Progress", "{total} projects and questions in all, {new} new in this batch, {pages} projects with their own page in four languages, {cases} case studies of other companies."),
+    "de": ("Fortschritt", "Insgesamt {total} Projekte und Fragen, {new} neu in diesem Paket, {pages} Projekte mit eigener Seite in vier Sprachen, {cases} Fallstudien anderer Unternehmen."),
+    "it": ("Avanzamento", "In tutto {total} progetti e domande, {new} nuovi in questo gruppo, {pages} progetti con una pagina propria in quattro lingue, {cases} casi di studio di altre aziende."),
+    "pa": ("ਤਰੱਕੀ", "ਕੁੱਲ {total} ਪ੍ਰੋਜੈਕਟ ਤੇ ਸਵਾਲ, ਇਸ ਸਮੂਹ ’ਚ {new} ਨਵੇਂ, ਚਾਰ ਭਾਸ਼ਾਵਾਂ ’ਚ {pages} ਪ੍ਰੋਜੈਕਟਾਂ ਦਾ ਆਪਣਾ ਪੰਨਾ, {cases} ਹੋਰ ਕੰਪਨੀਆਂ ਦੇ ਕੇਸ ਅਧਿਐਨ।"),
+}
+
+
+def progress(code):
+    h, line = PROGRESS[code]
+    return f'<h3>{e(h)}</h3><p class="bt-p"><span class="bt-b">{e(line.format(**COUNTS))}</span></p>' if COUNTS else ""
+
+
 def overview(code, base):  # base is '' only on the English home page
     """The block on the home page and on the short pages. base is the path to docs/ from the page."""
     t = T[code]
@@ -282,7 +297,7 @@ def overview(code, base):  # base is '' only on the English home page
     links = "".join(f'<li><a href="{url(SLUG[i], code, base)}">{e(i)} {e(t["names"][i])}</a>: {e(t["what"][i])}</li>' for i in IDS)
     sw = "".join(f"<li><b>{e(a)}:</b> {e(b)}</li>" for a, b in t["sw"])
     regs = [(t["regM"][k], num(v["test_r2"], code, 3), num(v["test_mae_eur_per_kg"], code, 3)) for k, v in REGRESSION["models"].items()]
-    return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="batch" lang="{code}">{STYLE}<h2>{e(t["h"])}</h2><p>{e(t["sub"])}. {e(t["intro"])}</p>'
+    return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="batch" lang="{code}">{STYLE}<h2>{e(t["h"])}</h2><p>{e(t["sub"])}. {e(t["intro"])}</p>{progress(code)}'
             f'<p class="bt-p"><span class="bt-b">{e(t["syn"])}</span><span class="bt-b">{e(t["wp"])}</span></p>'
             + table(head, rows) + f'<p class="bt-s">{e(t["unit"])} {e(t["syn"])}</p>'
             + figure("p26_p30_benchmarks.png", t["fig1"], t["fig1"] + " " + t["syn"], base)

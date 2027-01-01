@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The hub shows the 14 projects, 5 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources.
+The hub shows the 14 earlier projects, the 5 new projects P26 to P30, 5 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources.
 
 All code is free to use under the [MIT licence](LICENSE).
 
