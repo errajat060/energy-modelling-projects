@@ -270,6 +270,12 @@ class PortfolioTests(unittest.TestCase):
                     self.assertIn(source, body)
             self.assertIn("No affiliation or endorsement", (ROOT / "studies" / c.folder / "README.md").read_text(encoding="utf-8"))
 
+    def test_sentence_being_read_stays_readable_on_dark_parts(self):
+        style = (ROOT / "site" / "reader.html").read_text(encoding="utf-8")
+        mark = re.search(r"\.rd-now\{background:([^;]+);", style).group(1)
+        self.assertEqual(mark, "var(--said,rgba(251,191,36,.235))")  # see-through, so light text keeps its dark background
+        self.assertIn(".write{--said:", style)
+
     def test_badge_shows_the_current_number(self):
         badge = (ROOT / "docs" / "badge.svg").read_text(encoding="utf-8")
         self.assertIn(f"{build.counts()['total']} entries", badge)
