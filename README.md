@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 28 entries: 14 project repositories, 8 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count.
+The website shows 28 entries: 14 project repositories, 8 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
 All code is free to use under the [MIT licence](LICENSE).
 

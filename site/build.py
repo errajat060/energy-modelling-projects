@@ -225,14 +225,29 @@ def tags(topic, repo):
     return found + [topic] * (topic != "hydrogen")
 
 
-def related_links(repo, include_parent=False):
+def related_list(targets):
     names = {project[3]: SHORT[project[3]] for project in PROJECTS}
-    supplements = studies() + cases()
-    names.update({item["a"]: item["s"] for item in supplements})
-    targets = ([repo] if include_parent else []) + list(RELATED[repo])
-    targets += [item["a"] for item in supplements if item["r"] == repo]
+    names.update({item["a"]: item["s"] for item in studies() + cases()})
     links = "".join(f'<li><a href="{"hub/" if target.startswith(("study-", "case-")) else ""}#{target}">{html.escape(names[target])}</a></li>' for target in dict.fromkeys(targets))
-    return f'<h3>Related projects and studies</h3><ul class="find related">{links}</ul>'
+    return f'<ul class="find related">{links}</ul>'
+
+
+def related_links(repo, include_parent=False):
+    targets = ([repo] if include_parent else []) + list(RELATED[repo])
+    targets += [item["a"] for item in studies() + cases() if item["r"] == repo]
+    return '<h3>Related projects and studies</h3>' + related_list(targets)
+
+
+def discovery():
+    entries = [(repo, SHORT[repo], RELATED[repo]) for _, _, _, repo, _, _ in PROJECTS]
+    entries += [
+        (item["a"], item["s"], (item["r"], *(target for target in RELATED[item["r"]] if target != item["a"])))
+        for item in studies() + cases()
+    ]
+    return "".join(
+        f'<details data-entry="{html.escape(entry, quote=True)}"><summary>{html.escape(name)}</summary>{related_list(targets)}</details>'
+        for entry, name, targets in entries
+    )
 
 
 def bibtex(repo, paper):
@@ -672,7 +687,7 @@ def build():
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
