@@ -37,8 +37,8 @@ canvas{display:block;width:100%;height:clamp(170px,24vw,280px);image-rendering:p
 <section><h2 id="official">@T_DATA@</h2><p>@T_DATATEXT@</p><ul class="rows">@OFFICIAL@</ul></section>
 <section><h2>@T_HC@</h2><ul class="checks">@CHECKS@</ul><div class="go"><a href="../" hreflang="en">@T_FULL@</a><a href="../cv/pa/">@T_CV@</a><a href="@GIT@energy-modelling-projects/blob/main/CHECKS.md" hreflang="en">@T_REPORT@</a></div></section></div></main>
 <footer class="w"><nav aria-label="@T_CONTACT@">@CONTACTS@</nav><p>@T_NOTE@</p></footer>
-@MAPSCRIPT@
 <nav class="quick-scroll" aria-label="ਸਫ਼ਾ ਤੇਜ਼ੀ ਨਾਲ ਸਰਕਾਉਣ ਲਈ"><button type="button" id="scroll-up" aria-label="ਇੱਕ ਸਕ੍ਰੀਨ ਉੱਪਰ ਸਰਕਾਓ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button><button type="button" id="scroll-down" aria-label="ਇੱਕ ਸਕ੍ਰੀਨ ਹੇਠਾਂ ਸਰਕਾਓ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button></nav>
+@MAPSCRIPT@
 @READER@<script>
 (()=>{const b=document.getElementById('big'),size=on=>{document.documentElement.classList.toggle('big',on);b.setAttribute('aria-pressed',on);try{localStorage.setItem('pa-big',on?1:'')}catch(e){}};let s='';try{s=localStorage.getItem('pa-big')}catch(e){}size(!!s);b.onclick=()=>size(b.getAttribute('aria-pressed')!=='true')})();
 </script></body></html>

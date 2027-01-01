@@ -144,7 +144,6 @@ SOFTWARE_USE = [
     ("Octave", "Ran the MATLAB code of the case studies, of 3 new models, the hydrogen vessel and the iron model."),
     ("MATLAB", "Not part of this check. MATLAB results in the projects come from earlier runs."),
     ("JavaScript, SVG and CSS", "Draw the moving pictures, sliders and search on this page, without a framework."),
-    ("Playwright", "Opens the pages at phone and laptop size and looks for errors and content that is too wide."),
 ]
 
 

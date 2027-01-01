@@ -143,8 +143,7 @@ class PortfolioTests(unittest.TestCase):
                            ("unittest", "tests/test_portfolio.py"), ("Git", ".github/workflows/deploy.yml"),
                            ("CBC solver", "CHECKS.md"), ("SoPlex solver", "CHECKS.md"),
                            ("IPOPT solver", "CHECKS.md"), ("CONOPT solver", "CHECKS.md"),
-                           ("SCIP solver", "CHECKS.md"), ("GNU Octave", "CHECKS.md"),
-                           ("Playwright", "scripts/audit_site.py")):
+                           ("SCIP solver", "CHECKS.md"), ("GNU Octave", "CHECKS.md")):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / path).is_file())
                 self.assertIn(build.software("", name, build.GIT + "energy-modelling-projects/blob/main/" + path), page)

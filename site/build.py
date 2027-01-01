@@ -117,7 +117,6 @@ SOFTWARE = [
     ("", "HTML", GIT + "energy-modelling-projects/blob/main/site/template.html"),
     ("", "CSS", GIT + "energy-modelling-projects/blob/main/site/tool.css"),
     ("javascript", "JavaScript", GIT + "energy-modelling-projects/blob/main/site/template.html"),
-    ("", "Playwright", GIT + "energy-modelling-projects/blob/main/scripts/audit_site.py"),
     ("", "WebGL", GIT + "energy-modelling-projects/blob/main/site/template.html"),
     ("", "SVG", GIT + "energy-modelling-projects/blob/main/site/scenes.py"),
     ("", "unittest", GIT + "energy-modelling-projects/blob/main/tests/test_portfolio.py"),
