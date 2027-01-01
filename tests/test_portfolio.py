@@ -58,6 +58,18 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("See all 28 entries", page)
         self.assertIn("28 portfolio entries", build.build_hub())
 
+    def test_carousel_includes_all_models_and_distinguishes_company_case_studies(self):
+        entries = build.carousel_ideas()
+        self.assertEqual(len(entries), 28)
+        self.assertEqual([entry["kind"] for entry in entries].count("Project"), 14)
+        self.assertEqual([entry["kind"] for entry in entries].count("New model"), 8)
+        self.assertEqual([entry["kind"] for entry in entries].count("Case study"), 6)
+        for item, entry in zip(build.studies() + build.cases(), entries[14:]):
+            self.assertEqual(entry["l"], f'hub/#{item["a"]}')
+            self.assertEqual(entry["d"], item["d"])
+        self.assertEqual(build.strip(entries).count('data-k='), 28)
+        self.assertIn("case studies describe projects by other companies", build.build())
+
     def test_additional_software_links_show_the_evidence(self):
         page = build.build()
         for name, path in (("HTML", "site/template.html"), ("CSS", "site/tool.css"),
@@ -357,7 +369,7 @@ class PortfolioTests(unittest.TestCase):
     def test_every_idea_has_a_card_and_an_open_question(self):
         self.assertEqual(set(build.WHATIF), set(build.HUB))
         self.assertTrue(all(w.startswith("What if ") and w.endswith("?") for w in build.WHATIF.values()))
-        self.assertEqual(build.strip().count("<button"), 14)
+        self.assertEqual(build.strip(build.carousel_ideas()).count("<button"), 28)
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         for repo in build.HUB:  # the sliding text links to these cards
             self.assertIn(f'id="{repo}"', page)

@@ -12,6 +12,7 @@ Cloudflare Pages is optional. It starts when the repository has the secrets `CLO
 - The charts of the reading panel are in `docs/figures`.
 - `cases.py`: the six case studies on the hub, with facts, sources, own calculation and drawing. The projects belong to other companies.
 - `template.html`: layout, style and script of the page.
+- `air3d.js`: the interactive WebGL city and carbon-capture illustration; the original canvas animation remains the fallback when WebGL is unavailable.
 - `cv.html`: the one-page CV, with print styles for A4.
 - `icons/`: logos of LinkedIn, GitHub, ResearchGate and ORCID from [Simple Icons](https://simpleicons.org), CC0. The logos are trademarks of their owners. The handshake is from [Lucide](https://lucide.dev), ISC licence, see `icons/lucide-LICENSE.txt`. The other icons are drawn in `build.py`.
 

@@ -438,8 +438,8 @@ def spark(tool):
     return f'<svg viewBox="0 0 100 40" aria-hidden="true">{shape}</svg>'
 
 
-def strip():
-    return "".join(f'<li><button type="button" data-k="{k}">{spark(TOOLS[r])}<span>{SHORT[r]}</span></button></li>' for k, r in enumerate(HUB))
+def strip(entries):
+    return "".join(f'<li><button type="button" data-k="{k}">{spark(item["d"])}<span>{html.escape(item["s"])}</span></button></li>' for k, item in enumerate(entries))
 
 
 SCENES = scenes()
@@ -456,6 +456,18 @@ def ideas():
     """Question, answer, links and tool of every project, for the home page and the hub."""
     known = {p[3]: p for p in PROJECTS}
     return [{"w": WHATIF[r], "t": known[r][1], "r": known[r][2], "g": words, "u": GIT + r, "p": f"{GIT}{r}/blob/HEAD/paper/paper.pdf" if known[r][5] else "", "l": f"{WEB}{r}/" if known[r][4] else "", "d": TOOLS[r], "s": SHORT[r].replace("CO2", "CO₂"), "v": SCENES[r][0], "c": SCENES[r][1]} for r, words in HUB.items()]
+
+
+def carousel_ideas():
+    projects = [{**item, "kind": "Project", "note": "Your turn"} for item in ideas()]
+    supplements = [
+        {"s": f'{item["y"]}: {item["s"]}', "t": item["t"], "r": item["f"][0],
+         "w": item["k"], "note": "My check" if item["y"] == "Case study" else "Limits",
+         "kind": item["y"], "l": f'hub/#{item["a"]}',
+         "u": f'{GIT}energy-modelling-projects/blob/main/{item.get("q", "site/cases.py")}', "d": item["d"]}
+        for item in studies() + cases()
+    ]
+    return projects + supplements
 
 
 # what each public link shows: icon, name, explanation, address
@@ -683,11 +695,13 @@ def build():
     chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES) + len(STUDIES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("new", "false", "New models", len(STUDIES)) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
     page = with_player(page)
+    page = page.replace("@AIR3D", (HERE / "air3d.js").read_text(encoding="utf-8"))
+    carousel = carousel_ideas()
     moving = [{"r": p[3], "s": SHORT[p[3]].replace("CO2", "CO₂"), "t": p[1], "v": SCENES[p[3]][0], "c": SCENES[p[3]][1]} for p in PROJECTS]
     moving += [{"r": c["a"], "s": c["s"], "t": c["t"], "v": c["v"], "c": c["c"], "d": c["d"]} for c in studies() + cases()]
     drawing = signs(page)
     cut = drawing.index("<svg class=\"ring\"")
-    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in "svc"} for x in ideas()]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
+    for key, value in {"@NEWYEAR": new_year("en"), "@H2SIGN": h2(), "@H2BIG": h2(84), "@YEAR27": year_section(), "@ICON": SITE_ICON, "@FUNDING": funding(FUNDING), "@LISTEN": listen_button("en", "btn"), "@READER": reader("en"), "@HAND": drawing[:cut], "@RING": drawing[cut:], "@ALTERNATES": alternates(), "@SWITCH": switch("en"), "@OFFICIAL": official_links(OFFICIAL_EN).replace("</a>", ARROW + "</a>"), "@MOVING": script_json(moving), "@TOOLCSS": TOOLCSS, "@STRIP": strip(carousel), "@ROLL": script_json([[p[3], SHORT[p[3]].replace("CO2", "CO₂"), p[1]] for p in PROJECTS]), "@PATH": script_json(path()), "@STOPS": stops(), "@PEOPLE": people(), "@PROOF": "".join(proof(*p) for p in PROOF), "@TESTS": "".join(f'<li><a href="{GIT}{p[3]}/actions">{SHORT[p[3]]}</a></li>' for p in PROJECTS), "@PAPERS": "".join(f'<li><a href="{GIT}{p[3]}/blob/HEAD/paper/paper.pdf">{SHORT[p[3]]}</a></li>' for p in PROJECTS if p[5]), "@TOOLJS": TOOLJS, "@TOOLS": script_json([{k: v for k, v in x.items() if k not in ("v", "c")} for x in carousel]), "@CHIPS": chips, "@DISCOVERY": discovery(), "@GROUPS": "\n".join([*(group(*g) for g in GROUPS), study_group(), case_group()]), "@CONTACT": "".join(contact(*c) for c in CONTACT),
                        "@DOCK": "".join(f'<a href="#{to}">{icon(ICON[k], 23)}<span>{name}</span></a>' for k, name, to in DOCK),
                        "@ALL": "".join(f'<li><a href="{(WEB if live else GIT) + repo}{"/" if live else ""}"><span>{SHORT[repo]}</span>{ARROW}</a></li>' for _, _, _, repo, live, _ in PROJECTS),
                        "@CASELIST": "".join(f'<li><a href="#case-{c["i"]}"><span>{c["s"]}</span>{ARROW}</a></li>' for c in cases()),
