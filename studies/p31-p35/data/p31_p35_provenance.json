@@ -1,0 +1,72 @@
+[
+ {
+  "id": "P31",
+  "country": "DE",
+  "title": "Core network tariff per kg",
+  "source": "Official tariff (Bundesnetzagentur GBK-24-02-2#4: 25 EUR/kWh/h/a for 2025; 26.11 for 2027 after inflation) and measured prices",
+  "data_status": "result of a model with an official tariff",
+  "label": "working paper, not peer reviewed",
+  "checks": {
+   "PASS": 8,
+   "FAIL": 0,
+   "SKIP": 0
+  },
+  "license": "MIT for code and text; prices: Bundesnetzagentur, SMARD.de, CC BY 4.0"
+ },
+ {
+  "id": "P32",
+  "country": "DE",
+  "title": "Hydrogen from power or from gas",
+  "source": "Measured prices 2025; gas and CO2 prices are assumptions",
+  "data_status": "sensitivity range",
+  "label": "working paper, not peer reviewed",
+  "checks": {
+   "PASS": 6,
+   "FAIL": 0,
+   "SKIP": 0
+  },
+  "license": "MIT for code and text; prices: Bundesnetzagentur, SMARD.de, CC BY 4.0"
+ },
+ {
+  "id": "P33",
+  "country": "DE",
+  "title": "Repurposed and new hydrogen pipe",
+  "source": "Physics; gas properties checked with CoolProp; roughness is an assumption",
+  "data_status": "sensitivity range",
+  "label": "working paper, not peer reviewed",
+  "checks": {
+   "PASS": 13,
+   "FAIL": 0,
+   "SKIP": 0
+  },
+  "license": "MIT for code and text; prices: Bundesnetzagentur, SMARD.de, CC BY 4.0"
+ },
+ {
+  "id": "P34",
+  "country": "DE",
+  "title": "Day-ahead bidding with stack wear",
+  "source": "Measured prices 2025; stack price and life are assumptions",
+  "data_status": "sensitivity range",
+  "label": "working paper, not peer reviewed",
+  "checks": {
+   "PASS": 7,
+   "FAIL": 0,
+   "SKIP": 0
+  },
+  "license": "MIT for code and text; prices: Bundesnetzagentur, SMARD.de, CC BY 4.0"
+ },
+ {
+  "id": "P35",
+  "country": "DE",
+  "title": "Steady offtake and hydrogen buffer",
+  "source": "Measured prices 2025; 200 random cases, fixed seed",
+  "data_status": "sensitivity range",
+  "label": "working paper, not peer reviewed",
+  "checks": {
+   "PASS": 6,
+   "FAIL": 0,
+   "SKIP": 0
+  },
+  "license": "MIT for code and text; prices: Bundesnetzagentur, SMARD.de, CC BY 4.0"
+ }
+]

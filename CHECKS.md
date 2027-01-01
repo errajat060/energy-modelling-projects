@@ -43,6 +43,23 @@ The sums in the six case studies on the hub give the same numbers in Python, GAM
 
 The five new models in [studies](studies) were solved twice on 31 December 2026: two of them in Python and in GAMS with CPLEX, HiGHS, CBC, SoPlex, CONOPT and IPOPT, three of them in Python and Octave. The numbers agree, see [studies/README.md](studies/README.md).
 
+## P31 to P35: five studies on Germany
+
+40 comparisons on 1 January 2027, none failed. Python (SciPy with HiGHS) is the reference, see [studies/p31-p35](studies/p31-p35).
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 4 | 4 |
+| GAMS HIGHS | 4 | 4 |
+| GAMS CBC | 4 | 4 |
+| GAMS SOPLEX | 4 | 4 |
+| GAMS CONOPT | 7 | 7 |
+| GAMS IPOPT | 7 | 7 |
+| GNU Octave | 6 | 6 |
+| CoolProp | 4 | 4 |
+
+GAMS solved two weeks of prices or price groups, because the free licence is small. Octave calculated P31 and P34 for the whole year without a solver. The MATLAB file `models/checks.m` was run in GNU Octave, not in MATLAB. P32 and P35 over the whole year were solved in Python only.
+
 ## P26 to P30: five hydrogen dispatch sites
 
 Synthetic illustrative inputs, not measured market data. Each site is a 24-hour linear program, see [studies/p26-p30](studies/p26-p30).

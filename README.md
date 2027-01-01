@@ -7,7 +7,7 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 38 entries: 14 project repositories, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 43 entries: 14 project repositories, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -97,6 +97,32 @@ These offices did not check or approve my work.
 | [Italian Ministry of Transport](https://www.mit.gov.it/comunicazione/news/trasporto-ferroviario-assegnati-300-milioni-per-realizzazione-impianti-per) | 300 million EUR for hydrogen in rail, 2023 |
 | [US Department of Energy](https://www.energy.gov/node/4827231) | Targets for hot electrolyzer stacks |
 | [IPCC, United Nations](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | CO₂ from coal and gas: 94.6 and 56.1 t/TJ |
+
+## Five studies on hydrogen in Germany
+
+What does the new hydrogen network cost per kilogram? When does power beat gas? Five small models answer such questions with the measured German power prices of 2025. Working paper, not peer reviewed.
+
+- [P31 What the core network costs per kg](https://errajat060.github.io/energy-modelling-projects/p31-p35/#p31): At 4,000 hours of use a year, entry and exit together cost about 0.51 EUR/kg. With steady use all year it is 0.23 EUR/kg. Booking less than full power would only pay from about 215 EUR, 8 times the tariff of 2027.
+- [P32 Hydrogen from power or from gas](https://errajat060.github.io/energy-modelling-projects/p31-p35/#p32): With gas at 40 EUR/MWh and CO₂ at 80 EUR/t, power makes 20 % of the hydrogen. Over all 15 price cases it is 16 to 29 %.
+- [P33 Old gas pipe or new hydrogen pipe](https://errajat060.github.io/energy-modelling-projects/p31-p35/#p33): Over 100 km, from 80 to 60 bar, a new pipe of 0.98 m carries 14.6 GW of hydrogen and a repurposed one 13.1 GW, 10 % less. The same repurposed pipe carries 17.0 GW of methane, so hydrogen brings 23 % less energy.
+- [P34 Bidding with stack wear](https://errajat060.github.io/energy-modelling-projects/p31-p35/#p34): If hydrogen is worth 4 EUR/kg, the highest useful bid falls from 74.6 to 68.4 EUR/MWh once wear is counted. The plant runs 1,942 instead of 2,387 hours and earns 3.8 % more over the year.
+- [P35 How much storage a factory needs](https://errajat060.github.io/energy-modelling-projects/p31-p35/#p35): A store for 6 hours lowers the electricity cost from 4.79 to 3.79 EUR/kg. With 24 hours it is 3.63 EUR/kg, so most of the saving comes from the first hours. In 8 of 10 random cases, 6 hours save between 16 and 42 %.
+
+[Code and data on GitHub](studies/p31-p35)
+
+<details>
+<summary>How it was checked</summary>
+
+40 comparisons, 40 passed, 0 failed. The same models were solved in Python, in GAMS with six solvers and in GNU Octave. GAMS runs on two weeks of prices or on price groups, because the free licence is small. The MATLAB file has no toolbox needs, but it was run in Octave here, not in MATLAB.
+
+</details>
+
+<details>
+<summary>Licence and data</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. The tariff belongs to the Bundesnetzagentur and the network to its operators. I have no link to them.
+
+</details>
 
 ## Five new hydrogen dispatch sites
 

@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -q numpy scipy
       - run: python studies/models.py --check
+      - run: python studies/p31-p35/models.py --check
       - run: python -m unittest discover -s studies/green-hydrogen-cost-sensitivity/tests -v
       - run: python -m unittest discover -s studies/hydrogen-compression-staging/tests -v
       - run: python -m unittest discover -s studies/battery-vs-hydrogen-storage/tests -v

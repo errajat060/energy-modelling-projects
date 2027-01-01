@@ -72,6 +72,32 @@ Sono progetti di altre aziende, a cui non partecipo. Miei sono solo i calcoli, a
 - [Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 milioni di m³ sono circa 22.500 t. Significa circa 7.500 ore a pieno carico all’anno.
 - [TH2ICINO e H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t all’anno sono circa 1.370 kg al giorno. La valle inventata nel mio modello ne usa 349.
 
+## Cinque studi sull'idrogeno in Germania
+
+Quanto costa al chilogrammo la nuova rete dell'idrogeno? Quando l'elettricità conviene più del gas? Cinque piccoli modelli rispondono con i prezzi elettrici tedeschi misurati nel 2025. Articolo di lavoro, non sottoposto a revisione.
+
+- [P31 Quanto costa al kg la rete principale](https://errajat060.github.io/energy-modelling-projects/p31-p35/it/#p31): Con 4.000 ore di uso all'anno, immissione e prelievo insieme costano circa 0,51 EUR/kg. Con un uso costante tutto l'anno sono 0,23 EUR/kg. Prenotare meno della piena potenza converrebbe solo da circa 215 EUR, 8 volte la tariffa del 2027.
+- [P32 Idrogeno dall'elettricità o dal gas](https://errajat060.github.io/energy-modelling-projects/p31-p35/it/#p32): Con il gas a 40 EUR/MWh e la CO₂ a 80 EUR/t, il 20 % dell'idrogeno viene dall'elettricità. Nei 15 casi di prezzo la quota va dal 16 al 29 %.
+- [P33 Vecchia condotta del gas o nuova per l'idrogeno](https://errajat060.github.io/energy-modelling-projects/p31-p35/it/#p33): Su 100 km, da 80 a 60 bar, una condotta nuova di 0,98 m trasporta 14,6 GW di idrogeno e una convertita 13,1 GW, il 10 % in meno. La stessa condotta convertita trasporta 17,0 GW di metano, quindi con l'idrogeno arriva il 23 % di energia in meno.
+- [P34 Offrire tenendo conto dell'usura](https://errajat060.github.io/energy-modelling-projects/p31-p35/it/#p34): Se l'idrogeno vale 4 EUR/kg, l'offerta massima utile scende da 74,6 a 68,4 EUR/MWh quando si conta l'usura. L'impianto lavora 1 942 ore invece di 2 387 e in un anno guadagna il 3,8 % in più.
+- [P35 Quanto accumulo serve a una fabbrica](https://errajat060.github.io/energy-modelling-projects/p31-p35/it/#p35): Un accumulo per 6 ore riduce il costo dell'elettricità da 4,79 a 3,79 EUR/kg. Con 24 ore è di 3,63 EUR/kg, quindi il risparmio viene soprattutto dalle prime ore. In 8 casi casuali su 10, 6 ore fanno risparmiare tra il 16 e il 42 %.
+
+[Codice e dati su GitHub](studies/p31-p35)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+40 confronti, 40 superati, 0 non superati. Gli stessi modelli sono stati risolti in Python, in GAMS con sei solutori e in GNU Octave. GAMS usa due settimane di prezzi o gruppi di prezzi, perché la licenza gratuita è piccola. Il file MATLAB non richiede toolbox, ma qui è stato eseguito in Octave, non in MATLAB.
+
+</details>
+
+<details>
+<summary>Licenza e dati</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell'elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. La tariffa è della Bundesnetzagentur e la rete appartiene ai suoi gestori. Non ho legami con loro.
+
+</details>
+
 ## Cinque nuovi siti a idrogeno
 
 Da P26 a P30, Germania e Italia. Cinque piccoli programmi lineari. Ognuno pianifica per 24 ore un elettrolizzatore con un serbatoio di idrogeno, in modo da coprire una domanda giornaliera fissa al costo minimo dell'elettricità. Tre siti sono in Germania e due in Italia. Dati sintetici a scopo illustrativo, non dati di mercato misurati.

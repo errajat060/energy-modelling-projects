@@ -21,6 +21,7 @@ from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolb
 from reader import button as listen_button, reader
 from scenes import scenes
 import batch
+import germany
 
 HERE = Path(__file__).resolve().parent
 GIT = "https://github.com/errajat060/"
@@ -704,6 +705,7 @@ def last_change():
 def top_projects():
     groups = [
         ("Project repositories", [(p[3], SHORT[p[3]]) for p in PROJECTS]),
+        ("Germany studies P31 to P35", [(f"/{batch.url(germany.SLUG, 'en', '')}#{i.lower()}", germany.T["en"][i][0]) for i in germany.IDS]),
         ("New sites P26 to P30", [(f"/{batch.url(batch.SLUG[i], 'en', '')}", batch.T["en"]["names"][i]) for i in batch.IDS]),
         ("Small models", [(c["a"], c["s"]) for c in studies()]),
         ("Case studies of other companies", [(c["a"], c["s"]) for c in cases()]),
@@ -716,20 +718,20 @@ def top_projects():
     )
 
 
-WORDS_EN = {10: "Ten", 11: "Eleven", 13: "Thirteen", 38: "Thirty-eight", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
+WORDS_EN = {10: "Ten", 11: "Eleven", 13: "Thirteen", 38: "Thirty-eight", 24: "Twenty-four", 43: "Forty-three", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
 
 
 def counts():
     """Every number on the home page, derived from the data."""
     new = len(batch.IDS)
-    mine = len(PROJECTS) + new
+    mine = len(PROJECTS) + new + len(germany.IDS)
     return {"mine": mine, "new_models": len(STUDIES), "batch": new, "cases": len(CASES), "total": mine + len(STUDIES) + len(CASES),
-            "paged": sum(bool(p[4]) for p in PROJECTS) + new}
+            "paged": sum(bool(p[4]) for p in PROJECTS) + new, "germany": len(germany.IDS)}
 
 
 def count_words(page):
     c, w = counts(), WORDS_EN.__getitem__
-    for key, value in {"@QTOTAL": w(c["total"]), "@MINEL": w(c["mine"]), "@MINE": w(c["mine"]), "@NBATCH": w(c["batch"]).lower(), "@NEWML": w(c["new_models"]).lower(), "@NEWM": w(c["new_models"]).lower(), "@CASEL": w(c["cases"]).lower(), "@CASEN": w(c["cases"]), "@PAGED": w(c["paged"])}.items():
+    for key, value in {"@QTOTAL": w(c["total"]), "@MINEL": w(c["mine"]), "@MINE": w(c["mine"]), "@NBATCH": w(c["batch"]).lower(), "@NGERMANY": w(c["germany"]).lower(), "@NEWML": w(c["new_models"]).lower(), "@NEWM": w(c["new_models"]).lower(), "@CASEL": w(c["cases"]).lower(), "@CASEN": w(c["cases"]), "@PAGED": w(c["paged"])}.items():
         page = page.replace(key, value)
     return page
 
@@ -757,7 +759,7 @@ def build():
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
                        "@FOOTPROOF": "".join(f'<li><a href="{html.escape(url, quote=True)}"><b>{html.escape(name)}</b><span>{html.escape(text)}</span></a></li>' for name, text, url in [("GitHub profile", "Repositories and public activity.", CONTACT[1][2]), *((name, text, url) for _, name, text, url in PROOF), ("Test runs", "Find the project checks.", "#how")]),
                        "@AUDIO_DATA": json.dumps(AUDIO_TEXT, ensure_ascii=False, separators=(",", ":")),
-                       "@BATCH": batch.overview("en", ""),
+                       "@BATCH": germany.overview("en", "") + batch.overview("en", ""),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
@@ -849,8 +851,8 @@ def protect(page):
 
 
 def write_batch_pages(docs, shell, parents):
-    """One page per project P26 to P30 and the paper, in four languages, in the shell of the short pages."""
-    for slug, code, title, desc, main in batch.pages():
+    """One page per project P26 to P30, the paper and the studies P31 to P35, in four languages, in the shell of the short pages."""
+    for slug, code, title, desc, main in batch.pages() + germany.pages():
         base = "../" if code == "en" else "../../"
         path = batch.url(slug, code, "")
         words = {"de": LANGUAGES[0], "it": LANGUAGES[1], "pa": PA}.get(code)
@@ -895,7 +897,7 @@ if __name__ == "__main__":
         short.write_text(protect(short_page(words, (parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"]))).replace("@H2SIGN@", h2(28)), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths()))
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(germany.SLUG, c, "") for c in batch.CODES)))
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:

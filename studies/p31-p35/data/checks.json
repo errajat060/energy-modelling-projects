@@ -1,0 +1,322 @@
+[
+ {
+  "study": "P31",
+  "program": "GAMS CPLEX",
+  "what": "objective in EUR",
+  "value": 22005819.977612,
+  "python": 22005819.97761194,
+  "result": "PASS"
+ },
+ {
+  "study": "P31",
+  "program": "GAMS HIGHS",
+  "what": "objective in EUR",
+  "value": 22005819.977612,
+  "python": 22005819.97761194,
+  "result": "PASS"
+ },
+ {
+  "study": "P31",
+  "program": "GAMS CBC",
+  "what": "objective in EUR",
+  "value": 22005819.977612,
+  "python": 22005819.97761194,
+  "result": "PASS"
+ },
+ {
+  "study": "P31",
+  "program": "GAMS SOPLEX",
+  "what": "objective in EUR",
+  "value": 22005819.977612,
+  "python": 22005819.97761194,
+  "result": "PASS"
+ },
+ {
+  "study": "P31",
+  "program": "GAMS CONOPT",
+  "what": "objective in EUR",
+  "value": 22005819.977612,
+  "python": 22005819.97761194,
+  "result": "PASS"
+ },
+ {
+  "study": "P31",
+  "program": "GAMS IPOPT",
+  "what": "objective in EUR",
+  "value": 22005819.976203,
+  "python": 22005819.97761194,
+  "result": "PASS"
+ },
+ {
+  "study": "P32",
+  "program": "GAMS CPLEX",
+  "what": "objective in EUR",
+  "value": 1948487.476339,
+  "python": 1948487.4763393684,
+  "result": "PASS"
+ },
+ {
+  "study": "P32",
+  "program": "GAMS HIGHS",
+  "what": "objective in EUR",
+  "value": 1948487.476339,
+  "python": 1948487.4763393684,
+  "result": "PASS"
+ },
+ {
+  "study": "P32",
+  "program": "GAMS CBC",
+  "what": "objective in EUR",
+  "value": 1948487.476339,
+  "python": 1948487.4763393684,
+  "result": "PASS"
+ },
+ {
+  "study": "P32",
+  "program": "GAMS SOPLEX",
+  "what": "objective in EUR",
+  "value": 1948487.476339,
+  "python": 1948487.4763393684,
+  "result": "PASS"
+ },
+ {
+  "study": "P32",
+  "program": "GAMS CONOPT",
+  "what": "objective in EUR",
+  "value": 1948487.476339,
+  "python": 1948487.4763393684,
+  "result": "PASS"
+ },
+ {
+  "study": "P32",
+  "program": "GAMS IPOPT",
+  "what": "objective in EUR",
+  "value": 1948487.476284,
+  "python": 1948487.4763393684,
+  "result": "PASS"
+ },
+ {
+  "study": "P34",
+  "program": "GAMS CPLEX",
+  "what": "objective in EUR",
+  "value": 371638.791045,
+  "python": 371638.7910447762,
+  "result": "PASS"
+ },
+ {
+  "study": "P34",
+  "program": "GAMS HIGHS",
+  "what": "objective in EUR",
+  "value": 371638.791045,
+  "python": 371638.7910447762,
+  "result": "PASS"
+ },
+ {
+  "study": "P34",
+  "program": "GAMS CBC",
+  "what": "objective in EUR",
+  "value": 371638.791045,
+  "python": 371638.7910447762,
+  "result": "PASS"
+ },
+ {
+  "study": "P34",
+  "program": "GAMS SOPLEX",
+  "what": "objective in EUR",
+  "value": 371638.791045,
+  "python": 371638.7910447762,
+  "result": "PASS"
+ },
+ {
+  "study": "P34",
+  "program": "GAMS CONOPT",
+  "what": "objective in EUR",
+  "value": 371638.791045,
+  "python": 371638.7910447762,
+  "result": "PASS"
+ },
+ {
+  "study": "P34",
+  "program": "GAMS IPOPT",
+  "what": "objective in EUR",
+  "value": 371638.791241,
+  "python": 371638.7910447762,
+  "result": "PASS"
+ },
+ {
+  "study": "P35",
+  "program": "GAMS CPLEX",
+  "what": "objective in EUR",
+  "value": 1089757.68,
+  "python": 1089757.6800000002,
+  "result": "PASS"
+ },
+ {
+  "study": "P35",
+  "program": "GAMS HIGHS",
+  "what": "objective in EUR",
+  "value": 1089757.68,
+  "python": 1089757.6800000002,
+  "result": "PASS"
+ },
+ {
+  "study": "P35",
+  "program": "GAMS CBC",
+  "what": "objective in EUR",
+  "value": 1089757.68,
+  "python": 1089757.6800000002,
+  "result": "PASS"
+ },
+ {
+  "study": "P35",
+  "program": "GAMS SOPLEX",
+  "what": "objective in EUR",
+  "value": 1089757.68,
+  "python": 1089757.6800000002,
+  "result": "PASS"
+ },
+ {
+  "study": "P35",
+  "program": "GAMS CONOPT",
+  "what": "objective in EUR",
+  "value": 1089757.68,
+  "python": 1089757.6800000002,
+  "result": "PASS"
+ },
+ {
+  "study": "P35",
+  "program": "GAMS IPOPT",
+  "what": "objective in EUR",
+  "value": 1089757.679925,
+  "python": 1089757.6800000002,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 new",
+  "program": "GAMS CONOPT",
+  "what": "flow in kg/s",
+  "value": 121.820345,
+  "python": 121.82034798365379,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 new",
+  "program": "GAMS IPOPT",
+  "what": "flow in kg/s",
+  "value": 121.820345,
+  "python": 121.82034798365379,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 used",
+  "program": "GAMS CONOPT",
+  "what": "flow in kg/s",
+  "value": 109.187265,
+  "python": 109.18726816665608,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 used",
+  "program": "GAMS IPOPT",
+  "what": "flow in kg/s",
+  "value": 109.187265,
+  "python": 109.18726816665608,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 rough",
+  "program": "GAMS CONOPT",
+  "what": "flow in kg/s",
+  "value": 102.850637,
+  "python": 102.85063945433575,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 rough",
+  "program": "GAMS IPOPT",
+  "what": "flow in kg/s",
+  "value": 102.850637,
+  "python": 102.85063945433575,
+  "result": "PASS"
+ },
+ {
+  "study": "P31",
+  "program": "GNU Octave",
+  "what": "yearly cost in EUR",
+  "value": 22005819.977612,
+  "python": 22005819.97761194,
+  "result": "PASS"
+ },
+ {
+  "study": "P31",
+  "program": "GNU Octave",
+  "what": "tariff limit",
+  "value": 215.133712,
+  "python": 215.13371205277855,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 new",
+  "program": "GNU Octave",
+  "what": "flow in kg/s",
+  "value": 121.820348,
+  "python": 121.82034798365379,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 used",
+  "program": "GNU Octave",
+  "what": "flow in kg/s",
+  "value": 109.187268,
+  "python": 109.18726816665608,
+  "result": "PASS"
+ },
+ {
+  "study": "P33 rough",
+  "program": "GNU Octave",
+  "what": "flow in kg/s",
+  "value": 102.850639,
+  "python": 102.85063945433575,
+  "result": "PASS"
+ },
+ {
+  "study": "P34",
+  "program": "GNU Octave",
+  "what": "yearly margin in EUR",
+  "value": 9035235.313433,
+  "python": 9035235.313432833,
+  "result": "PASS"
+ },
+ {
+  "study": "P33",
+  "program": "CoolProp",
+  "what": "density of hydrogen at 70 bar in kg/m3",
+  "value": 5.759032805513359,
+  "python": 5.745927091365001,
+  "result": "PASS"
+ },
+ {
+  "study": "P33",
+  "program": "CoolProp",
+  "what": "viscosity of hydrogen at 70 bar in Pa s",
+  "value": 8.6e-06,
+  "python": 8.669042970641586e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "P33",
+  "program": "CoolProp",
+  "what": "density of methane at 70 bar in kg/m3",
+  "value": 55.222644234180535,
+  "python": 55.352636031234944,
+  "result": "PASS"
+ },
+ {
+  "study": "P33",
+  "program": "CoolProp",
+  "what": "viscosity of methane at 70 bar in Pa s",
+  "value": 1.2e-05,
+  "python": 1.2247844367596775e-05,
+  "result": "PASS"
+ }
+]

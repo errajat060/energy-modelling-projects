@@ -72,6 +72,32 @@ Diese Projekte gehören anderen Unternehmen. Ich bin nicht daran beteiligt. Die 
 - [Wasserstofftal in Apulien](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 Mio. m³ sind etwa 22.500 t. Das bedeutet etwa 7.500 Volllaststunden pro Jahr.
 - [TH2ICINO und H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t pro Jahr sind etwa 1.370 kg pro Tag. Das erfundene Tal in meinem Modell braucht 349 kg.
 
+## Fünf Studien zu Wasserstoff in Deutschland
+
+Was kostet das neue Wasserstoffnetz pro Kilogramm? Wann ist Strom günstiger als Gas? Fünf kleine Modelle beantworten solche Fragen mit den gemessenen deutschen Strompreisen von 2025. Arbeitspapier, nicht begutachtet.
+
+- [P31 Was das Kernnetz pro kg kostet](https://errajat060.github.io/energy-modelling-projects/p31-p35/de/#p31): Bei 4.000 Nutzungsstunden im Jahr kosten Ein- und Ausspeisung zusammen etwa 0,51 EUR/kg. Bei gleichmäßiger Nutzung über das ganze Jahr sind es 0,23 EUR/kg. Weniger als die volle Leistung zu buchen, würde sich erst ab etwa 215 EUR lohnen, dem 8-Fachen des Entgelts von 2027.
+- [P32 Wasserstoff aus Strom oder aus Gas](https://errajat060.github.io/energy-modelling-projects/p31-p35/de/#p32): Bei einem Gaspreis von 40 EUR/MWh und einem CO₂-Preis von 80 EUR/t kommen 20 % des Wasserstoffs aus Strom. Über alle 15 Preisfälle sind es 16 bis 29 %.
+- [P33 Alte Gasleitung oder neue Wasserstoffleitung](https://errajat060.github.io/energy-modelling-projects/p31-p35/de/#p33): Auf 100 km und von 80 auf 60 bar transportiert eine neue Leitung mit 0,98 m Durchmesser 14,6 GW Wasserstoff, eine umgestellte 13,1 GW, also 10 % weniger. Dieselbe umgestellte Leitung transportiert 17,0 GW Methan. Mit Wasserstoff kommt also 23 % weniger Energie an.
+- [P34 Bieten mit Stack-Alterung](https://errajat060.github.io/energy-modelling-projects/p31-p35/de/#p34): Ist Wasserstoff 4 EUR/kg wert, sinkt das höchste sinnvolle Gebot von 74,6 auf 68,4 EUR/MWh, sobald die Alterung mitzählt. Die Anlage läuft 1 942 statt 2 387 Stunden und verdient im Jahr 3,8 % mehr.
+- [P35 Wie viel Speicher eine Fabrik braucht](https://errajat060.github.io/energy-modelling-projects/p31-p35/de/#p35): Ein Speicher für 6 Stunden senkt die Stromkosten von 4,79 auf 3,79 EUR/kg. Mit 24 Stunden sind es 3,63 EUR/kg. Die meiste Ersparnis bringen also die ersten Stunden. In 8 von 10 zufälligen Fällen sparen 6 Stunden zwischen 16 und 42 %.
+
+[Code und Daten auf GitHub](studies/p31-p35)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+40 Vergleiche, 40 bestanden, 0 nicht bestanden. Dieselben Modelle wurden in Python, in GAMS mit sechs Lösern und in GNU Octave gerechnet. GAMS rechnet mit zwei Wochen oder mit Preisgruppen, weil die freie Lizenz klein ist. Die MATLAB-Datei braucht keine Toolbox, lief hier aber in Octave und nicht in MATLAB.
+
+</details>
+
+<details>
+<summary>Lizenz und Daten</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Das Entgelt stammt von der Bundesnetzagentur, das Netz gehört seinen Betreibern. Ich stehe mit ihnen in keiner Verbindung.
+
+</details>
+
 ## Fünf neue Wasserstoff-Standorte
 
 P26 bis P30, Deutschland und Italien. Fünf kleine lineare Programme. Jedes plant einen Elektrolyseur mit Wasserstoffspeicher über 24 Stunden, sodass ein fester Tagesbedarf zu den niedrigsten Stromkosten gedeckt wird. Drei Standorte liegen in Deutschland, zwei in Italien. Synthetische Beispieldaten, keine gemessenen Marktdaten.
