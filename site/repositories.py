@@ -27,7 +27,7 @@ OWN = {
     "P33": "hydrogen-pipeline-repurposing",
     "TC-03": "metal-hydride-tank-heat-transfer",
 }
-PAPER = {"C36", "C37"}   # these repositories have a paper of their own
+PAPER = {"C36", "C37", "C38", "C39", "C40"}   # these repositories have a paper of their own
 READ = {"en": "Read the paper (PDF)", "de": "Paper lesen (PDF, Englisch)", "it": "Leggi l’articolo (PDF, in inglese)", "pa": "ਪੇਪਰ ਪੜ੍ਹੋ (PDF, ਅੰਗਰੇਜ਼ੀ)"}
 T = {
     "en": {"link": "Own repository with code and tests", "h": "All project repositories", "one": "The {a} projects and {b} study that has its own repository.", "many": "The {a} projects and {b} studies that have their own repository."},

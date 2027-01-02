@@ -1,7 +1,10 @@
 {
  "from": [
   "electrolyzer-blocks-wind-following/results/start.json",
-  "electrolyzer-grid-reserve-cost/results/response.json"
+  "electrolyzer-grid-reserve-cost/results/response.json",
+  "green-hydrogen-hourly-matching/results/battery.json",
+  "hydrogen-truck-liquid-or-gas/results/uncertainty.json",
+  "electrolyzer-size-and-oxygen/results/store.json"
  ],
  "start_loss": {
   "1": 0.029602815339619726,
@@ -10,5 +13,18 @@
  "warm": {
   "PEM": 1.659426030512608,
   "alkaline": 3.6076598596313207
+ },
+ "wind": {
+  "battery_400_mwh": 240.40990076991875,
+  "plant_150_mw": 165.31773297447216
+ },
+ "distance": {
+  "p10": 467.102886881505,
+  "p90": 830.3205663460601
+ },
+ "store": {
+  "20_mw_none": 6.539147746435081,
+  "25_mw_none": 6.968088869687687,
+  "25_mw_24_h": 5.933909399919145
  }
 }

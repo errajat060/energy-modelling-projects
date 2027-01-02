@@ -35,7 +35,7 @@ SOURCES = (
 )
 RELATED = {"C36": (companies, "C01"), "C37": (germany, "P34"), "C38": (companies4, "C18"), "C39": (companies6, "C28"), "C40": (companies5, "C21")}
 c36, c37, c38, c39, c40 = (R[i] for i in IDS)
-MORE = json.loads((DATA / "follow_up.json").read_text(encoding="utf-8"))   # later results from the repositories of C36 and C37
+MORE = json.loads((DATA / "follow_up.json").read_text(encoding="utf-8"))   # later results from the repositories of the five studies
 ONE_B, EIGHT = c36["blocks"]["1"], c36["blocks"]["8"]
 FIVE = c37["5.0"]
 N = {
@@ -44,6 +44,8 @@ N = {
     "l1": (MORE["start_loss"]["1"] * 100, 1), "l8": (MORE["start_loss"]["8"] * 100, 1), "pem": (MORE["warm"]["PEM"], 2), "alk": (MORE["warm"]["alkaline"], 2),
     "month": (c38["month"], 0), "hour": (c38["hour"], 0), "same": (c38["t_same"], 0), "calm": (c38["calm"], 0),
     "kmn": (c39["km"]["new"], 0), "kmo": (c39["km"]["old"], 0), "kmb": (c39["km"]["big_new"], 0), "gas": (c39["gas_kwh"], 1), "share": (c39["share"] * 100, 0), "tl": (c39["trucks"]["liquid"], 0), "tn": (c39["trucks"]["new"], 0), "to": (c39["trucks"]["old"], 0),
+    "w400": (MORE["wind"]["battery_400_mwh"], 0), "w150": (MORE["wind"]["plant_150_mw"], 0), "near": (MORE["distance"]["p10"], 0), "far": (MORE["distance"]["p90"], 0),
+    "none20": (MORE["store"]["20_mw_none"], 2), "none25": (MORE["store"]["25_mw_none"], 2), "day25": (MORE["store"]["25_mw_24_h"], 2),
     "cheap": (c40["cheaper"], 2), "extra": (c40["extra"], 2), "oxy": (c40["oxygen_eur"], 2), "oxt": (c40["oxygen_t"], 0), "okwh": (c40["saved_kwh"], 1), "ten": (c40["ten"], 0), "fair": (c40["fair"], 0),
 }
 
@@ -70,23 +72,23 @@ T = {
         "C38": (
             "Green by the month or by the hour",
             "bp is building an electrolyzer with 100 MW in Lingen for up to 11,000 t of hydrogen per year, at first with power from offshore wind. Until the end of 2029, EU rules compare wind power and use per month, from 2030 per hour. How much more wind power does that take?",
-            "{hour} MW of offshore wind instead of {month} MW for 11,000 t per year. The wind gives enough energy, but not in every hour. A plant that keeps its contract for {month} MW could make only {same} t of green hydrogen under the rule for every hour.",
+            "{hour} MW of offshore wind instead of {month} MW for 11,000 t per year. The wind gives enough energy, but not in every hour. A plant that keeps its contract for {month} MW could make only {same} t of green hydrogen under the rule for every hour. A battery with 400 MWh lowers the need to {w400} MW. An electrolyzer with 150 MW needs only {w150} MW of wind, because it can use strong wind better.",
             "MW of offshore wind in the contract. Grey: rule for every month",
-            "The wind comes from one place in the North Sea in 2025, through a simple model of a turbine. In {calm} hours there is no output at all, because the wind is too weak or too strong. Solar power, a battery or wind farms in other places would lower the need. The other EU rules, for example for new wind farms, are left out. The rule can still change. This is not the contract of the company.",
+            "The wind comes from one place in the North Sea in 2025, through a simple model of a turbine. In {calm} hours there is no output at all, because the wind is too weak or too strong. Solar power or wind farms in other places would lower the need. The cost of the battery and of the larger plant is not compared. The other EU rules, for example for new wind farms, are left out. The rule can still change. This is not the contract of the company.",
         ),
         "C39": (
             "Liquid or compressed hydrogen on the road",
             "The electrolyzer of Linde in Leuna can make about 10,000 kg of hydrogen per day. Linde also planned to bring liquid hydrogen to customers by truck. From which distance is liquid hydrogen cheaper than compressed hydrogen?",
-            "From about {kmn} km, if it competes with new trailers for 1,000 kg. Against old trailers for 350 kg, it is {kmo} km. Making hydrogen liquid takes 11 kWh per kg, which is {share} % of its energy, and the plant is expensive. With a plant five times as large, {kmb} km are enough.",
+            "From about {kmn} km, if it competes with new trailers for 1,000 kg. Against old trailers for 350 kg, it is {kmo} km. Making hydrogen liquid takes 11 kWh per kg, which is {share} % of its energy, and the plant is expensive. With a plant five times as large, {kmb} km are enough. The number is not sharp: if the assumptions vary, most results for new trailers lie between {near} and {far} km.",
             "km from which liquid hydrogen is cheaper. Grey: a plant five times as large",
-            "Assumed: 3,500 kg per liquid truck and 2.50 EUR per km, paid there and back. For one day, that is {tl} liquid trucks, or {tn} with new and {to} with old trailers. Compression to 500 bar takes {gas} kWh/kg and costs 0.35 EUR/kg for the machine. The cost of the liquefier follows figures of the US Department of Energy, with 1 USD as 1 EUR. Hydrogen that evaporates and the time for filling are left out.",
+            "Assumed: 3,500 kg per liquid truck and 2.50 EUR per km, paid there and back. For one day, that is {tl} liquid trucks, or {tn} with new and {to} with old trailers. Compression to 500 bar takes {gas} kWh/kg and costs 0.35 EUR/kg for the machine. The cost of the liquefier follows figures of the US Department of Energy, with 1 USD as 1 EUR. The time for filling is left out. Hydrogen that evaporates counts only in the range from {near} to {far} km, which holds 80 % of 20,000 random draws. Corrected on 2 January 2027: the first version used the cost of a whole site with hydrogen production and gave 849 km.",
         ),
         "C40": (
             "Sell the oxygen or build a larger plant",
             "Air Liquide runs an electrolyzer with 20 MW in Oberhausen for up to 2,900 t of hydrogen per year and has named 30 MW as a possible second step. What helps more: using the oxygen, or a larger plant that makes the same hydrogen in cheaper hours?",
-            "The larger plant saves more, but it almost eats up its own gain: {cheap} EUR/kg less for power and {extra} EUR/kg more for the plant. The oxygen saves only {oxy} EUR/kg, because oxygen from air needs little power. It would have to bring {ten} EUR per t to lower the power cost by 10 %.",
+            "The larger plant saves more, but it almost eats up its own gain: {cheap} EUR/kg less for power and {extra} EUR/kg more for the plant. The oxygen saves only {oxy} EUR/kg, because oxygen from air needs little power. It would have to bring {ten} EUR per t to lower the power cost by 10 %. If the customer needs the same amount in every hour, a larger plant helps only with a store: 25 MW cost {none25} EUR/kg without a store and {day25} EUR/kg with a store for 24 hours, against {none20} EUR/kg for 20 MW.",
             "EUR per kg of hydrogen. Grey: cost of 10 MW more",
-            "The plant also makes {oxt} t of oxygen per year. Oxygen from air takes 0.25 kWh per kg, so the oxygen for each kg of hydrogen saves {okwh} kWh. The electrolyzer costs 2,000 EUR per kW. Below {fair} EUR per kW, the larger plant pays off with the prices of 2025. All prices are known in advance, and the customers can take the hydrogen and the oxygen at any time. Grid fees are left out.",
+            "The plant also makes {oxt} t of oxygen per year. Oxygen from air takes 0.25 kWh per kg, so the oxygen for each kg of hydrogen saves {okwh} kWh. The electrolyzer costs 2,000 EUR per kW. Below {fair} EUR per kW, the larger plant pays off with the prices of 2025. All prices are known in advance. In the first numbers, the customers can take the hydrogen and the oxygen at any time. Grid fees and the cost of the store are left out.",
         ),
         "b36": ["{} block", "{} blocks"],
         "b37": ["Free choice", "Always less", "Always more"],
@@ -123,23 +125,23 @@ T = {
         "C38": (
             "Grün pro Monat oder pro Stunde",
             "bp baut in Lingen einen Elektrolyseur mit 100 MW für bis zu 11.000 t Wasserstoff im Jahr, zunächst mit Strom aus Offshore-Wind. Bis Ende 2029 vergleichen die EU-Regeln Windstrom und Verbrauch pro Monat, ab 2030 pro Stunde. Wie viel mehr Windstrom braucht man dafür?",
-            "{hour} MW Offshore-Wind statt {month} MW für 11.000 t im Jahr. Der Wind liefert genug Energie, aber nicht in jeder Stunde. Bleibt es beim Vertrag über {month} MW, sind nach der Stundenregel nur noch {same} t grüner Wasserstoff möglich.",
+            "{hour} MW Offshore-Wind statt {month} MW für 11.000 t im Jahr. Der Wind liefert genug Energie, aber nicht in jeder Stunde. Bleibt es beim Vertrag über {month} MW, sind nach der Stundenregel nur noch {same} t grüner Wasserstoff möglich. Eine Batterie mit 400 MWh senkt den Bedarf auf {w400} MW. Ein Elektrolyseur mit 150 MW kommt mit {w150} MW Wind aus, weil er starken Wind besser nutzt.",
             "MW Offshore-Wind im Vertrag. Grau: Regel pro Monat",
-            "Der Wind stammt von einem Ort in der Nordsee aus dem Jahr 2025, umgerechnet mit einem einfachen Modell einer Turbine. In {calm} Stunden gibt es gar keinen Strom, weil der Wind zu schwach oder zu stark ist. Solarstrom, eine Batterie oder Windparks an anderen Orten würden den Bedarf senken. Die anderen EU-Regeln, zum Beispiel für neue Windparks, fehlen. Die Regel kann sich noch ändern. Das ist nicht der Vertrag des Unternehmens.",
+            "Der Wind stammt von einem Ort in der Nordsee aus dem Jahr 2025, umgerechnet mit einem einfachen Modell einer Turbine. In {calm} Stunden gibt es gar keinen Strom, weil der Wind zu schwach oder zu stark ist. Solarstrom oder Windparks an anderen Orten würden den Bedarf senken. Die Kosten der Batterie und der größeren Anlage sind nicht verglichen. Die anderen EU-Regeln, zum Beispiel für neue Windparks, fehlen. Die Regel kann sich noch ändern. Das ist nicht der Vertrag des Unternehmens.",
         ),
         "C39": (
             "Flüssiger oder verdichteter Wasserstoff auf der Straße",
             "Der Elektrolyseur von Linde in Leuna kann etwa 10.000 kg Wasserstoff am Tag erzeugen. Linde wollte Kunden auch mit flüssigem Wasserstoff per Lkw beliefern. Ab welcher Entfernung ist flüssiger Wasserstoff günstiger als verdichteter?",
-            "Ab etwa {kmn} km, verglichen mit neuen Trailern für 1.000 kg. Gegen alte Trailer für 350 kg sind es {kmo} km. Das Verflüssigen braucht 11 kWh pro kg, das sind {share} % der Energie im Wasserstoff, und die Anlage ist teuer. Mit einer fünfmal so großen Anlage reichen {kmb} km.",
+            "Ab etwa {kmn} km, verglichen mit neuen Trailern für 1.000 kg. Gegen alte Trailer für 350 kg sind es {kmo} km. Das Verflüssigen braucht 11 kWh pro kg, das sind {share} % der Energie im Wasserstoff, und die Anlage ist teuer. Mit einer fünfmal so großen Anlage reichen {kmb} km. Der Wert ist nicht scharf: Wenn die Annahmen schwanken, liegen die meisten Ergebnisse für neue Trailer zwischen {near} und {far} km.",
             "km, ab denen flüssiger Wasserstoff günstiger ist. Grau: fünfmal so große Anlage",
-            "Angenommen: 3.500 kg pro Lkw mit flüssigem Wasserstoff und 2,50 EUR pro km für Hin- und Rückweg. Für einen Tag sind das {tl} Lkw mit flüssigem Wasserstoff oder {tn} mit neuen und {to} mit alten Trailern. Das Verdichten auf 500 bar braucht {gas} kWh/kg, und die Maschine kostet 0,35 EUR/kg. Die Kosten der Verflüssigung folgen Zahlen des US-Energieministeriums, 1 USD als 1 EUR gerechnet. Verdampfender Wasserstoff und die Zeit zum Füllen fehlen.",
+            "Angenommen: 3.500 kg pro Lkw mit flüssigem Wasserstoff und 2,50 EUR pro km für Hin- und Rückweg. Für einen Tag sind das {tl} Lkw mit flüssigem Wasserstoff oder {tn} mit neuen und {to} mit alten Trailern. Das Verdichten auf 500 bar braucht {gas} kWh/kg, und die Maschine kostet 0,35 EUR/kg. Die Kosten der Verflüssigung folgen Zahlen des US-Energieministeriums, 1 USD als 1 EUR gerechnet. Die Zeit zum Füllen fehlt. Verdampfender Wasserstoff zählt nur im Bereich von {near} bis {far} km, in dem 80 % von 20.000 zufälligen Rechnungen liegen. Korrigiert am 2. Januar 2027: Die erste Version nutzte die Kosten eines ganzen Standorts mit Wasserstofferzeugung und ergab 849 km.",
         ),
         "C40": (
             "Sauerstoff nutzen oder größer bauen",
             "Air Liquide betreibt in Oberhausen einen Elektrolyseur mit 20 MW für bis zu 2.900 t Wasserstoff im Jahr und hat 30 MW als möglichen zweiten Schritt genannt. Was hilft mehr: den Sauerstoff zu nutzen oder eine größere Anlage, die denselben Wasserstoff in günstigeren Stunden erzeugt?",
-            "Die größere Anlage spart mehr, zehrt ihren Vorteil aber fast auf: {cheap} EUR/kg weniger für Strom und {extra} EUR/kg mehr für die Anlage. Der Sauerstoff spart nur {oxy} EUR/kg, denn Sauerstoff aus Luft braucht wenig Strom. Er müsste {ten} EUR pro t einbringen, um die Stromkosten um 10 % zu senken.",
+            "Die größere Anlage spart mehr, zehrt ihren Vorteil aber fast auf: {cheap} EUR/kg weniger für Strom und {extra} EUR/kg mehr für die Anlage. Der Sauerstoff spart nur {oxy} EUR/kg, denn Sauerstoff aus Luft braucht wenig Strom. Er müsste {ten} EUR pro t einbringen, um die Stromkosten um 10 % zu senken. Braucht der Kunde in jeder Stunde gleich viel, hilft eine größere Anlage nur mit Speicher: 25 MW kosten ohne Speicher {none25} EUR/kg und mit einem Speicher für 24 Stunden {day25} EUR/kg, 20 MW dagegen {none20} EUR/kg.",
             "EUR pro kg Wasserstoff. Grau: Kosten für 10 MW mehr",
-            "Die Anlage erzeugt auch {oxt} t Sauerstoff im Jahr. Sauerstoff aus Luft braucht 0,25 kWh pro kg, der Sauerstoff zu jedem kg Wasserstoff spart also {okwh} kWh. Der Elektrolyseur kostet 2.000 EUR pro kW. Unter {fair} EUR pro kW lohnt sich die größere Anlage bei den Preisen von 2025. Alle Preise sind im Voraus bekannt, und die Kunden nehmen Wasserstoff und Sauerstoff jederzeit ab. Netzentgelte fehlen.",
+            "Die Anlage erzeugt auch {oxt} t Sauerstoff im Jahr. Sauerstoff aus Luft braucht 0,25 kWh pro kg, der Sauerstoff zu jedem kg Wasserstoff spart also {okwh} kWh. Der Elektrolyseur kostet 2.000 EUR pro kW. Unter {fair} EUR pro kW lohnt sich die größere Anlage bei den Preisen von 2025. Alle Preise sind im Voraus bekannt. In den ersten Zahlen nehmen die Kunden Wasserstoff und Sauerstoff jederzeit ab. Netzentgelte und die Kosten des Speichers fehlen.",
         ),
         "b36": ["{} Block", "{} Blöcke"],
         "b37": ["Freie Wahl", "Immer weniger", "Immer mehr"],
@@ -176,23 +178,23 @@ T = {
         "C38": (
             "Verde al mese o all’ora",
             "bp costruisce a Lingen un elettrolizzatore da 100 MW per un massimo di 11.000 t di idrogeno all’anno, all’inizio con elettricità da eolico in mare. Fino alla fine del 2029 le regole europee confrontano eolico e consumo per mese, dal 2030 per ora. Quanta energia eolica serve in più?",
-            "{hour} MW di eolico in mare invece di {month} MW per 11.000 t all’anno. Il vento dà abbastanza energia, ma non in ogni ora. Mantenendo il contratto da {month} MW, con la regola oraria si otterrebbero solo {same} t di idrogeno verde.",
+            "{hour} MW di eolico in mare invece di {month} MW per 11.000 t all’anno. Il vento dà abbastanza energia, ma non in ogni ora. Mantenendo il contratto da {month} MW, con la regola oraria si otterrebbero solo {same} t di idrogeno verde. Una batteria da 400 MWh riduce il fabbisogno a {w400} MW. A un elettrolizzatore da 150 MW bastano {w150} MW di eolico, perché sfrutta meglio il vento forte.",
             "MW di eolico in mare nel contratto. In grigio: regola mensile",
-            "Il vento è quello di un solo luogo nel Mare del Nord nel 2025, convertito con un modello semplice di turbina. In {calm} ore la produzione è nulla, perché il vento è troppo debole o troppo forte. Il solare, una batteria o parchi eolici in altri luoghi ridurrebbero il fabbisogno. Mancano le altre regole europee, per esempio quelle sui parchi nuovi. La regola può ancora cambiare. Non è il contratto dell’azienda.",
+            "Il vento è quello di un solo luogo nel Mare del Nord nel 2025, convertito con un modello semplice di turbina. In {calm} ore la produzione è nulla, perché il vento è troppo debole o troppo forte. Il solare o parchi eolici in altri luoghi ridurrebbero il fabbisogno. I costi della batteria e dell’impianto più grande non sono confrontati. Mancano le altre regole europee, per esempio quelle sui parchi nuovi. La regola può ancora cambiare. Non è il contratto dell’azienda.",
         ),
         "C39": (
             "Idrogeno liquido o compresso su strada",
             "L’elettrolizzatore di Linde a Leuna può produrre circa 10.000 kg di idrogeno al giorno. Linde prevedeva di portare ai clienti anche idrogeno liquido con i camion. Da quale distanza l’idrogeno liquido costa meno di quello compresso?",
-            "Da circa {kmn} km, se il confronto è con rimorchi nuovi da 1.000 kg. Con rimorchi vecchi da 350 kg bastano {kmo} km. Liquefare richiede 11 kWh per kg, cioè il {share} % dell’energia contenuta nell’idrogeno, e l’impianto è costoso. Con un impianto cinque volte più grande bastano {kmb} km.",
+            "Da circa {kmn} km, se il confronto è con rimorchi nuovi da 1.000 kg. Con rimorchi vecchi da 350 kg bastano {kmo} km. Liquefare richiede 11 kWh per kg, cioè il {share} % dell’energia contenuta nell’idrogeno, e l’impianto è costoso. Con un impianto cinque volte più grande bastano {kmb} km. Il valore non è preciso: se le ipotesi variano, la maggior parte dei risultati per i rimorchi nuovi sta tra {near} e {far} km.",
             "km oltre i quali l’idrogeno liquido costa meno. In grigio: impianto cinque volte più grande",
-            "Ipotesi: 3.500 kg per camion di idrogeno liquido e 2,50 EUR per km, andata e ritorno. Per un giorno servono {tl} camion di idrogeno liquido, oppure {tn} con rimorchi nuovi e {to} con quelli vecchi. Comprimere a 500 bar richiede {gas} kWh/kg e la macchina costa 0,35 EUR/kg. Il costo del liquefattore segue i dati del Dipartimento dell’Energia degli Stati Uniti, con 1 USD pari a 1 EUR. Mancano l’idrogeno che evapora e il tempo di riempimento.",
+            "Ipotesi: 3.500 kg per camion di idrogeno liquido e 2,50 EUR per km, andata e ritorno. Per un giorno servono {tl} camion di idrogeno liquido, oppure {tn} con rimorchi nuovi e {to} con quelli vecchi. Comprimere a 500 bar richiede {gas} kWh/kg e la macchina costa 0,35 EUR/kg. Il costo del liquefattore segue i dati del Dipartimento dell’Energia degli Stati Uniti, con 1 USD pari a 1 EUR. Manca il tempo di riempimento. L’idrogeno che evapora conta solo nell’intervallo da {near} a {far} km, che contiene l’80 % di 20.000 calcoli casuali. Corretto il 2 gennaio 2027: la prima versione usava il costo di un intero sito con produzione di idrogeno e dava 849 km.",
         ),
         "C40": (
             "Usare l’ossigeno o costruire più in grande",
             "Air Liquide gestisce a Oberhausen un elettrolizzatore da 20 MW per un massimo di 2.900 t di idrogeno all’anno e ha indicato 30 MW come possibile secondo passo. Che cosa aiuta di più: usare l’ossigeno, o un impianto più grande che produce lo stesso idrogeno nelle ore più economiche?",
-            "L’impianto più grande fa risparmiare di più, ma si mangia quasi tutto il vantaggio: {cheap} EUR/kg in meno per l’elettricità e {extra} EUR/kg in più per l’impianto. L’ossigeno fa risparmiare solo {oxy} EUR/kg, perché ricavarlo dall’aria richiede poca elettricità. Dovrebbe rendere {ten} EUR per t per abbassare del 10 % il costo dell’elettricità.",
+            "L’impianto più grande fa risparmiare di più, ma si mangia quasi tutto il vantaggio: {cheap} EUR/kg in meno per l’elettricità e {extra} EUR/kg in più per l’impianto. L’ossigeno fa risparmiare solo {oxy} EUR/kg, perché ricavarlo dall’aria richiede poca elettricità. Dovrebbe rendere {ten} EUR per t per abbassare del 10 % il costo dell’elettricità. Se il cliente ha bisogno della stessa quantità ogni ora, un impianto più grande aiuta solo con un serbatoio: 25 MW costano {none25} EUR/kg senza serbatoio e {day25} EUR/kg con un serbatoio da 24 ore, contro {none20} EUR/kg per 20 MW.",
             "EUR per kg di idrogeno. In grigio: costo di 10 MW in più",
-            "L’impianto produce anche {oxt} t di ossigeno all’anno. L’ossigeno dall’aria richiede 0,25 kWh per kg, quindi quello prodotto con ogni kg di idrogeno fa risparmiare {okwh} kWh. L’elettrolizzatore costa 2.000 EUR per kW. Sotto i {fair} EUR per kW l’impianto più grande conviene, con i prezzi del 2025. Tutti i prezzi sono noti in anticipo e i clienti ritirano idrogeno e ossigeno in ogni momento. Mancano le tariffe di rete.",
+            "L’impianto produce anche {oxt} t di ossigeno all’anno. L’ossigeno dall’aria richiede 0,25 kWh per kg, quindi quello prodotto con ogni kg di idrogeno fa risparmiare {okwh} kWh. L’elettrolizzatore costa 2.000 EUR per kW. Sotto i {fair} EUR per kW l’impianto più grande conviene, con i prezzi del 2025. Tutti i prezzi sono noti in anticipo. Nei primi numeri i clienti ritirano idrogeno e ossigeno in ogni momento. Mancano le tariffe di rete e il costo del serbatoio.",
         ),
         "b36": ["{} blocco", "{} blocchi"],
         "b37": ["Scelta libera", "Sempre meno", "Sempre di più"],
@@ -238,7 +240,7 @@ T = {
             "ਲੋਇਨਾ ਸ਼ਹਿਰ ’ਚ Linde ਕੰਪਨੀ ਦੀ ਮਸ਼ੀਨ ਦਿਨ ਦੀ ਕਰੀਬ 10,000 ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾ ਸਕਦੀ ਆ। ਕੰਪਨੀ ਨੇ ਟਰੱਕਾਂ ’ਤੇ ਤਰਲ ਹਾਈਡ੍ਰੋਜਨ ਭੇਜਣ ਦੀ ਵੀ ਸੋਚੀ ਸੀ। ਕਿੰਨੀ ਦੂਰ ਜਾਣਾ ਹੋਵੇ ਤਾਂ ਤਰਲ ਹਾਈਡ੍ਰੋਜਨ ਸਸਤੀ ਪੈਂਦੀ ਆ?",
             "ਕਰੀਬ {kmn} ਕਿਲੋਮੀਟਰ ਤੋਂ, ਜੇ ਦੂਜੇ ਪਾਸੇ 1,000 ਕਿਲੋ ਵਾਲੇ ਨਵੇਂ ਟਰਾਲੇ ਹੋਣ। 350 ਕਿਲੋ ਵਾਲੇ ਪੁਰਾਣੇ ਟਰਾਲੇ ਹੋਣ ਤਾਂ {kmo} ਕਿਲੋਮੀਟਰ ਤੋਂ। ਹਾਈਡ੍ਰੋਜਨ ਨੂੰ ਤਰਲ ਬਣਾਉਣ ’ਤੇ ਕਿਲੋ ਪਿੱਛੇ 11 ਯੂਨਿਟ ਬਿਜਲੀ ਲੱਗਦੀ, ਯਾਨੀ ਉਹਦੀ ਆਪਣੀ ਊਰਜਾ ਦਾ {share} %, ਤੇ ਕਾਰਖ਼ਾਨਾ ਵੀ ਮਹਿੰਗਾ। ਪੰਜ ਗੁਣਾ ਵੱਡਾ ਕਾਰਖ਼ਾਨਾ ਹੋਵੇ ਤਾਂ {kmb} ਕਿਲੋਮੀਟਰ ਕਾਫ਼ੀ।",
             "ਕਿੰਨੇ ਕਿਲੋਮੀਟਰ ਤੋਂ ਤਰਲ ਸਸਤੀ। ਸਲੇਟੀ: ਪੰਜ ਗੁਣਾ ਵੱਡਾ ਕਾਰਖ਼ਾਨਾ",
-            "ਮੇਰੇ ਅੰਦਾਜ਼ੇ: ਤਰਲ ਵਾਲੇ ਟਰੱਕ ’ਚ 3,500 ਕਿਲੋ, ਤੇ ਹਰ ਕਿਲੋਮੀਟਰ ਦੇ 2.50 ਯੂਰੋ, ਜਾਣ ਤੇ ਆਉਣ ਦੋਵਾਂ ਦੇ। ਇੱਕ ਦਿਨ ਦੇ ਮਾਲ ਲਈ ਤਰਲ ਦੇ {tl} ਟਰੱਕ, ਨਵੇਂ {tn} ਟਰਾਲੇ ਜਾਂ ਪੁਰਾਣੇ {to} ਟਰਾਲੇ ਲੱਗਦੇ। ਦਬਾਉਣ ’ਤੇ ਕਿਲੋ ਪਿੱਛੇ {gas} ਯੂਨਿਟ ਬਿਜਲੀ ਤੇ ਮਸ਼ੀਨ ਦੇ 0.35 ਯੂਰੋ ਲੱਗਦੇ। ਤਰਲ ਬਣਾਉਣ ਵਾਲੇ ਕਾਰਖ਼ਾਨੇ ਦਾ ਖ਼ਰਚਾ ਅਮਰੀਕਾ ਦੇ ਊਰਜਾ ਮਹਿਕਮੇ ਦੇ ਅੰਕੜਿਆਂ ਤੋਂ ਆ, ਇੱਕ ਡਾਲਰ ਨੂੰ ਇੱਕ ਯੂਰੋ ਮੰਨ ਕੇ। ਰਾਹ ’ਚ ਉੱਡ ਜਾਂਦੀ ਹਾਈਡ੍ਰੋਜਨ ਤੇ ਭਰਨ ਦਾ ਵੇਲਾ ਨਹੀਂ ਗਿਣਿਆ।",
+            "ਮੇਰੇ ਅੰਦਾਜ਼ੇ: ਤਰਲ ਵਾਲੇ ਟਰੱਕ ’ਚ 3,500 ਕਿਲੋ, ਤੇ ਹਰ ਕਿਲੋਮੀਟਰ ਦੇ 2.50 ਯੂਰੋ, ਜਾਣ ਤੇ ਆਉਣ ਦੋਵਾਂ ਦੇ। ਇੱਕ ਦਿਨ ਦੇ ਮਾਲ ਲਈ ਤਰਲ ਦੇ {tl} ਟਰੱਕ, ਨਵੇਂ {tn} ਟਰਾਲੇ ਜਾਂ ਪੁਰਾਣੇ {to} ਟਰਾਲੇ ਲੱਗਦੇ। ਦਬਾਉਣ ’ਤੇ ਕਿਲੋ ਪਿੱਛੇ {gas} ਯੂਨਿਟ ਬਿਜਲੀ ਤੇ ਮਸ਼ੀਨ ਦੇ 0.35 ਯੂਰੋ ਲੱਗਦੇ। ਤਰਲ ਬਣਾਉਣ ਵਾਲੇ ਕਾਰਖ਼ਾਨੇ ਦਾ ਖ਼ਰਚਾ ਅਮਰੀਕਾ ਦੇ ਊਰਜਾ ਮਹਿਕਮੇ ਦੇ ਅੰਕੜਿਆਂ ਤੋਂ ਆ, ਇੱਕ ਡਾਲਰ ਨੂੰ ਇੱਕ ਯੂਰੋ ਮੰਨ ਕੇ। ਰਾਹ ’ਚ ਉੱਡ ਜਾਂਦੀ ਹਾਈਡ੍ਰੋਜਨ ਤੇ ਭਰਨ ਦਾ ਵੇਲਾ ਨਹੀਂ ਗਿਣਿਆ। 2 ਜਨਵਰੀ 2027 ਨੂੰ ਠੀਕ ਕੀਤਾ: ਪਹਿਲਾਂ ਕਾਰਖ਼ਾਨੇ ਦਾ ਖ਼ਰਚਾ ਵੱਧ ਗਿਣਿਆ ਸੀ ਤੇ ਜਵਾਬ 849 ਕਿਲੋਮੀਟਰ ਸੀ।",
         ),
         "C40": (
             "ਆਕਸੀਜਨ ਵਰਤੀਏ ਜਾਂ ਮਸ਼ੀਨ ਵੱਡੀ ਲਾਈਏ",

@@ -28,7 +28,7 @@ end
 % C39: kWh per kg for three stages, and the distance at which both ways cost the same
 b = 5.7e-4; r = 4.1242; T = 303.15; q = 30*(500/30).^((0:3)/3); g = 0.41/1.41;
 work = sum(r*T/g*((q(2:4)./q(1:3)).^g - 1) + b*r*T*diff(q))/0.75/0.95/3600;
-plant = 50e6*(10000/6000)^(log(16)/log(200/6))*(rate + 0.03)/3.65e6;
+plant = 30e6*(10000/6000)^(log(49/3)/log(200/6))*(rate + 0.03)/3.65e6;
 A = [1 -5/3500; 1 -5/1000]; y = A\[11*mean(P)/1000 + plant; work*mean(P)/1000 + 0.35]; km = y(2);
 % C40: EUR/kg saved with 30 MW in the cheapest hours, the cost of 10 MW more, and the value of the oxygen
 s = sort(P); now = (sum(s(1:7830)))/7830; later = sum(s(1:5220))/5220;

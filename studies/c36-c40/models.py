@@ -144,8 +144,8 @@ def squeeze(low=30.0, high=500.0, stages=3, t=303.15):
 
 
 def liquefier(day):
-    """Million of a liquefaction plant. 50 for 6,000 and 800 for 200,000 kg per day (US Department of Energy), a power law between. BOUND: 1 EUR for 1 USD."""
-    return 50 * (day / 6000) ** (np.log(16) / np.log(200 / 6))
+    """Million of a liquefaction plant. 30 for 6,000 and 490 for 200,000 kg per day, for the liquefier alone (US Department of Energy, record 19001), a power law between. BOUND: 1 EUR for 1 USD."""
+    return 30 * (day / 6000) ** (np.log(49 / 3) / np.log(200 / 6))
 
 
 def c39():
