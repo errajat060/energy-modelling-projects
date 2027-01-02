@@ -13,6 +13,28 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 **Per tema:** [Idrogeno 63](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 21](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
 63 + 12 + 12 = 87. I 21 contenuti sull’Italia sono già compresi.
 
+<!-- repositories -->
+## Tutti i repository dei progetti (15)
+
+I 14 progetti e 1 studio con un repository dedicato.
+
+- [Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
+- [L’alta pressione in uno stack AEM rende l’idrogeno più economico?](https://github.com/errajat060/high-pressure-aem-stack-design)
+- [Come si comporta un elettrolizzatore PEM, dalla cella all’impianto?](https://github.com/errajat060/pem-electrolyzer-model)
+- [Un parco eolico in mare può produrre idrogeno e l’acqua necessaria?](https://github.com/errajat060/offshore-wind-hydrogen-water)
+- [Idrogeno via gasdotto o prodotto sul posto in Germania?](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
+- [Quanta elettricità serve per produrre ferro con l’idrogeno?](https://github.com/errajat060/hydrogen-dri-steel-balance)
+- [Quanto costa un giorno di idrogeno per treni e autobus?](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt)
+- [Il calore di scarto di un elettrolizzatore può scaldare le case?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
+- [Il calore di scarto può comprimere idrogeno senza parti in movimento?](https://github.com/errajat060/metal-hydride-compressor-screening)
+- [A quale carico lavora meglio un impianto alcalino?](https://github.com/errajat060/alkaline-electrolysis-plant-balance)
+- [Perché un serbatoio di idrogeno si scalda durante il riempimento?](https://github.com/errajat060/compressed-hydrogen-bunkering)
+- [Quanto costa evitare il caso peggiore?](https://github.com/errajat060/risk-averse-investment-planner-gams)
+- [Quali centrali si costruiscono quando la CO₂ ha un prezzo?](https://github.com/errajat060/co2-price-investment-gams)
+- [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
+- [Vecchia condotta del gas o nuova per l'idrogeno](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
+<!-- /repositories -->
+
 ## Dati ufficiali
 
 Undici fonti ufficiali o pubbliche usate nei miei modelli, da aprire e confrontare. Questi enti non hanno verificato il mio lavoro.

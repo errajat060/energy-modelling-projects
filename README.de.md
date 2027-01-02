@@ -13,6 +13,28 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 **Nach Themen:** [Wasserstoff 63](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 21](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
 63 + 12 + 12 = 87. Die 21 Beiträge zu Italien sind darin enthalten.
 
+<!-- repositories -->
+## Alle Projekt-Repositories (15)
+
+Die 14 Projekte und 1 Studie mit eigenem Repository.
+
+- [Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
+- [Macht hoher Druck im AEM-Stack den Wasserstoff billiger?](https://github.com/errajat060/high-pressure-aem-stack-design)
+- [Wie verhält sich ein PEM-Elektrolyseur, von der Zelle bis zur Anlage?](https://github.com/errajat060/pem-electrolyzer-model)
+- [Kann ein Offshore-Windpark Wasserstoff und das Wasser dafür selbst herstellen?](https://github.com/errajat060/offshore-wind-hydrogen-water)
+- [Wasserstoff per Pipeline oder vor Ort?](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
+- [Wie viel Strom steckt in Eisen, das mit Wasserstoff entsteht?](https://github.com/errajat060/hydrogen-dri-steel-balance)
+- [Was kostet Wasserstoff für Züge und Busse an einem Tag?](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt)
+- [Kann die Abwärme eines Elektrolyseurs Wohnungen heizen?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
+- [Kann Abwärme Wasserstoff ohne bewegte Teile verdichten?](https://github.com/errajat060/metal-hydride-compressor-screening)
+- [Bei welcher Last arbeitet eine alkalische Anlage am besten?](https://github.com/errajat060/alkaline-electrolysis-plant-balance)
+- [Warum wird ein Wasserstoffbehälter beim Füllen heiß?](https://github.com/errajat060/compressed-hydrogen-bunkering)
+- [Was kostet es, den schlimmsten Fall zu vermeiden?](https://github.com/errajat060/risk-averse-investment-planner-gams)
+- [Welche Kraftwerke werden gebaut, wenn CO₂ einen Preis bekommt?](https://github.com/errajat060/co2-price-investment-gams)
+- [Wie groß muss ein Inselnetz mit Solarstrom und Wasserstoff sein?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
+- [Alte Gasleitung oder neue Wasserstoffleitung](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
+<!-- /repositories -->
+
 ## Amtliche Daten
 
 Elf amtliche oder öffentliche Quellen aus meinen Modellen, zum Öffnen und Vergleichen. Diese Stellen haben meine Arbeit nicht geprüft.

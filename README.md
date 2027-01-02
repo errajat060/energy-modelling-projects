@@ -22,6 +22,28 @@ I build small energy models, check them in more than one program and write down 
 - [CHECKS.md](CHECKS.md) lists what I calculated again from 30 December 2026 to 2 January 2027, and what I did not.
 - Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
 
+<!-- repositories -->
+## All project repositories (15)
+
+The 14 projects and 1 study that has its own repository.
+
+- [What is a flexible electrolyzer worth on the German power market?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
+- [Does high pressure in an AEM stack make hydrogen cheaper?](https://github.com/errajat060/high-pressure-aem-stack-design)
+- [How does a PEM electrolyzer behave, from the cell to the whole plant?](https://github.com/errajat060/pem-electrolyzer-model)
+- [Can an offshore wind plant make hydrogen and its own water?](https://github.com/errajat060/offshore-wind-hydrogen-water)
+- [Hydrogen by pipeline or made on site in Germany?](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
+- [How much electricity does iron from hydrogen need?](https://github.com/errajat060/hydrogen-dri-steel-balance)
+- [What does hydrogen for trains and buses cost for one day?](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt)
+- [Can the waste heat of an electrolyzer warm homes?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
+- [Can waste heat compress hydrogen without moving parts?](https://github.com/errajat060/metal-hydride-compressor-screening)
+- [At which load does an alkaline electrolysis plant work best?](https://github.com/errajat060/alkaline-electrolysis-plant-balance)
+- [Why does a hydrogen vessel get hot when it is filled?](https://github.com/errajat060/compressed-hydrogen-bunkering)
+- [What does it cost to avoid the worst case when demand is unknown?](https://github.com/errajat060/risk-averse-investment-planner-gams)
+- [Which power plants are built when CO2 gets a price?](https://github.com/errajat060/co2-price-investment-gams)
+- [How big must a solar and hydrogen island grid be?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
+- [Old gas pipe or new hydrogen pipe](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
+<!-- /repositories -->
+
 ## Watch the projects at work
 
 Each picture shows how the system works. Click one for the large version with three short steps. The drawings are not to scale.

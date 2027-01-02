@@ -13,6 +13,28 @@
 **ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 63](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 21](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
 63 + 12 + 12 = 87। ਇਟਲੀ ਦੇ 21 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
+<!-- repositories -->
+## ਸਾਰੀਆਂ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਜ਼ਿਟਰੀਆਂ (15)
+
+14 ਪ੍ਰੋਜੈਕਟ ਤੇ 1 ਅਧਿਐਨ, ਜਿਸ ਦੀ ਆਪਣੀ ਰਿਪੋਜ਼ਿਟਰੀ ਹੈ।
+
+- [ਕੀ ਸਸਤੀ ਬਿਜਲੀ ਵੇਲੇ ਮਸ਼ੀਨ ਚਲਾਉਣ ਨਾਲ ਪੈਸੇ ਬਚਦੇ ਨੇ?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
+- [ਕੀ ਵੱਧ ਦਬਾਅ ’ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਸਸਤੀ ਬਣਦੀ ਆ?](https://github.com/errajat060/high-pressure-aem-stack-design)
+- [ਪਾਣੀ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਵਾਲੀ ਮਸ਼ੀਨ ਅੰਦਰੋਂ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਆ?](https://github.com/errajat060/pem-electrolyzer-model)
+- [ਕੀ ਸਮੁੰਦਰ ਦੀ ਹਵਾ ਤੇ ਪਾਣੀ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣ ਸਕਦੀ ਆ?](https://github.com/errajat060/offshore-wind-hydrogen-water)
+- [ਹਾਈਡ੍ਰੋਜਨ ਪਾਈਪ ਰਾਹੀਂ ਲਿਆਉਣੀ ਚੰਗੀ ਆ ਜਾਂ ਉੱਥੇ ਹੀ ਬਣਾਉਣੀ?](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
+- [ਕੀ ਕੋਲੇ ਤੋਂ ਬਿਨਾਂ ਲੋਹਾ ਬਣ ਸਕਦਾ ਆ?](https://github.com/errajat060/hydrogen-dri-steel-balance)
+- [ਇਟਲੀ ’ਚ ਰੇਲਾਂ ਤੇ ਬੱਸਾਂ ਨੂੰ ਇੱਕ ਦਿਨ ਹਾਈਡ੍ਰੋਜਨ ਦੇਣ ਦਾ ਖ਼ਰਚਾ ਕਿੰਨਾ ਆ?](https://github.com/errajat060/italy-h2-valley-rail-refueling-opt)
+- [ਕੀ ਮਸ਼ੀਨ ਦੀ ਵਾਧੂ ਗਰਮੀ ਨਾਲ ਘਰ ਗਰਮ ਹੋ ਸਕਦੇ ਨੇ?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
+- [ਕੀ ਸਿਰਫ਼ ਗਰਮੀ ਨਾਲ ਗੈਸ ਦਾ ਦਬਾਅ ਵਧ ਸਕਦਾ ਆ?](https://github.com/errajat060/metal-hydride-compressor-screening)
+- [ਮਸ਼ੀਨ ਕਿੰਨੇ ਜ਼ੋਰ ਨਾਲ ਚਲਾਉਣੀ ਸਭ ਤੋਂ ਚੰਗੀ ਆ?](https://github.com/errajat060/alkaline-electrolysis-plant-balance)
+- [ਗੈਸ ਭਰਨ ਵੇਲੇ ਸਿਲੰਡਰ ਗਰਮ ਕਿਉਂ ਹੁੰਦਾ ਆ?](https://github.com/errajat060/compressed-hydrogen-bunkering)
+- [ਮਾੜੇ ਸਮੇਂ ਤੋਂ ਬਚਣ ਦੀ ਕੀਮਤ ਕਿੰਨੀ ਆ?](https://github.com/errajat060/risk-averse-investment-planner-gams)
+- [ਜੇ ਧੂੰਏਂ ਦੀ ਕੀਮਤ ਦੇਣੀ ਪਵੇ ਤਾਂ ਕਿਹੜੇ ਬਿਜਲੀ ਘਰ ਬਣਨਗੇ?](https://github.com/errajat060/co2-price-investment-gams)
+- [ਕੀ ਕੋਈ ਥਾਂ ਸਿਰਫ਼ ਸੂਰਜ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਨਾਲ ਚੱਲ ਸਕਦੀ ਆ?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
+- [ਪੁਰਾਣੀ ਗੈਸ ਪਾਈਪ ਜਾਂ ਨਵੀਂ ਹਾਈਡ੍ਰੋਜਨ ਪਾਈਪ](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
+<!-- /repositories -->
+
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
 ਮੇਰੇ ਹਿਸਾਬ ’ਚ ਵਰਤੇ ਗਿਆਰਾਂ ਸਰਕਾਰੀ ਜਾਂ ਜਨਤਕ ਸਰੋਤ। ਇਨ੍ਹਾਂ ਦਫ਼ਤਰਾਂ ਨੇ ਮੇਰੇ ਕੰਮ ਦੀ ਪਰਖ ਨਹੀਂ ਕੀਤੀ।

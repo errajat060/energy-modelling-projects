@@ -26,6 +26,7 @@ from citing import describe
 from start import CORE, LAB, TIERS, start
 from scenes import scenes
 import batch
+import repositories
 import bubbles
 import hubbar
 import hubtalk
@@ -804,6 +805,25 @@ def count_words(page):
     return page
 
 
+STUDY_SETS = (germany, thermo, companies, companies2, companies3, companies4, companies5, companies6, companies7, companies8)
+
+
+def repository_list(code):
+    """The list of all project repositories for the README in one language."""
+    words = {w["code"]: w for w in LANGUAGES}.get(code)
+    projects = [(p[3], words["projects"][p[3]][0] if words else p[1]) for p in PROJECTS]
+    return repositories.readme_section(code, projects, lambda i: next(s.T[code][i][0] for s in STUDY_SETS if i in s.IDS))
+
+
+def with_repositories(text, code):
+    """Puts the list into a README: at its marks, or in front of the first heading."""
+    new, a, b = repository_list(code), repositories.START, repositories.END + "\n\n"
+    if a in text:
+        return text[:text.index(a)] + new + text[text.index(b) + len(b):]
+    i = text.index("\n## ") + 1
+    return text[:i] + new + text[i:]
+
+
 def build():
     c = counts()
     batch.COUNTS = {"total": c["total"], "new": c["batch"], "pages": c["paged"], "cases": c["cases"]}
@@ -812,6 +832,7 @@ def build():
     button = '<button type="button" data-f="{}" aria-pressed="{}">{} <small>{}</small></button>'
     chips = button.format("all", "true", "All", len(PROJECTS) + len(CASES) + len(STUDIES)) + "".join(button.format(k, "false", name, count[k]) for k, name in NAMES.items()) + button.format("new", "false", "New models", len(STUDIES)) + button.format("real", "false", "Real projects", len(CASES)) + button.format("saved", "false", "Saved", 0).replace("<button", "<button hidden", 1)
     page = (HERE / "template.html").read_text(encoding="utf-8")
+    page = page.replace("@REPOS", str(len(PROJECTS) + len(repositories.OWN)))
     page = with_player(page)
     carousel = carousel_ideas()
     moving = [{"r": p[3], "s": SHORT[p[3]].replace("CO2", "CO₂"), "t": p[1], "v": SCENES[p[3]][0], "c": SCENES[p[3]][1]} for p in PROJECTS]
@@ -972,7 +993,9 @@ if __name__ == "__main__":
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
         short.write_text(protect(space.language(short_page(words, with_bar(parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"])), words["code"], "../", True), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"])), words["code"])), encoding="utf-8")
-        (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS, entries(words["code"])), encoding="utf-8")
+        (HERE.parent / f"README.{words['code']}.md").write_text(with_repositories(readme(words, PROJECTS, entries(words["code"])), words["code"]), encoding="utf-8")
+    main_readme = HERE.parent / "README.md"
+    main_readme.write_text(with_repositories(main_readme.read_text(encoding="utf-8"), "en"), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
     urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3, companies4, companies5, companies6, companies7, companies8) for c in batch.CODES)))
     (out.parent / "badge.svg").write_text(badge(), encoding="utf-8")

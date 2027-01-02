@@ -41,7 +41,7 @@ class PortfolioTests(unittest.TestCase):
         )
 
         self.assertEqual(rows, [str(n) for n in range(1, 14)])
-        self.assertEqual(len(set(repositories) - {"energy-modelling-projects"}), 14)
+        self.assertEqual(len(set(repositories) - {"energy-modelling-projects"}), 14 + len(build.repositories.OWN))
 
     def test_links_only_the_maintained_pem_project(self):
         readme = README.read_text(encoding="utf-8")
@@ -61,7 +61,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(total, 87)
         self.assertIn(f"<b>{total}</b> total entries", page)
         self.assertIn(
-            'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
+            'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>' + str(14 + len(build.repositories.OWN)) + '</b> project repos',
             page,
         )
         self.assertIn(f"<b>{build.counts()['companies']}</b> questions from public projects", page)
@@ -673,7 +673,15 @@ class PortfolioTests(unittest.TestCase):
 
     def test_home_page_shows_every_project_of_the_readme(self):
         listed = set(re.findall(r"https://github\.com/errajat060/([a-z0-9-]+)", README.read_text(encoding="utf-8")))
-        self.assertEqual({p[3] for p in build.PROJECTS}, listed - {"energy-modelling-projects"})
+        self.assertEqual({p[3] for p in build.PROJECTS} | set(build.repositories.OWN.values()), listed - {"energy-modelling-projects"})
+
+    def test_studies_with_their_own_repository_link_to_it(self):
+        for code in ("en", "de", "it", "pa"):
+            text = (README.parent / ("README.md" if code == "en" else f"README.{code}.md")).read_text(encoding="utf-8")
+            self.assertTrue(build.repository_list(code) in text, code)
+            page = (README.parent / "docs" / ("" if code == "en" else code) / "index.html").read_text(encoding="utf-8")
+            for repo in build.repositories.OWN.values():
+                self.assertTrue(f'href="https://github.com/errajat060/{repo}"' in page, (code, repo))
 
     def test_prices_cover_the_year(self):
         prices = build.prices()

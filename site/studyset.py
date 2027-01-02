@@ -5,6 +5,7 @@ Used by germany.py (P31 to P35), thermo.py (TC-01 to TC-04), companies.py (C01 t
 from collections import Counter
 
 import batch
+import repositories
 from batch import CODES, e, fold, num
 from start import LAB
 
@@ -40,8 +41,9 @@ class Studies:
         t = self.T[code]; name, ask, found, unit, limits = t[i]; b = self.bars(i, code); top = max(x[1] for x in b)
         rows = "".join(f'<li{" class=o" if len(r) > 4 else ""}><span>{e(r[0])}</span><i style="width:{r[1] / top * 100:.1f}%"></i><b>{num(r[1], code, r[2])}{r[3]}</b></li>' for r in b)
         badges = "".join(f'<li class="v-{k}">{e(t["ev"][k])}</li>' for k in self.EVIDENCE[i])
+        own = f"<p>{repositories.link(i, code)}</p>" if i in repositories.OWN else ""
         return (f'<li id="{i.lower()}"><h3><span class="gk">{i}</span> {e(name)}</h3><ul class="gv">{badges}</ul><p>{e(self.say(ask, code))}</p><p><strong>{e(self.say(found, code))}</strong></p>'
-                f'<p class="gc">{e(unit)}</p><ul class="gb">{rows}</ul>{self.graph(i, code)}{self.link(i, code)}{fold(t["lim"], f"<p>{e(self.say(limits, code))}</p>")}</li>')
+                f'<p class="gc">{e(unit)}</p><ul class="gb">{rows}</ul>{self.graph(i, code)}{self.link(i, code)}{own}{fold(t["lim"], f"<p>{e(self.say(limits, code))}</p>")}</li>')
 
     def tally(self):
         """Programs with the number of comparisons and of passed ones. SKIP is not counted as passed."""
@@ -65,7 +67,7 @@ class Studies:
     def overview(self, code, base):
         """The block on the home page and on the short pages: question and answer of each study. The cards are on the own page."""
         t, page = self.T[code], batch.url(self.SLUG, code, base)
-        rows = "".join(f'<li><a href="{page}#{i.lower()}">{i} {e(t[i][0])}</a>: {e(self.say(t[i][2], code))}</li>' for i in self.IDS)
+        rows = "".join(f'<li><a href="{page}#{i.lower()}">{i} {e(t[i][0])}</a>: {e(self.say(t[i][2], code))} {repositories.link(i, code)}</li>' for i in self.IDS)
         badges = "".join(f'<li class="v-{k}">{e(t["ev"][k])}</li>' for k in self.BADGES)
         return (f'<section class="{"wrap " if base == "" else ""}bt-sec" id="{self.anchor}" lang="{code}">{STYLE}{LAB if base == "" else ""}<h2>{e(t["h"])}</h2><p>{e(t["intro"])}</p><ul class="gv" style="list-style:none;padding:0;margin:12px 0 18px">{badges}</ul>'
                 f'<ul class="bt-l">{rows}</ul><p class="bt-p"><a href="{page}">{e(t["open"])}</a> · <a href="{self.SRC}README.md">{e(t["src"])}</a></p></section>')
