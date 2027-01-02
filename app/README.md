@@ -14,6 +14,10 @@ npm run open
 
 In Xcode, choose an iPhone simulator at the top and press the play button. For a real iPhone, first choose your Apple account under App > Signing & Capabilities > Team.
 
+## Checked on a Mac from GitHub
+
+Every push to this branch builds the app with Xcode on a Mac from GitHub, starts it in an iPhone simulator and opens six pages. The pictures are in the results of [Build and run the iOS app](https://github.com/errajat060/energy-modelling-projects/actions/workflows/ios-app.yml).
+
 ## What the app adds
 
 | Part | What it does |
