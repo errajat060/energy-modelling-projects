@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 58](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 21](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-58 + 12 + 12 = 82. Die 21 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 63](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 21](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+63 + 12 + 12 = 87. Die 21 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -247,6 +247,32 @@ Das ist die siebte Reihe von Fragen. Sie kommen von Orten, an denen Energie übe
 <summary>Wie geprüft wurde</summary>
 
 26 Vergleiche, 26 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, mit zwei verschiedenen Lösern, und mit GNU Octave ein zweites Mal gerechnet. Die Wärme des Dampfs wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zu grünem Wasserstoff für die Industrie
+
+Das ist die achte Reihe von Fragen. Sie kommen aus öffentlichen Plänen für Elektrolyseure an Raffinerien und Chemiestandorten in Deutschland. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich habe keine Verbindung zu den Unternehmen, und sie haben diese Arbeit weder geprüft noch empfohlen. Arbeitspapier, nicht begutachtet.
+
+- [C36 Ein großer Block oder viele kleine](https://errajat060.github.io/energy-modelling-projects/company-questions-8/de/#c36): Sie steht seltener still. Acht Blöcke erzeugen 19 770 t im Jahr, ein Block 17 434 t. Ein großer Block muss in 4 221 Stunden anhalten, weil der Wind weniger liefert als seine kleinste Last. Acht Blöcke stehen 1 251 Stunden. Fällt einer der acht das ganze Jahr aus, gehen nur 5 % des Wasserstoffs verloren, denn die Anlage ist selten voll ausgelastet.
+- [C37 Was eine Reserve für das Netz kostet](https://errajat060.github.io/energy-modelling-projects/company-questions-8/de/#c37): Sehr wenig, wenn die Anlage wählen darf. Dann verliert sie im Mittel 0,83 EUR pro MW und Stunde und in 71 % der Vier-Stunden-Blöcke gar nichts. Ist Strom billig, läuft sie und kann anbieten, weniger zu verbrauchen. Ist Strom teuer, steht sie und kann anbieten, mehr zu verbrauchen. Müsste sie immer dasselbe anbieten, würde sie 16 EUR für weniger oder 19 EUR für mehr Verbrauch verlieren.
+- [C38 Grün pro Monat oder pro Stunde](https://errajat060.github.io/energy-modelling-projects/company-questions-8/de/#c38): 293 MW Offshore-Wind statt 165 MW für 11.000 t im Jahr. Der Wind liefert genug Energie, aber nicht in jeder Stunde. Bleibt es beim Vertrag über 165 MW, sind nach der Stundenregel nur noch 9 003 t grüner Wasserstoff möglich.
+- [C39 Flüssiger oder verdichteter Wasserstoff auf der Straße](https://errajat060.github.io/energy-modelling-projects/company-questions-8/de/#c39): Ab etwa 849 km, verglichen mit neuen Trailern für 1.000 kg. Gegen alte Trailer für 350 kg sind es 236 km. Das Verflüssigen braucht 11 kWh pro kg, das sind 33 % der Energie im Wasserstoff, und die Anlage ist teuer. Mit einer fünfmal so großen Anlage reichen 645 km.
+- [C40 Sauerstoff nutzen oder größer bauen](https://errajat060.github.io/energy-modelling-projects/company-questions-8/de/#c40): Die größere Anlage spart mehr, zehrt ihren Vorteil aber fast auf: 0,98 EUR/kg weniger für Strom und 0,86 EUR/kg mehr für die Anlage. Der Sauerstoff spart nur 0,16 EUR/kg, denn Sauerstoff aus Luft braucht wenig Strom. Er müsste 54 EUR pro t einbringen, um die Stromkosten um 10 % zu senken.
+
+[Code und Daten auf GitHub](studies/c36-c40)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+30 Vergleiche, 30 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, mit zwei verschiedenen Lösern, und mit GNU Octave ein zweites Mal gerechnet. Der Strom zum Verdichten wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
 
 </details>
 

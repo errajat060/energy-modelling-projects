@@ -1,0 +1,278 @@
+[
+ {
+  "study": "C36",
+  "program": "GAMS CPLEX",
+  "what": "MWh used in two weeks, one block",
+  "value": 62074.604248,
+  "python": 62074.604248288866,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C36",
+  "program": "GAMS CPLEX",
+  "what": "MWh used in two weeks, eight blocks",
+  "value": 64376.443366,
+  "python": 64376.44336577073,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C37",
+  "program": "GAMS CPLEX",
+  "what": "EUR lost by 1 MW of reserve in two weeks",
+  "value": 100.23,
+  "python": 100.23000000000002,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C38",
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks, matched over the time",
+  "value": 764768.0,
+  "python": 764767.9999999999,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C38",
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks, matched by the hour",
+  "value": 891173.158761,
+  "python": 891173.1587605684,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C39",
+  "program": "GAMS CPLEX",
+  "what": "km at which liquid hydrogen costs the same",
+  "value": 848.98458914,
+  "python": 848.9845891364231,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C40",
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks with 30 MW",
+  "value": 367172.831614,
+  "python": 367172.8316137566,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C36",
+  "program": "GAMS HIGHS",
+  "what": "MWh used in two weeks, one block",
+  "value": 62074.604248,
+  "python": 62074.604248288866,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C36",
+  "program": "GAMS HIGHS",
+  "what": "MWh used in two weeks, eight blocks",
+  "value": 64376.443366,
+  "python": 64376.44336577073,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C37",
+  "program": "GAMS HIGHS",
+  "what": "EUR lost by 1 MW of reserve in two weeks",
+  "value": 100.23,
+  "python": 100.23000000000002,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C38",
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks, matched over the time",
+  "value": 764768.0,
+  "python": 764767.9999999999,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C38",
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks, matched by the hour",
+  "value": 891173.158761,
+  "python": 891173.1587605684,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C39",
+  "program": "GAMS HIGHS",
+  "what": "km at which liquid hydrogen costs the same",
+  "value": 848.98458914,
+  "python": 848.9845891364231,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C40",
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks with 30 MW",
+  "value": 367172.831614,
+  "python": 367172.8316137566,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C36",
+  "program": "GNU Octave",
+  "what": "t per year, one block",
+  "value": 17434.013346511,
+  "python": 17434.013346511452,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C36",
+  "program": "GNU Octave",
+  "what": "t per year, eight blocks",
+  "value": 19770.106481627,
+  "python": 19770.106481627325,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C36",
+  "program": "GNU Octave",
+  "what": "hours without hydrogen, one block",
+  "value": 4221.0,
+  "python": 4221,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C36",
+  "program": "GNU Octave",
+  "what": "hours without hydrogen, eight blocks",
+  "value": 1251.0,
+  "python": 1251,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C37",
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour to use less",
+  "value": 16.14997645,
+  "python": 16.149976450194483,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C37",
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour to use more",
+  "value": 19.420656942,
+  "python": 19.420656942330464,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C37",
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, free choice",
+  "value": 0.829766235,
+  "python": 0.8297662354134958,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C37",
+  "program": "GNU Octave",
+  "what": "share of blocks without a loss",
+  "value": 0.707305936,
+  "python": 0.7073059360730594,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C38",
+  "program": "GNU Octave",
+  "what": "MW of wind, matched by the month",
+  "value": 165.3177329,
+  "python": 165.31773297426346,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C38",
+  "program": "GNU Octave",
+  "what": "MW of wind, matched by the hour",
+  "value": 293.3552692,
+  "python": 293.35526921346667,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C39",
+  "program": "GNU Octave",
+  "what": "kWh per kg to compress to 500 bar",
+  "value": 1.707113648,
+  "python": 1.7071136476973525,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C39",
+  "program": "GNU Octave",
+  "what": "km at which liquid hydrogen costs the same",
+  "value": 848.984589136,
+  "python": 848.9845891364231,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C40",
+  "program": "GNU Octave",
+  "what": "EUR/kg saved in cheaper hours",
+  "value": 0.983913828,
+  "python": 0.9839138275862072,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C40",
+  "program": "GNU Octave",
+  "what": "EUR/kg for 10 MW more",
+  "value": 0.857882247,
+  "python": 0.8578822465052115,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C40",
+  "program": "GNU Octave",
+  "what": "EUR/kg for the oxygen",
+  "value": 0.156337314,
+  "python": 0.15633731369304188,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "MATLAB",
+  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
+  "result": "SKIP"
+ },
+ {
+  "study": "C39",
+  "program": "CoolProp",
+  "what": "kWh per kg to compress to 500 bar",
+  "value": 1.7164295222107684,
+  "python": 1.7071136476973525,
+  "tolerance": 0.01,
+  "result": "PASS"
+ }
+]

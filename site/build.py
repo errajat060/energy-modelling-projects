@@ -41,6 +41,7 @@ from companies4 import companies4
 from companies5 import companies5
 from companies6 import companies6
 from companies7 import companies7
+from companies8 import companies8
 
 HERE = Path(__file__).resolve().parent
 GIT = "https://github.com/errajat060/"
@@ -759,7 +760,7 @@ def entries(code="en"):
     for topic, _, _, repo, live, _ in PROJECTS:
         link = f"#{repo}" if not t else (f"{WEB}{repo}/{code}/" if live else "" if code == "pa" else GIT + repo)
         add(repo, "project", link, t["projects"][repo][0] if t else SHORT[repo], topic)
-    for kind, group in (("company", companies), ("company", companies2), ("company", companies3), ("company", companies4), ("company", companies5), ("company", companies6), ("company", companies7), ("thermo", thermo), ("germany", germany)):
+    for kind, group in (("company", companies), ("company", companies2), ("company", companies3), ("company", companies4), ("company", companies5), ("company", companies6), ("company", companies7), ("company", companies8), ("thermo", thermo), ("germany", germany)):
         for i in group.IDS:
             add(i, kind, f"{base}{batch.url(group.SLUG, code, '')}#{i.lower()}", group.T[code][i][0])
     for i in batch.IDS:
@@ -775,7 +776,7 @@ def top_projects():
                    for key, name, text, items, n in topics.groups(entries(), "en"))
 
 
-WORDS_EN = {82: "Eighty-two", 63: "Sixty-three", 35: "Thirty-five", 77: "Seventy-seven", 58: "Fifty-eight", 12: "Twelve", 72: "Seventy-two", 53: "Fifty-three", 52: "Fifty-two", 67: "Sixty-seven", 48: "Forty-eight", 20: "Twenty", 62: "Sixty-two", 43: "Forty-three", 15: "Fifteen", 10: "Ten", 11: "Eleven", 13: "Thirteen", 38: "Thirty-eight", 4: "Four", 28: "Twenty-eight", 47: "Forty-seven", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
+WORDS_EN = {68: "Sixty-eight", 40: "Forty", 87: "Eighty-seven", 82: "Eighty-two", 63: "Sixty-three", 35: "Thirty-five", 77: "Seventy-seven", 58: "Fifty-eight", 12: "Twelve", 72: "Seventy-two", 53: "Fifty-three", 52: "Fifty-two", 67: "Sixty-seven", 48: "Forty-eight", 20: "Twenty", 62: "Sixty-two", 43: "Forty-three", 15: "Fifteen", 10: "Ten", 11: "Eleven", 13: "Thirteen", 38: "Thirty-eight", 4: "Four", 28: "Twenty-eight", 47: "Forty-seven", 14: "Fourteen", 16: "Sixteen", 19: "Nineteen", 25: "Twenty-five", 30: "Thirty", 5: "Five", 6: "Six"}
 
 
 def badge():
@@ -791,9 +792,9 @@ def badge():
 def counts():
     """Every number on the home page, derived from the data."""
     new = len(batch.IDS)
-    mine = len(PROJECTS) + new + len(germany.IDS) + len(thermo.IDS) + len(companies.IDS) + len(companies2.IDS) + len(companies3.IDS) + len(companies4.IDS) + len(companies5.IDS) + len(companies6.IDS) + len(companies7.IDS)
+    mine = len(PROJECTS) + new + len(germany.IDS) + len(thermo.IDS) + len(companies.IDS) + len(companies2.IDS) + len(companies3.IDS) + len(companies4.IDS) + len(companies5.IDS) + len(companies6.IDS) + len(companies7.IDS) + len(companies8.IDS)
     return {"mine": mine, "new_models": len(STUDIES), "batch": new, "cases": len(CASES), "total": mine + len(STUDIES) + len(CASES),
-            "paged": sum(bool(p[4]) for p in PROJECTS) + new, "germany": len(germany.IDS), "thermo": len(thermo.IDS), "companies": len(companies.IDS) + len(companies2.IDS) + len(companies3.IDS) + len(companies4.IDS) + len(companies5.IDS) + len(companies6.IDS) + len(companies7.IDS)}
+            "paged": sum(bool(p[4]) for p in PROJECTS) + new, "germany": len(germany.IDS), "thermo": len(thermo.IDS), "companies": len(companies.IDS) + len(companies2.IDS) + len(companies3.IDS) + len(companies4.IDS) + len(companies5.IDS) + len(companies6.IDS) + len(companies7.IDS) + len(companies8.IDS)}
 
 
 def count_words(page):
@@ -828,7 +829,7 @@ def build():
                        "@SKILLS": "\n".join(skill(*s) for s in SKILLS),
                        "@FOOTPROOF": "".join(f'<li><a href="{html.escape(url, quote=True)}"><b>{html.escape(name)}</b><span>{html.escape(text)}</span></a></li>' for name, text, url in [("GitHub profile", "Repositories and public activity.", CONTACT[1][2]), *((name, text, url) for _, name, text, url in PROOF), ("Test runs", "Find the project checks.", "#how")]),
                        "@AUDIO_DATA": json.dumps(AUDIO_TEXT, ensure_ascii=False, separators=(",", ":")),
-                       "@TOPICS": topics.counters(entries(), "en"), "@SUMTOPIC": topics.total(entries(), "en"), "@BATCH": companies.overview("en", "") + companies2.overview("en", "") + companies3.overview("en", "") + companies4.overview("en", "") + companies5.overview("en", "") + companies6.overview("en", "") + companies7.overview("en", "") + thermo.overview("en", "") + germany.overview("en", "") + batch.overview("en", ""),
+                       "@TOPICS": topics.counters(entries(), "en"), "@SUMTOPIC": topics.total(entries(), "en"), "@BATCH": companies.overview("en", "") + companies2.overview("en", "") + companies3.overview("en", "") + companies4.overview("en", "") + companies5.overview("en", "") + companies6.overview("en", "") + companies7.overview("en", "") + companies8.overview("en", "") + thermo.overview("en", "") + germany.overview("en", "") + batch.overview("en", ""),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
@@ -926,8 +927,8 @@ def protect(page):
 
 
 def write_batch_pages(docs, shell, parents):
-    """One page per project P26 to P30, the paper and the studies P31 to P35, TC-01 to TC-04 and C01 to C35, in four languages, in the shell of the short pages."""
-    for slug, code, title, desc, main in batch.pages() + germany.pages() + thermo.pages() + companies.pages() + companies2.pages() + companies3.pages() + companies4.pages() + companies5.pages() + companies6.pages() + companies7.pages():
+    """One page per project P26 to P30, the paper and the studies P31 to P35, TC-01 to TC-04 and C01 to C40, in four languages, in the shell of the short pages."""
+    for slug, code, title, desc, main in batch.pages() + germany.pages() + thermo.pages() + companies.pages() + companies2.pages() + companies3.pages() + companies4.pages() + companies5.pages() + companies6.pages() + companies7.pages() + companies8.pages():
         base = "../" if code == "en" else "../../"
         path = batch.url(slug, code, "")
         words = {"de": LANGUAGES[0], "it": LANGUAGES[1], "pa": PA}.get(code)
@@ -973,7 +974,7 @@ if __name__ == "__main__":
         short.write_text(protect(space.language(short_page(words, with_bar(parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"])), words["code"], "../", True), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"])), words["code"])), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(readme(words, PROJECTS, entries(words["code"])), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3, companies4, companies5, companies6, companies7) for c in batch.CODES)))
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3, companies4, companies5, companies6, companies7, companies8) for c in batch.CODES)))
     (out.parent / "badge.svg").write_text(badge(), encoding="utf-8")
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)

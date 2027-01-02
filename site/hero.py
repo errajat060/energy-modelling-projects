@@ -18,6 +18,7 @@ from companies4 import companies4
 from companies5 import companies5
 from companies6 import companies6
 from companies7 import companies7
+from companies8 import companies8
 from germany import germany
 from hero_words import SLIDES as SLIDES_IN
 from hero_words import UI
@@ -27,7 +28,7 @@ GIT = "https://github.com/errajat060/"
 WEB = "https://errajat060.github.io/"
 SECONDS = 8
 SETS = {
-    i: s for s in (companies, companies2, companies3, companies4, companies5, companies6, companies7, germany, thermo) for i in s.IDS
+    i: s for s in (companies, companies2, companies3, companies4, companies5, companies6, companies7, companies8, germany, thermo) for i in s.IDS
 }
 SITES = json.loads(
     (

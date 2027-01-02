@@ -1,0 +1,87 @@
+[
+ {
+  "id": "C36",
+  "title": "One large block or many small ones",
+  "company_ref": "EWE, Emden",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "EWE is building an electrolyzer plant in Emden that takes about 320 MW. If a plant of this size follows the wind, what changes if it has many small blocks instead of one large one?",
+  "result": "It stands still less often. Eight blocks make 19,770 t per year, one block 17,434 t. One large block must stop in 4,221 hours, because the wind gives less than its lowest load. Eight blocks stop in 1,251 hours. If one of the eight is broken all year, only 5 % of the hydrogen is lost, because the plant is rarely full.",
+  "limits": "The plant gets power only from wind farms with 500 MW near the coast. Every block needs at least 25 % of its full load. The wind comes from one place near Papenburg in 2025, so it is less steady than many wind farms together. The time to start and the wear from stops are left out. I do not know how many blocks the real plant has or how it gets its power.",
+  "checks": {
+   "PASS": 8,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C37",
+  "title": "What a reserve for the grid costs",
+  "company_ref": "Shell, Rheinland, REFHYNE II",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "Shell is building an electrolyzer with 100 MW at its Rheinland site. Such a plant can help the power grid by using less or more power on call. What must the grid pay at least, so that the plant does not lose money by waiting?",
+  "result": "Very little, if the plant may choose. It then loses 0.83 EUR per MW and hour on average, and nothing at all in 71 % of the four-hour blocks. When power is cheap, it runs and can promise to use less. When power is dear, it stands still and can promise to use more. If it always had to promise the same, it would lose 16 EUR for less or 19 EUR for more.",
+  "limits": "The refinery pays 5 EUR/kg for hydrogen, and power costs the market price of 2025 without fees. With 4 or 6 EUR/kg, the loss is 0.74 or 1.09 EUR. In Germany, reserve is sold in blocks of four hours. The model knows all prices in advance. Starts, wear, the lowest load and the energy that is really called are left out. This is the lowest price for the plant, not what the market pays.",
+  "checks": {
+   "PASS": 6,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C38",
+  "title": "Green by the month or by the hour",
+  "company_ref": "bp, Lingen",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "bp is building an electrolyzer with 100 MW in Lingen for up to 11,000 t of hydrogen per year, at first with power from offshore wind. Until the end of 2029, EU rules compare wind power and use per month, from 2030 per hour. How much more wind power does that take?",
+  "result": "293 MW of offshore wind instead of 165 MW for 11,000 t per year. The wind gives enough energy, but not in every hour. A plant that keeps its contract for 165 MW could make only 9,003 t of green hydrogen under the rule for every hour.",
+  "limits": "The wind comes from one place in the North Sea in 2025, through a simple model of a turbine. In 447 hours there is no output at all, because the wind is too weak or too strong. Solar power, a battery or wind farms in other places would lower the need. The other EU rules, for example for new wind farms, are left out. The rule can still change. This is not the contract of the company.",
+  "checks": {
+   "PASS": 6,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C39",
+  "title": "Liquid or compressed hydrogen on the road",
+  "company_ref": "Linde, Leuna",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave, CoolProp",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "The electrolyzer of Linde in Leuna can make about 10,000 kg of hydrogen per day. Linde also planned to bring liquid hydrogen to customers by truck. From which distance is liquid hydrogen cheaper than compressed hydrogen?",
+  "result": "From about 849 km, if it competes with new trailers for 1,000 kg. Against old trailers for 350 kg, it is 236 km. Making hydrogen liquid takes 11 kWh per kg, which is 33 % of its energy, and the plant is expensive. With a plant five times as large, 645 km are enough.",
+  "limits": "Assumed: 3,500 kg per liquid truck and 2.50 EUR per km, paid there and back. For one day, that is 3 liquid trucks, or 10 with new and 29 with old trailers. Compression to 500 bar takes 1.7 kWh/kg and costs 0.35 EUR/kg for the machine. The cost of the liquefier follows figures of the US Department of Energy, with 1 USD as 1 EUR. Hydrogen that evaporates and the time for filling are left out.",
+  "checks": {
+   "PASS": 5,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C40",
+  "title": "Sell the oxygen or build a larger plant",
+  "company_ref": "Air Liquide, Oberhausen",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "Air Liquide runs an electrolyzer with 20 MW in Oberhausen for up to 2,900 t of hydrogen per year and has named 30 MW as a possible second step. What helps more: using the oxygen, or a larger plant that makes the same hydrogen in cheaper hours?",
+  "result": "The larger plant saves more, but it almost eats up its own gain: 0.98 EUR/kg less for power and 0.86 EUR/kg more for the plant. The oxygen saves only 0.16 EUR/kg, because oxygen from air needs little power. It would have to bring 54 EUR per t to lower the power cost by 10 %.",
+  "limits": "The plant also makes 23,014 t of oxygen per year. Oxygen from air takes 0.25 kWh per kg, so the oxygen for each kg of hydrogen saves 2.0 kWh. The electrolyzer costs 2,000 EUR per kW. Below 2,294 EUR per kW, the larger plant pays off with the prices of 2025. All prices are known in advance, and the customers can take the hydrogen and the oxygen at any time. Grid fees are left out.",
+  "checks": {
+   "PASS": 5,
+   "FAIL": 0
+  }
+ }
+]

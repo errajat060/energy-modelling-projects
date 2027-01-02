@@ -279,23 +279,30 @@ LINES = {   # x values, lines with colours, steps of the y axis, steps of the x 
 }
 
 
-def graph(i, code):
-    """A graph with a legend, a sentence and the numbers as a table. No script needed."""
-    if i not in LINES:
-        return ""
-    title, names, axis, sentence = T[code]["g"][i]
-    xs, lines, ys, ticks, every = LINES[i]
-    px = lambda x: round(LEFT + x / xs[-1] * (RIGHT - LEFT), 1)
-    py = lambda y: round(BOTTOM - y / ys[-1] * (BOTTOM - TOP), 1)
+def lines_graph(text, note, line, code, places=0):
+    """A graph with a legend, a sentence and the numbers as a table. No script needed. places: decimals in the table."""
+    title, names, axis, sentence = text
+    xs, lines, ys, ticks, every = line
+
+    def px(x):
+        return round(LEFT + x / xs[-1] * (RIGHT - LEFT), 1)
+
+    def py(y):
+        return round(BOTTOM - y / ys[-1] * (BOTTOM - TOP), 1)
+
     grid = "".join(f'<path d="M{LEFT} {py(y)}H{RIGHT}" stroke="{"#E2E8F0" if y else "#64748B"}"/><text x="{LEFT - 6}" y="{py(y) + 4}" text-anchor="end">{num(y, code, 0)}</text>' for y in ys)
-    grid += "".join(f'<text x="{px(x)}" y="{BOTTOM + 18}" text-anchor="middle">{x}</text>' for x in ticks)
+    grid += "".join(f'<text x="{px(x)}" y="{BOTTOM + 18}" text-anchor="{"middle" if px(x) < RIGHT - 9 or x < 1000 else "end"}">{num(x, code, 0)}</text>' for x in ticks)
     draw = "".join(f'<path d="M{"L".join(f"{px(x)} {py(y)}" for x, y in zip(xs, v, strict=True))}" fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"/>' for v, c in lines)
     legend = "" if len(lines) == 1 else '<ul style="display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0;font-size:14px">' + "".join(
         f'<li style="display:flex;align-items:center;gap:6px"><svg width="18" height="4" aria-hidden="true"><path d="M0 2H18" stroke="{c}" stroke-width="4"/></svg>{e(n)}</li>' for n, (_, c) in zip(names, lines, strict=True)) + "</ul>"
-    rows = [(num(x, code, 0), *(num(v[k], code, 0) for v, _ in lines)) for k, x in enumerate(xs) if k % every == 0]
+    rows = [(num(x, code, 0), *(num(v[k], code, places) for v, _ in lines)) for k, x in enumerate(xs) if k % every == 0]
     return (f'<figure class="gg" style="margin:16px 0"><figcaption class="gc">{e(title)}</figcaption>{legend}'
             f'<svg viewBox="0 0 360 222" role="img" aria-label="{e(title)}. {e(sentence)}" style="display:block;width:100%;height:auto" font-size="14" fill="{INK}">{grid}{draw}</svg>'
-            f'<p>{e(sentence)}</p></figure>{fold(T[code]["gn"], table((axis, *names), rows))}')
+            f'<p>{e(sentence)}</p></figure>{fold(note, table((axis, *names), rows))}')
+
+
+def graph(i, code):
+    return lines_graph(T[code]["g"][i], T[code]["gn"], LINES[i], code) if i in LINES else ""
 
 
 companies7 = Studies(IDS, T, N, CHECKS, bars, EVIDENCE, "c31-c35", "company-questions-7", "companies-7", "company_batch7_dispatch.png", (1650, 1800), SOURCES, RELATED, graph)
