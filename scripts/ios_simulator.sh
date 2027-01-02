@@ -15,7 +15,7 @@ within 60 xcrun simctl boot "$phone" || true
 say "waiting for the simulator"
 within 420 xcrun simctl bootstatus "$phone" -b | tail -3 || say "the simulator did not report that it is ready"
 bad=0
-for page in index.html hub/index.html company-questions-7/index.html de/index.html pa/index.html cv/index.html; do
+for page in index.html hub/index.html company-questions-8/index.html de/index.html pa/index.html cv/index.html; do
   name=$(echo "${page%/index.html}" | tr '/' '-'); name=${name%.html}
   # the app starts on this page; only the copy for the simulator is changed
   python3 - "$app/capacitor.config.json" "$page" <<'P'
@@ -24,7 +24,8 @@ c = json.load(open(sys.argv[1])); c.setdefault("server", {})["appStartPath"] = s
 P
   say "$name: install"; within 20 xcrun simctl terminate "$phone" $id 2>/dev/null || true
   within 120 xcrun simctl install "$phone" "$app"
-  say "$name: start"; within 40 xcrun simctl launch --console "$phone" $id > "shots/$name.log" 2>&1 < /dev/null &
+  say "$name: start"   # the app closes when the command below ends, so its limit is longer than all checks of one page
+  within 150 xcrun simctl launch --console "$phone" $id > "shots/$name.log" 2>&1 < /dev/null &
   sleep 20
   within 30 xcrun simctl io "$phone" screenshot "shots/$name.png" || { echo "FAIL $name: no picture"; bad=1; }
   if ! within 30 xcrun simctl spawn "$phone" launchctl list > shots/running.txt || ! grep -q "$id" shots/running.txt; then echo "FAIL $name: the app closed"; bad=1
