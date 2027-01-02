@@ -105,7 +105,74 @@
  },
  {
   "program": "MATLAB",
-  "what": "not run yet",
-  "result": "SKIP"
+  "what": "share without a way out, no battery, size 1.0",
+  "value": 0.009407668752,
+  "python": 0.009407668751557772,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "share without a way out, no battery, size 1.5",
+  "value": 0.08687834271,
+  "python": 0.0868783427128742,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "share without a way out, no battery, size 2.0",
+  "value": 0.1873841428,
+  "python": 0.1873841428029645,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "share without a way out, with battery, size 1.0",
+  "value": 0.0009615775904,
+  "python": 0.0009615775904365971,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "share without a way out, with battery, size 1.5",
+  "value": 0.03810751206,
+  "python": 0.038107512056412635,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "share without a way out, with battery, size 2.0",
+  "value": 0.1254989599,
+  "python": 0.12549895990974944,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "share lost with battery and electrolyzers, size 2.0",
+  "value": 0.1013811624,
+  "python": 0.1013811623712218,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "full hours of the electrolyzers, size 2.0",
+  "value": 1427.067741,
+  "python": 1427.06774056465,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "share without a way out, 2,000 MW of wind only",
+  "value": 0.09059413117,
+  "python": 0.09059413116742927,
+  "tolerance": 1e-08,
+  "result": "PASS"
  }
 ]

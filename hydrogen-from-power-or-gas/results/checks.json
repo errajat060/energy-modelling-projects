@@ -177,7 +177,82 @@
  },
  {
   "program": "MATLAB",
-  "what": "not run yet",
-  "result": "SKIP"
+  "what": "EUR per kg, electrolysis",
+  "value": 4.32,
+  "python": 4.32,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per kg, pyrolysis",
+  "value": 3.01439676,
+  "python": 3.0143967603309325,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per kg, reforming",
+  "value": 2.2764776,
+  "python": 2.2764776,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "kg of CO2 per kg, electrolysis",
+  "value": 18.576,
+  "python": 18.575999999999997,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "kg of CO2 per kg, pyrolysis",
+  "value": 3.7152,
+  "python": 3.7152,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "kg of CO2 per kg, reforming",
+  "value": 8.98722,
+  "python": 8.98722,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per MWh at which electrolysis equals pyrolysis",
+  "value": 49.77770279,
+  "python": 49.77770278543825,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "hours of 2025 below this price",
+  "value": 1515,
+  "python": 1515,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "the same price for pyrolysis with plasma",
+  "value": 143.359784,
+  "python": 143.35978402206217,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "g of CO2 per kWh at which electrolysis equals reforming",
+  "value": 166.43,
+  "python": 166.42999999999998,
+  "tolerance": 1e-07,
+  "result": "PASS"
  }
 ]

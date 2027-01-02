@@ -16,6 +16,7 @@
 [![CPLEX](https://img.shields.io/badge/solver-CPLEX-052FAD)](check.py)
 [![HiGHS](https://img.shields.io/badge/solver-HiGHS-2e7d32)](check.py)
 [![GNU Octave](https://img.shields.io/badge/GNU%20Octave-0790C0?logo=octave&logoColor=white)](matlab/check.m)
+[![MATLAB](https://img.shields.io/badge/MATLAB-e16737)](matlab/check.m)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](figure.py)
 [![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)](tests/test_model.py)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/tests.yml)
@@ -70,16 +71,16 @@ python model.py --power 50 --gas 30 --co2 120
 
 ## Checked with other programs
 
-`check.py` calculates the main numbers again and compares them with Python. 22 comparisons passed, none failed. A missing program is reported as SKIP, never as PASS.
+`check.py` calculates the main numbers again and compares them with Python. 32 comparisons passed, none failed. A missing program is reported as SKIP, never as PASS.
 
 | Program | Comparisons passed |
 |---|---:|
 | GAMS CPLEX | 6 |
 | GAMS HiGHS | 6 |
 | GNU Octave | 10 |
-| MATLAB | not run yet |
+| MATLAB | 10 |
 
-GAMS solves the mix for every CO₂ limit. GNU Octave also runs in the tests on GitHub. To add MATLAB, open [matlab/check.m](matlab/check.m), press Run, and start `python check.py` again. Agreement checks the calculation, not a real plant.
+GAMS solves the mix for every CO₂ limit. GNU Octave and MATLAB also run in the tests on GitHub. Agreement checks the calculation, not a real plant.
 
 ## What is left out
 

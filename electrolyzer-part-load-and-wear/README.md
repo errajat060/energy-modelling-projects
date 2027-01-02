@@ -15,6 +15,7 @@
 [![CONOPT](https://img.shields.io/badge/solver-CONOPT-6A1B9A)](check.py)
 [![IPOPT](https://img.shields.io/badge/solver-IPOPT-AD1457)](check.py)
 [![GNU Octave](https://img.shields.io/badge/GNU%20Octave-0790C0?logo=octave&logoColor=white)](matlab/check.m)
+[![MATLAB](https://img.shields.io/badge/MATLAB-e16737)](matlab/check.m)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](figure.py)
 [![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)](tests/test_model.py)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/tests.yml)
@@ -70,16 +71,16 @@ python model.py --load 0.6 --price 50 --stack 300
 
 ## Checked with other programs
 
-`check.py` calculates the main numbers again and compares them with Python. 21 comparisons passed, none failed. A missing program is reported as SKIP, never as PASS.
+`check.py` calculates the main numbers again and compares them with Python. 30 comparisons passed, none failed. A missing program is reported as SKIP, never as PASS.
 
 | Program | Comparisons passed |
 |---|---:|
 | GAMS CONOPT | 6 |
 | GAMS IPOPT | 6 |
 | GNU Octave | 9 |
-| MATLAB | not run yet |
+| MATLAB | 9 |
 
-GAMS solves the best steady load for three stack prices. GNU Octave also runs in the tests on GitHub. To add MATLAB, open [matlab/check.m](matlab/check.m), press Run, and start `python check.py` again. Agreement checks the calculation, not a real plant.
+GAMS solves the best steady load for three stack prices. GNU Octave and MATLAB also run in the tests on GitHub. Agreement checks the calculation, not a real plant.
 
 ## What is left out
 

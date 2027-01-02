@@ -169,7 +169,74 @@
  },
  {
   "program": "MATLAB",
-  "what": "not run yet",
-  "result": "SKIP"
+  "what": "EUR per kg at a load of 30%",
+  "value": 5.400169053,
+  "python": 5.400169052631578,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per kg at a load of 50%",
+  "value": 4.449552632,
+  "python": 4.449552631578947,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per kg at a load of 75%",
+  "value": 4.069968421,
+  "python": 4.069968421052631,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per kg at a load of 100%",
+  "value": 3.959946316,
+  "python": 3.959946315789474,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per year, any load, hydrogen at 6 EUR/kg",
+  "value": 53931052.79,
+  "python": 53931052.79110493,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "hours in operation",
+  "value": 4961,
+  "python": 4961,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "hours at part load",
+  "value": 302,
+  "python": 302,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per year, full load or off, 6 EUR/kg",
+  "value": 53927798.16,
+  "python": 53927798.15553563,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per year, full load or off, 4 EUR/kg",
+  "value": 23338286.07,
+  "python": 23338286.071418937,
+  "tolerance": 1e-08,
+  "result": "PASS"
  }
 ]

@@ -129,7 +129,66 @@
  },
  {
   "program": "MATLAB",
-  "what": "not run yet",
-  "result": "SKIP"
+  "what": "GW booked, all bookings by 2035",
+  "value": 68.06266443,
+  "python": 68.06266442840854,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "GW booked, all bookings by 2040",
+  "value": 77.88980707,
+  "python": 77.88980707167353,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "GW booked, all bookings by 2045",
+  "value": 89.66514739,
+  "python": 89.66514738733277,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per kWh/h and year, bookings five years late",
+  "value": 28.77948693,
+  "python": 28.779486931076768,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "million EUR on the account in its worst year",
+  "value": -8152.956246,
+  "python": -8152.9562462744125,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "worst year",
+  "value": 2038,
+  "python": 2038,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "highest cost in one year, million EUR",
+  "value": 1815.683001,
+  "python": 1815.6830007270776,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "EUR per kg, 4,000 full hours",
+  "value": 0.4925,
+  "python": 0.4925,
+  "tolerance": 1e-09,
+  "result": "PASS"
  }
 ]

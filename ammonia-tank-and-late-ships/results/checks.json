@@ -129,7 +129,66 @@
  },
  {
   "program": "MATLAB",
-  "what": "not run yet",
-  "result": "SKIP"
+  "what": "t of tank, large ships up to 0 days late",
+  "value": 30000,
+  "python": 30000.0,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "t of tank, large ships up to 3 days late",
+  "value": 34931.50685,
+  "python": 34931.50684931507,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "t of tank, large ships up to 7 days late",
+  "value": 41506.84932,
+  "python": 41506.849315068495,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "t of tank, large ships up to 14 days late",
+  "value": 53013.69863,
+  "python": 53013.69863013698,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "t of tank, small ships up to 0 days late",
+  "value": 15000,
+  "python": 15000.0,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "t of tank, small ships up to 3 days late",
+  "value": 19931.50685,
+  "python": 19931.50684931507,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "t of tank, small ships up to 7 days late",
+  "value": 26506.84932,
+  "python": 26506.84931506849,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "t of tank, small ships up to 14 days late",
+  "value": 38013.69863,
+  "python": 38013.69863013698,
+  "tolerance": 1e-08,
+  "result": "PASS"
  }
 ]
