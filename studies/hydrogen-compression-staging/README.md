@@ -30,7 +30,7 @@ Per stage, with pressure ratio `r = (p2/p1)^(1/N)` and `k = (γ-1)/γ`:
 ## Run
 
 ```
-python compression.py
+python staging.py
 python -m unittest discover -s studies/hydrogen-compression-staging/tests -v
 ```
 

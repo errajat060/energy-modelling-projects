@@ -658,7 +658,7 @@ def cases():
 def studies():
     """The small models in studies/, with the same fields as the case studies."""
     code = {"green-hydrogen-cost-sensitivity": "studies/green-hydrogen-cost-sensitivity/lcoh.py",
-            "hydrogen-compression-staging": "studies/hydrogen-compression-staging/compression.py",
+            "hydrogen-compression-staging": "studies/hydrogen-compression-staging/staging.py",
             "battery-vs-hydrogen-storage": "studies/battery-vs-hydrogen-storage/storage.py",
             **{i: "studies/italy-hydrogen/italy_hydrogen.py" for i in ("italy-solar", "italy-rail", "italy-bus", "italy-vessel", "italy-water")}}
     return [{"a": "study-" + i, "y": "New model", "i": i, "s": s, "o": tools, "t": t, "f": facts, "k": limits, "l": sources, "n": SHORT[repo].replace("CO2", "CO₂"), "v": drawing, "c": steps, "d": STUDY_TOOLS[i], "r": repo, "q": code.get(i, "studies/models.py")}

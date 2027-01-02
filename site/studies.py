@@ -13,7 +13,7 @@ MODEL_ROOT = Path(__file__).parent.parent / "studies"
 for model in ("green-hydrogen-cost-sensitivity", "hydrogen-compression-staging", "battery-vs-hydrogen-storage", "italy-hydrogen"):
     sys.path.insert(0, str(MODEL_ROOT / model))
 from lcoh import Plant, lcoh
-from compression import isothermal_limit, work
+from staging import isothermal_limit, work
 from storage import BATTERY, HYDROGEN, cost_per_kwh
 from italy_hydrogen import solar_hydrogen, rail_demand, bus_demand, vessel_hydrogen, water_need
 

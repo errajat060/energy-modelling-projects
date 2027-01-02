@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from compression import isothermal_limit, outlet_temperature, work
+from staging import isothermal_limit, outlet_temperature, work
 
 
 class CompressionTests(unittest.TestCase):
@@ -25,7 +25,7 @@ class CompressionTests(unittest.TestCase):
             work(350, 30)
 
     def test_script_runs(self):
-        out = subprocess.run([sys.executable, "compression.py"], cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, check=True).stdout
+        out = subprocess.run([sys.executable, "staging.py"], cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, check=True).stdout
         self.assertIn("1.64 kWh/kg", out)
 
 
