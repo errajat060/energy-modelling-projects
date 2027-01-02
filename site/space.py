@@ -2,12 +2,12 @@
 import re
 
 WORDS = {
-    "en": dict(h="{n} more studies", p="Seven groups. Open the one that interests you.", more="Show {n} more", back="Previous cards", next="Next cards", links="More links and voices"),
-    "de": dict(h="{n} weitere Studien", p="Sieben Gruppen. Öffnen Sie die, die Sie interessiert.", more="{n} weitere zeigen", back="Vorige Karten", next="Nächste Karten", links="Mehr Links und Stimmen"),
-    "it": dict(h="Altri {n} studi", p="Sette gruppi. Aprite quello che vi interessa.", more="Mostra altri {n}", back="Schede precedenti", next="Schede successive", links="Altri link e voci"),
-    "pa": dict(h="{n} ਹੋਰ ਅਧਿਐਨ", p="ਸੱਤ ਹਿੱਸੇ ਨੇ। ਜਿਹੜਾ ਪੜ੍ਹਨਾ ਹੋਵੇ, ਉਹ ਖੋਲ੍ਹੋ।", more="{n} ਹੋਰ ਵੇਖੋ", back="ਪਿਛਲੇ ਕਾਰਡ", next="ਅਗਲੇ ਕਾਰਡ", links="ਹੋਰ ਲਿੰਕ ਤੇ ਆਵਾਜ਼ਾਂ"),
+    "en": dict(h="{n} more studies", p="Ten groups. Open the one that interests you.", more="Show {n} more", back="Previous cards", next="Next cards", links="More links and voices"),
+    "de": dict(h="{n} weitere Studien", p="Zehn Gruppen. Öffnen Sie die, die Sie interessiert.", more="{n} weitere zeigen", back="Vorige Karten", next="Nächste Karten", links="Mehr Links und Stimmen"),
+    "it": dict(h="Altri {n} studi", p="Dieci gruppi. Aprite quello che vi interessa.", more="Mostra altri {n}", back="Schede precedenti", next="Schede successive", links="Altri link e voci"),
+    "pa": dict(h="{n} ਹੋਰ ਅਧਿਐਨ", p="ਦਸ ਹਿੱਸੇ ਨੇ। ਜਿਹੜਾ ਪੜ੍ਹਨਾ ਹੋਵੇ, ਉਹ ਖੋਲ੍ਹੋ।", more="{n} ਹੋਰ ਵੇਖੋ", back="ਪਿਛਲੇ ਕਾਰਡ", next="ਅਗਲੇ ਕਾਰਡ", links="ਹੋਰ ਲਿੰਕ ਤੇ ਆਵਾਜ਼ਾਂ"),
 }
-GROUPS = ("companies", "companies-2", "companies-3", "companies-4", "hydrides", "germany", "batch")
+GROUPS = ("companies", "companies-2", "companies-3", "companies-4", "companies-5", "companies-6", "companies-7", "hydrides", "germany", "batch")
 
 CSS = """<style>
 .fold>summary,.rest>summary,.morec>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker,.rest>summary::-webkit-details-marker,.morec>summary::-webkit-details-marker{display:none}

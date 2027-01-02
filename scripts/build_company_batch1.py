@@ -42,6 +42,7 @@ def write(folder, module, refs, catalog, script, licence=LICENCE):
     (ROOT / "data" / "companies" / catalog).write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     tally = "\n".join(f"| {p} | {n} | {ok} |" for p, n, ok in c.tally())
     bullet = lambda k: "\n".join(f"- **{i} {t[i][0]}.** {say(t[i][k])}" for i in IDS)
+    octave = ", it also runs in GNU Octave" if "GNU Octave" in (STUDY / "models" / "checks.m").read_text(encoding="utf-8") else ""
     sources = "\n".join(f"- [{s}]({u})" for s, u in zip(t["s"], SOURCES))
     (STUDY / "README.md").write_text(f"""# {t["title"]}
 
@@ -71,7 +72,7 @@ Start it in the main folder of the repository. It needs Python with NumPy, SciPy
 |---|---|---|
 {tally}
 
-{t["chkM"][(STUDY / "data" / "matlab.json").exists()]} The MATLAB file [checks.m](models/checks.m) also runs in GNU Octave. To run it in MATLAB, open [scripts/matlab_checks.m](../../scripts/matlab_checks.m) and press Run.
+{t["chkM"][(STUDY / "data" / "matlab.json").exists()]} The MATLAB file is [checks.m](models/checks.m){octave}. To run it in MATLAB, open [scripts/matlab_checks.m](../../scripts/matlab_checks.m) and press Run.
 
 ## Sources and licence
 

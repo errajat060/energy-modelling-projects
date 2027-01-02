@@ -1,0 +1,242 @@
+[
+ {
+  "study": "C31",
+  "program": "GAMS CPLEX",
+  "what": "EUR for 150 hours of power in two weeks",
+  "value": 7647.68,
+  "python": 7647.6799999999985,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C32",
+  "program": "GAMS CPLEX",
+  "what": "EUR per t of methanol, lowest energy cost",
+  "value": 719.87604871,
+  "python": 719.8760487149023,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C33",
+  "program": "GAMS CPLEX",
+  "what": "t of tank, every second ship 7 days late",
+  "value": 41506.849315,
+  "python": 41506.849315068495,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C34",
+  "program": "GAMS CPLEX",
+  "what": "EUR earned in two weeks at the border",
+  "value": 58342.283902,
+  "python": 58342.283901885894,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GAMS CPLEX",
+  "what": "kg of store for one day",
+  "value": 636.66666667,
+  "python": 636.6666666666667,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GAMS CPLEX",
+  "what": "minutes in the queue, four dispensers",
+  "value": 1.73913043,
+  "python": 1.7391304347826086,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C31",
+  "program": "GAMS HIGHS",
+  "what": "EUR for 150 hours of power in two weeks",
+  "value": 7647.68,
+  "python": 7647.6799999999985,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C32",
+  "program": "GAMS HIGHS",
+  "what": "EUR per t of methanol, lowest energy cost",
+  "value": 719.87604871,
+  "python": 719.8760487149023,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C33",
+  "program": "GAMS HIGHS",
+  "what": "t of tank, every second ship 7 days late",
+  "value": 41506.849315,
+  "python": 41506.849315068495,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C34",
+  "program": "GAMS HIGHS",
+  "what": "EUR earned in two weeks at the border",
+  "value": 58342.283902,
+  "python": 58342.283901885894,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GAMS HIGHS",
+  "what": "kg of store for one day",
+  "value": 636.66666667,
+  "python": 636.6666666666667,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GAMS HIGHS",
+  "what": "minutes in the queue, four dispensers",
+  "value": 1.73913043,
+  "python": 1.7391304347826086,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C31",
+  "program": "GNU Octave",
+  "what": "EUR/kg saved by 500 hours of free power",
+  "value": 0.33648426,
+  "python": 0.33648425999999987,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C31",
+  "program": "GNU Octave",
+  "what": "hours of free power that pay for the network",
+  "value": 570.0,
+  "python": 570,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C32",
+  "program": "GNU Octave",
+  "what": "share of the steam from the reactor",
+  "value": 0.344078821,
+  "python": 0.34407882107585375,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C32",
+  "program": "GNU Octave",
+  "what": "EUR per t of methanol with the heat of the reactor",
+  "value": 719.876048715,
+  "python": 719.8760487149023,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C33",
+  "program": "GNU Octave",
+  "what": "t of tank for 200 ships, up to 7 days late",
+  "value": 41506.849315068,
+  "python": 41506.849315068495,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C34",
+  "program": "GNU Octave",
+  "what": "hours with power cheap enough",
+  "value": 1300.0,
+  "python": 1300,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C34",
+  "program": "GNU Octave",
+  "what": "EUR earned per kW in 2025",
+  "value": 40.103117911,
+  "python": 40.10311791111111,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C34",
+  "program": "GNU Octave",
+  "what": "million EUR of wrong bills",
+  "value": 20.842948267,
+  "python": 20.84294826720221,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C34",
+  "program": "GNU Octave",
+  "what": "EUR/kg at which the plant pays for itself",
+  "value": 5.811139344,
+  "python": 5.811139344034569,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GNU Octave",
+  "what": "minutes in the queue, three dispensers",
+  "value": 8.888888889,
+  "python": 8.88888888888889,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GNU Octave",
+  "what": "minutes in the queue, four dispensers",
+  "value": 1.739130435,
+  "python": 1.7391304347826086,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GNU Octave",
+  "what": "minutes in the queue, two small stations",
+  "value": 6.666666667,
+  "python": 6.666666666666666,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C35",
+  "program": "GNU Octave",
+  "what": "kg of store for one day",
+  "value": 636.666666667,
+  "python": 636.6666666666667,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "all",
+  "program": "MATLAB",
+  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
+  "result": "SKIP"
+ },
+ {
+  "study": "C32",
+  "program": "CoolProp",
+  "what": "kJ per kg of steam of 150 C from water of 20 C",
+  "value": 2661.5430414420152,
+  "python": 2661.9,
+  "tolerance": 0.001,
+  "result": "PASS"
+ }
+]

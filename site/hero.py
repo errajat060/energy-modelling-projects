@@ -9,10 +9,15 @@ import json
 from pathlib import Path
 
 import batch
+import hero_pa
+import bubbles
 from companies import companies
 from companies2 import companies2
 from companies3 import companies3
 from companies4 import companies4
+from companies5 import companies5
+from companies6 import companies6
+from companies7 import companies7
 from germany import germany
 from hero_words import SLIDES as SLIDES_IN
 from hero_words import UI
@@ -22,7 +27,7 @@ GIT = "https://github.com/errajat060/"
 WEB = "https://errajat060.github.io/"
 SECONDS = 8
 SETS = {
-    i: s for s in (companies, companies2, companies3, companies4, germany, thermo) for i in s.IDS
+    i: s for s in (companies, companies2, companies3, companies4, companies5, companies6, companies7, germany, thermo) for i in s.IDS
 }
 SITES = json.loads(
     (
@@ -368,6 +373,116 @@ SLIDES = [
         1,
         "co2-price-investment-gams",
     ),
+    (
+        "C16",
+        "Hydrogen cavern",
+        "A small store beats the big cavern",
+        "A store for 3 days saves a hydrogen plant 70 million EUR of power costs per year. A cavern for 230 GWh saves hardly more. My model knows all prices of 2025 in advance.",
+        (SETS["C16"].N["s3"][0], 0, "million EUR per year"),
+        "EUR per year that each kg of storage earns",
+        own("C16", (1, 2, 4, 5)),
+        0,
+        "study-cavern",
+    ),
+    (
+        "C17",
+        "German hydrogen network",
+        "Same fee for all, so use it often",
+        "All users of the German core network pay the same fee. One kg costs 0.98 EUR at 2,000 full hours per year, and only 0.33 EUR at 6,000 hours.",
+        (own("C17")[1][1], 2, "EUR/kg"),
+        "Entry and exit, EUR/kg, by full hours per year",
+        own("C17", (0, 1, 2, 4)),
+        1,
+        "case-core-grid",
+    ),
+    (
+        "C18",
+        "Wind power and steam",
+        "Turn surplus wind into steam",
+        "A contract for 200 MW of wind power covers 62 % of a steady need of 100 MW in the same hour. An electric boiler can use the surplus. My wind data is from land, not from the sea.",
+        (own("C18")[2][1], 0, "% covered in the same hour"),
+        "Share of the need, by size of the contract",
+        own("C18", (0, 2, 3, 4)),
+        1,
+        None,
+    ),
+    (
+        "C19",
+        "Hydrogen in town gas",
+        "Summer sun, but homes heat in winter",
+        "At a limit of 20 % by volume, about 5,800 homes must share the solar hydrogen of one site in Sardinia. How much gas a home uses is my assumption.",
+        (SETS["C19"].N["n20"][0], 0, "homes needed"),
+        "Homes that are needed, by limit for the mix",
+        own("C19"),
+        0,
+        None,
+    ),
+    (
+        "C20",
+        "Gas turbine",
+        "Hydrogen makes the turbine wait",
+        "At the prices of 2025 the turbine runs about 5,900 hours with natural gas. With half the volume as hydrogen at 4 EUR/kg it runs only 2,200.",
+        (SETS["C20"].N["h4"][0], 0, "hours per year"),
+        "Hours in operation in 2025, by price of hydrogen",
+        own("C20", (0, 1, 2, 3)),
+        3,
+        None,
+    ),
+    (
+        "C21",
+        "Electrolyzer and reformer",
+        "Cheap power needs a fast partner",
+        "Next to a gas reformer that changes only 1 % per hour, an electrolyzer saves 0.7 instead of 2.9 million EUR per year. My model knows all prices in advance.",
+        (own("C21")[0][1], 1, "million EUR per year"),
+        "Million EUR saved, by change of the reformer",
+        own("C21"),
+        0,
+        "electrolyzer-day-ahead-market-2025",
+    ),
+    (
+        "C22",
+        "Factory power plant",
+        "Burn only hydrogen? Watch the price",
+        "At 2 EUR/kg a heat and power plant that burns only hydrogen pays in 4,254 hours of 2025. At 3 EUR/kg only 133 hours are left.",
+        (own("C22")[1][1], 0, "hours per year"),
+        "Hours in which the plant pays, by price of hydrogen",
+        own("C22"),
+        1,
+        None,
+    ),
+    (
+        "C23",
+        "Hydrogen from ammonia",
+        "Splitting ammonia eats hydrogen",
+        "Splitting ammonia takes heat. If hydrogen is burned for it, at least 20 % is lost. Heat losses take even more, and I assumed their size.",
+        (own("C23")[1][1], 1, "t left per day"),
+        "Hydrogen from 28 t of ammonia, t per day",
+        own("C23"),
+        1,
+        None,
+    ),
+    (
+        "C24",
+        "Refinery in Italy",
+        "Wind and sun need a store to be steady",
+        "Without a store, wind and solar power cover 61 % of the hydrogen that a refinery needs in every hour. A store for 1 day raises this to 83 %. My model has no costs.",
+        (own("C24")[2][1], 0, "% covered"),
+        "Share of the need, by size of the store",
+        own("C24"),
+        2,
+        None,
+    ),
+    (
+        "C25",
+        "Long pipelines",
+        "Fewer stations need more power",
+        "With 200 km between the compressor stations instead of 100 km, a long pipeline needs 20 % more power. My model leaves out the building costs.",
+        (own("C25")[3][1], 0, "MW per 1,000 km"),
+        "Compressors, MW per 1,000 km, by distance",
+        own("C25"),
+        3,
+        None,
+    ),
 ]
 
 
@@ -410,7 +525,7 @@ def slide(n, item, live, code="en"):
         for k, r in enumerate(rows)
     )
     shot = f'<img data-src="{folder}{scene}.svg" width="320" height="180" alt="" decoding="async">' if scene else ""
-    tag = "h1" if n == 0 else "h2"
+    tag = "h1" if n == 0 and code != "pa" else "h2"  # the Punjabi page has its own heading above the slides
     return (
         f'<li class="sl-hs{" on" if n == 0 else ""}" role="group" aria-roledescription="slide" aria-label="{n + 1} / {len(SLIDES)}"><div class="sl-ht"><p class="sl-hp">{html.escape(topic)}</p><{tag} class="sl-hl">{html.escape(line)}</{tag}>'
         f'<p class="lead">{html.escape(text)}</p><a class="sl-ho" href="{html.escape(link, quote=True)}"{other}>{words["open"]}{"" if same else words["english"]}<span class="sl-vh">: {html.escape(topic)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>'
@@ -430,7 +545,7 @@ CSS = """<style>
 .sl-hs .lead{color:#E2E8F0;margin-top:20px;max-width:36em;font-size:clamp(18px,1.5vw,21px)}
 .sl-ho{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:0 21px;border-radius:24px;background:#5EEAD4;color:#06251F;font-weight:700;text-decoration:none}
 .sl-ho:hover{background:#99F6E4}
-.sl-ho:focus-visible,.sl-hq button:focus-visible{outline:3px solid #67E8F9;outline-offset:3px}
+.sl-ho:focus-visible,.sl-hq [data-a]:focus-visible{outline:3px solid #67E8F9;outline-offset:3px}
 .sl-hc{padding:18px 20px 20px;border:1px solid rgba(148,163,184,.3);border-radius:24px;background:rgba(8,15,30,.62);color:#E2E8F0}
 .sl-hc img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:14px;border-radius:14px;color-scheme:dark;background:#0B1222}
 .sl-hk{font-size:18px;color:#CBD5E1}.sl-hk b{font-size:clamp(34px,3.3vw,48px);line-height:1.05;letter-spacing:-.03em;color:#5EEAD4;font-variant-numeric:tabular-nums}
@@ -444,8 +559,8 @@ CSS = """<style>
 .sl-hc.sl-big{padding:28px 26px}.sl-hc.sl-big li{margin-top:15px;font-size:16px}.sl-hc.sl-big i{height:17px;border-radius:9px}.sl-hc.sl-big u{border-radius:9px}
 .sl-hq{display:flex;align-items:center;gap:8px;margin-top:24px}
 .sl-hq[hidden]{display:none}
-.sl-hq button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid rgba(203,213,225,.4);border-radius:50%;background:rgba(255,255,255,.08);color:#F8FAFC;cursor:pointer}
-.sl-hq button:hover{background:rgba(255,255,255,.18);border-color:#67E8F9}
+.sl-hq [data-a]{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid rgba(203,213,225,.4);border-radius:50%;background:rgba(255,255,255,.08);color:#F8FAFC;cursor:pointer}
+.sl-hq [data-a]:hover{background:rgba(255,255,255,.18);border-color:#67E8F9}
 .sl-hq .sl-pl{display:none}.sl-hx.sl-still .sl-pl{display:block}.sl-hx.sl-still .sl-pa{display:none}
 .sl-hq output{margin-left:6px;color:#CBD5E1;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sl-hb{flex:1;max-width:260px;height:4px;margin-left:8px;border-radius:2px;background:rgba(203,213,225,.22);overflow:hidden}
@@ -461,22 +576,21 @@ CSS = """<style>
 @media print{.sl-hq{display:none!important}}
 </style>"""
 
-# The order is shuffled at every visit, also the first slide. The slides stop under the mouse, while a part has the focus, when they are
+# The order is shuffled at every visit, also the first slide. The slides run by themselves, also under the mouse. They stop while a part has the keyboard focus, when they are
 # off the screen and after the pause button. Nobody who asked for less motion gets moving slides.
 JS = """<script>(()=>{const x=document.getElementById('sl-hx'),S=[...x.querySelectorAll('.sl-hs')],q=x.querySelector('.sl-hq'),o=x.querySelector('output'),bar=x.querySelector('.sl-hb i'),less=matchMedia('(prefers-reduced-motion:reduce)').matches,N=S.length;
 const R=S.map((_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[R[i],R[j]]=[R[j],R[i]]}
-let k=0,play=!less,over=false,focus=false,seen=true,left=@SEC000,since=0,timer=0,count=0;
+let k=0,play=!less,focus=false,seen=true,left=@SEC000,since=0,timer=0,count=0;
 const load=s=>{const m=s.querySelector('img[data-src]');if(m&&getComputedStyle(m).display!='none'){m.src=m.dataset.src;m.removeAttribute('data-src')}};
 function roll(s){const b=s.querySelector('.sl-hk b'),v=+b.dataset.v,d=+b.dataset.d,f=new Intl.NumberFormat('@NUMBERS',{minimumFractionDigits:d,maximumFractionDigits:d}),t0=performance.now();cancelAnimationFrame(count);if(less){b.textContent=f.format(v);return}
 (function t(n){const p=Math.min(1,Math.max(0,(n-t0)/1100));b.textContent=f.format(v*(1-(1-p)**3));if(p<1)count=requestAnimationFrame(t)})(t0)}
-const hold=()=>over||focus||!seen||document.hidden;
+const hold=()=>focus||!seen||document.hidden;
 function tick(){clearTimeout(timer);x.classList.toggle('sl-hold',hold());if(!play||hold())return;since=performance.now();timer=setTimeout(()=>show(k+1),left)}
 function rest(){if(since){left=Math.max(900,left-(performance.now()-since));since=0}tick()}
 function show(n){const a=x.querySelector('.sl-hs.on'),b=a.querySelector('.sl-hk b');cancelAnimationFrame(count);b.textContent=new Intl.NumberFormat('@NUMBERS',{minimumFractionDigits:+b.dataset.d,maximumFractionDigits:+b.dataset.d}).format(b.dataset.v);a.classList.remove('on','sl-go');
 k=(n%N+N)%N;const s=S[R[k]];load(s);load(S[R[(k+1)%N]]);s.classList.add('on','sl-go');roll(s);o.textContent=(k+1)+' / '+N;left=@SEC000;since=0;x.classList.remove('sl-run');void bar.offsetWidth;x.classList.toggle('sl-run',play);tick()}
 function set(p){play=p;x.classList.toggle('sl-still',!p);x.querySelector('.sl-hv').setAttribute('aria-live',p?'off':'polite');const b=q.querySelector('[data-a=p]');b.setAttribute('aria-label',p?'@STOP':'@START');b.title=b.getAttribute('aria-label');if(p)show(k+1);else{clearTimeout(timer);x.classList.remove('sl-run')}}
-q.hidden=false;q.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;a=='p'?set(!play):show(k+(a=='n'?1:-1))};
-x.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){over=true;rest()}});x.addEventListener('pointerleave',()=>{over=false;rest()});
+q.hidden=false;q.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;a=='p'?set(!play):show(k+(a=='n'?1:-1))};
 x.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');rest()});x.addEventListener('focusout',()=>{focus=false;rest()});document.addEventListener('visibilitychange',rest);
 new IntersectionObserver(r=>{seen=r[r.length-1].isIntersecting;rest()},{threshold:.25}).observe(x);
 let X=0,Y=0;x.addEventListener('touchstart',e=>{X=e.touches[0].clientX;Y=e.touches[0].clientY},{passive:true});x.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-X;if(Math.abs(d)>50&&Math.abs(d)>1.5*Math.abs(e.changedTouches[0].clientY-Y))show(k+(d<0?1:-1))},{passive:true});
@@ -487,10 +601,11 @@ def hero(live, code="en"):
     """live: key of each project and whether it has its own website."""
     words = UI[code]
     # Numbers on the German and Italian pages look like 1 435 and 5,84. The browser writes them this way in French.
-    script = JS.replace("@SEC", str(SECONDS)).replace("@NUMBERS", "en-GB" if code == "en" else "fr-FR").replace("@STOP", words["stop"]).replace("@START", words["start"])
+    script = JS.replace("@SEC", str(SECONDS)).replace("@NUMBERS", "en-GB" if code in ("en", "pa") else "fr-FR").replace("@STOP", words["stop"]).replace("@START", words["start"])
     sign = '<svg{} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
     return (
         CSS.replace("@SEC", str(SECONDS))
+        + (hero_pa.CSS if code == "pa" else "")
         + '<section class="sl-hx" id="sl-hx" aria-roledescription="carousel" aria-label="' + words["results"] + '"><ul class="sl-hv" role="presentation" aria-live="off">'
         + "".join(slide(n, s, live, code) for n, s in enumerate(SLIDES))
         + '</ul><div class="sl-hq" hidden><button type="button" data-a="b" aria-label="' + words["back"] + '" title="' + words["back"] + '">'
@@ -500,6 +615,6 @@ def hero(live, code="en"):
         + sign.format(' class="sl-pl"', "M8 5l11 7-11 7Z")
         + '</button><button type="button" data-a="n" aria-label="' + words["next"] + '" title="' + words["next"] + '">'
         + sign.format("", "M9 5l7 7-7 7")
-        + '</button><output></output><span class="sl-hb" aria-hidden="true"><i></i></span></div></section>'
+        + '</button><output></output><span class="sl-hb" aria-hidden="true"><i></i></span>' + (bubbles.button(code) if code != "pa" else "") + '</div></section>'
         + script
     )

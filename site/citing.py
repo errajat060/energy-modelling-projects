@@ -17,7 +17,7 @@ BOX = {"en": ("Cite this page", "Mark the text to copy it. Please check the numb
        "pa": ("ਇਸ ਪੰਨੇ ਦਾ ਹਵਾਲਾ", "ਕਾਪੀ ਕਰਨ ਲਈ ਲਿਖਤ ਚੁਣੋ।")}
 HOMEWORD = {"en": "Home", "de": "Startseite", "it": "Pagina iniziale", "pa": "ਮੁੱਖ ਪੰਨਾ"}
 CSS = ('<style>.cite{margin:34px 0 8px;border:1px solid #CBD5E1;border-radius:16px;background:#fff;color:#0F172A}.cite summary{display:flex;align-items:center;min-height:52px;padding:0 18px;cursor:pointer;font-weight:650}'
-       '.cite div{padding:0 18px 16px}.cite p{margin:0 0 10px}.cite pre{margin:0;padding:14px;border-radius:10px;background:#F1F5F9;color:#0F172A;font:400 14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}</style>')
+       '.cite div{padding:0 18px 16px}.cite p{margin:0 0 10px;overflow-wrap:anywhere}.cite pre{margin:0;padding:14px;border-radius:10px;background:#F1F5F9;color:#0F172A;font:400 14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}</style>')
 
 
 def bib(path, title, url):

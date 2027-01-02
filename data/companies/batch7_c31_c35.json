@@ -1,0 +1,87 @@
+[
+ {
+  "id": "C31",
+  "title": "Does a cheaper connection bring electrolyzers to the wind?",
+  "company_ref": "German network agency, connection fees by region",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "In 2024 the German network agency proposed that new users pay less for a connection to the large power grid where this helps the grid. For 600 MW it names about 60 million EUR, or 12 million in the cheapest step. Is this enough to build an electrolyzer near the wind and not near the customer?",
+  "result": "Not alone. The cheaper connection saves 0.10 EUR/kg, but the way through the hydrogen network costs 0.49 EUR/kg. If the plant gets power for free in the 500 windiest hours, it saves another 0.34 EUR/kg. About 570 such hours per year pay for the way.",
+  "limits": "The plant runs in the 4,000 cheapest hours of 2025. Free power is an assumption: it stands for wind power that the grid cannot take, in the windiest hours near Cottbus. These hours are already cheap, 55 EUR/MWh on average instead of 89, so free power saves less than one might think. The saving of 80 EUR/kW is spread over 20 years with 7 % interest. Other grid fees and taxes are left out. This is not advice for a real site.",
+  "checks": {
+   "PASS": 4,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C32",
+  "title": "Steam for the electrolyzer from the methanol reactor",
+  "company_ref": "TotalEnergies, Sunfire and Fraunhofer, Leuna",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave, CoolProp",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "In Leuna, TotalEnergies, Sunfire and Fraunhofer started a test project for methanol from CO₂ and hydrogen. It uses an electrolyzer that works with hot steam. The methanol reactor gives off heat. Can this heat make all the steam?",
+  "result": "No, only 34 % of it. The steam needs 1.25 MWh per t of methanol, and the reaction gives 0.43 MWh. The hot electrolyzer still lowers the energy cost from 910 to 744 EUR per t of methanol, and to 720 EUR with the heat of the reactor. Every 20 EUR/MWh of grid fees add 204 EUR with a normal electrolyzer and 151 EUR with the hot one.",
+  "limits": "Assumed: 54 kWh of power per kg of hydrogen for the normal electrolyzer and 40 kWh for the hot one, which also needs steam of 150 °C. The missing steam comes from a gas boiler at 56 EUR/MWh. Power costs the mean market price of 2025 without fees. The heat to clean the methanol, the CO₂ and the cost of the plants are left out. Cleaning needs heat too, so less may be left for the steam. This is not a model of the real project.",
+  "checks": {
+   "PASS": 5,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C33",
+  "title": "One ammonia tank and late ships",
+  "company_ref": "MB Energy, ammonia terminal in Hamburg",
+  "country": "DE",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "MB Energy has a permit for an ammonia terminal in the port of Hamburg for about 600,000 t per year. Ships bring a lot at once, but the customers need the same amount every day. How large must the tank be if ships are late?",
+  "result": "41,507 t, if every ship brings 30,000 t and can be up to 7 days late. With 14 days it is 53,014 t. Ships with half the load save more than punctual ships: 26,507 t are enough with 7 days of delay. The tank for 7 days holds 214 GWh of energy, almost as much as the hydrogen cavern of 230 GWh in C16.",
+  "limits": "The size of the ships and the delays are my assumptions. All customers together take 1,644 t every day, and a ship comes every 18 days. The tank never runs empty in the worst case. If one ship does not come at all, it takes 60,000 t. Space that cannot be used, gas that evaporates and the loss when ammonia is split are left out. I do not know the tank that the company plans.",
+  "checks": {
+   "PASS": 3,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C34",
+  "title": "2 % hydrogen at the border",
+  "company_ref": "EU rules for hydrogen at gas borders",
+  "country": "EU",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "EU rules for the gas network allow up to 2 % of hydrogen by volume in the natural gas at borders. Is it worth making hydrogen for this, and what does it do to the gas bill?",
+  "result": "2 % of the volume is only 0.6 % of the energy. At a border point with 5,000 MW of gas, this is 31 MW of hydrogen from 49 MW of electrolyzers. There the hydrogen only replaces gas and is worth 1.71 EUR/kg. The plant would need 5.81 EUR/kg. If the meters did not notice the hydrogen, customers would pay 21 million EUR per year too much.",
+  "limits": "The gas flow of 5,000 MW is assumed and the same in every hour. Gas costs 35 EUR/MWh and CO₂ 80 EUR/t. The electrolyzer costs 2,000 EUR per kW and runs in the 1,300 hours of 2025 in which power was cheap enough. The mix has 1.4 % less energy per cubic metre. The Wobbe index, which matters for burners, falls by only 0.5 %. Real gas companies measure the quality of the gas to avoid wrong bills.",
+  "checks": {
+   "PASS": 6,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C35",
+  "title": "Trucks at a hydrogen station in the Alps",
+  "company_ref": "Autostrada del Brennero, hydrogen stations",
+  "country": "IT",
+  "tool": "Python, GAMS, GNU Octave",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "The motorway company of the Brenner route plans hydrogen stations for about 2,000 kg per day, with four dispensers. How long would trucks wait in the rush hour, and how much hydrogen must be stored?",
+  "result": "About 2 minutes on average with four dispensers, but 9 minutes with three. Two separate stations with two dispensers each make the trucks wait 7 minutes, although they have the same number of dispensers. For one day the store must hold at least 637 kg.",
+  "limits": "Assumed: 40 kg and 20 minutes per truck, 50 trucks per day and 6 of them in every rush hour, from 6 to 9 h and from 16 to 19 h. Trucks come at random and all dispensers fit all trucks. The hydrogen arrives evenly all day. If all trucks came between 6 and 18 h, the store would need 1,000 kg. A real station needs more, because tanks cannot be emptied and a compressor can fail. This is not the plan of the company.",
+  "checks": {
+   "PASS": 8,
+   "FAIL": 0
+  }
+ }
+]

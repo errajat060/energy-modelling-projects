@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 48](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 18](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-48 + 10 + 9 = 67. I 18 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 58](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 21](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+58 + 12 + 12 = 82. I 21 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -168,7 +168,85 @@ Il mio codice e il mio testo: licenza MIT. Prezzi e produzione di elettricità: 
 <details>
 <summary>Come è stato verificato</summary>
 
-21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, GNU Octave e con un altro metodo in Python. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+29 confronti, 29 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, GNU Octave e con un altro metodo in Python. Ho calcolato i modelli anche in MATLAB.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande su impianti lenti, ammoniaca e lunghe condotte
+
+È la quinta serie di domande da progetti in Germania e in Italia: elettrolizzatori accanto a un reformer lento, la centrale di una fabbrica a idrogeno, idrogeno dall’ammoniaca, una raffineria con vento e sole e i compressori di una lunga condotta. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C21 Un elettrolizzatore accanto a un reformer lento](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c21): L’elettrolisi costa meno del gas sotto 42 EUR/MWh, cioè in 1 421 ore del 2025. Se il reformer può cambiare subito, il risparmio è di 2,9 milioni di EUR all’anno. Con il 5 % all’ora sono 2,0 milioni, con l’1 % solo 0,7 milioni.
+- [C22 La centrale di una fabbrica solo a idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c22): Circa 2,0 EUR/kg, se deve funzionare 4.000 ore ai prezzi dell’elettricità del 2025. A 3 EUR/kg funzionerebbe solo 133 ore, perché l’elettricità dovrebbe costare 215 EUR/MWh.
+- [C23 Dove finisce l’idrogeno dell’ammoniaca](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c23): Per scomporre l’ammoniaca serve calore. Se per questo si brucia una parte dell’idrogeno, se ne perde almeno il 20 % e restano 4,0 t su 5,0. Con le perdite che ipotizzo sono 3,8 t.
+- [C24 Una raffineria costante con vento e sole](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c24): Il 61 % senza stoccaggio. Uno stoccaggio per 12 ore porta al 80 %, uno per un giorno al 83 % e uno per una settimana al 88 %. Vento e sole insieme fanno meglio di uno solo: senza stoccaggio, il sole copre il 41 % e il vento il 50 %.
+- [C25 I compressori e il gas dentro la condotta](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c25): I compressori richiedono il 20 % di potenza in più: 334 invece di 278 MW ogni 1.000 km. La condotta può anche accogliere più gas in più, 1,9 invece di 0,9 ore del suo flusso ogni 1.000 km. Resta un piccolo stoccaggio.
+
+[Codice e dati su GitHub](studies/c21-c25)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+19 confronti, 19 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e con un altro metodo in Python. Ho calcolato i modelli anche in MATLAB.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande sulla transizione energetica in Lusazia
+
+È la sesta serie di domande. Vengono dalla Lusazia, la regione del carbone intorno a Cottbus, dove studio: una centrale di riserva per le settimane senza vento, calore da elettricità economica, l’attesa di una condotta di idrogeno, una batteria dietro un solo cavo e i risparmi per il territorio dopo le miniere. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C26 Una centrale di riserva per le settimane buie e senza vento](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c26): 84 MW, anche con una batteria per 4 ore. Fornisce solo il 25 % dell’energia e funziona 2 582 ore equivalenti. Con il doppio di vento e sole servono ancora 80 MW, ma per sole 1 186 ore equivalenti. Nella riserva conta la potenza, non l’energia.
+- [C27 Calore per una città da elettricità economica](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c27): Una caldaia elettrica da 120 MW fornisce il 12 % del calore del 2025. Con un serbatoio di acqua calda da 600 MWh si arriva al 22 %, e il costo dell’energia scende da 50 a 45 EUR per MWh di calore. Il solo gas costa 56 EUR. Un serbatoio grande il doppio fa risparmiare solo 0,4 EUR in più.
+- [C28 In attesa della condotta di idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c28): Dipende dal prezzo su strada. A 9 EUR/kg l’impianto proprio costa meno se la condotta si fa attendere più di 3,7 anni. A 7 EUR/kg servono 9,2 anni, più degli 8 anni fino al 2034. Con 9 EUR/kg e una condotta dal 2034, l’idrogeno per 20 anni costa 68 invece di 80 milioni di EUR, in moneta di oggi.
+- [C29 Vento, sole e una batteria dietro un solo cavo](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c29): Con 1 000 MW di eolico e 1 500 MW di solare non si perde quasi nulla, solo lo 0,9 %. Con il doppio degli impianti è il 19 %, e la batteria riduce la perdita al 13 %. Elettrolizzatori da 100 MW che usano solo il resto funzionano 1 427 ore equivalenti all’anno e producono 2 643 t di idrogeno.
+- [C30 Risparmiare per il territorio dopo le miniere](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c30): Per ogni 1 000 milioni di EUR di lavori dal 2039 al 2068 bastano 62 milioni di EUR all’anno dal 2026 al 2038, se il fondo rende l’1 % oltre l’inflazione. Se l’estrazione finisce nel 2034, sono 90 milioni all’anno. Un fondo pianificato con il 2 % che non rende nulla oltre l’inflazione è vuoto nel 2058. Se nel 2032 si prelevano 100 milioni per altri investimenti, restano non pagati lavori per 141 milioni.
+
+[Codice e dati su GitHub](studies/c26-c30)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+27 confronti, 27 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, con due solutori diversi. Ho calcolato i modelli anche in MATLAB.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande su porti, confini e strade di montagna
+
+È la settima serie di domande. Vengono da luoghi in cui l’energia passa di mano: la rete ventosa dell’est della Germania, un sito chimico, un porto, un confine e la strada che attraversa le Alpi. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C31 Un allacciamento più economico porta gli elettrolizzatori verso il vento?](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c31): Da solo no. L’allacciamento più economico fa risparmiare 0,10 EUR/kg, ma il trasporto nella rete dell’idrogeno costa 0,49 EUR/kg. Se nelle 500 ore più ventose l’elettricità è gratuita, si risparmiano altri 0,34 EUR/kg. Circa 570 ore di questo tipo all’anno pagano il trasporto.
+- [C32 Vapore per l’elettrolizzatore dal reattore del metanolo](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c32): No, solo per il 34 %. Il vapore richiede 1,25 MWh per t di metanolo, la reazione ne dà 0,43. L’elettrolizzatore caldo abbassa comunque il costo dell’energia da 910 a 744 EUR per t di metanolo, e a 720 EUR con il calore del reattore. Ogni 20 EUR/MWh di tariffe di rete aggiungono 204 EUR con un elettrolizzatore normale e 151 EUR con quello caldo.
+- [C33 Un serbatoio di ammoniaca e navi in ritardo](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c33): 41 507 t, se ogni nave porta 30.000 t e può avere fino a 7 giorni di ritardo. Con 14 giorni sono 53 014 t. Navi con metà carico fanno risparmiare più delle navi puntuali: con 7 giorni di ritardo bastano 26 507 t. Il serbatoio per 7 giorni contiene 214 GWh di energia, quasi quanto la caverna di idrogeno da 230 GWh dello studio C16.
+- [C34 Il 2 % di idrogeno al confine](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c34): Il 2 % del volume è solo lo 0,6 % dell’energia. In un punto di confine con 5.000 MW di gas sono 31 MW di idrogeno da elettrolizzatori per 49 MW. Lì l’idrogeno sostituisce soltanto il gas e vale 1,71 EUR/kg. All’impianto servirebbero 5,81 EUR/kg. Se i contatori non si accorgessero dell’idrogeno, i clienti pagherebbero 21 milioni di euro all’anno di troppo.
+- [C35 Camion a una stazione di idrogeno nelle Alpi](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c35): In media circa 2 minuti con quattro erogatori, ma 9 minuti con tre. In due stazioni separate con due erogatori ciascuna i camion aspettano 7 minuti, anche se gli erogatori sono gli stessi. Per un giorno l’accumulo deve contenere almeno 637 kg.
+
+[Codice e dati su GitHub](studies/c31-c35)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+26 confronti, 26 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, con due solutori diversi, e con GNU Octave. Il calore del vapore è stato confrontato con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
 
 </details>
 

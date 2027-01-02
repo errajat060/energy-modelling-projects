@@ -57,23 +57,22 @@ class PortfolioTests(unittest.TestCase):
 
     def test_home_page_counts_all_entries_and_links_the_github_project_list(self):
         page = build.build()
-        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS) + len(build.thermo.IDS) + len(build.companies.IDS) + len(build.companies2.IDS) + len(build.companies3.IDS) + len(build.companies4.IDS)
-        self.assertEqual(total, 67)
+        total = len(build.PROJECTS) + len(build.studies()) + len(build.cases()) + len(build.batch.IDS) + len(build.germany.IDS) + len(build.thermo.IDS) + len(build.companies.IDS) + len(build.companies2.IDS) + len(build.companies3.IDS) + len(build.companies4.IDS) + len(build.companies5.IDS) + len(build.companies6.IDS) + len(build.companies7.IDS)
+        self.assertEqual(total, 82)
         self.assertIn(f"<b>{total}</b> total entries", page)
         self.assertIn(
             'href="https://github.com/errajat060/energy-modelling-projects/blob/main/README.md"><b>14</b> project repos',
             page,
         )
         self.assertIn(f"<b>{build.counts()['companies']}</b> questions from public projects", page)
-        self.assertIn("See all 67 entries", page)
-        self.assertIn("33 portfolio entries", build.build_hub())
+        self.assertIn("See all 82 entries", page)
+        self.assertIn(f"33 of my {build.counts()['total']} portfolio entries", build.build_hub())
 
     def test_homepage_brand_has_accessible_humanity_symbols_for_small_screens(self):
         page = build.build()
         header = page.split('class="brand-symbols"', 1)[1].split("</span>", 1)[0]
         self.assertIn('aria-label="People linked around a circle, a sign for solidarity"', header)
         self.assertIn('aria-label="Heart, a sign for care and compassion"', header)
-        self.assertIn('grid-template-areas:"mark name" "values values"', page)
         identity = page.split('<ul class="sym">', 1)[1].split('</ul>', 1)[0]
         self.assertIn("<b>Solidarity</b>", identity)
         self.assertIn("<b>Care</b>", identity)
@@ -108,7 +107,7 @@ class PortfolioTests(unittest.TestCase):
                 self.assertNotRegex(path.read_text(encoding="utf-8"), "MacBook|Playwright|Computer used|macOS")
 
     def test_studies_show_checked_numbers_and_their_source(self):
-        for g, skipped in ((build.germany, set()), (build.thermo, {"COMSOL"}), (build.companies, {"MATLAB"}), (build.companies2, {"MATLAB"}), (build.companies3, {"MATLAB", "GNU Octave"}), (build.companies4, {"MATLAB"})):  # a program that has not been run must never count as passed
+        for g, skipped in ((build.germany, set()), (build.thermo, {"COMSOL"}), (build.companies, {"MATLAB"}), (build.companies2, {"MATLAB"}), (build.companies3, {"MATLAB", "GNU Octave"}), (build.companies4, {"MATLAB"}), (build.companies5, {"MATLAB"}), (build.companies6, {"MATLAB"}), (build.companies7, {"MATLAB"})):  # a program that has not been run must never count as passed
             self.assertEqual({r["result"] for r in g.CHECKS if r["program"] not in skipped}, {"PASS"})
             self.assertLessEqual({r["program"] for r in g.CHECKS if r["result"] == "SKIP"}, skipped)
             self.assertTrue(all(row[2] == "–" or row[1] == row[2] for row in g.tally() if row[0] in skipped))
@@ -139,7 +138,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotRegex(page, r"\.ring[^{}]*\{[^}]*rotate\(")
 
     def test_every_heart_turns_red_and_beats_when_touched(self):
-        for folder, hearts in (("", 4), ("pa", 1)):
+        for folder, hearts in (("", 4), ("pa", 3)):
             page = (ROOT / "docs" / folder / "index.html").read_text(encoding="utf-8")
             self.assertEqual(page.count('<svg class="care"'), hearts)
             self.assertEqual(page.count('class="hp"'), hearts)
@@ -213,6 +212,39 @@ class PortfolioTests(unittest.TestCase):
                     self.assertTrue(path.endswith(f"/{code}/"), link)
                     self.assertIn(f'id="{anchor}"' if anchor else "<h1", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8"))
 
+    def test_punjabi_slides_show_the_same_numbers_as_the_english_ones(self):
+        import hero
+        import hero_pa
+        from hero_words import DRAWING, SAME
+        numbers = lambda text: sorted(float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text))
+        words = lambda s: " | ".join([s[2], s[3], s[4][2], s[5]])
+        self.assertEqual(set(hero_pa.SLIDES), {s[0] for s in hero.SLIDES})
+        self.assertEqual(set(hero_pa.DRAWING), set(DRAWING) | {"Gas"})
+        for item in hero.SLIDES:
+            translated = hero.in_language(item, "pa")
+            self.assertEqual(numbers(words(item)), numbers(words(translated)), item[0])
+            self.assertEqual([r[1:] for r in item[6]], [r[1:] for r in translated[6]])
+            self.assertEqual([numbers(r[0]) for r in item[6]], [numbers(r[0]) for r in translated[6]], item[0])
+        for old, new in hero_pa.DRAWING.items():
+            self.assertEqual(numbers(old), numbers(new), old)
+        page = (ROOT / "docs" / "pa" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('class="sl-hs'), len(hero.SLIDES))
+        self.assertEqual(page.count("<h1"), 1)
+        self.assertLess(page.index("<h1"), page.index('id="sl-hx"'))  # the words for the parents stay first
+        for text in set(re.findall(r'data-src="\.\./scenes/([^"]+)"', page)):
+            drawing = (ROOT / "docs" / "scenes" / text).read_text(encoding="utf-8")
+            ET.fromstring(drawing)
+            for word in re.findall(r"<text[^>]*>(?:<tspan[^>]*>)?([^<]+)<", drawing):
+                self.assertIn(word, SAME | set(hero_pa.DRAWING.values()))
+        main = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        for link in re.findall(r'class="sl-ho" href="([^"]+)"', page):
+            if link.startswith("../#"):
+                self.assertEqual(main.count(f'id="{link[4:]}"'), 1, link)
+            elif not link.startswith("https:"):
+                path, _, anchor = link[3:].partition("#")
+                self.assertTrue(path.endswith("/pa/"), link)
+                self.assertIn(f'id="{anchor}"' if anchor else "<h1", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8"))
+
     def test_top_bar_has_home_the_sections_and_a_language_menu_with_flags(self):
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         dock = page.split('<nav class="dock"', 1)[1].split("</nav>", 1)[0]
@@ -229,15 +261,16 @@ class PortfolioTests(unittest.TestCase):
     def test_other_pages_link_home_in_their_own_language(self):
         for name, link in (("company-questions-3", "../"), ("company-questions-3/de", "../../de/"), ("p26/it", "../../it/"), ("p26/pa", "../../pa/"), ("pa", "../")):
             page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
-            self.assertIn(f'<a class="sg" href="{link}"', page)
+            self.assertIn(f'<a class="idh" href="{link}"', page)
             self.assertEqual(page.split("<body", 1)[1].count('<svg class="fl"'), 5, name)
 
     def test_sign_shakes_hands_and_two_glass_buttons_on_the_main_pages(self):
         for name in ("", "de/", "it/", "pa/"):
             with self.subTest(name=name):
                 page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
-                self.assertRegex(page, r'class="(sgn )?hyd"')
-                self.assertRegex(page, r'class="(sgn )?pwr"')
+                self.assertNotRegex(page, r'class="(sgn )?(hyd|pwr)"')
+                self.assertEqual(page.count('class="h2b"'), 1)
+                self.assertEqual(page.count("data-gas="), 2)
                 self.assertIn("@keyframes hms", page)
                 self.assertIn("@keyframes wink", page)
                 self.assertNotIn(".popup{", page)
@@ -260,8 +293,11 @@ class PortfolioTests(unittest.TestCase):
     def test_company_studies_state_their_independence_and_use_no_logo(self):
         sites = {"c01-c05": ("rwe.com", "gasworld.com", "eurometal.net", "hydrogenfuelnews.com", "smard.de"), "c06-c10": ("gasworld.com", "basf.com", "pv-magazine.com", "eni.com", "smard.de"),
                  "c11-c15": ("volkswagen-group.com", "bmwgroup.com", "mercedes-benz.com", "arera.it", "saipem.com", "open-meteo.com", "smard.de"),
-                 "c16-c20": ("uniper.energy", "fnb-gas.de", "bundesnetzagentur.de", "covestro.com", "italgas.it", "powermag.com", "open-meteo.com", "smard.de")}
-        for c in (build.companies, build.companies2, build.companies3, build.companies4):
+                 "c16-c20": ("uniper.energy", "fnb-gas.de", "bundesnetzagentur.de", "covestro.com", "italgas.it", "powermag.com", "open-meteo.com", "smard.de"),
+                 "c21-c25": ("basf.com", "gasworld.com", "uniper.energy", "webbook.nist.gov", "eni.com", "open-meteo.com", "smard.de"),
+                 "c26-c30": ("volksstimme.de", "ted.europa.eu", "ihk.de", "leag.de", "bundeswirtschaftsministerium.de", "open-meteo.com", "smard.de"),
+                 "c31-c35": ("bundesnetzagentur.de", "imws.fraunhofer.de", "mbenergy.com", "eur-lex.europa.eu", "autobrennero.it", "open-meteo.com", "smard.de")}
+        for c in (build.companies, build.companies2, build.companies3, build.companies4, build.companies5, build.companies6, build.companies7):
             for code in build.batch.CODES:
                 page = (ROOT / "docs" / build.batch.url(c.SLUG, code, "") / "index.html").read_text(encoding="utf-8")
                 body = page.split('<main id="main">', 1)[1].split("</main>", 1)[0]
@@ -296,7 +332,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(badge, build.badge())
 
     def test_matlab_counts_only_with_a_saved_matlab_result(self):
-        for c in (build.companies, build.companies2, build.companies3, build.companies4):
+        for c in (build.companies, build.companies2, build.companies3, build.companies4, build.companies5, build.companies6, build.companies7):
             saved = (ROOT / "studies" / c.folder / "data" / "matlab.json").exists()
             self.assertEqual(any(r["program"] == "MATLAB" and r["result"] == "PASS" for r in c.CHECKS), saved)
 
@@ -307,7 +343,7 @@ class PortfolioTests(unittest.TestCase):
         for entry in expected:
             self.assertIn(f'href="#{entry}"', section)
         topics = {k: section.split(f'id="topic-{k}"', 1)[1].split("</section>", 1)[0].count("<li>") for k in ("hydrogen", "thermal", "power", "italy")}
-        self.assertEqual(topics["hydrogen"] + topics["thermal"] + topics["power"], 67)
+        self.assertEqual(topics["hydrogen"] + topics["thermal"] + topics["power"], 82)
         self.assertEqual(section.count("real project by another company"), 6 + 2)  # two of them are in Italy and appear twice
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for (key, n), name in zip(topics.items(), ("Hydrogen", "Thermal", "Power", "Italy")):
@@ -315,7 +351,7 @@ class PortfolioTests(unittest.TestCase):
             for folder in ("", "de/", "it/", "pa/"):
                 shown = (ROOT / "docs" / folder / "index.html").read_text(encoding="utf-8")
                 self.assertEqual(shown.count(f'<a href="#topic-{key}"><b>{n}</b>'), 1)
-                self.assertIn("48 + 10 + 9 = 67", shown)
+                self.assertIn("58 + 12 + 12 = 82", shown)
         self.assertIn("Show full list", section)
         self.assertNotIn("<details class=\"top-projects\" open", page)
         self.assertNotIn('class="studio-wave"', page)
@@ -607,9 +643,9 @@ class PortfolioTests(unittest.TestCase):
     def test_long_lists_are_folded_but_complete(self):
         for name in ("", "de", "it", "pa"):
             page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(page.count("bt-fold\""), 7, name)
+            self.assertEqual(page.count("bt-fold\""), 10, name)
             shown = [int(n) for n in re.findall(r'<span class="n">(\d+)</span>', page)]
-            self.assertEqual(sum(shown), 34, name)
+            self.assertEqual(sum(shown), 49, name)
             self.assertEqual(len(re.findall(r"^@$", page, re.M)), 0, name)
 
     def test_every_project_has_a_moving_drawing(self):
@@ -647,6 +683,18 @@ class PortfolioTests(unittest.TestCase):
         # its draw() once replaced the draw() of the price map
         page = build.build()
         self.assertIn("(()=>{const C=$('air')", page)
+        self.assertNotIn("@STREET", page)
+        for part in ("function mountains(", "function foliage(", "function walk(", "speechBubble('It is everyone’s problem.'", "speechBubble('Not our problem!'"):
+            self.assertEqual(page.count(part), 1, part)
+
+    def test_the_slides_at_the_top_run_by_themselves(self):
+        # they once stood still while the mouse was over them
+        script = build.hero({p[3]: p[4] for p in build.PROJECTS})
+        self.assertNotIn("pointerenter", script)
+        self.assertIn("setTimeout(()=>show(k+1),left)", script)
+
+    def test_tree_scene_has_one_draw(self):
+        page = build.build()
         self.assertEqual(len(re.findall(r"^function draw\(", page.replace(build.TOOLJS, "").split("(()=>{const C=$('air')")[0], re.M)), 1)
 
     def test_every_project_has_a_working_tool(self):

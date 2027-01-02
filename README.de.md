@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 48](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 18](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-48 + 10 + 9 = 67. Die 18 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 58](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 21](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+58 + 12 + 12 = 82. Die 21 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -168,7 +168,85 @@ Das ist die vierte Reihe mit Fragen aus Projekten in Deutschland und Italien: ei
 <details>
 <summary>Wie geprüft wurde</summary>
 
-21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, GNU Octave und mit einer anderen Methode in Python ein zweites Mal gerechnet. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+29 Vergleiche, 29 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, GNU Octave und mit einer anderen Methode in Python ein zweites Mal gerechnet. Ich habe die Modelle auch in MATLAB gerechnet.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zu trägen Anlagen, Ammoniak und langen Leitungen
+
+Das ist die fünfte Reihe mit Fragen aus Projekten in Deutschland und Italien: Elektrolyseure neben einem trägen Gasreformer, ein Kraftwerk einer Fabrik mit Wasserstoff, Wasserstoff aus Ammoniak, eine Raffinerie mit Wind und Sonne und Verdichter für eine lange Leitung. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C21 Ein Elektrolyseur neben einem trägen Reformer](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c21): Unter 42 EUR/MWh ist die Elektrolyse günstiger als der Weg über Gas, in 1 421 Stunden von 2025. Kann der Reformer seine Leistung sofort ändern, spart das 2,9 Millionen EUR pro Jahr. Bei 5 % pro Stunde sind es 2,0 Millionen, bei 1 % nur 0,7 Millionen.
+- [C22 Ein Fabrikkraftwerk nur mit Wasserstoff](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c22): Rund 2,0 EUR/kg, wenn sie bei den Strompreisen von 2025 auf 4.000 Stunden kommen soll. Bei 3 EUR/kg liefe sie nur 133 Stunden, denn der Strom müsste dann 215 EUR/MWh kosten.
+- [C23 Wo der Wasserstoff aus dem Ammoniak bleibt](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c23): Ammoniak zu spalten braucht Wärme. Wird dafür ein Teil des Wasserstoffs verbrannt, gehen mindestens 20 % verloren, und 4,0 von 5,0 t bleiben übrig. Mit den Verlusten, die ich annehme, sind es 3,8 t.
+- [C24 Eine Raffinerie mit Wind und Sonne](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c24): 61 % ohne Speicher. Ein Speicher für 12 Stunden hebt das auf 80 %, einer für einen Tag auf 83 % und einer für eine Woche auf 88 %. Wind und Sonne zusammen schaffen mehr als eines allein: Ohne Speicher deckt die Sonne 41 % und der Wind 50 %.
+- [C25 Verdichter und das Gas in der Leitung](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c25): Die Verdichter brauchen 20 % mehr Leistung: 334 statt 278 MW pro 1.000 km. Die Leitung kann auch mehr zusätzliches Gas aufnehmen, 1,9 statt 0,9 Stunden ihres Durchflusses pro 1.000 km. Das ist immer noch ein kleiner Speicher.
+
+[Code und Daten auf GitHub](studies/c21-c25)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+19 Vergleiche, 19 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und mit einer anderen Methode in Python ein zweites Mal gerechnet. Ich habe die Modelle auch in MATLAB gerechnet.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zur Energiewende in der Lausitz
+
+Das ist die sechste Reihe mit Fragen. Sie kommen aus der Lausitz, dem Kohlerevier rund um Cottbus, wo ich studiere: ein Reservekraftwerk für windstille Wochen, Wärme aus billigem Strom, das Warten auf eine Wasserstoffleitung, eine Batterie hinter einem Kabel und das Sparen für das Land nach dem Tagebau. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C26 Ein Reservekraftwerk für dunkle, windstille Wochen](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c26): 84 MW, selbst mit einer Batterie für 4 Stunden. Es liefert nur 25 % der Energie und läuft 2 582 Volllaststunden. Mit doppelt so viel Wind und Sonne braucht es immer noch 80 MW, läuft aber nur 1 186 Volllaststunden. Bei der Reserve geht es um Leistung, nicht um Energie.
+- [C27 Wärme für eine Stadt aus billigem Strom](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c27): Ein Elektrokessel mit 120 MW liefert 12 % der Wärme von 2025. Mit einem Heißwasserspeicher für 600 MWh sind es 22 %, und die Energiekosten sinken von 50 auf 45 EUR pro MWh Wärme. Gas allein kostet 56 EUR. Ein doppelt so großer Speicher spart nur 0,4 EUR mehr.
+- [C28 Warten auf die Wasserstoffleitung](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c28): Das hängt vom Preis auf der Straße ab. Bei 9 EUR/kg ist die eigene Anlage günstiger, wenn die Leitung länger als 3,7 Jahre auf sich warten lässt. Bei 7 EUR/kg dauert es 9,2 Jahre, länger als die 8 Jahre bis 2034. Mit 9 EUR/kg und einer Leitung ab 2034 kostet der Wasserstoff für 20 Jahre 68 statt 80 Millionen EUR, in heutigem Geld.
+- [C29 Wind, Sonne und eine Batterie hinter einem Kabel](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c29): Mit 1 000 MW Wind- und 1 500 MW Solaranlagen geht fast nichts verloren, nur 0,9 %. Mit doppelt so vielen Anlagen sind es 19 %, und die Batterie senkt das auf 13 %. Elektrolyseure mit 100 MW, die nur den Rest nutzen, laufen 1 427 Volllaststunden pro Jahr und machen 2 643 t Wasserstoff.
+- [C30 Sparen für das Land nach dem Tagebau](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c30): Für je 1 000 Millionen EUR an Arbeiten von 2039 bis 2068 reichen 62 Millionen EUR pro Jahr von 2026 bis 2038, wenn das Geld 1 % über der Inflation bringt. Endet der Abbau schon 2034, sind es 90 Millionen pro Jahr. Wer mit 2 % plant und nichts über der Inflation bekommt, steht 2058 ohne Geld da. Werden 2032 für andere Investitionen 100 Millionen entnommen, bleiben Arbeiten für 141 Millionen unbezahlt.
+
+[Code und Daten auf GitHub](studies/c26-c30)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+27 Vergleiche, 27 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS ein zweites Mal gerechnet, mit zwei verschiedenen Solvern. Ich habe die Modelle auch in MATLAB gerechnet.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zu Häfen, Grenzen und Bergstraßen
+
+Das ist die siebte Reihe von Fragen. Sie kommen von Orten, an denen Energie übergeben wird: aus dem windreichen Stromnetz im Osten Deutschlands, von einem Chemiestandort, aus einem Hafen, von einer Grenze und von der Straße über die Alpen. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich habe keine Verbindung zu den Unternehmen, und sie haben diese Arbeit weder geprüft noch empfohlen. Arbeitspapier, nicht begutachtet.
+
+- [C31 Bringt ein günstiger Anschluss Elektrolyseure zum Wind?](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c31): Allein nicht. Der günstigere Anschluss spart 0,10 EUR/kg, der Weg durch das Wasserstoffnetz kostet aber 0,49 EUR/kg. Bekommt die Anlage in den 500 windreichsten Stunden kostenlosen Strom, spart sie weitere 0,34 EUR/kg. Rund 570 solche Stunden im Jahr bezahlen den Weg.
+- [C32 Dampf für den Elektrolyseur aus dem Methanolreaktor](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c32): Nein, nur für 34 %. Der Dampf braucht 1,25 MWh pro t Methanol, die Reaktion liefert 0,43 MWh. Trotzdem senkt der heiße Elektrolyseur die Energiekosten von 910 auf 744 EUR pro t Methanol, mit der Wärme des Reaktors auf 720 EUR. Je 20 EUR/MWh Netzentgelt kommen mit einem normalen Elektrolyseur 204 EUR dazu, mit dem heißen 151 EUR.
+- [C33 Ein Ammoniaktank und verspätete Schiffe](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c33): 41 507 t, wenn jedes Schiff 30.000 t bringt und bis zu 7 Tage zu spät kommt. Bei 14 Tagen sind es 53 014 t. Schiffe mit halber Ladung sparen mehr als pünktliche Schiffe: Bei 7 Tagen Verspätung reichen 26 507 t. Der Tank für 7 Tage enthält 214 GWh Energie, fast so viel wie die Wasserstoffkaverne mit 230 GWh in C16.
+- [C34 2 % Wasserstoff an der Grenze](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c34): 2 % des Volumens sind nur 0,6 % der Energie. An einem Grenzpunkt mit 5.000 MW Gas sind das 31 MW Wasserstoff aus Elektrolyseuren mit 49 MW. Der Wasserstoff ersetzt dort nur Gas und ist 1,71 EUR/kg wert. Die Anlage bräuchte 5,81 EUR/kg. Würden die Zähler den Wasserstoff nicht bemerken, zahlten die Kunden 21 Millionen Euro im Jahr zu viel.
+- [C35 Lkw an einer Wasserstofftankstelle in den Alpen](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c35): Mit vier Zapfsäulen im Mittel etwa 2 Minuten, mit drei 9 Minuten. An zwei getrennten Tankstellen mit je zwei Zapfsäulen warten die Lkw 7 Minuten, obwohl es gleich viele Zapfsäulen sind. Für einen Tag muss der Speicher mindestens 637 kg fassen.
+
+[Code und Daten auf GitHub](studies/c31-c35)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+26 Vergleiche, 26 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, mit zwei verschiedenen Lösern, und mit GNU Octave ein zweites Mal gerechnet. Die Wärme des Dampfs wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
 
 </details>
 

@@ -4,7 +4,7 @@
   "title": "What a hydrogen cavern earns",
   "company_ref": "Uniper, storage in Krummhoern",
   "country": "DE",
-  "tool": "Python, HiGHS, GAMS, GNU Octave",
+  "tool": "Python, HiGHS, GAMS, GNU Octave, MATLAB",
   "affiliation": "Independent academic model, no affiliation or endorsement",
   "status": "Working paper, not peer reviewed",
   "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
@@ -12,7 +12,7 @@
   "result": "Not in this model. With a store for 3 days, a hydrogen plant saves 70 million EUR of power costs per year. A cavern for 230 GWh saves 75 million EUR, hardly more. Large caverns are useful for something else: if the same hydrogen is needed only in the 1,000 dearest hours of the year, the store must hold 217 GWh.",
   "limits": "Assumed: electrolyzers with 500 MW for a steady need of 250 MW, 54 kWh per kg, 1.5 kWh per kg to fill the store, 1 % loss, 2,000 EUR per kW, 7 % interest and 20 years. The extra electrolyzers cost 62 million EUR per year. A cavern costs 3.66 USD per kWh in a US study, taken here as the same number in EUR. That makes 15 EUR per kg and year. The model knows all prices of 2025 in advance. If it only knows them until the end of the day, the cavern saves 65 million EUR. Grid fees and the gas that must always stay in the cavern are left out.",
   "checks": {
-   "PASS": 3,
+   "PASS": 4,
    "FAIL": 0
   }
  },
@@ -21,7 +21,7 @@
   "title": "One fee for the whole hydrogen network",
   "company_ref": "GASCADE, German hydrogen core network",
   "country": "DE",
-  "tool": "Python, GAMS, GNU Octave",
+  "tool": "Python, GAMS, GNU Octave, MATLAB",
   "affiliation": "Independent academic model, no affiliation or endorsement",
   "status": "Working paper, not peer reviewed",
   "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
@@ -29,7 +29,7 @@
   "result": "About 78 GW by 2040, entries and exits together. If these bookings come five years later, the fee would have to be 28.8 EUR. For one kg, entry and exit cost 0.33 EUR if they are used for 6,000 full hours per year, and 0.98 EUR with 2,000 hours.",
   "limits": "Assumed: 19 billion EUR spent in equal parts from 2025 to 2032, bookings that grow in equal steps, 5 % interest on the network, 3 % on the account and 1.5 % upkeep per year, all without inflation. At the lowest point, in 2038, 8.2 billion EUR are missing. With 30 % fewer bookings the fee would have to be 35.7 EUR. Capacity counts with the upper heating value of 39.4 kWh per kg. Discounts, the share paid by the state and real bookings are left out. The Bundesnetzagentur reviews the fee at least every three years.",
   "checks": {
-   "PASS": 5,
+   "PASS": 7,
    "FAIL": 0
   }
  },
@@ -38,7 +38,7 @@
   "title": "Surplus wind power as steam",
   "company_ref": "Covestro, contract for offshore wind power",
   "country": "DE",
-  "tool": "Python, GAMS, GNU Octave",
+  "tool": "Python, GAMS, GNU Octave, MATLAB",
   "affiliation": "Independent academic model, no affiliation or endorsement",
   "status": "Working paper, not peer reviewed",
   "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
@@ -46,7 +46,7 @@
   "result": "With 100 MW of wind power, 42 % of the need is covered in the same hour, with 200 MW 62 %. The surplus then brings 69 EUR/MWh at the market, while the mean price is 89 EUR. An electric boiler that turns it into steam in cheap hours raises this to 81 EUR. With fees of 20 EUR/MWh on its power, the boiler is hardly worth building.",
   "limits": "I had no wind data for the sea. The model uses the wind in Papenburg in 2025, 1.39 times as strong, so that it gives 3,700 full hours per year. That number is an assumption too. Also assumed: a boiler with 76 MW for 150 EUR per kW, gas at 35 EUR/MWh and CO₂ at 80 EUR/t, so that 1 MWh of power is worth 55 EUR as steam. With 200 MW of wind power the boiler saves 12,100 t of CO₂ per year. 10 % of the surplus comes in hours with a price of zero or less. The real need and the contract price of Covestro are not public.",
   "checks": {
-   "PASS": 4,
+   "PASS": 6,
    "FAIL": 0
   }
  },
@@ -55,7 +55,7 @@
   "title": "Solar hydrogen in a town gas network",
   "company_ref": "Italgas, Sestu",
   "country": "IT",
-  "tool": "Python, GAMS, GNU Octave",
+  "tool": "Python, GAMS, GNU Octave, MATLAB",
   "affiliation": "Independent academic model, no affiliation or endorsement",
   "status": "Working paper, not peer reviewed",
   "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
@@ -63,7 +63,7 @@
   "result": "About 5,800 homes at 20 %. With the mean of the year one would expect only 1,800. Without the tank for 550 kg it takes 11,000 homes, and with a limit of 5 % about 25,900.",
   "limits": "Public are 0.5 MW of electrolyzers, 1 MW of panels and the tank. Weather data for Sestu in 2025. Assumed: 250 m³ of gas per home and year for hot water and cooking and 450 m³ for heating, no shops or factories, and electrolyzers that only follow the sun. They make 26 t per year in the model, Italgas names about 21 t. 20 % of the volume is only 7 % of the energy and saves 173 t of CO₂ per year. Each m³ then holds 14 % less energy, so the bill has to take the mix into account. With half the homes, 27 % of the hydrogen finds no place. The planned 70 t per year would need 7,600 full hours of these electrolyzers, more than the sun gives.",
   "checks": {
-   "PASS": 4,
+   "PASS": 5,
    "FAIL": 0
   }
  },
@@ -72,7 +72,7 @@
   "title": "A gas turbine with hydrogen",
   "company_ref": "Ansaldo Energia, Genoa",
   "country": "IT",
-  "tool": "Python, GAMS, GNU Octave",
+  "tool": "Python, GAMS, GNU Octave, MATLAB",
   "affiliation": "Independent academic model, no affiliation or endorsement",
   "status": "Working paper, not peer reviewed",
   "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
@@ -80,7 +80,7 @@
   "result": "With natural gas it runs about 5,900 hours per year. With half the volume as hydrogen at 4 EUR/kg it runs only 2,200. Half the volume is just 23 % of the energy, but already 8.9 t of hydrogen per hour. Hydrogen costs as much as gas with its CO₂ price only at 1.7 EUR/kg.",
   "limits": "The efficiency of 62.6 % with a steam turbine is public. Assumed: 800 MW, a smallest load of 30 %, 60 EUR per MW for each start, 3 EUR/MWh for upkeep, gas at 35 EUR/MWh and CO₂ at 80 EUR/t. At half load the efficiency is 10 % lower, from a UK report. The model knows all prices in advance and starts 212 times with natural gas. Full load with the mix needs about 480 MW of electrolyzers. Each t of CO₂ that is saved with hydrogen at 4 EUR/kg costs about 420 EUR. Heat, reserve power and changes of the efficiency with hydrogen are left out.",
   "checks": {
-   "PASS": 5,
+   "PASS": 7,
    "FAIL": 0
   }
  }

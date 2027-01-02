@@ -89,16 +89,48 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 
 ## C16 to C20: questions about hydrogen storage, pipelines and turbines
 
-1 January 2027, see [studies/c16-c20](studies/c16-c20). 21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. MATLAB has not been run yet, so it is not counted as passed.
+1 January 2027, MATLAB and GAMS again on 2 January 2027, see [studies/c16-c20](studies/c16-c20). 29 comparisons, 29 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. I also ran the models in MATLAB.
 
 | Program | Comparisons | Passed |
 |---|---|---|
 | GAMS CPLEX | 6 | 6 |
 | GAMS HIGHS | 5 | 5 |
 | GNU Octave | 8 | 8 |
-| MATLAB | – | – |
+| MATLAB | 8 | 8 |
 | Python, by stretches | 1 | 1 |
 | Python, by hand | 1 | 1 |
+
+## C21 to C25: questions about slow plants, ammonia and long pipes
+
+2 January 2027, see [studies/c21-c25](studies/c21-c25). 19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS, MATLAB and with another method in Python.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 3 | 3 |
+| GAMS HIGHS | 3 | 3 |
+| MATLAB | 12 | 12 |
+| Python, by hand | 1 | 1 |
+
+## C31 to C35: questions about ports, borders and mountain roads
+
+2 January 2027, see [studies/c31-c35](studies/c31-c35). 26 comparisons, 26 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and the heat of the steam was compared with CoolProp. The hourly models of C31 and C34 run in GAMS for two weeks, so that they fit into the free licence. MATLAB has not been run yet and is not counted.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 6 | 6 |
+| GAMS HIGHS | 6 | 6 |
+| GNU Octave | 13 | 13 |
+| CoolProp | 1 | 1 |
+
+## C26 to C30: questions about the energy change in Lusatia
+
+2 January 2027, see [studies/c26-c30](studies/c26-c30). 27 comparisons, 27 passed, 0 failed. The models were calculated a second time with GAMS and MATLAB. The hourly models of C26, C27 and C29 run in GAMS for two weeks, so that they fit into the free licence. The store in C27 was compared only there, because MATLAB checks C27 without a store.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 7 | 7 |
+| GAMS HIGHS | 7 | 7 |
+| MATLAB | 13 | 13 |
 
 ## TC-01 to TC-04: four studies on metal hydrides
 
