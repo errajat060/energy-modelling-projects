@@ -6,7 +6,10 @@ tests/test_portfolio.py checks that a translation shows the same numbers as the 
 
 import re
 
+import hero_pa
+
 UI = {
+    "pa": hero_pa.UI,
     "en": {
         "open": "Open this project",
         "english": "",
@@ -37,6 +40,7 @@ UI = {
 }
 
 SLIDES = {
+    "pa": hero_pa.SLIDES,
     "de": {
         "electrolyzer-day-ahead-market-2025": (
             "Flexibler Elektrolyseur",
@@ -724,9 +728,9 @@ def drawing(svg, code):
     """The drawing with its words in another language. Longer words get a little smaller, so that they stay in their box."""
     def swap(m):
         old = m[2]
-        if old in SAME:
+        if old in SAME and not (code == "pa" and old in hero_pa.DRAWING):
             return m[0]
-        new = DRAWING[old][("de", "it").index(code)]
+        new = hero_pa.DRAWING[old] if code == "pa" else DRAWING[old][("de", "it").index(code)]
         size = min(1, max(0.74, 1.12 * len(old) / len(new)))
         return (
             m[1]

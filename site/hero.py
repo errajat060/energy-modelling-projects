@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import batch
+import hero_pa
 import bubbles
 from companies import companies
 from companies2 import companies2
@@ -522,7 +523,7 @@ def slide(n, item, live, code="en"):
         for k, r in enumerate(rows)
     )
     shot = f'<img data-src="{folder}{scene}.svg" width="320" height="180" alt="" decoding="async">' if scene else ""
-    tag = "h1" if n == 0 else "h2"
+    tag = "h1" if n == 0 and code != "pa" else "h2"  # the Punjabi page has its own heading above the slides
     return (
         f'<li class="sl-hs{" on" if n == 0 else ""}" role="group" aria-roledescription="slide" aria-label="{n + 1} / {len(SLIDES)}"><div class="sl-ht"><p class="sl-hp">{html.escape(topic)}</p><{tag} class="sl-hl">{html.escape(line)}</{tag}>'
         f'<p class="lead">{html.escape(text)}</p><a class="sl-ho" href="{html.escape(link, quote=True)}"{other}>{words["open"]}{"" if same else words["english"]}<span class="sl-vh">: {html.escape(topic)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>'
@@ -599,10 +600,11 @@ def hero(live, code="en"):
     """live: key of each project and whether it has its own website."""
     words = UI[code]
     # Numbers on the German and Italian pages look like 1 435 and 5,84. The browser writes them this way in French.
-    script = JS.replace("@SEC", str(SECONDS)).replace("@NUMBERS", "en-GB" if code == "en" else "fr-FR").replace("@STOP", words["stop"]).replace("@START", words["start"])
+    script = JS.replace("@SEC", str(SECONDS)).replace("@NUMBERS", "en-GB" if code in ("en", "pa") else "fr-FR").replace("@STOP", words["stop"]).replace("@START", words["start"])
     sign = '<svg{} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
     return (
         CSS.replace("@SEC", str(SECONDS))
+        + (hero_pa.CSS if code == "pa" else "")
         + '<section class="sl-hx" id="sl-hx" aria-roledescription="carousel" aria-label="' + words["results"] + '"><ul class="sl-hv" role="presentation" aria-live="off">'
         + "".join(slide(n, s, live, code) for n, s in enumerate(SLIDES))
         + '</ul><div class="sl-hq" hidden><button type="button" data-a="b" aria-label="' + words["back"] + '" title="' + words["back"] + '">'
@@ -612,6 +614,6 @@ def hero(live, code="en"):
         + sign.format(' class="sl-pl"', "M8 5l11 7-11 7Z")
         + '</button><button type="button" data-a="n" aria-label="' + words["next"] + '" title="' + words["next"] + '">'
         + sign.format("", "M9 5l7 7-7 7")
-        + '</button><output></output><span class="sl-hb" aria-hidden="true"><i></i></span>' + bubbles.button(code) + '</div></section>'
+        + '</button><output></output><span class="sl-hb" aria-hidden="true"><i></i></span>' + (bubbles.button(code) if code != "pa" else "") + '</div></section>'
         + script
     )

@@ -212,6 +212,39 @@ class PortfolioTests(unittest.TestCase):
                     self.assertTrue(path.endswith(f"/{code}/"), link)
                     self.assertIn(f'id="{anchor}"' if anchor else "<h1", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8"))
 
+    def test_punjabi_slides_show_the_same_numbers_as_the_english_ones(self):
+        import hero
+        import hero_pa
+        from hero_words import DRAWING, SAME
+        numbers = lambda text: sorted(float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text))
+        words = lambda s: " | ".join([s[2], s[3], s[4][2], s[5]])
+        self.assertEqual(set(hero_pa.SLIDES), {s[0] for s in hero.SLIDES})
+        self.assertEqual(set(hero_pa.DRAWING), set(DRAWING) | {"Gas"})
+        for item in hero.SLIDES:
+            translated = hero.in_language(item, "pa")
+            self.assertEqual(numbers(words(item)), numbers(words(translated)), item[0])
+            self.assertEqual([r[1:] for r in item[6]], [r[1:] for r in translated[6]])
+            self.assertEqual([numbers(r[0]) for r in item[6]], [numbers(r[0]) for r in translated[6]], item[0])
+        for old, new in hero_pa.DRAWING.items():
+            self.assertEqual(numbers(old), numbers(new), old)
+        page = (ROOT / "docs" / "pa" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('class="sl-hs'), len(hero.SLIDES))
+        self.assertEqual(page.count("<h1"), 1)
+        self.assertLess(page.index("<h1"), page.index('id="sl-hx"'))  # the words for the parents stay first
+        for text in set(re.findall(r'data-src="\.\./scenes/([^"]+)"', page)):
+            drawing = (ROOT / "docs" / "scenes" / text).read_text(encoding="utf-8")
+            ET.fromstring(drawing)
+            for word in re.findall(r"<text[^>]*>(?:<tspan[^>]*>)?([^<]+)<", drawing):
+                self.assertIn(word, SAME | set(hero_pa.DRAWING.values()))
+        main = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        for link in re.findall(r'class="sl-ho" href="([^"]+)"', page):
+            if link.startswith("../#"):
+                self.assertEqual(main.count(f'id="{link[4:]}"'), 1, link)
+            elif not link.startswith("https:"):
+                path, _, anchor = link[3:].partition("#")
+                self.assertTrue(path.endswith("/pa/"), link)
+                self.assertIn(f'id="{anchor}"' if anchor else "<h1", (ROOT / "docs" / path / "index.html").read_text(encoding="utf-8"))
+
     def test_top_bar_has_home_the_sections_and_a_language_menu_with_flags(self):
         page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
         dock = page.split('<nav class="dock"', 1)[1].split("</nav>", 1)[0]

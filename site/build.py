@@ -964,7 +964,7 @@ if __name__ == "__main__":
     hub.parent.mkdir(exist_ok=True)
     hub.write_text(protect(build_hub()), encoding="utf-8")
     shell = (HERE / "short.html").read_text(encoding="utf-8")
-    parents = (HERE / "parents.html").read_text(encoding="utf-8").replace("@BUBBLE@", bubbles.button("pa")).replace("@READER@", reader("pa")).replace("@MAPSCRIPT@", shell[shell.index("<script>"):shell.index("</script>") + 9])
+    parents = (HERE / "parents.html").read_text(encoding="utf-8").replace("@BUBBLE@", bubbles.button("pa")).replace("@READER@", reader("pa")).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, "pa")).replace("@MAPSCRIPT@", shell[shell.index("<script>"):shell.index("</script>") + 9])
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
@@ -977,7 +977,7 @@ if __name__ == "__main__":
     (out.parent / "scenes").mkdir(exist_ok=True)
     for repo in [*SCENES, *(c["a"] for c in studies() + cases())]:
         (out.parent / "scenes" / f"{repo}.svg").write_text(scene_file(repo), encoding="utf-8")
-    for code in ("de", "it"):
+    for code in ("de", "it", "pa"):
         (out.parent / "scenes" / code).mkdir(exist_ok=True)
         for repo in sorted({s[8] for s in HERO_SLIDES if s[8]}):
             (out.parent / "scenes" / code / f"{repo}.svg").write_text(drawing(scene_file(repo), code), encoding="utf-8")
