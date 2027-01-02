@@ -20,13 +20,14 @@ MODELS = [
     ),
     ("compressed-hydrogen-bunkering", "figures/simscape_model.png", "figures/steel_wall.png"),
     ("metal-hydride-tank-heat-transfer", "figures/simscape_model.png", "figures/warm_water.png"),
+    ("solar-hydrogen-microgrid-sizing", "figures/simscape_model.png", "figures/part_load.png"),
 ]
 WIDTH = 1400
 
 WORDS = {
     "en": {
         "h": "Simulink and Simscape models",
-        "p": "Two electrolyzer plants and two hydrogen tanks as physical networks. Blue lines are electric, orange lines carry heat and purple lines carry hydrogen gas.",
+        "p": "Two electrolyzer plants, two hydrogen tanks and a fuel cell as physical networks. Blue lines are electric, orange lines carry heat and purple lines carry hydrogen gas.",
         "zoom": "Open the large picture",
         "skills": "Skills used",
         "open": "Open the model",
@@ -81,11 +82,23 @@ WORDS = {
                     "Stops by itself at 90 %",
                 ],
             ),
+            "solar-hydrogen-microgrid-sizing": (
+                "Fuel cell of a solar island grid",
+                "Is one fixed efficiency good enough to size the grid? At full power yes. At night the fuel cell runs at part load and works better, so 28.7 kW of solar is enough instead of 31.2 kW. If fans and the converter take 10 % of the power, it is 30.7 kW.",
+                "Simscape diagram: fuel cell, current sensor, capacitor and a converter that supplies the island grid",
+                "Chart: electricity per kg of hydrogen against the power, and the best sizes of solar, electrolyzer and fuel cell",
+                [
+                    "Fuel cell in Simscape Electrical",
+                    "Own component for the converter",
+                    "Curve used in Python and GAMS",
+                    "One day of operation",
+                ],
+            ),
         },
     },
     "de": {
         "h": "Modelle in Simulink und Simscape",
-        "p": "Zwei Elektrolyseanlagen und zwei Wasserstoffspeicher als physikalische Netze. Blaue Linien sind elektrisch, orange Linien führen Wärme und violette Linien führen Wasserstoff.",
+        "p": "Zwei Elektrolyseanlagen, zwei Wasserstoffspeicher und eine Brennstoffzelle als physikalische Netze. Blaue Linien sind elektrisch, orange Linien führen Wärme und violette Linien führen Wasserstoff.",
         "zoom": "Großes Bild öffnen",
         "skills": "Gezeigte Kenntnisse",
         "open": "Modell öffnen",
@@ -140,6 +153,18 @@ WORDS = {
                     "Hält bei 90 % von selbst an",
                 ],
             ),
+            "solar-hydrogen-microgrid-sizing": (
+                "Brennstoffzelle eines Solar-Inselnetzes",
+                "Reicht ein fester Wirkungsgrad, um das Netz auszulegen? Bei voller Leistung ja. Nachts läuft die Brennstoffzelle in Teillast und arbeitet besser, deshalb reichen 28,7 kW Solarleistung statt 31,2 kW. Wenn Lüfter und Wandler 10 % der Leistung brauchen, sind es 30,7 kW.",
+                "Simscape-Schema: Brennstoffzelle, Stromsensor, Kondensator und ein Wandler, der das Inselnetz versorgt",
+                "Diagramm: Strom pro kg Wasserstoff über der Leistung, und die besten Größen für Solar, Elektrolyseur und Brennstoffzelle",
+                [
+                    "Brennstoffzelle in Simscape Electrical",
+                    "Eigene Komponente für den Wandler",
+                    "Kennlinie in Python und GAMS genutzt",
+                    "Ein Tag im Betrieb",
+                ],
+            ),
         },
     },
 }
@@ -154,6 +179,9 @@ CSS = (
     ".sm ul{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}"
     ".sm li{padding:6px 11px;border-radius:999px;background:#F1F5F9;border:1px solid #CBD5E1;color:#0F172A;font-size:14px;line-height:1.35}"
     ".sm .go{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:auto}.sm .go a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}"
+    # with an odd number the last model uses the whole width and shows its pictures side by side
+    "@media(min-width:821px){.sm article:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}"
+    ".sm article:last-child:nth-child(odd)>:not(figure){grid-column:1/-1}}"
     ".smn{margin-top:16px}@media(max-width:820px){.sm{grid-template-columns:minmax(0,1fr)}}</style>"
 )
 

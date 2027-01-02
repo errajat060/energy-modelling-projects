@@ -95,7 +95,7 @@ WORDS = {
     "italy-h2-valley-rail-refueling-opt": "python matlab gams italy hydrogen valley rail bus refueling tank storage linear program",
     "risk-averse-investment-planner-gams": "gams cvar risk stochastic uncertainty investment course",
     "co2-price-investment-gams": "gams python coal lignite gas investment course emissions",
-    "solar-hydrogen-microgrid-sizing": "python gams fuel cell tank storage night linear program",
+    "solar-hydrogen-microgrid-sizing": "python gams matlab simulink simscape fuel cell tank storage night linear program",
 }
 # abstract, key results, equations, chart and date of each project. The abstracts and equations are copied from the papers.
 PAPERS = json.loads((HERE / "papers.json").read_text(encoding="utf-8"))
@@ -120,7 +120,7 @@ SKILLS = [
     ("Studying real projects", "Published facts of six hydrogen projects in Germany and Italy, with sources and one check calculation each", "Six case studies", "#real"),
     ("Thermodynamics", "Mass and energy balances, ideal gas against real gas properties", "Hydrogen vessel", GIT + "compressed-hydrogen-bunkering"),
     ("Dynamic simulation", "A complete PEM plant over time with three PI controllers", "PEM plant", GIT + "pem-electrolyzer-model"),
-    ("Simulink and Simscape", "Two electrolyzer plants and two hydrogen tanks as physical networks, compared with Python", "Models and pictures", "#simscape"),
+    ("Simulink and Simscape", "Electrolyzer plants, hydrogen tanks and a fuel cell as physical networks, compared with Python", "Models and pictures", "#simscape"),
     ("Data", "German market prices of a whole year, downloaded by script and checked", "Price data and script", GIT + "electrolyzer-day-ahead-market-2025/tree/main/data"),
     ("Automatic tests", "Every change to a project is tested on GitHub, and a script looks for broken links and pages that are too wide for a phone", "Audit script", GIT + "energy-modelling-projects/blob/main/scripts/audit_site.py"),
     ("Interactive web pages", "JavaScript without a framework: the price map of 8760 hours, the sliders, the search and the topic filter on this page", "Try the price tool", "#year"),
