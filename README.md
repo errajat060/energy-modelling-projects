@@ -23,9 +23,9 @@ I build small energy models, check them in more than one program and write down 
 - Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
 
 <!-- repositories -->
-## All project repositories (16)
+## All project repositories (26)
 
-The 14 projects and 2 studies that have their own repository.
+The 14 projects and 12 studies that have their own repository.
 
 - [What is a flexible electrolyzer worth on the German power market?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [Does high pressure in an AEM stack make hydrogen cheaper?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -41,6 +41,16 @@ The 14 projects and 2 studies that have their own repository.
 - [What does it cost to avoid the worst case when demand is unknown?](https://github.com/errajat060/risk-averse-investment-planner-gams)
 - [Which power plants are built when CO2 gets a price?](https://github.com/errajat060/co2-price-investment-gams)
 - [How big must a solar and hydrogen island grid be?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
+- [A long hydrogen pipeline through Italy](https://github.com/errajat060/italy-hydrogen-pipeline-compressors) (C04)
+- [Electrolyzers in front of a full power line](https://github.com/errajat060/electrolyzers-power-grid-congestion) (C14)
+- [What a hydrogen cavern earns](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
+- [A backup plant for calm, dark weeks](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
+- [Heat for a town from cheap power](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
+- [Waiting for the hydrogen pipeline](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
+- [Trucks at a hydrogen station in the Alps](https://github.com/errajat060/hydrogen-truck-station-queue) (C35)
+- [One large block or many small ones](https://github.com/errajat060/electrolyzer-blocks-wind-following) (C36)
+- [What a reserve for the grid costs](https://github.com/errajat060/electrolyzer-grid-reserve-cost) (C37)
+- [Green by the month or by the hour](https://github.com/errajat060/green-hydrogen-hourly-matching) (C38)
 - [Old gas pipe or new hydrogen pipe](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
 - [A tank that works at room temperature](https://github.com/errajat060/metal-hydride-tank-heat-transfer) (TC-03)
 <!-- /repositories -->

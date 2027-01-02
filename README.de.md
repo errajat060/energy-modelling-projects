@@ -14,9 +14,9 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 63 + 12 + 12 = 87. Die 21 Beiträge zu Italien sind darin enthalten.
 
 <!-- repositories -->
-## Alle Projekt-Repositories (16)
+## Alle Projekt-Repositories (26)
 
-Die 14 Projekte und 2 Studien mit eigenem Repository.
+Die 14 Projekte und 12 Studien mit eigenem Repository.
 
 - [Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [Macht hoher Druck im AEM-Stack den Wasserstoff billiger?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -32,6 +32,16 @@ Die 14 Projekte und 2 Studien mit eigenem Repository.
 - [Was kostet es, den schlimmsten Fall zu vermeiden?](https://github.com/errajat060/risk-averse-investment-planner-gams)
 - [Welche Kraftwerke werden gebaut, wenn CO₂ einen Preis bekommt?](https://github.com/errajat060/co2-price-investment-gams)
 - [Wie groß muss ein Inselnetz mit Solarstrom und Wasserstoff sein?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
+- [Eine lange Wasserstoffleitung durch Italien](https://github.com/errajat060/italy-hydrogen-pipeline-compressors) (C04)
+- [Elektrolyseure vor einer vollen Stromleitung](https://github.com/errajat060/electrolyzers-power-grid-congestion) (C14)
+- [Was eine Wasserstoffkaverne einbringt](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
+- [Ein Reservekraftwerk für dunkle, windstille Wochen](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
+- [Wärme für eine Stadt aus billigem Strom](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
+- [Warten auf die Wasserstoffleitung](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
+- [Lkw an einer Wasserstofftankstelle in den Alpen](https://github.com/errajat060/hydrogen-truck-station-queue) (C35)
+- [Ein großer Block oder viele kleine](https://github.com/errajat060/electrolyzer-blocks-wind-following) (C36)
+- [Was eine Reserve für das Netz kostet](https://github.com/errajat060/electrolyzer-grid-reserve-cost) (C37)
+- [Grün pro Monat oder pro Stunde](https://github.com/errajat060/green-hydrogen-hourly-matching) (C38)
 - [Alte Gasleitung oder neue Wasserstoffleitung](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
 - [Ein Tank für Raumtemperatur](https://github.com/errajat060/metal-hydride-tank-heat-transfer) (TC-03)
 <!-- /repositories -->

@@ -14,9 +14,9 @@
 63 + 12 + 12 = 87। ਇਟਲੀ ਦੇ 21 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 <!-- repositories -->
-## ਸਾਰੀਆਂ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਜ਼ਿਟਰੀਆਂ (16)
+## ਸਾਰੀਆਂ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਜ਼ਿਟਰੀਆਂ (26)
 
-14 ਪ੍ਰੋਜੈਕਟ ਤੇ 2 ਅਧਿਐਨ, ਜਿਨ੍ਹਾਂ ਦੀ ਆਪਣੀ ਰਿਪੋਜ਼ਿਟਰੀ ਹੈ।
+14 ਪ੍ਰੋਜੈਕਟ ਤੇ 12 ਅਧਿਐਨ, ਜਿਨ੍ਹਾਂ ਦੀ ਆਪਣੀ ਰਿਪੋਜ਼ਿਟਰੀ ਹੈ।
 
 - [ਕੀ ਸਸਤੀ ਬਿਜਲੀ ਵੇਲੇ ਮਸ਼ੀਨ ਚਲਾਉਣ ਨਾਲ ਪੈਸੇ ਬਚਦੇ ਨੇ?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [ਕੀ ਵੱਧ ਦਬਾਅ ’ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਸਸਤੀ ਬਣਦੀ ਆ?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -32,6 +32,16 @@
 - [ਮਾੜੇ ਸਮੇਂ ਤੋਂ ਬਚਣ ਦੀ ਕੀਮਤ ਕਿੰਨੀ ਆ?](https://github.com/errajat060/risk-averse-investment-planner-gams)
 - [ਜੇ ਧੂੰਏਂ ਦੀ ਕੀਮਤ ਦੇਣੀ ਪਵੇ ਤਾਂ ਕਿਹੜੇ ਬਿਜਲੀ ਘਰ ਬਣਨਗੇ?](https://github.com/errajat060/co2-price-investment-gams)
 - [ਕੀ ਕੋਈ ਥਾਂ ਸਿਰਫ਼ ਸੂਰਜ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਨਾਲ ਚੱਲ ਸਕਦੀ ਆ?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
+- [ਇਟਲੀ ’ਚ ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਲੰਮੀ ਪਾਈਪ](https://github.com/errajat060/italy-hydrogen-pipeline-compressors) (C04)
+- [ਭਰੀਆਂ ਤਾਰਾਂ ਤੋਂ ਪਹਿਲਾਂ ਹਾਈਡ੍ਰੋਜਨ ਦੀਆਂ ਮਸ਼ੀਨਾਂ](https://github.com/errajat060/electrolyzers-power-grid-congestion) (C14)
+- [ਜ਼ਮੀਨ ਹੇਠਲੇ ਗੋਦਾਮ ਦੀ ਕਮਾਈ](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
+- [ਬਿਨਾਂ ਹਵਾ ਤੇ ਧੁੱਪ ਵਾਲੇ ਹਫ਼ਤਿਆਂ ਲਈ ਬਿਜਲੀ ਘਰ](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
+- [ਸਸਤੀ ਬਿਜਲੀ ਤੋਂ ਸ਼ਹਿਰ ਦੀ ਗਰਮੀ](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
+- [ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਪਾਈਪ ਦੀ ਉਡੀਕ](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
+- [ਪਹਾੜਾਂ ’ਚ ਹਾਈਡ੍ਰੋਜਨ ਪੰਪ ’ਤੇ ਟਰੱਕ](https://github.com/errajat060/hydrogen-truck-station-queue) (C35)
+- [ਇੱਕ ਵੱਡੀ ਮਸ਼ੀਨ ਜਾਂ ਕਈ ਛੋਟੀਆਂ](https://github.com/errajat060/electrolyzer-blocks-wind-following) (C36)
+- [ਬਿਜਲੀ ਦੀਆਂ ਤਾਰਾਂ ਦੀ ਮਦਦ ਕਿੰਨੇ ਦੀ ਪੈਂਦੀ ਆ](https://github.com/errajat060/electrolyzer-grid-reserve-cost) (C37)
+- [ਹਰੀ ਹਾਈਡ੍ਰੋਜਨ: ਹਿਸਾਬ ਮਹੀਨੇ ਦਾ ਜਾਂ ਘੰਟੇ ਦਾ](https://github.com/errajat060/green-hydrogen-hourly-matching) (C38)
 - [ਪੁਰਾਣੀ ਗੈਸ ਪਾਈਪ ਜਾਂ ਨਵੀਂ ਹਾਈਡ੍ਰੋਜਨ ਪਾਈਪ](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
 - [ਆਮ ਤਾਪਮਾਨ ਉੱਤੇ ਚੱਲਣ ਵਾਲੀ ਟੈਂਕੀ](https://github.com/errajat060/metal-hydride-tank-heat-transfer) (TC-03)
 <!-- /repositories -->
