@@ -1,0 +1,34 @@
+name: Second calculation
+on:
+  workflow_dispatch:
+  push:
+    paths: ["studies/**/checks.m", "scripts/matlab_checks.m", ".github/workflows/second-calculation.yml"]
+permissions:
+  contents: read
+jobs:
+  octave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
+      - name: Run the latest studies
+        run: |
+          for s in c31-c35 c36-c40; do
+            (cd studies/$s && octave --no-gui --quiet models/checks.m) > out.txt
+            echo "::notice title=Octave $s::$(tail -n 1 out.txt)"
+          done
+  matlab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: matlab-actions/setup-matlab@v3
+      - uses: matlab-actions/run-command@v3
+        with:
+          command: run("scripts/matlab_checks.m")
+      - name: Show the numbers
+        run: |
+          for s in c31-c35 c36-c40; do
+            echo "::notice title=MATLAB $s::$(cat studies/$s/data/matlab.json)"
+          done
