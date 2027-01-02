@@ -14,9 +14,9 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 63 + 12 + 12 = 87. I 21 contenuti sull’Italia sono già compresi.
 
 <!-- repositories -->
-## Tutti i repository dei progetti (32)
+## Tutti i repository dei progetti (37)
 
-I 14 progetti e 18 studi con un repository dedicato.
+I 14 progetti e 23 studi con un repository dedicato.
 
 - [Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [L’alta pressione in uno stack AEM rende l’idrogeno più economico?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -34,11 +34,16 @@ I 14 progetti e 18 studi con un repository dedicato.
 - [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
 - [Una lunga condotta di idrogeno attraverso l’Italia](https://github.com/errajat060/italy-hydrogen-pipeline-compressors) (C04)
 - [Una riserva per carrelli a idrogeno](https://github.com/errajat060/hydrogen-forklift-station-buffer) (C12)
+- [Energia eolica ora per ora](https://github.com/errajat060/battery-for-steady-wind-power) (C13)
 - [Elettrolizzatori davanti a una linea piena](https://github.com/errajat060/electrolyzers-power-grid-congestion) (C14)
+- [All’idrogeno solare non basta il sole](https://github.com/errajat060/solar-field-size-for-electrolyzers) (C15)
 - [Quanto rende una caverna per l’idrogeno](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
 - [L’eccesso di energia eolica come vapore](https://github.com/errajat060/offshore-wind-surplus-steam) (C18)
 - [Idrogeno solare nella rete gas di una città](https://github.com/errajat060/hydrogen-gas-network-blending) (C19)
+- [Una turbina a gas con idrogeno](https://github.com/errajat060/hydrogen-gas-turbine-dispatch) (C20)
 - [Un elettrolizzatore accanto a un reformer lento](https://github.com/errajat060/electrolyzer-beside-gas-reformer) (C21)
+- [Dove finisce l’idrogeno dell’ammoniaca](https://github.com/errajat060/ammonia-cracking-hydrogen-yield) (C23)
+- [Una raffineria costante con vento e sole](https://github.com/errajat060/steady-hydrogen-from-wind-and-sun) (C24)
 - [Una centrale di riserva per le settimane buie e senza vento](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
 - [Calore per una città da elettricità economica](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
 - [In attesa della condotta di idrogeno](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
@@ -407,11 +412,11 @@ Da P26 a P30, Germania e Italia. Cinque piccoli programmi lineari. Ognuno pianif
 <details>
 <summary>Competenze, dall’account GitHub pubblico</summary>
 
-Conteggiate su 34 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.
+Conteggiate su 39 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.
 
-- GAMS: in 30 repository su 34
-- MATLAB: in 30 su 34
-- Python: in tutti e 34
+- GAMS: in 35 repository su 39
+- MATLAB: in 35 su 39
+- Python: in tutti e 39
 - TeX (articoli): in 5
 - Jupyter Notebook: in 2
 - HTML e JavaScript: in questo repository, per il sito

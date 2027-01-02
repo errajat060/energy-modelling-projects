@@ -23,9 +23,9 @@ I build small energy models, check them in more than one program and write down 
 - Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
 
 <!-- repositories -->
-## All project repositories (32)
+## All project repositories (37)
 
-The 14 projects and 18 studies that have their own repository.
+The 14 projects and 23 studies that have their own repository.
 
 - [What is a flexible electrolyzer worth on the German power market?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [Does high pressure in an AEM stack make hydrogen cheaper?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -43,11 +43,16 @@ The 14 projects and 18 studies that have their own repository.
 - [How big must a solar and hydrogen island grid be?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
 - [A long hydrogen pipeline through Italy](https://github.com/errajat060/italy-hydrogen-pipeline-compressors) (C04)
 - [A buffer for hydrogen forklifts](https://github.com/errajat060/hydrogen-forklift-station-buffer) (C12)
+- [Wind power hour by hour](https://github.com/errajat060/battery-for-steady-wind-power) (C13)
 - [Electrolyzers in front of a full power line](https://github.com/errajat060/electrolyzers-power-grid-congestion) (C14)
+- [Solar hydrogen needs more than the sun](https://github.com/errajat060/solar-field-size-for-electrolyzers) (C15)
 - [What a hydrogen cavern earns](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
 - [Surplus wind power as steam](https://github.com/errajat060/offshore-wind-surplus-steam) (C18)
 - [Solar hydrogen in a town gas network](https://github.com/errajat060/hydrogen-gas-network-blending) (C19)
+- [A gas turbine with hydrogen](https://github.com/errajat060/hydrogen-gas-turbine-dispatch) (C20)
 - [An electrolyzer next to a slow reformer](https://github.com/errajat060/electrolyzer-beside-gas-reformer) (C21)
+- [Where the hydrogen in ammonia goes](https://github.com/errajat060/ammonia-cracking-hydrogen-yield) (C23)
+- [A steady refinery on wind and sun](https://github.com/errajat060/steady-hydrogen-from-wind-and-sun) (C24)
 - [A backup plant for calm, dark weeks](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
 - [Heat for a town from cheap power](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
 - [Waiting for the hydrogen pipeline](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
@@ -431,11 +436,11 @@ P26 to P30, Germany and Italy. Five small linear programs. Each one schedules an
 <details>
 <summary>Skills, from the public GitHub account</summary>
 
-Counted on 34 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.
+Counted on 39 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.
 
-- GAMS: in 30 of 34 repositories
-- MATLAB: in 30 of 34
-- Python: in all 34
+- GAMS: in 35 of 39 repositories
+- MATLAB: in 35 of 39
+- Python: in all 39
 - TeX (papers): in 5
 - Jupyter Notebook: in 2
 - HTML and JavaScript: in this repository, for the website

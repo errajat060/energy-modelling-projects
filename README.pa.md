@@ -14,9 +14,9 @@
 63 + 12 + 12 = 87। ਇਟਲੀ ਦੇ 21 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 <!-- repositories -->
-## ਸਾਰੀਆਂ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਜ਼ਿਟਰੀਆਂ (32)
+## ਸਾਰੀਆਂ ਪ੍ਰੋਜੈਕਟ ਰਿਪੋਜ਼ਿਟਰੀਆਂ (37)
 
-14 ਪ੍ਰੋਜੈਕਟ ਤੇ 18 ਅਧਿਐਨ, ਜਿਨ੍ਹਾਂ ਦੀ ਆਪਣੀ ਰਿਪੋਜ਼ਿਟਰੀ ਹੈ।
+14 ਪ੍ਰੋਜੈਕਟ ਤੇ 23 ਅਧਿਐਨ, ਜਿਨ੍ਹਾਂ ਦੀ ਆਪਣੀ ਰਿਪੋਜ਼ਿਟਰੀ ਹੈ।
 
 - [ਕੀ ਸਸਤੀ ਬਿਜਲੀ ਵੇਲੇ ਮਸ਼ੀਨ ਚਲਾਉਣ ਨਾਲ ਪੈਸੇ ਬਚਦੇ ਨੇ?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [ਕੀ ਵੱਧ ਦਬਾਅ ’ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਸਸਤੀ ਬਣਦੀ ਆ?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -34,11 +34,16 @@
 - [ਕੀ ਕੋਈ ਥਾਂ ਸਿਰਫ਼ ਸੂਰਜ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਨਾਲ ਚੱਲ ਸਕਦੀ ਆ?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
 - [ਇਟਲੀ ’ਚ ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਲੰਮੀ ਪਾਈਪ](https://github.com/errajat060/italy-hydrogen-pipeline-compressors) (C04)
 - [ਹਾਈਡ੍ਰੋਜਨ ਵਾਲੀਆਂ ਗੱਡੀਆਂ ਲਈ ਟੈਂਕੀ](https://github.com/errajat060/hydrogen-forklift-station-buffer) (C12)
+- [ਹਵਾ ਦੀ ਬਿਜਲੀ ਘੰਟੇ-ਘੰਟੇ](https://github.com/errajat060/battery-for-steady-wind-power) (C13)
 - [ਭਰੀਆਂ ਤਾਰਾਂ ਤੋਂ ਪਹਿਲਾਂ ਹਾਈਡ੍ਰੋਜਨ ਦੀਆਂ ਮਸ਼ੀਨਾਂ](https://github.com/errajat060/electrolyzers-power-grid-congestion) (C14)
+- [ਧੁੱਪ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ: ਸਿਰਫ਼ ਸੂਰਜ ਕਾਫ਼ੀ ਨਹੀਂ](https://github.com/errajat060/solar-field-size-for-electrolyzers) (C15)
 - [ਜ਼ਮੀਨ ਹੇਠਲੇ ਗੋਦਾਮ ਦੀ ਕਮਾਈ](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
 - [ਹਵਾ ਦੀ ਵਾਧੂ ਬਿਜਲੀ ਤੋਂ ਭਾਫ਼](https://github.com/errajat060/offshore-wind-surplus-steam) (C18)
 - [ਸ਼ਹਿਰ ਦੀ ਗੈਸ ’ਚ ਧੁੱਪ ਵਾਲੀ ਹਾਈਡ੍ਰੋਜਨ](https://github.com/errajat060/hydrogen-gas-network-blending) (C19)
+- [ਹਾਈਡ੍ਰੋਜਨ ਵਾਲੀ ਗੈਸ ਟਰਬਾਈਨ](https://github.com/errajat060/hydrogen-gas-turbine-dispatch) (C20)
 - [ਹੌਲੀ ਪਲਾਂਟ ਨਾਲ ਬਿਜਲੀ ਵਾਲੀ ਮਸ਼ੀਨ](https://github.com/errajat060/electrolyzer-beside-gas-reformer) (C21)
+- [ਅਮੋਨੀਆ ਦੀ ਹਾਈਡ੍ਰੋਜਨ ਕਿੱਥੇ ਜਾਂਦੀ](https://github.com/errajat060/ammonia-cracking-hydrogen-yield) (C23)
+- [ਹਵਾ ਤੇ ਧੁੱਪ ਉੱਤੇ ਰਿਫ਼ਾਈਨਰੀ](https://github.com/errajat060/steady-hydrogen-from-wind-and-sun) (C24)
 - [ਬਿਨਾਂ ਹਵਾ ਤੇ ਧੁੱਪ ਵਾਲੇ ਹਫ਼ਤਿਆਂ ਲਈ ਬਿਜਲੀ ਘਰ](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
 - [ਸਸਤੀ ਬਿਜਲੀ ਤੋਂ ਸ਼ਹਿਰ ਦੀ ਗਰਮੀ](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
 - [ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਪਾਈਪ ਦੀ ਉਡੀਕ](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
@@ -407,11 +412,11 @@ P26 ਤੋਂ P30, ਜਰਮਨੀ ਅਤੇ ਇਟਲੀ. ਪੰਜ ਛੋਟ�
 <details>
 <summary>ਹੁਨਰ, ਜਨਤਕ GitHub ਖਾਤੇ ਤੋਂ</summary>
 
-github.com/errajat060 ਦੇ 34 ਜਨਤਕ ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ GitHub ਦੀ ਭਾਸ਼ਾ ਸੂਚੀ ਨਾਲ ਗਿਣਿਆ। ਇਹ ਕੋਡ ਵਿੱਚ ਕੀ ਹੈ ਉਸ ਦੀ ਸੂਚੀ ਹੈ, ਹੁਨਰ ਦੇ ਪੱਧਰ ਦੀ ਦਰਜਾਬੰਦੀ ਨਹੀਂ।
+github.com/errajat060 ਦੇ 39 ਜਨਤਕ ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ GitHub ਦੀ ਭਾਸ਼ਾ ਸੂਚੀ ਨਾਲ ਗਿਣਿਆ। ਇਹ ਕੋਡ ਵਿੱਚ ਕੀ ਹੈ ਉਸ ਦੀ ਸੂਚੀ ਹੈ, ਹੁਨਰ ਦੇ ਪੱਧਰ ਦੀ ਦਰਜਾਬੰਦੀ ਨਹੀਂ।
 
-- GAMS: 34 ਵਿੱਚੋਂ 30 ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ
-- MATLAB: 34 ਵਿੱਚੋਂ 30 ਵਿੱਚ
-- Python: ਸਾਰੀਆਂ 34 ਵਿੱਚ
+- GAMS: 39 ਵਿੱਚੋਂ 35 ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ
+- MATLAB: 39 ਵਿੱਚੋਂ 35 ਵਿੱਚ
+- Python: ਸਾਰੀਆਂ 39 ਵਿੱਚ
 - TeX (ਪੇਪਰ): 5 ਵਿੱਚ
 - Jupyter Notebook: 2 ਵਿੱਚ
 - HTML ਅਤੇ JavaScript: ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ, ਵੈੱਬਸਾਈਟ ਲਈ
