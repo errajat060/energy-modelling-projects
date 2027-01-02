@@ -19,6 +19,7 @@ from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
 from languages import DE, IT, LANGUAGES, OFFICIAL_EN, alternates, flag, flags, official_links, readme, short_page, signs, switch, symbols
 from studies import STUDIES, TOOLS as STUDY_TOOLS
+import simscape
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
 from reader import button as listen_button, reader
@@ -83,8 +84,8 @@ SHORT = {
 WORDS = {
     "electrolyzer-day-ahead-market-2025": "python matlab gams tank storage smard price linear program germany market",
     "high-pressure-aem-stack-design": "python matlab gams membrane crossover compressor safety nonlinear",
-    "alkaline-electrolysis-plant-balance": "python matlab gams heat balance efficiency",
-    "pem-electrolyzer-model": "python matlab gams control pi controller simulation dispatch membrane milp",
+    "alkaline-electrolysis-plant-balance": "python matlab simulink simscape gams heat balance efficiency standby restart",
+    "pem-electrolyzer-model": "python matlab simulink simscape gams control pi controller simulation dispatch membrane milp",
     "offshore-wind-hydrogen-water": "python matlab desalination sea tank linear program",
     "hydrogen-pipeline-vs-onsite-germany": "python matlab gams cavern storage network fee investment linear program solar",
     "metal-hydride-compressor-screening": "python matlab gams tife alloy pressure compressor",
@@ -119,6 +120,7 @@ SKILLS = [
     ("Studying real projects", "Published facts of six hydrogen projects in Germany and Italy, with sources and one check calculation each", "Six case studies", "#real"),
     ("Thermodynamics", "Mass and energy balances, ideal gas against real gas properties", "Hydrogen vessel", GIT + "compressed-hydrogen-bunkering"),
     ("Dynamic simulation", "A complete PEM plant over time with three PI controllers", "PEM plant", GIT + "pem-electrolyzer-model"),
+    ("Simulink and Simscape", "Two plants as physical networks with own components, compared with Python", "Models and pictures", "#simscape"),
     ("Data", "German market prices of a whole year, downloaded by script and checked", "Price data and script", GIT + "electrolyzer-day-ahead-market-2025/tree/main/data"),
     ("Automatic tests", "Every change to a project is tested on GitHub, and a script looks for broken links and pages that are too wide for a phone", "Audit script", GIT + "energy-modelling-projects/blob/main/scripts/audit_site.py"),
     ("Interactive web pages", "JavaScript without a framework: the price map of 8760 hours, the sliders, the search and the topic filter on this page", "Try the price tool", "#year"),
@@ -128,6 +130,7 @@ SKILLS = [
 EL = GIT + "electrolyzer-day-ahead-market-2025/blob/main/"
 SOFTWARE = [
     ("python", "Python", GIT + "energy-modelling-projects/blob/main/studies/models.py"), ("", "MATLAB", EL + "matlab/model.m"),
+    ("", "Simulink", GIT + "pem-electrolyzer-model/blob/main/simscape/build_model.m"), ("", "Simscape", GIT + "pem-electrolyzer-model/tree/main/simscape"),
     ("", "GAMS", GIT + "risk-averse-investment-planner-gams"), ("", "HiGHS solver", GIT + "offshore-wind-hydrogen-water"), ("", "CPLEX solver", GIT + "solar-hydrogen-microgrid-sizing"),
     ("", "CBC solver", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
     ("", "SoPlex solver", GIT + "energy-modelling-projects/blob/main/CHECKS.md"),
@@ -855,6 +858,7 @@ def build():
                        "@JSONLD": json_ld(),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
         page = page.replace(key, value)
+    page = simscape.add(page, "en", '<section class="wrap split" id="skills">')
     page = count_words(page)
     return space.home(page).replace(" %", "\u00a0%")
 
@@ -992,7 +996,10 @@ if __name__ == "__main__":
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
-        short.write_text(protect(space.language(short_page(words, with_bar(parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"])), words["code"], "../", True), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"])), words["code"])), encoding="utf-8")
+        text = space.language(short_page(words, with_bar(parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"])), words["code"], "../", True), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"])), words["code"])
+        if words["code"] in simscape.WORDS:
+            text = simscape.add(text, words["code"], '<section id="checks">', "../")
+        short.write_text(protect(text), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(with_repositories(readme(words, PROJECTS, entries(words["code"])), words["code"]), encoding="utf-8")
     main_readme = HERE.parent / "README.md"
     main_readme.write_text(with_repositories(main_readme.read_text(encoding="utf-8"), "en"), encoding="utf-8")

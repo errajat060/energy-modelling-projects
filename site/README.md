@@ -11,6 +11,7 @@ Cloudflare Pages is optional. It starts when the repository has the secrets `CLO
 - The fonts Inter and JetBrains Mono are in `docs/fonts`, SIL Open Font License. The page loads them from this site, not from Google.
 - The charts of the reading panel are in `docs/figures`.
 - `cases.py`: the six case studies on the hub, with facts, sources, own calculation and drawing. The projects belong to other companies.
+- `simscape.py`: the section with the Simulink and Simscape models in English and German. `python site/simscape.py <folder with the repositories>` copies the pictures again.
 - `template.html`: layout, style and script of the page.
 - The 33-entry list in `template.html` is a keyboard-accessible disclosure so visitors can open the complete list without taking over the phone screen.
 - The interactive energy-system map in `template.html` links each of its five stages to an existing project card; it is a guide, not a live process simulation.
