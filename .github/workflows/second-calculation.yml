@@ -26,7 +26,7 @@ jobs:
       - uses: matlab-actions/setup-matlab@v3
       - uses: matlab-actions/run-command@v3
         with:
-          command: run("scripts/matlab_checks.m")
+          command: for s = ["c31-c35" "c36-c40"], try, run(fullfile("studies", s, "models", "checks.m")); catch err, fprintf("::error title=MATLAB::%s\n", strrep(getReport(err, "extended", "hyperlinks", "off"), newline, " | ")); exit(1); end, end
       - name: Show the numbers
         run: |
           for s in c31-c35 c36-c40; do
