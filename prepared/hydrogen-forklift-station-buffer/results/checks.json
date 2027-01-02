@@ -1,0 +1,151 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks, store for 300 kg",
+  "value": 12862.31884951,
+  "python": 12862.3188495098,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "MW of the smallest plant, store for 50 kg",
+  "value": 1.0286397059,
+  "python": 1.0286397058823529,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "MW of the smallest plant, store for 100 kg",
+  "value": 0.8502022059,
+  "python": 0.850202205882353,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "MW of the smallest plant, store for 200 kg",
+  "value": 0.7602337185,
+  "python": 0.7602337184873951,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "MW of the smallest plant, store for 400 kg",
+  "value": 0.6582694328,
+  "python": 0.6582694327731097,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks, store for 300 kg",
+  "value": 12862.31884951,
+  "python": 12862.3188495098,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MW of the smallest plant, store for 50 kg",
+  "value": 1.0286397059,
+  "python": 1.0286397058823529,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MW of the smallest plant, store for 100 kg",
+  "value": 0.8502022059,
+  "python": 0.850202205882353,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MW of the smallest plant, store for 200 kg",
+  "value": 0.7602337185,
+  "python": 0.7602337184873951,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MW of the smallest plant, store for 400 kg",
+  "value": 0.6582694328,
+  "python": 0.6582694327731097,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of the smallest plant, store for 0 kg",
+  "value": 2.414154412,
+  "python": 2.414154411764706,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of the smallest plant, store for 50 kg",
+  "value": 1.028639706,
+  "python": 1.0286397058823529,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of the smallest plant, store for 100 kg",
+  "value": 0.8502022059,
+  "python": 0.850202205882353,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of the smallest plant, store for 200 kg",
+  "value": 0.7602337185,
+  "python": 0.7602337184873951,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of the smallest plant, store for 400 kg",
+  "value": 0.6582694328,
+  "python": 0.6582694327731097,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "g of CO2 per kWh over the year",
+  "value": 309.6447626,
+  "python": 309.6447625682779,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kg of CO2 per kg if made when it is used",
+  "value": 17.50148327,
+  "python": 17.501483274195895,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR for power in two weeks, store for 300 kg",
+  "value": 12862.31885,
+  "python": 12862.3188495098,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

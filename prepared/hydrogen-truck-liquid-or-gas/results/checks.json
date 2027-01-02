@@ -1,0 +1,119 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "km, 1,000 kg per truck, 10,000 kg made per day",
+  "value": 848.98458914,
+  "python": 848.9845891364231,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "km, 350 kg per truck, 10,000 kg made per day",
+  "value": 235.82905254,
+  "python": 235.8290525378953,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "km, 1,000 kg per truck, 50,000 kg made per day",
+  "value": 644.61581128,
+  "python": 644.615811275783,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "km, 350 kg per truck, 50,000 kg made per day",
+  "value": 179.05994758,
+  "python": 179.0599475766064,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "km, 1,000 kg per truck, 10,000 kg made per day",
+  "value": 848.98458914,
+  "python": 848.9845891364231,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "km, 350 kg per truck, 10,000 kg made per day",
+  "value": 235.82905254,
+  "python": 235.8290525378953,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "km, 1,000 kg per truck, 50,000 kg made per day",
+  "value": 644.61581128,
+  "python": 644.615811275783,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "km, 350 kg per truck, 50,000 kg made per day",
+  "value": 179.05994758,
+  "python": 179.0599475766064,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kWh of power to compress 1 kg",
+  "value": 1.707113648,
+  "python": 1.7071136476973525,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "km, 1,000 kg per truck, 10,000 kg made per day",
+  "value": 848.9845891,
+  "python": 848.9845891364231,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "km, 350 kg per truck, 10,000 kg made per day",
+  "value": 235.8290525,
+  "python": 235.8290525378953,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "km, 1,000 kg per truck, 50,000 kg made per day",
+  "value": 644.6158113,
+  "python": 644.615811275783,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "km, 350 kg per truck, 50,000 kg made per day",
+  "value": 179.0599476,
+  "python": 179.0599475766064,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ },
+ {
+  "program": "CoolProp",
+  "what": "kWh of power to compress 1 kg, from the enthalpy",
+  "value": 1.7164295222107677,
+  "python": 1.7071136476973525,
+  "tolerance": 0.03,
+  "result": "PASS"
+ }
+]

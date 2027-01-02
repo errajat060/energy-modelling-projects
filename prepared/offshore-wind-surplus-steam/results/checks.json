@@ -1,0 +1,87 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR from the surplus of two weeks, boiler with 76 MW",
+  "value": 1128655.60789197,
+  "python": 1128655.6078919705,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR from the surplus of two weeks, boiler with 76 MW",
+  "value": 1128655.60789197,
+  "python": 1128655.6078919705,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered by 100 MW",
+  "value": 0.4223744292,
+  "python": 0.42237442922378304,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered by 150 MW",
+  "value": 0.5499038817,
+  "python": 0.5499038816888674,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered by 200 MW",
+  "value": 0.6200426534,
+  "python": 0.620042653376119,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered by 300 MW",
+  "value": 0.7108133974,
+  "python": 0.7108133973578494,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MWh of surplus at the market, 200 MW",
+  "value": 69.27992421,
+  "python": 69.2799242113718,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of the best boiler, 200 MW",
+  "value": 76.0,
+  "python": 76.0,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MWh of surplus with this boiler",
+  "value": 80.76169727,
+  "python": 80.7616972719273,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t of CO2 saved per year",
+  "value": 12128.01858,
+  "python": 12128.01858044732,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

@@ -1,0 +1,71 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "homes for two weeks in July, 20 % by volume",
+  "value": 3494.99147396,
+  "python": 3494.991473958371,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "homes for two weeks in July, 20 % by volume",
+  "value": 3494.99147396,
+  "python": 3494.991473958371,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "homes, limit of 5% by volume",
+  "value": 25936.0,
+  "python": 25936,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "homes, limit of 10% by volume",
+  "value": 12498.0,
+  "python": 12498,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "homes, limit of 20% by volume",
+  "value": 5780.0,
+  "python": 5780,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "homes without a tank, limit of 20 %",
+  "value": 10982.0,
+  "python": 10982,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kg of hydrogen per year",
+  "value": 25685.85984,
+  "python": 25685.859844447703,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "homes by the mean of the year",
+  "value": 1753.327219,
+  "python": 1753.327218599605,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

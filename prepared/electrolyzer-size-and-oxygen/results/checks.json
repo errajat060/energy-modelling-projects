@@ -1,0 +1,71 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks, 30 MW, minus the value of the oxygen",
+  "value": 367172.83161376,
+  "python": 367172.8316137566,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks, 30 MW, minus the value of the oxygen",
+  "value": 367172.83161376,
+  "python": 367172.8316137566,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg for power and plant, 20 MW",
+  "value": 5.970906769,
+  "python": 5.970906768872492,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg for power and plant, 25 MW",
+  "value": 5.813832427,
+  "python": 5.813832426607856,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg for power and plant, 30 MW",
+  "value": 5.844875188,
+  "python": 5.844875187791496,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg for power and plant, 40 MW",
+  "value": 6.097214227,
+  "python": 6.097214227400157,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kW up to which 30 MW pay off",
+  "value": 2293.820234,
+  "python": 2293.8202337078674,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg of hydrogen for the oxygen",
+  "value": 0.1563373137,
+  "python": 0.15633731369304188,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]
