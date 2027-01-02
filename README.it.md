@@ -401,13 +401,13 @@ Da P26 a P30, Germania e Italia. Cinque piccoli programmi lineari. Ognuno pianif
 <details>
 <summary>Competenze, dall’account GitHub pubblico</summary>
 
-Conteggiate su 16 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.
+Conteggiate su 28 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.
 
-- GAMS: in 13 repository su 16
-- MATLAB: in 12 su 16
-- Python: in tutti e 16
+- GAMS: in 24 repository su 28
+- MATLAB: in 24 su 28
+- Python: in tutti e 28
 - TeX (articoli): in 5
-- Jupyter Notebook: in 3
+- Jupyter Notebook: in 2
 - HTML e JavaScript: in questo repository, per il sito
 
 Strumenti eseguiti per P26–P30: GAMS 55, Python 3.14 con SciPy 1.18 (HiGHS), scikit-learn 1.9 e Matplotlib, MATLAB R2026b (solo verifica ODE), Git e la GitHub CLI.

@@ -401,13 +401,13 @@ P26 bis P30, Deutschland und Italien. Fünf kleine lineare Programme. Jedes plan
 <details>
 <summary>Fähigkeiten, aus dem öffentlichen GitHub-Konto</summary>
 
-Gezählt in 16 öffentlichen Repositories von github.com/errajat060 mit der GitHub-Sprachliste. Das ist eine Liste dessen, was der Code enthält, keine Bewertung eines Kenntnisstands.
+Gezählt in 28 öffentlichen Repositories von github.com/errajat060 mit der GitHub-Sprachliste. Das ist eine Liste dessen, was der Code enthält, keine Bewertung eines Kenntnisstands.
 
-- GAMS: in 13 von 16 Repositories
-- MATLAB: in 12 von 16
-- Python: in allen 16
+- GAMS: in 24 von 28 Repositories
+- MATLAB: in 24 von 28
+- Python: in allen 28
 - TeX (Papers): in 5
-- Jupyter Notebook: in 3
+- Jupyter Notebook: in 2
 - HTML und JavaScript: in diesem Repository, für die Website
 
 Für P26 bis P30 ausgeführte Werkzeuge: GAMS 55, Python 3.14 mit SciPy 1.18 (HiGHS), scikit-learn 1.9 und Matplotlib, MATLAB R2026b (nur ODE-Prüfung), Git und die GitHub-CLI.

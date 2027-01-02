@@ -425,13 +425,13 @@ P26 to P30, Germany and Italy. Five small linear programs. Each one schedules an
 <details>
 <summary>Skills, from the public GitHub account</summary>
 
-Counted on 16 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.
+Counted on 28 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.
 
-- GAMS: in 13 of 16 repositories
-- MATLAB: in 12 of 16
-- Python: in all 16
+- GAMS: in 24 of 28 repositories
+- MATLAB: in 24 of 28
+- Python: in all 28
 - TeX (papers): in 5
-- Jupyter Notebook: in 3
+- Jupyter Notebook: in 2
 - HTML and JavaScript: in this repository, for the website
 
 Tools run for P26 to P30: GAMS 55, Python 3.14 with SciPy 1.18 (HiGHS), scikit-learn 1.9 and Matplotlib, MATLAB R2026b (ODE check only), Git and the GitHub CLI.

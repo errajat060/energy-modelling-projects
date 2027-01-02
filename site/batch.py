@@ -219,23 +219,33 @@ PAPER_TXT = {
 }
 
 SK = {
-    "en": ("Skills, from the public GitHub account", "Counted on 16 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.",
-           ["GAMS: in 13 of 16 repositories", "MATLAB: in 12 of 16", "Python: in all 16", "TeX (papers): in 5", "Jupyter Notebook: in 3", "HTML and JavaScript: in this repository, for the website"],
+    "en": ("Skills, from the public GitHub account", "Counted on {n} public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.",
+           ["GAMS: in {g} of {n} repositories", "MATLAB: in {m} of {n}", "Python: in all {n}", "TeX (papers): in {x}", "Jupyter Notebook: in {j}", "HTML and JavaScript: in this repository, for the website"],
            "Tools run for P26 to P30", "GAMS 55, Python 3.14 with SciPy 1.18 (HiGHS), scikit-learn 1.9 and Matplotlib, MATLAB R2026b (ODE check only), Git and the GitHub CLI.",
            "Second check with PyPSA", "PyPSA 1.4.0 with HiGHS was used for one cross-check of P26 (57,236.13 EUR, GAMS 57,236.17 EUR)."),
-    "de": ("Fähigkeiten, aus dem öffentlichen GitHub-Konto", "Gezählt in 16 öffentlichen Repositories von github.com/errajat060 mit der GitHub-Sprachliste. Das ist eine Liste dessen, was der Code enthält, keine Bewertung eines Kenntnisstands.",
-           ["GAMS: in 13 von 16 Repositories", "MATLAB: in 12 von 16", "Python: in allen 16", "TeX (Papers): in 5", "Jupyter Notebook: in 3", "HTML und JavaScript: in diesem Repository, für die Website"],
+    "de": ("Fähigkeiten, aus dem öffentlichen GitHub-Konto", "Gezählt in {n} öffentlichen Repositories von github.com/errajat060 mit der GitHub-Sprachliste. Das ist eine Liste dessen, was der Code enthält, keine Bewertung eines Kenntnisstands.",
+           ["GAMS: in {g} von {n} Repositories", "MATLAB: in {m} von {n}", "Python: in allen {n}", "TeX (Papers): in {x}", "Jupyter Notebook: in {j}", "HTML und JavaScript: in diesem Repository, für die Website"],
            "Für P26 bis P30 ausgeführte Werkzeuge", "GAMS 55, Python 3.14 mit SciPy 1.18 (HiGHS), scikit-learn 1.9 und Matplotlib, MATLAB R2026b (nur ODE-Prüfung), Git und die GitHub-CLI.",
            "Gegenprüfung mit PyPSA", "PyPSA 1.4.0 mit HiGHS wurde für eine Gegenprüfung von P26 verwendet (57.236,13 EUR, GAMS 57.236,17 EUR)."),
-    "it": ("Competenze, dall’account GitHub pubblico", "Conteggiate su 16 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.",
-           ["GAMS: in 13 repository su 16", "MATLAB: in 12 su 16", "Python: in tutti e 16", "TeX (articoli): in 5", "Jupyter Notebook: in 3", "HTML e JavaScript: in questo repository, per il sito"],
+    "it": ("Competenze, dall’account GitHub pubblico", "Conteggiate su {n} repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.",
+           ["GAMS: in {g} repository su {n}", "MATLAB: in {m} su {n}", "Python: in tutti e {n}", "TeX (articoli): in {x}", "Jupyter Notebook: in {j}", "HTML e JavaScript: in questo repository, per il sito"],
            "Strumenti eseguiti per P26–P30", "GAMS 55, Python 3.14 con SciPy 1.18 (HiGHS), scikit-learn 1.9 e Matplotlib, MATLAB R2026b (solo verifica ODE), Git e la GitHub CLI.",
            "Controllo incrociato con PyPSA", "PyPSA 1.4.0 con HiGHS è stato usato per un controllo incrociato di P26 (57.236,13 EUR, GAMS 57.236,17 EUR)."),
-    "pa": ("ਹੁਨਰ, ਜਨਤਕ GitHub ਖਾਤੇ ਤੋਂ", "github.com/errajat060 ਦੇ 16 ਜਨਤਕ ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ GitHub ਦੀ ਭਾਸ਼ਾ ਸੂਚੀ ਨਾਲ ਗਿਣਿਆ। ਇਹ ਕੋਡ ਵਿੱਚ ਕੀ ਹੈ ਉਸ ਦੀ ਸੂਚੀ ਹੈ, ਹੁਨਰ ਦੇ ਪੱਧਰ ਦੀ ਦਰਜਾਬੰਦੀ ਨਹੀਂ।",
-           ["GAMS: 16 ਵਿੱਚੋਂ 13 ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ", "MATLAB: 16 ਵਿੱਚੋਂ 12 ਵਿੱਚ", "Python: ਸਾਰੀਆਂ 16 ਵਿੱਚ", "TeX (ਪੇਪਰ): 5 ਵਿੱਚ", "Jupyter Notebook: 3 ਵਿੱਚ", "HTML ਅਤੇ JavaScript: ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ, ਵੈੱਬਸਾਈਟ ਲਈ"],
+    "pa": ("ਹੁਨਰ, ਜਨਤਕ GitHub ਖਾਤੇ ਤੋਂ", "github.com/errajat060 ਦੇ {n} ਜਨਤਕ ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ GitHub ਦੀ ਭਾਸ਼ਾ ਸੂਚੀ ਨਾਲ ਗਿਣਿਆ। ਇਹ ਕੋਡ ਵਿੱਚ ਕੀ ਹੈ ਉਸ ਦੀ ਸੂਚੀ ਹੈ, ਹੁਨਰ ਦੇ ਪੱਧਰ ਦੀ ਦਰਜਾਬੰਦੀ ਨਹੀਂ।",
+           ["GAMS: {n} ਵਿੱਚੋਂ {g} ਰਿਪੋਜ਼ਿਟਰੀਆਂ ਵਿੱਚ", "MATLAB: {n} ਵਿੱਚੋਂ {m} ਵਿੱਚ", "Python: ਸਾਰੀਆਂ {n} ਵਿੱਚ", "TeX (ਪੇਪਰ): {x} ਵਿੱਚ", "Jupyter Notebook: {j} ਵਿੱਚ", "HTML ਅਤੇ JavaScript: ਇਸ ਰਿਪੋਜ਼ਿਟਰੀ ਵਿੱਚ, ਵੈੱਬਸਾਈਟ ਲਈ"],
            "P26 ਤੋਂ P30 ਲਈ ਚਲਾਏ ਗਏ ਸੰਦ", "GAMS 55, Python 3.14 ਨਾਲ SciPy 1.18 (HiGHS), scikit-learn 1.9 ਅਤੇ Matplotlib, MATLAB R2026b (ਸਿਰਫ਼ ODE ਜਾਂਚ), Git ਅਤੇ GitHub CLI।",
            "PyPSA ਨਾਲ ਦੂਜੀ ਜਾਂਚ", "PyPSA 1.4.0 ਨਾਲ HiGHS P26 ਦੀ ਇੱਕ ਦੂਜੀ ਜਾਂਚ ਲਈ ਵਰਤਿਆ ਗਿਆ (57,236.13 EUR, GAMS 57,236.17 EUR)।"),
 }
+
+
+COUNT = json.loads((Path(__file__).parent / "github_languages.json").read_text())   # written from the GitHub language list
+
+
+def counted(text):
+    return text.format(n=COUNT["repositories"], g=COUNT["GAMS"], m=COUNT["MATLAB"], x=COUNT["TeX"], j=COUNT["Jupyter Notebook"])
+
+
+SK = {code: (v[0], counted(v[1]), [counted(x) for x in v[2]], *v[3:]) for code, v in SK.items()}
 
 
 def skills_block(code):
