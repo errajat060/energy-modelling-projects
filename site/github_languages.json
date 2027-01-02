@@ -1,8 +1,8 @@
 {
- "repositories": 28,
- "GAMS": 24,
- "MATLAB": 24,
- "Python": 28,
+ "repositories": 33,
+ "GAMS": 29,
+ "MATLAB": 29,
+ "Python": 33,
  "TeX": 5,
  "Jupyter Notebook": 2
 }

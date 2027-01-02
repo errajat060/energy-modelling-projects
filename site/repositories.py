@@ -4,8 +4,11 @@ from html import escape
 GIT = "https://github.com/errajat060/"
 OWN = {
     "C04": "italy-hydrogen-pipeline-compressors",
+    "C12": "hydrogen-forklift-station-buffer",
     "C14": "electrolyzers-power-grid-congestion",
     "C16": "hydrogen-cavern-storage-value",
+    "C18": "offshore-wind-surplus-steam",
+    "C19": "hydrogen-gas-network-blending",
     "C26": "backup-plant-wind-solar-battery",
     "C27": "town-heat-from-cheap-power",
     "C28": "hydrogen-pipeline-waiting-cost",
@@ -13,6 +16,8 @@ OWN = {
     "C36": "electrolyzer-blocks-wind-following",
     "C37": "electrolyzer-grid-reserve-cost",
     "C38": "green-hydrogen-hourly-matching",
+    "C39": "hydrogen-truck-liquid-or-gas",
+    "C40": "electrolyzer-size-and-oxygen",
     "P33": "hydrogen-pipeline-repurposing",
     "TC-03": "metal-hydride-tank-heat-transfer",
 }
