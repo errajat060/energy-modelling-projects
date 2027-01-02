@@ -121,7 +121,7 @@ Diese Projekte gehören anderen Unternehmen. Ich bin nicht daran beteiligt. Die 
 - [Wasserstofftal in Apulien](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 Mio. m³ sind etwa 22.500 t. Das bedeutet etwa 7.500 Volllaststunden pro Jahr.
 - [TH2ICINO und H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t pro Jahr sind etwa 1.370 kg pro Tag. Das erfundene Tal in meinem Modell braucht 349 kg.
 
-## Fünf Fragen hinter öffentlichen Wasserstoffprojekten
+## Fragen zu Windspeichern, Stack-Alterung und einer langen Pipeline
 
 Unternehmen in Deutschland und Italien planen Elektrolyseure, Stahlwerke und Leitungen. Aus jedem Projekt habe ich eine Frage genommen und mit einem eigenen kleinen Modell beantwortet. Ich stehe mit diesen Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
 
@@ -147,7 +147,7 @@ Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 
 
 </details>
 
-## Fünf weitere Fragen hinter öffentlichen Projekten
+## Fragen zu Fabriken, Testkreisen und verspäteten Pipelines
 
 Das ist die zweite Reihe mit Fragen aus Projekten in Deutschland und Italien: Strom und Wärme für eine Fabrik, Wasserstoff für Chemie und Biokraftstoffe, ein Testkreislauf und das Risiko beim Bau einer Leitung. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
 

@@ -12,5 +12,5 @@ YEAR = [
 def year_section():
     items = "".join(f'<li><a href="#{card}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
                     f'<b>{when}</b><strong>{name}</strong><span>{text}</span><em>Facts, sources and my check</em></a></li>' for card, when, name, text, icon in YEAR)
-    return ('<section class="wrap" id="h2027"><h2>2027 for H₂</h2><p>Three real projects have a planned date in 2027. The plans belong to the companies and can move. '
+    return ('<section class="wrap" id="h2027"><h2>What to watch in 2027</h2><p>Three real projects have a planned date in 2027. The plans belong to the companies and can move. '
             f'I am not part of them. Each case study has the sources and one check of a number.</p><ol class="y27">{items}</ol></section>')

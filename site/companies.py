@@ -35,7 +35,7 @@ N = {
 
 T = {
     "en": {
-        "h": "Five questions behind public hydrogen projects", "title": "C01 to C05: five questions behind public hydrogen projects",
+        "h": "Questions about wind storage, stack wear and a long pipeline", "title": "C01 to C05: five questions behind public hydrogen projects",
         "intro": "Companies in Germany and Italy are planning electrolyzers, steel plants and pipelines. I took one question from each project and answered it with a small model of my own. I have no affiliation with these companies, and they have not endorsed this work.",
         "desc": "Five independent small models: a hydrogen store for wind power, part load and stack wear, hydrogen for steel, a long pipeline through Italy and hydrogen from surplus power.",
         "ev": {"f": "Public facts with sources", "m": "Measured prices, SMARD.de", "a": "Assumptions stated", "n": "No affiliation or endorsement", "w": "Working paper, not peer reviewed"},
@@ -62,7 +62,7 @@ T = {
         "s": ["Power prices: Bundesnetzagentur, SMARD.de", "Wind at FINO1: BSH", "Lingen: RWE", "280 MW for Emden: gasworld", "PEM values: US Department of Energy", "Duisburg plant: Eurometal", "Gas per t of iron: Midrex", "CO₂ of natural gas: IPCC", "1,900 km in Italy: Hydrogen Fuel News", "Pipeline costs: European Hydrogen Backbone, in Argus", "Surplus power in Italy: Terna, in ESS News", "Plant costs: IEA", "Gela and Taranto: Eni", "De Nora factory: European Hydrogen Observatory"],
     },
     "de": {
-        "h": "Fünf Fragen hinter öffentlichen Wasserstoffprojekten", "title": "C01 bis C05: fünf Fragen hinter öffentlichen Wasserstoffprojekten",
+        "h": "Fragen zu Windspeichern, Stack-Alterung und einer langen Pipeline", "title": "C01 bis C05: fünf Fragen hinter öffentlichen Wasserstoffprojekten",
         "intro": "Unternehmen in Deutschland und Italien planen Elektrolyseure, Stahlwerke und Leitungen. Aus jedem Projekt habe ich eine Frage genommen und mit einem eigenen kleinen Modell beantwortet. Ich stehe mit diesen Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft.",
         "desc": "Fünf unabhängige kleine Modelle: Speicher für Windstrom, Teillast und Stack-Alterung, Wasserstoff für Stahl, eine lange Leitung durch Italien und Wasserstoff aus Überschussstrom.",
         "ev": {"f": "Öffentliche Fakten mit Quellen", "m": "Gemessene Preise, SMARD.de", "a": "Annahmen genannt", "n": "Keine Verbindung, keine Empfehlung", "w": "Arbeitspapier, nicht begutachtet"},
@@ -89,7 +89,7 @@ T = {
         "s": ["Strompreise: Bundesnetzagentur, SMARD.de", "Wind an FINO1: BSH", "Lingen: RWE", "280 MW für Emden: gasworld", "PEM-Werte: US-Energieministerium", "Anlage in Duisburg: Eurometal", "Gas pro t Eisen: Midrex", "CO₂ von Erdgas: IPCC", "1.900 km in Italien: Hydrogen Fuel News", "Leitungskosten: European Hydrogen Backbone, bei Argus", "Überschussstrom in Italien: Terna, bei ESS News", "Anlagenkosten: IEA", "Gela und Taranto: Eni", "Fabrik von De Nora: European Hydrogen Observatory"],
     },
     "it": {
-        "h": "Cinque domande dietro progetti pubblici sull’idrogeno", "title": "C01–C05: cinque domande dietro progetti pubblici sull’idrogeno",
+        "h": "Domande su accumulo eolico, usura e un lungo gasdotto", "title": "C01–C05: cinque domande dietro progetti pubblici sull’idrogeno",
         "intro": "Alcune aziende in Germania e in Italia progettano elettrolizzatori, acciaierie e condotte. Da ogni progetto ho preso una domanda e ho risposto con un mio piccolo modello. Non ho legami con queste aziende, che non hanno né approvato né verificato questo lavoro.",
         "desc": "Cinque piccoli modelli indipendenti: accumulo per l’eolico, carico parziale e usura, idrogeno per l’acciaio, una lunga condotta in Italia e idrogeno dall’elettricità in eccesso.",
         "ev": {"f": "Fatti pubblici con fonti", "m": "Prezzi misurati, SMARD.de", "a": "Ipotesi dichiarate", "n": "Nessun legame né approvazione", "w": "Articolo di lavoro, non sottoposto a revisione"},
@@ -116,7 +116,7 @@ T = {
         "s": ["Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de", "Vento a FINO1: BSH", "Lingen: RWE", "280 MW per Emden: gasworld", "Valori PEM: Dipartimento dell’Energia USA", "Impianto di Duisburg: Eurometal", "Gas per t di ferro: Midrex", "CO₂ del gas naturale: IPCC", "1.900 km in Italia: Hydrogen Fuel News", "Costi delle condotte: European Hydrogen Backbone, in Argus", "Eccesso di elettricità in Italia: Terna, in ESS News", "Costi degli impianti: IEA", "Gela e Taranto: Eni", "Fabbrica De Nora: European Hydrogen Observatory"],
     },
     "pa": {
-        "h": "ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਸਵਾਲ", "title": "C01 ਤੋਂ C05: ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਸਵਾਲ",
+        "h": "ਹਵਾ ਦੀ ਬਿਜਲੀ ਸਾਂਭਣੀ, ਮਸ਼ੀਨ ਦੀ ਘਸਾਈ ਤੇ ਲੰਮੀ ਪਾਈਪ ਬਾਰੇ ਸਵਾਲ", "title": "C01 ਤੋਂ C05: ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਸਵਾਲ",
         "intro": "ਜਰਮਨੀ ਤੇ ਇਟਲੀ ਦੀਆਂ ਕੰਪਨੀਆਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਵਾਲੀਆਂ ਮਸ਼ੀਨਾਂ, ਸਟੀਲ ਦੇ ਕਾਰਖ਼ਾਨੇ ਤੇ ਪਾਈਪਾਂ ਬਣਾ ਰਹੀਆਂ। ਮੈਂ ਹਰ ਕੰਮ ’ਚੋਂ ਇੱਕ ਸਵਾਲ ਲਿਆ ਤੇ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲ ਨਾਲ ਜਵਾਬ ਕੱਢਿਆ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ।",
         "desc": "ਪੰਜ ਛੋਟੇ ਮਾਡਲ: ਹਵਾ ਦੀ ਬਿਜਲੀ ਲਈ ਭੰਡਾਰ, ਮਸ਼ੀਨ ਹੌਲੀ ਜਾਂ ਤੇਜ਼, ਸਟੀਲ ਲਈ ਹਾਈਡ੍ਰੋਜਨ, ਇਟਲੀ ਦੀ ਲੰਮੀ ਪਾਈਪ ਤੇ ਵਾਧੂ ਬਿਜਲੀ ਤੋਂ ਹਾਈਡ੍ਰੋਜਨ।",
         "ev": {"f": "ਛਪੀ ਹੋਈ ਜਾਣਕਾਰੀ, ਸਰੋਤਾਂ ਨਾਲ", "m": "ਅਸਲੀ ਭਾਅ, SMARD.de", "a": "ਅੰਦਾਜ਼ੇ ਦੱਸੇ ਹੋਏ", "n": "ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ", "w": "ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ"},

@@ -121,7 +121,7 @@ Sono progetti di altre aziende, a cui non partecipo. Miei sono solo i calcoli, a
 - [Puglia Green Hydrogen Valley](https://errajat060.github.io/energy-modelling-projects/#case-puglia): 250 milioni di m³ sono circa 22.500 t. Significa circa 7.500 ore a pieno carico all’anno.
 - [TH2ICINO e H2iseO](https://errajat060.github.io/energy-modelling-projects/#case-lombardy): 500 t all’anno sono circa 1.370 kg al giorno. La valle inventata nel mio modello ne usa 349.
 
-## Cinque domande dietro progetti pubblici sull’idrogeno
+## Domande su accumulo eolico, usura e un lungo gasdotto
 
 Alcune aziende in Germania e in Italia progettano elettrolizzatori, acciaierie e condotte. Da ogni progetto ho preso una domanda e ho risposto con un mio piccolo modello. Non ho legami con queste aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
 
@@ -147,7 +147,7 @@ Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnet
 
 </details>
 
-## Altre cinque domande dietro progetti pubblici
+## Domande su fabbriche, circuiti di prova e gasdotti in ritardo
 
 È la seconda serie di domande da progetti in Germania e in Italia: elettricità e calore per una fabbrica, idrogeno per la chimica e i biocarburanti, un circuito di prova e il rischio nella costruzione di una condotta. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
 

@@ -1,4 +1,4 @@
-"""The section with the Simulink and Simscape models on the English and German home page.
+"""The section with the Simulink and Simscape models on the four home pages.
 
 Every model in the list ran in MATLAB R2026b, and its results are saved in its own repository.
 The pictures in docs/figures come from there: python site/simscape.py <folder with the repositories> copies them again.
@@ -27,7 +27,7 @@ WIDTH = 1400
 
 WORDS = {
     "en": {
-        "h": "Simulink and Simscape models",
+        "h": "Whole plants in Simulink and Simscape",
         "p": "Two electrolyzer plants, two hydrogen tanks, a fuel cell and a heat tank as physical networks. Blue lines are electric, orange lines carry heat and purple lines carry hydrogen gas.",
         "zoom": "Open the large picture",
         "skills": "Skills used",
@@ -110,7 +110,7 @@ WORDS = {
         },
     },
     "de": {
-        "h": "Modelle in Simulink und Simscape",
+        "h": "Ganze Anlagen in Simulink und Simscape",
         "p": "Zwei Elektrolyseanlagen, zwei Wasserstoffspeicher, eine Brennstoffzelle und ein Wärmespeicher als physikalische Netze. Blaue Linien sind elektrisch, orange Linien führen Wärme und violette Linien führen Wasserstoff.",
         "zoom": "Großes Bild öffnen",
         "skills": "Gezeigte Kenntnisse",
@@ -189,6 +189,112 @@ WORDS = {
                     "Wärmepumpe, die von der Temperatur abhängt",
                     "Acht Speichergrößen per Skript",
                 ],
+            ),
+        },
+    },
+    "it": {
+        "h": "Interi impianti in Simulink e Simscape",
+        "p": "Due impianti di elettrolisi, due serbatoi di idrogeno, una cella a combustibile e un accumulo di calore come reti fisiche. Le linee blu sono elettriche, quelle arancioni portano calore e quelle viola portano idrogeno.",
+        "zoom": "Apri l’immagine grande",
+        "skills": "Competenze usate",
+        "open": "Apri il modello",
+        "paper": "Leggi l’articolo (PDF, in inglese)",
+        "note": "Simscape e Python danno gli stessi risultati. Questo verifica i programmi, non un impianto reale. Strumenti di IA hanno aiutato. Gli articoli non hanno revisione paritaria.",
+        "models": {
+            "pem-electrolyzer-model": (
+                "Impianto con elettrolizzatore PEM",
+                "Quanta corrente sopporta il raffreddamento? A lungo circa 1.160 A. A 2.000 A lo stack arriverebbe a 94 °C.",
+                "Schema Simscape: raddrizzatore, stack PEM, circuito dell’acqua con raffreddatore e linea dell’idrogeno, con tre regolatori PI",
+                "Grafico: corrente, temperatura e pressione dopo un salto di carico, uguali in Simscape e Python",
+                ["Componenti propri nel linguaggio Simscape", "Reti per elettricità, calore e gas", "Tre regolatori PI", "Modello costruito da uno script"],
+            ),
+            "alkaline-electrolysis-plant-balance": (
+                "Impianto di elettrolisi alcalina",
+                "Durante una fermata conviene tenere caldo l’impianto o lasciarlo raffreddare? Per 4 ore un riscaldatore consuma 9,0 kWh. Un riavvio richiede solo 0,6 kWh di elettricità in più.",
+                "Schema Simscape: raddrizzatore, stack alcalino, accumulo di calore, tre perdite di calore e un regolatore PI per caldo e freddo",
+                "Grafico: elettricità per tenere caldo l’impianto e per il riavvio, e il tempo fino a 80 °C",
+                ["Componenti propri nel linguaggio Simscape", "Accumulo di calore, convezione e irraggiamento", "Regolazione PI per caldo e freddo", "Otto carichi e sette fermate con uno script"],
+            ),
+            "compressed-hydrogen-bunkering": (
+                "Riempimento di un serbatoio di idrogeno",
+                "Quanto si scalda il gas? A 350 bar arriva a 53 °C con una parete in acciaio e arriverebbe a 123 °C senza. Con la parete entra il 18 % di idrogeno in più.",
+                "Schema Simscape: fonte di idrogeno, distributore e serbatoio in una rete di gas, con calore che passa da una parete in acciaio all’aria",
+                "Grafico: temperatura del gas durante il riempimento, con e senza parete in acciaio",
+                ["Rete di gas con idrogeno reale", "Calore attraverso una parete in acciaio", "Tabella con 729 stati del gas", "Undici casi con uno script"],
+            ),
+            "metal-hydride-tank-heat-transfer": (
+                "Serbatoio a idruri metallici",
+                "Quanto deve essere calda l’acqua per svuotare il serbatoio alla stessa velocità con cui si riempie? Circa 65 °C per uno strato di 10 mm. Con acqua a 20 °C lo svuotamento dura 47 minuti invece di 7.",
+                "Schema Simscape: acqua, scambio termico e uno strato di idruro metallico che assorbe o rilascia idrogeno",
+                "Grafico: tempo per svuotare lo strato con acqua da 20 a 80 °C, uguale in Simscape e Python",
+                ["Componente proprio con 40 strati", "Scambio termico con una reazione chimica", "30 casi con uno script", "Si ferma da solo al 90 %"],
+            ),
+            "solar-hydrogen-microgrid-sizing": (
+                "Cella a combustibile di una rete solare isolata",
+                "Basta un rendimento fisso per dimensionare la rete? A piena potenza sì. Di notte la cella lavora a carico parziale e rende di più, quindi bastano 28,7 kW di solare invece di 31,2 kW. Se ventole e convertitore prendono il 10 % della potenza, sono 30,7 kW.",
+                "Schema Simscape: cella a combustibile, sensore di corrente, condensatore e un convertitore che alimenta la rete isolata",
+                "Grafico: elettricità per kg di idrogeno in base alla potenza, e le taglie migliori di solare, elettrolizzatore e cella a combustibile",
+                ["Cella a combustibile in Simscape Electrical", "Componente proprio per il convertitore", "Curva usata in Python e GAMS", "Un giorno di funzionamento"],
+            ),
+            "electrolyzer-waste-heat-district-energy": (
+                "Calore di scarto con un accumulo",
+                "Un accumulo più grande è sempre meglio? No. Il migliore è di circa 20 m³, con 962 EUR per le quattro ore. Con 100 m³ sono 973 EUR, perché l’acqua diventa solo tiepida.",
+                "Schema Simscape: calore di scarto di un elettrolizzatore, pompa di calore, accumulo d’acqua con perdita di calore e case",
+                "Grafico: temperatura dell’accumulo in quattro ore, e il costo per diverse grandezze",
+                ["Due componenti propri nel linguaggio Simscape", "Rete di calore con accumulo e perdita", "Pompa di calore che dipende dalla temperatura", "Otto grandezze con uno script"],
+            ),
+        },
+    },
+    "pa": {
+        "h": "ਪੂਰੀਆਂ ਮਸ਼ੀਨਾਂ ਕੰਪਿਊਟਰ ’ਚ ਜੋੜੀਆਂ: Simulink ਤੇ Simscape",
+        "p": "ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਵਾਲੀਆਂ ਦੋ ਮਸ਼ੀਨਾਂ, ਦੋ ਟੈਂਕੀਆਂ, ਬਿਜਲੀ ਬਣਾਉਣ ਵਾਲਾ ਇੱਕ ਸੈੱਲ ਤੇ ਗਰਮ ਪਾਣੀ ਦੀ ਇੱਕ ਟੈਂਕੀ। ਨੀਲੀਆਂ ਲਾਈਨਾਂ ਬਿਜਲੀ ਦੀਆਂ ਨੇ, ਸੰਤਰੀ ਗਰਮੀ ਦੀਆਂ ਤੇ ਜਾਮਣੀ ਹਾਈਡ੍ਰੋਜਨ ਦੀਆਂ।",
+        "zoom": "ਵੱਡੀ ਤਸਵੀਰ ਖੋਲ੍ਹੋ",
+        "skills": "ਕਿਹੜਾ ਹੁਨਰ ਲੱਗਿਆ",
+        "open": "ਮਾਡਲ ਖੋਲ੍ਹੋ (ਅੰਗਰੇਜ਼ੀ)",
+        "paper": "ਲੇਖ ਪੜ੍ਹੋ (PDF, ਅੰਗਰੇਜ਼ੀ)",
+        "note": "Simscape ਤੇ Python ਦੇ ਨੰਬਰ ਮਿਲਦੇ ਨੇ। ਇਸ ਨਾਲ ਹਿਸਾਬ ਦੀ ਪਰਖ ਹੁੰਦੀ ਆ, ਅਸਲੀ ਮਸ਼ੀਨ ਦੀ ਨਹੀਂ। AI ਨੇ ਵੀ ਮਦਦ ਕੀਤੀ। ਲੇਖ ਬਾਹਰਲੇ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖੇ।",
+        "models": {
+            "pem-electrolyzer-model": (
+                "PEM ਵਾਲੀ ਮਸ਼ੀਨ",
+                "ਠੰਢਾ ਰੱਖਣ ਵਾਲਾ ਯੰਤਰ ਕਿੰਨਾ ਕਰੰਟ ਝੱਲ ਲੈਂਦਾ? ਲੰਮੇ ਸਮੇਂ ਲਈ ਲਗਭਗ 1,160 A। 2,000 A ’ਤੇ ਮਸ਼ੀਨ 94 °C ਤੱਕ ਗਰਮ ਹੋ ਜਾਊ।",
+                "Simscape ਦਾ ਨਕਸ਼ਾ: ਬਿਜਲੀ, PEM ਮਸ਼ੀਨ, ਠੰਢੇ ਪਾਣੀ ਦਾ ਚੱਕਰ ਤੇ ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਪਾਈਪ",
+                "ਗ੍ਰਾਫ਼: ਜ਼ੋਰ ਵਧਾਉਣ ਤੋਂ ਬਾਅਦ ਕਰੰਟ, ਗਰਮੀ ਤੇ ਦਬਾਅ, Simscape ਤੇ Python ’ਚ ਇੱਕੋ ਜਿਹੇ",
+                ["ਆਪਣੇ ਬਣਾਏ ਪੁਰਜ਼ੇ", "ਬਿਜਲੀ, ਗਰਮੀ ਤੇ ਗੈਸ ਇਕੱਠੀਆਂ", "ਤਿੰਨ ਆਟੋਮੈਟਿਕ ਕੰਟਰੋਲ", "ਮਾਡਲ ਕੋਡ ਨਾਲ ਬਣਦਾ"],
+            ),
+            "alkaline-electrolysis-plant-balance": (
+                "ਐਲਕਲਾਈਨ ਮਸ਼ੀਨ",
+                "ਮਸ਼ੀਨ ਬੰਦ ਹੋਵੇ ਤਾਂ ਗਰਮ ਰੱਖੀਏ ਜਾਂ ਠੰਢੀ ਹੋਣ ਦੇਈਏ? 4 ਘੰਟਿਆਂ ਲਈ ਹੀਟਰ 9.0 kWh ਖਾਂਦਾ। ਦੁਬਾਰਾ ਚਾਲੂ ਕਰਨ ’ਤੇ ਸਿਰਫ਼ 0.6 kWh ਵੱਧ ਬਿਜਲੀ ਲੱਗਦੀ ਆ।",
+                "Simscape ਦਾ ਨਕਸ਼ਾ: ਬਿਜਲੀ, ਐਲਕਲਾਈਨ ਮਸ਼ੀਨ, ਗਰਮੀ ਦਾ ਭੰਡਾਰ ਤੇ ਗਰਮੀ ਨਿਕਲਣ ਦੇ ਤਿੰਨ ਰਾਹ",
+                "ਗ੍ਰਾਫ਼: ਗਰਮ ਰੱਖਣ ਤੇ ਦੁਬਾਰਾ ਚਲਾਉਣ ਦੀ ਬਿਜਲੀ, ਤੇ 80 °C ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ",
+                ["ਆਪਣੇ ਬਣਾਏ ਪੁਰਜ਼ੇ", "ਗਰਮੀ ਸਾਂਭਣੀ ਤੇ ਗੁਆਉਣੀ", "ਗਰਮ ਠੰਢਾ ਆਪ ਕੰਟਰੋਲ ਹੁੰਦਾ", "ਅੱਠ ਜ਼ੋਰ ਤੇ ਸੱਤ ਵਾਰ ਬੰਦ"],
+            ),
+            "compressed-hydrogen-bunkering": (
+                "ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਟੈਂਕੀ ਭਰਨੀ",
+                "ਗੈਸ ਕਿੰਨੀ ਗਰਮ ਹੁੰਦੀ ਆ? 350 bar ’ਤੇ ਸਟੀਲ ਦੀ ਕੰਧ ਨਾਲ 53 °C, ਤੇ ਕੰਧ ਨਾ ਹੋਵੇ ਤਾਂ 123 °C। ਕੰਧ ਨਾਲ 18 % ਵੱਧ ਹਾਈਡ੍ਰੋਜਨ ਪੈਂਦੀ ਆ।",
+                "Simscape ਦਾ ਨਕਸ਼ਾ: ਹਾਈਡ੍ਰੋਜਨ, ਭਰਨ ਵਾਲਾ ਪੰਪ ਤੇ ਟੈਂਕੀ, ਗਰਮੀ ਸਟੀਲ ਦੀ ਕੰਧ ਰਾਹੀਂ ਬਾਹਰ ਜਾਂਦੀ",
+                "ਗ੍ਰਾਫ਼: ਟੈਂਕੀ ਭਰਦੇ ਵੇਲੇ ਗੈਸ ਦੀ ਗਰਮੀ, ਸਟੀਲ ਦੀ ਕੰਧ ਨਾਲ ਤੇ ਬਿਨਾਂ",
+                ["ਅਸਲੀ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਗੁਣ", "ਸਟੀਲ ਰਾਹੀਂ ਗਰਮੀ", "ਗੈਸ ਦੀਆਂ 729 ਹਾਲਤਾਂ", "ਗਿਆਰਾਂ ਹਾਲਤਾਂ ਦੀ ਪਰਖ"],
+            ),
+            "metal-hydride-tank-heat-transfer": (
+                "ਧਾਤ ਵਾਲੀ ਟੈਂਕੀ",
+                "ਟੈਂਕੀ ਜਿੰਨੀ ਛੇਤੀ ਭਰਦੀ ਆ, ਓਨੀ ਛੇਤੀ ਖਾਲੀ ਕਰਨ ਲਈ ਪਾਣੀ ਕਿੰਨਾ ਗਰਮ ਚਾਹੀਦਾ? ਲਗਭਗ 65 °C, ਜੇ ਤਹਿ 10 mm ਦੀ ਹੋਵੇ। 20 °C ਦੇ ਪਾਣੀ ਨਾਲ 47 ਮਿੰਟ ਲੱਗਦੇ, 7 ਦੀ ਥਾਂ।",
+                "Simscape ਦਾ ਨਕਸ਼ਾ: ਪਾਣੀ, ਗਰਮੀ ਤੇ ਧਾਤ ਦੀ ਤਹਿ ਜਿਹੜੀ ਹਾਈਡ੍ਰੋਜਨ ਪੀਂਦੀ ਤੇ ਛੱਡਦੀ",
+                "ਗ੍ਰਾਫ਼: 20 ਤੋਂ 80 °C ਦੇ ਪਾਣੀ ਨਾਲ ਟੈਂਕੀ ਖਾਲੀ ਹੋਣ ਦਾ ਸਮਾਂ, ਦੋਵਾਂ ਪ੍ਰੋਗਰਾਮਾਂ ’ਚ ਇੱਕੋ",
+                ["ਆਪਣਾ ਬਣਾਇਆ ਪੁਰਜ਼ਾ, 40 ਤਹਿਆਂ", "ਗਰਮੀ ਤੇ ਰਸਾਇਣ ਇਕੱਠੇ", "30 ਹਾਲਤਾਂ ਦੀ ਪਰਖ", "90 % ’ਤੇ ਆਪ ਰੁਕ ਜਾਂਦਾ"],
+            ),
+            "solar-hydrogen-microgrid-sizing": (
+                "ਸੂਰਜੀ ਪਿੰਡ ਦਾ ਬਿਜਲੀ ਵਾਲਾ ਸੈੱਲ",
+                "ਕੀ ਇੱਕੋ ਪੱਕਾ ਨੰਬਰ ਲੈ ਕੇ ਹਿਸਾਬ ਠੀਕ ਆਉਂਦਾ? ਪੂਰੇ ਜ਼ੋਰ ’ਤੇ ਹਾਂ। ਰਾਤ ਨੂੰ ਸੈੱਲ ਹੌਲੀ ਚੱਲਦਾ ਤੇ ਵਧੀਆ ਕੰਮ ਕਰਦਾ, ਇਸ ਲਈ 28.7 kW ਦੇ ਸੂਰਜੀ ਪੈਨਲ ਕਾਫ਼ੀ ਨੇ, 31.2 kW ਨਹੀਂ। ਪੱਖੇ ਤੇ ਕਨਵਰਟਰ 10 % ਬਿਜਲੀ ਖਾਣ ਤਾਂ 30.7 kW।",
+                "Simscape ਦਾ ਨਕਸ਼ਾ: ਬਿਜਲੀ ਬਣਾਉਣ ਵਾਲਾ ਸੈੱਲ, ਕਨਵਰਟਰ ਤੇ ਪਿੰਡ ਦੀ ਬਿਜਲੀ",
+                "ਗ੍ਰਾਫ਼: ਇੱਕ ਕਿਲੋ ਹਾਈਡ੍ਰੋਜਨ ਤੋਂ ਕਿੰਨੀ ਬਿਜਲੀ, ਤੇ ਪੈਨਲਾਂ ਤੇ ਮਸ਼ੀਨਾਂ ਦੇ ਸਭ ਤੋਂ ਚੰਗੇ ਸਾਈਜ਼",
+                ["ਬਿਜਲੀ ਬਣਾਉਣ ਵਾਲਾ ਸੈੱਲ", "ਆਪਣਾ ਬਣਾਇਆ ਕਨਵਰਟਰ", "Python ਤੇ GAMS ’ਚ ਵੀ ਵਰਤਿਆ", "ਪੂਰੇ ਇੱਕ ਦਿਨ ਦਾ ਹਿਸਾਬ"],
+            ),
+            "electrolyzer-waste-heat-district-energy": (
+                "ਬਚੀ ਗਰਮੀ ਨਾਲ ਘਰ ਗਰਮ",
+                "ਕੀ ਵੱਡੀ ਟੈਂਕੀ ਹਮੇਸ਼ਾ ਚੰਗੀ? ਨਹੀਂ। ਲਗਭਗ 20 m³ ਸਭ ਤੋਂ ਚੰਗੀ ਆ, ਚਾਰ ਘੰਟਿਆਂ ਦਾ ਖ਼ਰਚਾ 962 EUR। 100 m³ ਨਾਲ 973 EUR, ਕਿਉਂਕਿ ਪਾਣੀ ਸਿਰਫ਼ ਕੋਸਾ ਹੁੰਦਾ।",
+                "Simscape ਦਾ ਨਕਸ਼ਾ: ਮਸ਼ੀਨ ਦੀ ਬਚੀ ਗਰਮੀ, ਹੀਟ ਪੰਪ, ਪਾਣੀ ਦੀ ਟੈਂਕੀ ਤੇ ਘਰ",
+                "ਗ੍ਰਾਫ਼: ਚਾਰ ਘੰਟਿਆਂ ’ਚ ਟੈਂਕੀ ਦੀ ਗਰਮੀ, ਤੇ ਵੱਖ ਵੱਖ ਟੈਂਕੀਆਂ ਦਾ ਖ਼ਰਚਾ",
+                ["ਦੋ ਆਪਣੇ ਬਣਾਏ ਪੁਰਜ਼ੇ", "ਗਰਮੀ ਦਾ ਪੂਰਾ ਚੱਕਰ", "ਗਰਮੀ ਮੁਤਾਬਕ ਬਦਲਦਾ ਹੀਟ ਪੰਪ", "ਅੱਠ ਟੈਂਕੀਆਂ ਦੀ ਪਰਖ"],
             ),
         },
     },

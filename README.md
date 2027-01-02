@@ -105,6 +105,24 @@ More: [VS Code browser editor](https://github.dev/errajat060/energy-modelling-pr
 | **Software practice** | Git, automated tests on GitHub, the same answer compared between programs | [what was checked](CHECKS.md) |
 | **Explaining** | short papers in LaTeX, lessons for beginners, Excel calculators, interactive pages | [lesson](https://github.com/errajat060/electrolyzer-day-ahead-market-2025/blob/main/LESSON.md), [interactive page](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) |
 
+## Why I solve one question in several programs
+
+A mistake in one program shows up when another one gives a different number. Each program also has a job that it does best.
+
+| Program | What it is good for | Solvers that ran |
+|---|---|---|
+| [Python](https://github.com/errajat060/electrolyzer-day-ahead-market-2025) | Reads the data, draws the charts and solves the model with free solvers. Anybody can run it again. | SciPy, HiGHS |
+| [GAMS](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany) | Writes large cost problems almost like on paper. The same model goes to another solver by changing one word. | CPLEX, HiGHS, CBC, SoPlex, CONOPT, IPOPT, SCIP |
+| [MATLAB](https://github.com/errajat060/town-heat-from-cheap-power) | Strong with matrices and with equations that change over time, such as heating up or filling a tank. | linprog, ode45, ode15s, fzero |
+| [Simulink](https://github.com/errajat060/alkaline-electrolysis-plant-balance/tree/HEAD/simscape) | Shows how a controller reacts: signals, limits and delays, drawn as blocks. | ode15s, ode23t |
+| [Simscape](https://github.com/errajat060/pem-electrolyzer-model/tree/HEAD/simscape) | Connects real parts, such as pipes, heat and cables. The program sets up the equations between them. | ode15s, ode23t |
+
+Agreement checks the calculation. It does not prove that a real plant behaves like the model.
+
+## Calculate your own plant
+
+Enter the size, power price and investment of an electrolyzer: [English](https://errajat060.github.io/energy-modelling-projects/plant/), [Deutsch](https://errajat060.github.io/energy-modelling-projects/plant/de/), [Italiano](https://errajat060.github.io/energy-modelling-projects/plant/it/), [ਪੰਜਾਬੀ](https://errajat060.github.io/energy-modelling-projects/plant/pa/). It is the model of the study [electrolyzer-day-ahead-market-2025](https://github.com/errajat060/electrolyzer-day-ahead-market-2025), and a test compares both.
+
 ## How I work
 
 - **More than one program:** the five independent studies are solved in Python, MATLAB and GAMS, and the answers are compared.
@@ -145,7 +163,7 @@ These offices did not check or approve my work.
 | [US Department of Energy](https://www.energy.gov/node/4827231) | Targets for hot electrolyzer stacks |
 | [IPCC, United Nations](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | CO₂ from coal and gas: 94.6 and 56.1 t/TJ |
 
-## Five questions behind public hydrogen projects
+## Questions about wind storage, stack wear and a long pipeline
 
 Companies in Germany and Italy are planning electrolyzers, steel plants and pipelines. I took one question from each project and answered it with a small model of my own. I have no affiliation with these companies, and they have not endorsed this work. Working paper, not peer reviewed.
 
@@ -171,7 +189,7 @@ My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 
 
 </details>
 
-## Five more questions behind public projects
+## Questions about factories, test loops and late pipelines
 
 This is the second set of questions from projects in Germany and Italy: heat and power for a factory, hydrogen for chemistry and biofuels, a test loop and the risk in building a pipeline. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
 
@@ -404,7 +422,7 @@ My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 
 
 </details>
 
-## Five new hydrogen dispatch sites
+## Five hydrogen sites, planned hour by hour
 
 P26 to P30, Germany and Italy. Five small linear programs. Each one schedules an electrolyzer with a hydrogen store over 24 hours, so that a fixed daily demand is met at the lowest electricity cost. Three sites are in Germany and two in Italy. Synthetic illustrative inputs, not measured market data.
 

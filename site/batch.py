@@ -32,7 +32,7 @@ def num(v, code, d=2):
 # Everything that changes with the language. The numbers are the same in all four.
 T = {
     "en": {
-        "h": "Five new hydrogen dispatch sites", "sub": "P26 to P30, Germany and Italy",
+        "h": "Five hydrogen sites, planned hour by hour", "sub": "P26 to P30, Germany and Italy",
         "intro": "Five small linear programs. Each one schedules an electrolyzer with a hydrogen store over 24 hours, so that a fixed daily demand is met at the lowest electricity cost. Three sites are in Germany and two in Italy.",
         "syn": "Synthetic illustrative inputs, not measured market data.", "wp": "Working paper, not peer reviewed",
         "site": "Site", "cost": "Electricity cost (EUR/kg H₂)", "flh": "Full-load hours per day", "unit": "Power only, without plant, grid fees and taxes.",

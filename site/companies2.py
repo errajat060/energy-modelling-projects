@@ -37,7 +37,7 @@ N = {
 
 T = {
     "en": {
-        "h": "Five more questions behind public projects", "title": "C06 to C10: five more questions behind public projects",
+        "h": "Questions about factories, test loops and late pipelines", "title": "C06 to C10: five more questions behind public projects",
         "intro": "This is the second set of questions from projects in Germany and Italy: heat and power for a factory, hydrogen for chemistry and biofuels, a test loop and the risk in building a pipeline. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work.",
         "desc": "Five independent small models: a hydrogen-ready heat and power plant, three ways to make hydrogen, a test loop with a tank, hydrogen for a biorefinery, and delays in a pipeline project.",
         "C06": ("A factory plant that could burn hydrogen", "E.ON and a cardboard factory in Neuss started a plant with 22 MW of power and 59 MW of heat in 2025. It runs on natural gas and can take 10 % hydrogen. When should such a plant run, and how much CO₂ do 10 % save?",
@@ -60,7 +60,7 @@ T = {
         "s": ["Power prices: Bundesnetzagentur, SMARD.de", "Plant in Neuss: gasworld", "22 and 59 MW: Bayern Innovativ", "54 MW in Ludwigshafen: BASF", "Methane pyrolysis: BASF", "Pyrolysis with plasma: Argonne National Laboratory", "CO₂ of German power: Umweltbundesamt", "Loop in Bamberg: pv magazine", "Livorno: Eni", "Hydrogen demand: Ecofining data sheet", "Pipelines under the sea: gasworld", "Cost overruns: Rui et al. (2017)"],
     },
     "de": {
-        "h": "Fünf weitere Fragen hinter öffentlichen Projekten", "title": "C06 bis C10: fünf weitere Fragen hinter öffentlichen Projekten",
+        "h": "Fragen zu Fabriken, Testkreisen und verspäteten Pipelines", "title": "C06 bis C10: fünf weitere Fragen hinter öffentlichen Projekten",
         "intro": "Das ist die zweite Reihe mit Fragen aus Projekten in Deutschland und Italien: Strom und Wärme für eine Fabrik, Wasserstoff für Chemie und Biokraftstoffe, ein Testkreislauf und das Risiko beim Bau einer Leitung. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft.",
         "desc": "Fünf unabhängige kleine Modelle: ein wasserstofffähiges Heizkraftwerk, drei Wege zu Wasserstoff, ein Testkreislauf mit Tank, Wasserstoff für eine Bioraffinerie und Verzögerungen beim Leitungsbau.",
         "C06": ("Ein Fabrikkraftwerk, das Wasserstoff verbrennen könnte", "E.ON und eine Kartonfabrik in Neuss haben 2025 eine Anlage mit 22 MW Strom und 59 MW Wärme gestartet. Sie läuft mit Erdgas und verträgt 10 % Wasserstoff. Wann sollte so eine Anlage laufen, und wie viel CO₂ sparen 10 %?",
@@ -83,7 +83,7 @@ T = {
         "s": ["Strompreise: Bundesnetzagentur, SMARD.de", "Anlage in Neuss: gasworld", "22 und 59 MW: Bayern Innovativ", "54 MW in Ludwigshafen: BASF", "Methanpyrolyse: BASF", "Pyrolyse mit Plasma: Argonne National Laboratory", "CO₂ des deutschen Stroms: Umweltbundesamt", "Kreislauf in Bamberg: pv magazine", "Livorno: Eni", "Wasserstoffbedarf: Ecofining-Datenblatt", "Leitungen unter dem Meer: gasworld", "Kostensteigerungen: Rui et al. (2017)"],
     },
     "it": {
-        "h": "Altre cinque domande dietro progetti pubblici", "title": "C06–C10: altre cinque domande dietro progetti pubblici",
+        "h": "Domande su fabbriche, circuiti di prova e gasdotti in ritardo", "title": "C06–C10: altre cinque domande dietro progetti pubblici",
         "intro": "È la seconda serie di domande da progetti in Germania e in Italia: elettricità e calore per una fabbrica, idrogeno per la chimica e i biocarburanti, un circuito di prova e il rischio nella costruzione di una condotta. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro.",
         "desc": "Cinque piccoli modelli indipendenti: un impianto di cogenerazione pronto per l’idrogeno, tre modi di produrre idrogeno, un circuito di prova con serbatoio, idrogeno per una bioraffineria e ritardi nella costruzione di una condotta.",
         "C06": ("Una centrale di fabbrica che potrebbe bruciare idrogeno", "Nel 2025 E.ON e una cartiera di Neuss hanno avviato un impianto da 22 MW di elettricità e 59 MW di calore. Funziona a gas naturale e accetta il 10 % di idrogeno. Quando conviene farlo funzionare, e quanta CO₂ fa risparmiare il 10 %?",
@@ -106,7 +106,7 @@ T = {
         "s": ["Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de", "Impianto di Neuss: gasworld", "22 e 59 MW: Bayern Innovativ", "54 MW a Ludwigshafen: BASF", "Pirolisi del metano: BASF", "Pirolisi al plasma: Argonne National Laboratory", "CO₂ dell’elettricità tedesca: Umweltbundesamt", "Circuito di Bamberga: pv magazine", "Livorno: Eni", "Fabbisogno di idrogeno: scheda Ecofining", "Condotte sotto il mare: gasworld", "Aumenti di costo: Rui et al. (2017)"],
     },
     "pa": {
-        "h": "ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ", "title": "C06 ਤੋਂ C10: ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ",
+        "h": "ਫ਼ੈਕਟਰੀਆਂ, ਪਰਖ ਵਾਲੇ ਚੱਕਰ ਤੇ ਲੇਟ ਹੋਈ ਪਾਈਪ ਬਾਰੇ ਸਵਾਲ", "title": "C06 ਤੋਂ C10: ਵੱਡੀਆਂ ਕੰਪਨੀਆਂ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ",
         "intro": "ਜਰਮਨੀ ਤੇ ਇਟਲੀ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ: ਫ਼ੈਕਟਰੀ ਲਈ ਬਿਜਲੀ ਤੇ ਗਰਮੀ, ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਦੇ ਤਰੀਕੇ, ਟੈਂਕੀ, ਤੇਲ ਦੀ ਫ਼ੈਕਟਰੀ ਤੇ ਪਾਈਪ ਬਣਾਉਣ ’ਚ ਦੇਰੀ। ਜਵਾਬ ਮੈਂ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲਾਂ ਨਾਲ ਕੱਢੇ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ।",
         "desc": "ਪੰਜ ਛੋਟੇ ਮਾਡਲ: ਫ਼ੈਕਟਰੀ ਦਾ ਬਿਜਲੀ ਘਰ, ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਦੇ ਤਿੰਨ ਤਰੀਕੇ, ਟੈਂਕੀ ਵਾਲਾ ਚੱਕਰ, ਤੇਲ ਦੀ ਫ਼ੈਕਟਰੀ ਲਈ ਹਾਈਡ੍ਰੋਜਨ ਤੇ ਪਾਈਪ ਬਣਾਉਣ ’ਚ ਦੇਰੀ।",
         "C06": ("ਫ਼ੈਕਟਰੀ ਦਾ ਬਿਜਲੀ ਘਰ ਜਿਹੜਾ ਹਾਈਡ੍ਰੋਜਨ ਵੀ ਬਾਲ ਸਕੇ", "E.ON ਕੰਪਨੀ ਤੇ Neuss ਸ਼ਹਿਰ ਦੀ ਗੱਤੇ ਦੀ ਫ਼ੈਕਟਰੀ ਨੇ 2025 ’ਚ ਬਿਜਲੀ ਘਰ ਚਲਾਇਆ: 22 MW ਬਿਜਲੀ ਤੇ 59 MW ਗਰਮੀ। ਇਹ ਗੈਸ ਨਾਲ ਚੱਲਦਾ ਤੇ 10 % ਹਾਈਡ੍ਰੋਜਨ ਵੀ ਰਲਾ ਸਕਦੇ ਆ। ਇਹ ਕਦੋਂ ਚੱਲੇ, ਤੇ 10 % ਨਾਲ ਕਿੰਨੀ CO₂ ਬਚੇ?",

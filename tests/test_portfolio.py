@@ -587,7 +587,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_credibility_section_explains_what_is_and_is_not_verified(self):
         page = build.build()
-        self.assertIn("Credibility, with evidence", page)
+        self.assertIn("Sources, tests and papers", page)
         self.assertIn("not peer reviewed", page)
         self.assertIn("Test runs for all 14 projects", page)
 

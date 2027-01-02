@@ -19,6 +19,8 @@ from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
 from languages import DE, IT, LANGUAGES, OFFICIAL_EN, alternates, flag, flags, official_links, readme, short_page, signs, switch, symbols
 from studies import STUDIES, TOOLS as STUDY_TOOLS
+import plant
+import programs
 import simscape
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
@@ -192,7 +194,8 @@ ICON["industry"] = '<path d="M3 21V9.500l5.500 3.500V9.500L14 13V4.500c0-.8.7-1.
 ICON["hub"] = '<path d="M7 4.2v15.6c0 .9 1 1.5 1.8 1l12-7.8c.7-.5.7-1.5 0-2l-12-7.8C8 2.7 7 3.300 7 4.2Z"/>'
 ICON["months"] = '<path d="M4 6.500h9.200a3.200 3.200 0 0 1 6.100 0H21v3h-1.700a3.200 3.200 0 0 1-6.100 0H4ZM4 14.500h1.700a3.200 3.200 0 0 1 6.100 0H21v3h-9.200a3.200 3.200 0 0 1-6.100 0H4Z"/>'
 ICON["guess"] = '<path d="M6 2.500a3.500 3.500 0 0 1 1.300 6.750V12h9.400a3.300 3.300 0 0 1 1.300 6.340V19a2 2 0 1 1-2.600-1.900V14.600H8a3.300 3.300 0 0 1-3.300-3.300V9.250A3.500 3.500 0 0 1 6 2.500Z"/>'
-TOOL_LINKS = [("hub", "Interactive hub", "hub/"), ("months", "Run your own plant", "#mine"), ("guess", "Follow the hydrogen", "#guess")]
+ICON["plant"] = '<path d="M6 2.500h12A2.500 2.500 0 0 1 20.500 5v14a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 19V5A2.500 2.500 0 0 1 6 2.500Zm1 3.500v4h10V6Zm0 7v2h2.500v-2Zm3.750 0v2h2.500v-2ZM14.500 13v5H17v-5ZM7 16.500V18h2.500v-1.500Zm3.750 0V18h2.500v-1.500Z"/>'
+TOOL_LINKS = [("hub", "Interactive hub", "hub/"), ("plant", "Calculate your plant", "plant/"), ("months", "Choose your hours", "#mine"), ("guess", "Follow the hydrogen", "#guess")]
 
 
 def icon(paths, size):
@@ -856,9 +859,11 @@ def build():
                        "@TOPICS": topics.counters(entries(), "en"), "@SUMTOPIC": topics.total(entries(), "en"), "@BATCH": companies.overview("en", "") + companies2.overview("en", "") + companies3.overview("en", "") + companies4.overview("en", "") + companies5.overview("en", "") + companies6.overview("en", "") + companies7.overview("en", "") + companies8.overview("en", "") + thermo.overview("en", "") + germany.overview("en", "") + batch.overview("en", ""),
                        "@UPDATED": last_change(),
                        "@JSONLD": json_ld(),
+                       "@PLANTBAND": plant.band("en", ""),
                        "@PRICES": json.dumps(prices(), separators=(",", ":"))}.items():
         page = page.replace(key, value)
     page = simscape.add(page, "en", '<section class="wrap split" id="skills">')
+    page = page.replace('<section class="wrap" id="simscape">', programs.section("en") + '\n<section class="wrap" id="simscape">', 1)
     page = count_words(page)
     return space.home(page).replace(" %", "\u00a0%")
 
@@ -953,7 +958,7 @@ def protect(page):
 
 def write_batch_pages(docs, shell, parents):
     """One page per project P26 to P30, the paper and the studies P31 to P35, TC-01 to TC-04 and C01 to C40, in four languages, in the shell of the short pages."""
-    for slug, code, title, desc, main in batch.pages() + germany.pages() + thermo.pages() + companies.pages() + companies2.pages() + companies3.pages() + companies4.pages() + companies5.pages() + companies6.pages() + companies7.pages() + companies8.pages():
+    for slug, code, title, desc, main in batch.pages() + germany.pages() + thermo.pages() + companies.pages() + companies2.pages() + companies3.pages() + companies4.pages() + companies5.pages() + companies6.pages() + companies7.pages() + companies8.pages() + plant.pages():
         base = "../" if code == "en" else "../../"
         path = batch.url(slug, code, "")
         words = {"de": LANGUAGES[0], "it": LANGUAGES[1], "pa": PA}.get(code)
@@ -963,11 +968,13 @@ def write_batch_pages(docs, shell, parents):
         page = src[:src.index('<main id="main">')] + '<main id="main">' + main(code, base) + "</main>" + src[src.index('<footer class="w">'):src.index("</script>", src.index("</footer>")) + 9] + "</body></html>"
         page = page.replace("@URL@@CODE@/", "@URL@" + path).replace("@ALT@", batch.alternates(slug)).replace("@SWITCH@", batch.switch_for(slug, code)).replace("../fonts", base + "fonts")
         t = {"code": code, "locale": {"en": "en_GB", "de": "de_DE", "it": "it_IT", "pa": "pa_IN"}[code], "title": title, "desc": desc,
-             "skip": batch.T[code]["skip"], "langs": batch.T[code]["langs"], "contact": batch.T[code]["contact"], "note": batch.T[code]["note"]}
+             "skip": batch.T[code]["skip"], "langs": batch.T[code]["langs"], "contact": batch.T[code]["contact"], "note": plant.T[code]["foot"] if slug == plant.SLUG else batch.T[code]["note"]}
         for k, v in t.items():
             page = page.replace("@T_" + k.upper() + "@", html.escape(v))
         page = page.replace("@CODE@", code).replace("@LOCALE@", t["locale"]).replace("@URL@", "https://errajat060.github.io/energy-modelling-projects/").replace("@ICON@", SITE_ICON)
         page = page.replace("@CONTACTS@", "".join(f'<a href="{c[2]}">{c[1]}</a>' for c in CONTACT))
+        if slug == plant.SLUG:
+            page = page.replace("</body>", f"<script>{plant.script(code, plant.market())}</script></body>", 1)
         out = docs / batch.url(slug, code, "")
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(protect(page), encoding="utf-8")
@@ -997,14 +1004,14 @@ if __name__ == "__main__":
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
         text = space.language(short_page(words, with_bar(parents if words["code"] == "pa" else shell.replace("@LISTEN@", listen_button(words["code"])).replace("@READER@", reader(words["code"])).replace("@NEWYEAR@", new_year(words["code"])).replace("@HERO@", hero({p[3]: p[4] for p in PROJECTS}, words["code"]) + start(words["code"])), words["code"], "../", True), (HERE / "template.html").read_text(encoding="utf-8"), PROJECTS, prices(), [c[1:] for c in CONTACT], entries(words["code"])), words["code"])
-        if words["code"] in simscape.WORDS:
-            text = simscape.add(text, words["code"], '<section id="checks">', "../")
+        text = simscape.add(text, words["code"], '<section id="checks">', "../")
+        text = text.replace('<section id="simscape">', programs.section(words["code"]) + '\n<section id="simscape">', 1).replace("@PLANTBAND@", plant.band(words["code"], "../"))
         short.write_text(protect(text), encoding="utf-8")
         (HERE.parent / f"README.{words['code']}.md").write_text(with_repositories(readme(words, PROJECTS, entries(words["code"])), words["code"]), encoding="utf-8")
     main_readme = HERE.parent / "README.md"
     main_readme.write_text(with_repositories(main_readme.read_text(encoding="utf-8"), "en"), encoding="utf-8")
     write_batch_pages(out.parent, shell, parents)
-    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3, companies4, companies5, companies6, companies7, companies8) for c in batch.CODES)))
+    urls = "".join(f"<url><loc>{WEB}energy-modelling-projects/{path}</loc><lastmod>{max(v["updated"] for v in GITHUB.values())}</lastmod></url>\n" for path in ("", "hub/", "cv/", "cv/de/", "cv/it/", "cv/pa/", *(w["code"] + "/" for w in LANGUAGES), *batch.all_paths(), *(plant.url(c, "") for c in plant.CODES), *(batch.url(s.SLUG, c, "") for s in (germany, thermo, companies, companies2, companies3, companies4, companies5, companies6, companies7, companies8) for c in batch.CODES)))
     (out.parent / "badge.svg").write_text(badge(), encoding="utf-8")
     (out.parent / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     (out.parent / "scenes").mkdir(exist_ok=True)
