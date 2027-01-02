@@ -89,14 +89,14 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 
 ## C16 to C20: questions about hydrogen storage, pipelines and turbines
 
-1 January 2027, see [studies/c16-c20](studies/c16-c20). 21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. MATLAB has not been run yet, so it is not counted as passed.
+1 January 2027, MATLAB and GAMS again on 2 January 2027, see [studies/c16-c20](studies/c16-c20). 29 comparisons, 29 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. I also ran the models in MATLAB.
 
 | Program | Comparisons | Passed |
 |---|---|---|
 | GAMS CPLEX | 6 | 6 |
 | GAMS HIGHS | 5 | 5 |
 | GNU Octave | 8 | 8 |
-| MATLAB | – | – |
+| MATLAB | 8 | 8 |
 | Python, by stretches | 1 | 1 |
 | Python, by hand | 1 | 1 |
 

@@ -194,7 +194,7 @@ This is the fourth set of questions from projects in Germany and Italy: a salt c
 <details>
 <summary>How it was checked</summary>
 
-21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. MATLAB has not been run yet, so it is not counted as passed.
+29 comparisons, 29 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. I also ran the models in MATLAB.
 
 </details>
 

@@ -168,7 +168,7 @@ Das ist die vierte Reihe mit Fragen aus Projekten in Deutschland und Italien: ei
 <details>
 <summary>Wie geprüft wurde</summary>
 
-21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, GNU Octave und mit einer anderen Methode in Python ein zweites Mal gerechnet. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+29 Vergleiche, 29 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, GNU Octave und mit einer anderen Methode in Python ein zweites Mal gerechnet. Ich habe die Modelle auch in MATLAB gerechnet.
 
 </details>
 

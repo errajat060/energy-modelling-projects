@@ -168,7 +168,7 @@ Il mio codice e il mio testo: licenza MIT. Prezzi e produzione di elettricità: 
 <details>
 <summary>Come è stato verificato</summary>
 
-21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, GNU Octave e con un altro metodo in Python. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+29 confronti, 29 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, GNU Octave e con un altro metodo in Python. Ho calcolato i modelli anche in MATLAB.
 
 </details>
 

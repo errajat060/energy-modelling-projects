@@ -171,10 +171,76 @@
   "result": "PASS"
  },
  {
-  "study": "all",
+  "study": "C16",
   "program": "MATLAB",
-  "what": "not run yet, start scripts/matlab_checks.m in MATLAB",
-  "result": "SKIP"
+  "what": "EUR/kg for power without a store",
+  "value": 4.823383253,
+  "python": 4.823383253424658,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C17",
+  "program": "MATLAB",
+  "what": "GW that must be booked in 2040",
+  "value": 77.889807072,
+  "python": 77.88980707167354,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C17",
+  "program": "MATLAB",
+  "what": "fee if the bookings come five years late",
+  "value": 28.779486931,
+  "python": 28.779486931076743,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C18",
+  "program": "MATLAB",
+  "what": "share covered by 200 MW of wind power",
+  "value": 0.620042653,
+  "python": 0.620042653376119,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C18",
+  "program": "MATLAB",
+  "what": "EUR/MWh of surplus with the best boiler",
+  "value": 80.761697272,
+  "python": 80.7616972719273,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C19",
+  "program": "MATLAB",
+  "what": "fewest homes for 20 % hydrogen",
+  "value": 5780.0,
+  "python": 5780,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C20",
+  "program": "MATLAB",
+  "what": "EUR earned in 2025 with natural gas",
+  "value": 130779065.89166756,
+  "python": 130779065.89166756,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "study": "C20",
+  "program": "MATLAB",
+  "what": "EUR earned in 2025 with 50 % hydrogen",
+  "value": 51327139.86851089,
+  "python": 51327139.86851089,
+  "tolerance": 1e-08,
+  "result": "PASS"
  },
  {
   "study": "C19",

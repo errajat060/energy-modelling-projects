@@ -7,8 +7,8 @@ import sys
 
 from build_company_batch1 import build
 
-REFS = {"C16": ("Uniper, storage in Krummhoern", "DE", "Python, HiGHS, GAMS, GNU Octave"), "C17": ("GASCADE, German hydrogen core network", "DE", "Python, GAMS, GNU Octave"), "C18": ("Covestro, contract for offshore wind power", "DE", "Python, GAMS, GNU Octave"),
-        "C19": ("Italgas, Sestu", "IT", "Python, GAMS, GNU Octave"), "C20": ("Ansaldo Energia, Genoa", "IT", "Python, GAMS, GNU Octave")}
+REFS = {"C16": ("Uniper, storage in Krummhoern", "DE", "Python, HiGHS, GAMS, GNU Octave, MATLAB"), "C17": ("GASCADE, German hydrogen core network", "DE", "Python, GAMS, GNU Octave, MATLAB"), "C18": ("Covestro, contract for offshore wind power", "DE", "Python, GAMS, GNU Octave, MATLAB"),
+        "C19": ("Italgas, Sestu", "IT", "Python, GAMS, GNU Octave, MATLAB"), "C20": ("Ansaldo Energia, Genoa", "IT", "Python, GAMS, GNU Octave, MATLAB")}
 LICENCE = "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com"
 
 if __name__ == "__main__":
