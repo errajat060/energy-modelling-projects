@@ -21,13 +21,14 @@ MODELS = [
     ("compressed-hydrogen-bunkering", "figures/simscape_model.png", "figures/steel_wall.png"),
     ("metal-hydride-tank-heat-transfer", "figures/simscape_model.png", "figures/warm_water.png"),
     ("solar-hydrogen-microgrid-sizing", "figures/simscape_model.png", "figures/part_load.png"),
+    ("electrolyzer-waste-heat-district-energy", "figures/simscape_model.png", "figures/tank.png"),
 ]
 WIDTH = 1400
 
 WORDS = {
     "en": {
         "h": "Simulink and Simscape models",
-        "p": "Two electrolyzer plants, two hydrogen tanks and a fuel cell as physical networks. Blue lines are electric, orange lines carry heat and purple lines carry hydrogen gas.",
+        "p": "Two electrolyzer plants, two hydrogen tanks, a fuel cell and a heat tank as physical networks. Blue lines are electric, orange lines carry heat and purple lines carry hydrogen gas.",
         "zoom": "Open the large picture",
         "skills": "Skills used",
         "open": "Open the model",
@@ -94,11 +95,23 @@ WORDS = {
                     "One day of operation",
                 ],
             ),
+            "electrolyzer-waste-heat-district-energy": (
+                "Waste heat with a heat tank",
+                "Is a bigger tank always better? No. About 20 m³ is best, with 962 EUR for the four hours. With 100 m³ it is 973 EUR, because the water only gets lukewarm.",
+                "Simscape diagram: waste heat of an electrolyzer, heat pump, water tank with heat loss, and homes",
+                "Chart: temperature of the tank over four hours, and the cost for different tank sizes",
+                [
+                    "Two own components in the Simscape language",
+                    "Heat network with storage and loss",
+                    "Heat pump that depends on temperature",
+                    "Eight tank sizes by script",
+                ],
+            ),
         },
     },
     "de": {
         "h": "Modelle in Simulink und Simscape",
-        "p": "Zwei Elektrolyseanlagen, zwei Wasserstoffspeicher und eine Brennstoffzelle als physikalische Netze. Blaue Linien sind elektrisch, orange Linien führen Wärme und violette Linien führen Wasserstoff.",
+        "p": "Zwei Elektrolyseanlagen, zwei Wasserstoffspeicher, eine Brennstoffzelle und ein Wärmespeicher als physikalische Netze. Blaue Linien sind elektrisch, orange Linien führen Wärme und violette Linien führen Wasserstoff.",
         "zoom": "Großes Bild öffnen",
         "skills": "Gezeigte Kenntnisse",
         "open": "Modell öffnen",
@@ -163,6 +176,18 @@ WORDS = {
                     "Eigene Komponente für den Wandler",
                     "Kennlinie in Python und GAMS genutzt",
                     "Ein Tag im Betrieb",
+                ],
+            ),
+            "electrolyzer-waste-heat-district-energy": (
+                "Abwärme mit Wärmespeicher",
+                "Ist ein größerer Speicher immer besser? Nein. Am besten sind etwa 20 m³, mit 962 EUR für die vier Stunden. Mit 100 m³ sind es 973 EUR, weil das Wasser nur lauwarm wird.",
+                "Simscape-Schema: Abwärme eines Elektrolyseurs, Wärmepumpe, Wasserspeicher mit Wärmeverlust und Wohnungen",
+                "Diagramm: Temperatur des Speichers über vier Stunden, und die Kosten für verschiedene Größen",
+                [
+                    "Zwei eigene Komponenten in der Simscape-Sprache",
+                    "Wärmenetz mit Speicher und Verlust",
+                    "Wärmepumpe, die von der Temperatur abhängt",
+                    "Acht Speichergrößen per Skript",
                 ],
             ),
         },

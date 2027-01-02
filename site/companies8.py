@@ -35,11 +35,13 @@ SOURCES = (
 )
 RELATED = {"C36": (companies, "C01"), "C37": (germany, "P34"), "C38": (companies4, "C18"), "C39": (companies6, "C28"), "C40": (companies5, "C21")}
 c36, c37, c38, c39, c40 = (R[i] for i in IDS)
+MORE = json.loads((DATA / "follow_up.json").read_text(encoding="utf-8"))   # later results from the repositories of C36 and C37
 ONE_B, EIGHT = c36["blocks"]["1"], c36["blocks"]["8"]
 FIVE = c37["5.0"]
 N = {
     "t1": (ONE_B["t"], 0), "t8": (EIGHT["t"], 0), "s1": (ONE_B["stopped"], 0), "s8": (EIGHT["stopped"], 0), "r8": (c36["repair"]["8"] * 100, 0),
     "best": (FIVE["best"], 2), "less": (FIVE["less"], 0), "more": (FIVE["more"], 0), "free": (FIVE["free"] * 100, 0), "b4": (c37["4.0"]["best"], 2), "b6": (c37["6.0"]["best"], 2),
+    "l1": (MORE["start_loss"]["1"] * 100, 1), "l8": (MORE["start_loss"]["8"] * 100, 1), "pem": (MORE["warm"]["PEM"], 2), "alk": (MORE["warm"]["alkaline"], 2),
     "month": (c38["month"], 0), "hour": (c38["hour"], 0), "same": (c38["t_same"], 0), "calm": (c38["calm"], 0),
     "kmn": (c39["km"]["new"], 0), "kmo": (c39["km"]["old"], 0), "kmb": (c39["km"]["big_new"], 0), "gas": (c39["gas_kwh"], 1), "share": (c39["share"] * 100, 0), "tl": (c39["trucks"]["liquid"], 0), "tn": (c39["trucks"]["new"], 0), "to": (c39["trucks"]["old"], 0),
     "cheap": (c40["cheaper"], 2), "extra": (c40["extra"], 2), "oxy": (c40["oxygen_eur"], 2), "oxt": (c40["oxygen_t"], 0), "okwh": (c40["saved_kwh"], 1), "ten": (c40["ten"], 0), "fair": (c40["fair"], 0),
@@ -54,16 +56,16 @@ T = {
         "C36": (
             "One large block or many small ones",
             "EWE is building an electrolyzer plant in Emden that takes about 320 MW. If a plant of this size follows the wind, what changes if it has many small blocks instead of one large one?",
-            "It stands still less often. Eight blocks make {t8} t per year, one block {t1} t. One large block must stop in {s1} hours, because the wind gives less than its lowest load. Eight blocks stop in {s8} hours. If one of the eight is broken all year, only {r8} % of the hydrogen is lost, because the plant is rarely full.",
+            "It stands still less often. Eight blocks make {t8} t per year, one block {t1} t. One large block must stop in {s1} hours, because the wind gives less than its lowest load. Eight blocks stop in {s8} hours. If one of the eight is broken all year, only {r8} % of the hydrogen is lost, because the plant is rarely full. A cold start makes the difference larger: if it takes 50 minutes, one block loses {l1} % of its hydrogen and eight blocks only {l8} %.",
             "Hours per year without hydrogen. Grey: one large block",
-            "The plant gets power only from wind farms with 500 MW near the coast. Every block needs at least 25 % of its full load. The wind comes from one place near Papenburg in 2025, so it is less steady than many wind farms together. The time to start and the wear from stops are left out. I do not know how many blocks the real plant has or how it gets its power.",
+            "The plant gets power only from wind farms with 500 MW near the coast. Every block needs at least 25 % of its full load. The wind comes from one place near Papenburg in 2025, so it is less steady than many wind farms together. The first numbers leave out the time to start. The wear from stops is missing in all of them. I do not know how many blocks the real plant has or how it gets its power.",
         ),
         "C37": (
             "What a reserve for the grid costs",
             "Shell is building an electrolyzer with 100 MW at its Rheinland site. Such a plant can help the power grid by using less or more power on call. What must the grid pay at least, so that the plant does not lose money by waiting?",
-            "Very little, if the plant may choose. It then loses {best} EUR per MW and hour on average, and nothing at all in {free} % of the four-hour blocks. When power is cheap, it runs and can promise to use less. When power is dear, it stands still and can promise to use more. If it always had to promise the same, it would lose {less} EUR for less or {more} EUR for more.",
+            "Very little, if the plant may choose. It then loses {best} EUR per MW and hour on average, and nothing at all in {free} % of the four-hour blocks. When power is cheap, it runs and can promise to use less. When power is dear, it stands still and can promise to use more. If it always had to promise the same, it would lose {less} EUR for less or {more} EUR for more. But a cold plant starts too slowly for any reserve. If it stays warm at its lowest load, free choice costs {pem} EUR for a PEM plant and {alk} EUR for an alkaline plant.",
             "EUR per MW and hour. Grey: always the same promise",
-            "The refinery pays 5 EUR/kg for hydrogen, and power costs the market price of 2025 without fees. With 4 or 6 EUR/kg, the loss is {b4} or {b6} EUR. In Germany, reserve is sold in blocks of four hours. The model knows all prices in advance. Starts, wear, the lowest load and the energy that is really called are left out. This is the lowest price for the plant, not what the market pays.",
+            "The refinery pays 5 EUR/kg for hydrogen, and power costs the market price of 2025 without fees. With 4 or 6 EUR/kg, the loss is {b4} or {b6} EUR. In Germany, reserve is sold in blocks of four hours. The model knows all prices in advance. The first numbers leave out the start and the lowest load. Wear and the energy that is really called are missing in all of them. This is the lowest price for the plant, not what the market pays.",
         ),
         "C38": (
             "Green by the month or by the hour",
@@ -107,16 +109,16 @@ T = {
         "C36": (
             "Ein großer Block oder viele kleine",
             "EWE baut in Emden eine Elektrolyseanlage, die etwa 320 MW aufnimmt. Was ändert sich, wenn eine Anlage dieser Größe dem Wind folgt und aus vielen kleinen Blöcken statt aus einem großen besteht?",
-            "Sie steht seltener still. Acht Blöcke erzeugen {t8} t im Jahr, ein Block {t1} t. Ein großer Block muss in {s1} Stunden anhalten, weil der Wind weniger liefert als seine kleinste Last. Acht Blöcke stehen {s8} Stunden. Fällt einer der acht das ganze Jahr aus, gehen nur {r8} % des Wasserstoffs verloren, denn die Anlage ist selten voll ausgelastet.",
+            "Sie steht seltener still. Acht Blöcke erzeugen {t8} t im Jahr, ein Block {t1} t. Ein großer Block muss in {s1} Stunden anhalten, weil der Wind weniger liefert als seine kleinste Last. Acht Blöcke stehen {s8} Stunden. Fällt einer der acht das ganze Jahr aus, gehen nur {r8} % des Wasserstoffs verloren, denn die Anlage ist selten voll ausgelastet. Ein Kaltstart macht den Unterschied größer: Dauert er 50 Minuten, verliert ein Block {l1} % seines Wasserstoffs, acht Blöcke verlieren nur {l8} %.",
             "Stunden im Jahr ohne Wasserstoff. Grau: ein großer Block",
-            "Die Anlage bekommt nur Strom aus Windparks mit 500 MW nahe der Küste. Jeder Block braucht mindestens 25 % seiner vollen Last. Der Wind stammt von einem Ort bei Papenburg aus dem Jahr 2025 und schwankt deshalb stärker als viele Windparks zusammen. Die Zeit zum Anfahren und der Verschleiß durch Stopps fehlen. Wie viele Blöcke die echte Anlage hat und woher ihr Strom kommt, weiß ich nicht.",
+            "Die Anlage bekommt nur Strom aus Windparks mit 500 MW nahe der Küste. Jeder Block braucht mindestens 25 % seiner vollen Last. Der Wind stammt von einem Ort bei Papenburg aus dem Jahr 2025 und schwankt deshalb stärker als viele Windparks zusammen. In den ersten Zahlen fehlt die Zeit zum Anfahren, in allen der Verschleiß durch Stopps. Wie viele Blöcke die echte Anlage hat und woher ihr Strom kommt, weiß ich nicht.",
         ),
         "C37": (
             "Was eine Reserve für das Netz kostet",
             "Shell baut an seinem Standort im Rheinland einen Elektrolyseur mit 100 MW. So eine Anlage kann dem Stromnetz helfen, indem sie auf Abruf weniger oder mehr Strom verbraucht. Was muss das Netz mindestens zahlen, damit die Anlage durch das Bereithalten kein Geld verliert?",
-            "Sehr wenig, wenn die Anlage wählen darf. Dann verliert sie im Mittel {best} EUR pro MW und Stunde und in {free} % der Vier-Stunden-Blöcke gar nichts. Ist Strom billig, läuft sie und kann anbieten, weniger zu verbrauchen. Ist Strom teuer, steht sie und kann anbieten, mehr zu verbrauchen. Müsste sie immer dasselbe anbieten, würde sie {less} EUR für weniger oder {more} EUR für mehr Verbrauch verlieren.",
+            "Sehr wenig, wenn die Anlage wählen darf. Dann verliert sie im Mittel {best} EUR pro MW und Stunde und in {free} % der Vier-Stunden-Blöcke gar nichts. Ist Strom billig, läuft sie und kann anbieten, weniger zu verbrauchen. Ist Strom teuer, steht sie und kann anbieten, mehr zu verbrauchen. Müsste sie immer dasselbe anbieten, würde sie {less} EUR für weniger oder {more} EUR für mehr Verbrauch verlieren. Eine kalte Anlage startet aber für jede Reserve zu langsam. Bleibt sie mit ihrer kleinsten Last warm, kostet die freie Wahl {pem} EUR bei PEM und {alk} EUR bei einer alkalischen Anlage.",
             "EUR pro MW und Stunde. Grau: immer dasselbe Angebot",
-            "Die Raffinerie zahlt 5 EUR/kg für Wasserstoff, und Strom kostet den Marktpreis von 2025 ohne Entgelte. Bei 4 oder 6 EUR/kg beträgt der Verlust {b4} oder {b6} EUR. In Deutschland wird Reserve in Blöcken von vier Stunden verkauft. Das Modell kennt alle Preise im Voraus. Starts, Verschleiß, die kleinste Last und die wirklich abgerufene Energie fehlen. Das ist der niedrigste Preis für die Anlage, nicht der Preis am Markt.",
+            "Die Raffinerie zahlt 5 EUR/kg für Wasserstoff, und Strom kostet den Marktpreis von 2025 ohne Entgelte. Bei 4 oder 6 EUR/kg beträgt der Verlust {b4} oder {b6} EUR. In Deutschland wird Reserve in Blöcken von vier Stunden verkauft. Das Modell kennt alle Preise im Voraus. In den ersten Zahlen fehlen der Start und die kleinste Last, in allen der Verschleiß und die wirklich abgerufene Energie. Das ist der niedrigste Preis für die Anlage, nicht der Preis am Markt.",
         ),
         "C38": (
             "Grün pro Monat oder pro Stunde",
@@ -160,16 +162,16 @@ T = {
         "C36": (
             "Un blocco grande o molti piccoli",
             "EWE costruisce a Emden un impianto di elettrolisi che assorbe circa 320 MW. Se un impianto di questa taglia segue il vento, che cosa cambia con molti blocchi piccoli invece di uno grande?",
-            "Resta fermo meno spesso. Otto blocchi producono {t8} t all’anno, un blocco {t1} t. Un blocco grande deve fermarsi per {s1} ore, perché il vento dà meno del suo carico minimo. Otto blocchi restano fermi {s8} ore. Se uno degli otto è guasto per tutto l’anno, si perde solo il {r8} % dell’idrogeno, perché l’impianto è di rado a pieno carico.",
+            "Resta fermo meno spesso. Otto blocchi producono {t8} t all’anno, un blocco {t1} t. Un blocco grande deve fermarsi per {s1} ore, perché il vento dà meno del suo carico minimo. Otto blocchi restano fermi {s8} ore. Se uno degli otto è guasto per tutto l’anno, si perde solo il {r8} % dell’idrogeno, perché l’impianto è di rado a pieno carico. Un avviamento a freddo aumenta la differenza: se dura 50 minuti, un blocco perde il {l1} % del suo idrogeno e otto blocchi solo il {l8} %.",
             "Ore all’anno senza idrogeno. In grigio: un blocco grande",
-            "L’impianto riceve elettricità solo da parchi eolici per 500 MW vicino alla costa. Ogni blocco ha bisogno di almeno il 25 % del suo pieno carico. Il vento è quello di un solo luogo vicino a Papenburg nel 2025, quindi è meno regolare di molti parchi insieme. Mancano il tempo di avviamento e l’usura dovuta agli arresti. Non so quanti blocchi abbia l’impianto reale né da dove venga la sua elettricità.",
+            "L’impianto riceve elettricità solo da parchi eolici per 500 MW vicino alla costa. Ogni blocco ha bisogno di almeno il 25 % del suo pieno carico. Il vento è quello di un solo luogo vicino a Papenburg nel 2025, quindi è meno regolare di molti parchi insieme. Nei primi numeri manca il tempo di avviamento, in tutti l’usura dovuta agli arresti. Non so quanti blocchi abbia l’impianto reale né da dove venga la sua elettricità.",
         ),
         "C37": (
             "Quanto costa una riserva per la rete",
             "Shell costruisce nel suo sito della Renania un elettrolizzatore da 100 MW. Un impianto così può aiutare la rete elettrica consumando meno o più elettricità su richiesta. Quanto deve pagare almeno la rete, perché l’impianto non perda denaro restando a disposizione?",
-            "Molto poco, se l’impianto può scegliere. In quel caso perde in media {best} EUR per MW e ora, e nulla nel {free} % dei blocchi di quattro ore. Quando l’elettricità costa poco, funziona e può offrire di consumare meno. Quando costa molto, è fermo e può offrire di consumare di più. Se dovesse offrire sempre la stessa cosa, perderebbe {less} EUR per consumare meno o {more} EUR per consumare di più.",
+            "Molto poco, se l’impianto può scegliere. In quel caso perde in media {best} EUR per MW e ora, e nulla nel {free} % dei blocchi di quattro ore. Quando l’elettricità costa poco, funziona e può offrire di consumare meno. Quando costa molto, è fermo e può offrire di consumare di più. Se dovesse offrire sempre la stessa cosa, perderebbe {less} EUR per consumare meno o {more} EUR per consumare di più. Ma un impianto freddo si avvia troppo lentamente per qualsiasi riserva. Se resta caldo al suo carico minimo, la libera scelta costa {pem} EUR per un impianto PEM e {alk} EUR per uno alcalino.",
             "EUR per MW e ora. In grigio: sempre la stessa offerta",
-            "La raffineria paga l’idrogeno 5 EUR/kg e l’elettricità costa il prezzo di mercato del 2025, senza tariffe. Con 4 o 6 EUR/kg la perdita è di {b4} o {b6} EUR. In Germania la riserva si vende in blocchi di quattro ore. Il modello conosce tutti i prezzi in anticipo. Mancano gli avviamenti, l’usura, il carico minimo e l’energia davvero richiesta. È il prezzo minimo per l’impianto, non quello di mercato.",
+            "La raffineria paga l’idrogeno 5 EUR/kg e l’elettricità costa il prezzo di mercato del 2025, senza tariffe. Con 4 o 6 EUR/kg la perdita è di {b4} o {b6} EUR. In Germania la riserva si vende in blocchi di quattro ore. Il modello conosce tutti i prezzi in anticipo. Nei primi numeri mancano l’avviamento e il carico minimo, in tutti l’usura e l’energia davvero richiesta. È il prezzo minimo per l’impianto, non quello di mercato.",
         ),
         "C38": (
             "Verde al mese o all’ora",

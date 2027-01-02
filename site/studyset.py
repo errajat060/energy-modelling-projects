@@ -41,7 +41,7 @@ class Studies:
         t = self.T[code]; name, ask, found, unit, limits = t[i]; b = self.bars(i, code); top = max(x[1] for x in b)
         rows = "".join(f'<li{" class=o" if len(r) > 4 else ""}><span>{e(r[0])}</span><i style="width:{r[1] / top * 100:.1f}%"></i><b>{num(r[1], code, r[2])}{r[3]}</b></li>' for r in b)
         badges = "".join(f'<li class="v-{k}">{e(t["ev"][k])}</li>' for k in self.EVIDENCE[i])
-        own = f"<p>{repositories.link(i, code)}</p>" if i in repositories.OWN else ""
+        own = f"<p>{repositories.link(i, code)}{repositories.paper(i, code)}</p>" if i in repositories.OWN else ""
         return (f'<li id="{i.lower()}"><h3><span class="gk">{i}</span> {e(name)}</h3><ul class="gv">{badges}</ul><p>{e(self.say(ask, code))}</p><p><strong>{e(self.say(found, code))}</strong></p>'
                 f'<p class="gc">{e(unit)}</p><ul class="gb">{rows}</ul>{self.graph(i, code)}{self.link(i, code)}{own}{fold(t["lim"], f"<p>{e(self.say(limits, code))}</p>")}</li>')
 

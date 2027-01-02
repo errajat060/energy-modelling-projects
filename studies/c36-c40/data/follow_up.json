@@ -1,0 +1,14 @@
+{
+ "from": [
+  "electrolyzer-blocks-wind-following/results/start.json",
+  "electrolyzer-grid-reserve-cost/results/response.json"
+ ],
+ "start_loss": {
+  "1": 0.029602815339619726,
+  "8": 0.003999882277507694
+ },
+ "warm": {
+  "PEM": 1.659426030512608,
+  "alkaline": 3.6076598596313207
+ }
+}
