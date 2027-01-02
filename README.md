@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 72 entries: 14 project repositories, the 25 studies C01 to C25 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 77 entries: 14 project repositories, the 30 studies C01 to C30 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 52](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 11](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 9](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 20](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-52 + 11 + 9 = 72. The 20 entries about Italy are part of these.
+**By topic:** [Hydrogen 53](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 12](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 12](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 20](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+53 + 12 + 12 = 77. The 20 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -221,6 +221,32 @@ This is the fifth set of questions from projects in Germany and Italy: electroly
 <summary>How it was checked</summary>
 
 19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS and with another method in Python. I also ran the models in MATLAB.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Weather: ERA5 from Copernicus through Open-Meteo.com, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
+
+## Questions about the energy change in Lusatia
+
+This is the sixth set of questions. They come from Lusatia, the coal region around Cottbus where I study: a backup plant for calm weeks, heat from cheap power, waiting for a hydrogen pipeline, a battery behind one cable and saving for the land after the mines. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C26 A backup plant for calm, dark weeks](https://errajat060.github.io/energy-modelling-projects/company-questions-6/#c26): 84 MW, even with a battery for 4 hours. It supplies only 25 % of the energy and runs 2,582 full hours. With twice as much wind and sun it still needs 80 MW, but runs only 1,186 full hours. Backup is about power, not about energy.
+- [C27 Heat for a town from cheap power](https://errajat060.github.io/energy-modelling-projects/company-questions-6/#c27): An electric boiler with 120 MW supplies 12 % of the heat of 2025. With a hot water store for 600 MWh it is 22 %, and the cost of energy falls from 50 to 45 EUR per MWh of heat. Gas alone costs 56 EUR. A store twice as large brings only 0.4 EUR more.
+- [C28 Waiting for the hydrogen pipeline](https://errajat060.github.io/energy-modelling-projects/company-questions-6/#c28): It depends on the price by road. At 9 EUR/kg the own plant is cheaper if the pipeline takes longer than 3.7 years. At 7 EUR/kg it takes 9.2 years, longer than the 8 years until 2034. With 9 EUR/kg and a pipeline in 2034, 20 years of hydrogen cost 68 instead of 80 million EUR in the money of today.
+- [C29 Wind, sun and a battery behind one cable](https://errajat060.github.io/energy-modelling-projects/company-questions-6/#c29): With 1,000 MW of wind and 1,500 MW of solar plants almost nothing is lost, only 0.9 %. With twice as many plants it is 19 %, and the battery lowers this to 13 %. Electrolyzers with 100 MW that only use the rest run 1,427 full hours per year and make 2,643 t of hydrogen.
+- [C30 Saving for the land after the mines](https://errajat060.github.io/energy-modelling-projects/company-questions-6/#c30): For every 1,000 million EUR of work from 2039 to 2068, 62 million EUR per year from 2026 to 2038 are enough, if the fund earns 1 % above inflation. If mining ends in 2034, it is 90 million per year. A fund that was planned with 2 % and earns nothing above inflation is empty in 2058. If 100 million are taken out in 2032 for other investments, 141 million of work stay unpaid.
+
+[Code and data on GitHub](studies/c26-c30)
+
+<details>
+<summary>How it was checked</summary>
+
+27 comparisons, 27 passed, 0 failed. The models were calculated a second time with GAMS, with two different solvers. I also ran the models in MATLAB.
 
 </details>
 

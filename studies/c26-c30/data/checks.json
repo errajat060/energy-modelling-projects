@@ -1,0 +1,245 @@
+[
+ {
+  "study": "C26",
+  "program": "GAMS CPLEX",
+  "what": "MW of backup in the hardest two weeks",
+  "value": 78.7001124,
+  "python": 78.70011240184193,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C27",
+  "program": "GAMS CPLEX",
+  "what": "EUR for heat in two weeks, store for 600 MWh",
+  "value": 2642875.870789,
+  "python": 2642875.870788711,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C28",
+  "program": "GAMS CPLEX",
+  "what": "lowest cost with a pipeline in 2034",
+  "value": 68.32574979,
+  "python": 68.3257497947827,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C28",
+  "program": "GAMS CPLEX",
+  "what": "share of the own plant in the best plan",
+  "value": 1.0,
+  "python": 1.0,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C29",
+  "program": "GAMS CPLEX",
+  "what": "MWh sent in two weeks",
+  "value": 247231.590804,
+  "python": 247231.59080422582,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "GAMS CPLEX",
+  "what": "payment per year, 1 % above inflation",
+  "value": 62.29535123,
+  "python": 62.295351230008734,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "GAMS CPLEX",
+  "what": "payment per year, 3 % above inflation",
+  "value": 41.83357736,
+  "python": 41.833577364323446,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C26",
+  "program": "GAMS HIGHS",
+  "what": "MW of backup in the hardest two weeks",
+  "value": 78.7001124,
+  "python": 78.70011240184193,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C27",
+  "program": "GAMS HIGHS",
+  "what": "EUR for heat in two weeks, store for 600 MWh",
+  "value": 2642875.870789,
+  "python": 2642875.870788711,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C28",
+  "program": "GAMS HIGHS",
+  "what": "lowest cost with a pipeline in 2034",
+  "value": 68.32574979,
+  "python": 68.3257497947827,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C28",
+  "program": "GAMS HIGHS",
+  "what": "share of the own plant in the best plan",
+  "value": 1.0,
+  "python": 1.0,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C29",
+  "program": "GAMS HIGHS",
+  "what": "MWh sent in two weeks",
+  "value": 247231.590804,
+  "python": 247231.59080422582,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "GAMS HIGHS",
+  "what": "payment per year, 1 % above inflation",
+  "value": 62.29535123,
+  "python": 62.295351230008734,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "GAMS HIGHS",
+  "what": "payment per year, 3 % above inflation",
+  "value": 41.83357736,
+  "python": 41.833577364323446,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C26",
+  "program": "MATLAB",
+  "what": "MWh from the backup plant",
+  "value": 215604.84629946,
+  "python": 215604.84629946004,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C26",
+  "program": "MATLAB",
+  "what": "MWh from the backup plant, twice the wind and sun",
+  "value": 94298.672435577,
+  "python": 94298.67243557684,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C27",
+  "program": "MATLAB",
+  "what": "EUR for heat in 2025 without a store",
+  "value": 28147276.1499852,
+  "python": 28147276.149986092,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C27",
+  "program": "MATLAB",
+  "what": "the same with 30 EUR/MWh of fees",
+  "value": 29915396.219697878,
+  "python": 29915396.219696477,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C28",
+  "program": "MATLAB",
+  "what": "years of waiting, hydrogen by road at 9 EUR/kg",
+  "value": 3.655671222,
+  "python": 3.6556712219395227,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C28",
+  "program": "MATLAB",
+  "what": "years of waiting, hydrogen by road at 7 EUR/kg",
+  "value": 9.153418387,
+  "python": 9.15341838652645,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C29",
+  "program": "MATLAB",
+  "what": "share left over without a battery",
+  "value": 0.187384143,
+  "python": 0.18738414280296462,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C29",
+  "program": "MATLAB",
+  "what": "share left over with a battery",
+  "value": 0.12549896,
+  "python": 0.12549895990974946,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C29",
+  "program": "MATLAB",
+  "what": "full hours of the electrolyzers",
+  "value": 1427.067740565,
+  "python": 1427.06774056465,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "MATLAB",
+  "what": "year in which the fund is empty, no return",
+  "value": 2058.0,
+  "python": 2058,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "MATLAB",
+  "what": "million EUR of open work, no return",
+  "value": 338.902481612,
+  "python": 338.9024816116453,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "MATLAB",
+  "what": "year in which the fund is empty, 100 million taken",
+  "value": 2064.0,
+  "python": 2064,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C30",
+  "program": "MATLAB",
+  "what": "million EUR of open work, 100 million taken",
+  "value": 140.761882796,
+  "python": 140.7618827958314,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ }
+]

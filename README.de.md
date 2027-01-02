@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 52](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 11](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 20](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-52 + 11 + 9 = 72. Die 20 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 53](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 20](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+53 + 12 + 12 = 77. Die 20 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -195,6 +195,32 @@ Das ist die fünfte Reihe mit Fragen aus Projekten in Deutschland und Italien: E
 <summary>Wie geprüft wurde</summary>
 
 19 Vergleiche, 19 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und mit einer anderen Methode in Python ein zweites Mal gerechnet. Ich habe die Modelle auch in MATLAB gerechnet.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zur Energiewende in der Lausitz
+
+Das ist die sechste Reihe mit Fragen. Sie kommen aus der Lausitz, dem Kohlerevier rund um Cottbus, wo ich studiere: ein Reservekraftwerk für windstille Wochen, Wärme aus billigem Strom, das Warten auf eine Wasserstoffleitung, eine Batterie hinter einem Kabel und das Sparen für das Land nach dem Tagebau. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C26 Ein Reservekraftwerk für dunkle, windstille Wochen](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c26): 84 MW, selbst mit einer Batterie für 4 Stunden. Es liefert nur 25 % der Energie und läuft 2 582 Volllaststunden. Mit doppelt so viel Wind und Sonne braucht es immer noch 80 MW, läuft aber nur 1 186 Volllaststunden. Bei der Reserve geht es um Leistung, nicht um Energie.
+- [C27 Wärme für eine Stadt aus billigem Strom](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c27): Ein Elektrokessel mit 120 MW liefert 12 % der Wärme von 2025. Mit einem Heißwasserspeicher für 600 MWh sind es 22 %, und die Energiekosten sinken von 50 auf 45 EUR pro MWh Wärme. Gas allein kostet 56 EUR. Ein doppelt so großer Speicher spart nur 0,4 EUR mehr.
+- [C28 Warten auf die Wasserstoffleitung](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c28): Das hängt vom Preis auf der Straße ab. Bei 9 EUR/kg ist die eigene Anlage günstiger, wenn die Leitung länger als 3,7 Jahre auf sich warten lässt. Bei 7 EUR/kg dauert es 9,2 Jahre, länger als die 8 Jahre bis 2034. Mit 9 EUR/kg und einer Leitung ab 2034 kostet der Wasserstoff für 20 Jahre 68 statt 80 Millionen EUR, in heutigem Geld.
+- [C29 Wind, Sonne und eine Batterie hinter einem Kabel](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c29): Mit 1 000 MW Wind- und 1 500 MW Solaranlagen geht fast nichts verloren, nur 0,9 %. Mit doppelt so vielen Anlagen sind es 19 %, und die Batterie senkt das auf 13 %. Elektrolyseure mit 100 MW, die nur den Rest nutzen, laufen 1 427 Volllaststunden pro Jahr und machen 2 643 t Wasserstoff.
+- [C30 Sparen für das Land nach dem Tagebau](https://errajat060.github.io/energy-modelling-projects/company-questions-6/de/#c30): Für je 1 000 Millionen EUR an Arbeiten von 2039 bis 2068 reichen 62 Millionen EUR pro Jahr von 2026 bis 2038, wenn das Geld 1 % über der Inflation bringt. Endet der Abbau schon 2034, sind es 90 Millionen pro Jahr. Wer mit 2 % plant und nichts über der Inflation bekommt, steht 2058 ohne Geld da. Werden 2032 für andere Investitionen 100 Millionen entnommen, bleiben Arbeiten für 141 Millionen unbezahlt.
+
+[Code und Daten auf GitHub](studies/c26-c30)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+27 Vergleiche, 27 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS ein zweites Mal gerechnet, mit zwei verschiedenen Solvern. Ich habe die Modelle auch in MATLAB gerechnet.
 
 </details>
 

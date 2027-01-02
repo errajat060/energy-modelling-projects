@@ -3,8 +3,8 @@ import html
 
 ORDER = ("hydrogen", "thermal", "power")
 # Studies that are not mainly about making, moving or using hydrogen. Everything else without its own topic is hydrogen.
-THERMAL = {"C06", "C22", "hydrogen-compression-staging", "TC-01", "TC-02", "TC-03", "TC-04"}
-POWER = {"C13", "C18", "C20", "wind", "battery-vs-hydrogen-storage", "P34"}
+THERMAL = {"C06", "C22", "C27", "hydrogen-compression-staging", "TC-01", "TC-02", "TC-03", "TC-04"}
+POWER = {"C13", "C18", "C20", "C26", "C29", "C30", "wind", "battery-vs-hydrogen-storage", "P34"}
 ITALY = {"C04", "C05", "C09", "C10", "C14", "C15", "C19", "C20", "C24", "C25", "italy-h2-valley-rail-refueling-opt", "P29", "P30", "italy-solar", "italy-rail", "italy-bus", "italy-vessel", "italy-water", "puglia", "lombardy"}
 
 W = {

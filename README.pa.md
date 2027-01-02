@@ -8,8 +8,8 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
-**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 52](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 11](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 20](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
-52 + 11 + 9 = 72। ਇਟਲੀ ਦੇ 20 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 53](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 20](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+53 + 12 + 12 = 77। ਇਟਲੀ ਦੇ 20 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
@@ -195,6 +195,32 @@
 <summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
 
 19 ਮੁਕਾਬਲੇ, 19 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ’ਚ ਤੇ Python ਦੇ ਦੂਜੇ ਤਰੀਕੇ ਨਾਲ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। ਮੈਂ ਮਾਡਲ MATLAB ’ਚ ਵੀ ਗਿਣੇ।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ</summary>
+
+ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਮੌਸਮ: Copernicus ਦਾ ERA5, Open-Meteo.com ਤੋਂ, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
+
+</details>
+
+## ਕੋਲੇ ਵਾਲੇ ਇਲਾਕੇ Lausitz ਬਾਰੇ ਪੰਜ ਸਵਾਲ
+
+ਪੰਜ ਹੋਰ ਸਵਾਲ, Cottbus ਦੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਕੋਲੇ ਵਾਲੇ ਇਲਾਕੇ ’ਚੋਂ, ਜਿੱਥੇ ਮੈਂ ਪੜ੍ਹਦਾ: ਬਿਨਾਂ ਹਵਾ ਵਾਲੇ ਹਫ਼ਤਿਆਂ ਲਈ ਬਿਜਲੀ ਘਰ, ਸਸਤੀ ਬਿਜਲੀ ਤੋਂ ਗਰਮੀ, ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਪਾਈਪ ਦੀ ਉਡੀਕ, ਇੱਕੋ ਤਾਰ ਪਿੱਛੇ ਬੈਟਰੀ ਤੇ ਖਾਣਾਂ ਤੋਂ ਬਾਅਦ ਜ਼ਮੀਨ ਲਈ ਪੈਸੇ ਜੋੜਨੇ। ਜਵਾਬ ਮੈਂ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲਾਂ ਨਾਲ ਕੱਢੇ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ। ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ.
+
+- [C26 ਬਿਨਾਂ ਹਵਾ ਤੇ ਧੁੱਪ ਵਾਲੇ ਹਫ਼ਤਿਆਂ ਲਈ ਬਿਜਲੀ ਘਰ](https://errajat060.github.io/energy-modelling-projects/company-questions-6/pa/#c26): 84 MW ਦਾ, ਭਾਵੇਂ 4 ਘੰਟਿਆਂ ਦੀ ਬੈਟਰੀ ਵੀ ਲੱਗੀ ਹੋਵੇ। ਉਹ ਬਿਜਲੀ ਦਾ ਸਿਰਫ਼ 25 % ਦਿੰਦਾ ਤੇ ਪੂਰੀ ਤਾਕਤ ਉੱਤੇ 2,582 ਘੰਟੇ ਚੱਲਦਾ। ਹਵਾ ਤੇ ਧੁੱਪ ਦੁੱਗਣੀ ਕਰ ਦੇਈਏ ਤਾਂ ਵੀ 80 MW ਚਾਹੀਦੇ, ਪਰ ਚੱਲਦਾ ਸਿਰਫ਼ 1,186 ਘੰਟੇ। ਗੱਲ ਤਾਕਤ ਦੀ ਆ, ਬਿਜਲੀ ਦੀ ਮਾਤਰਾ ਦੀ ਨਹੀਂ।
+- [C27 ਸਸਤੀ ਬਿਜਲੀ ਤੋਂ ਸ਼ਹਿਰ ਦੀ ਗਰਮੀ](https://errajat060.github.io/energy-modelling-projects/company-questions-6/pa/#c27): 120 MW ਦਾ ਬਿਜਲੀ ਵਾਲਾ ਬਾਇਲਰ 2025 ਦੀ ਗਰਮੀ ਦਾ 12 % ਦਿੰਦਾ। 600 MWh ਦੀ ਗਰਮ ਪਾਣੀ ਦੀ ਟੈਂਕੀ ਨਾਲ 22 %, ਤੇ ਖ਼ਰਚਾ 50 ਤੋਂ ਘਟ ਕੇ 45 ਯੂਰੋ MWh ਰਹਿ ਜਾਂਦਾ। ਇਕੱਲੀ ਗੈਸ 56 ਯੂਰੋ ਦੀ ਪੈਂਦੀ। ਦੁੱਗਣੀ ਵੱਡੀ ਟੈਂਕੀ ਨਾਲ ਸਿਰਫ਼ 0.4 ਯੂਰੋ ਹੋਰ ਬਚਦੇ।
+- [C28 ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਪਾਈਪ ਦੀ ਉਡੀਕ](https://errajat060.github.io/energy-modelling-projects/company-questions-6/pa/#c28): ਇਹ ਟਰੱਕਾਂ ਵਾਲੇ ਭਾਅ ਉੱਤੇ ਆ। 9 ਯੂਰੋ ਕਿਲੋ ਹੋਵੇ ਤਾਂ ਆਪਣੀ ਮਸ਼ੀਨ ਸਸਤੀ ਪੈਂਦੀ, ਜੇ ਪਾਈਪ ਨੂੰ 3.7 ਸਾਲ ਤੋਂ ਵੱਧ ਲੱਗਣ। 7 ਯੂਰੋ ਕਿਲੋ ਹੋਵੇ ਤਾਂ 9.2 ਸਾਲ ਲੱਗਦੇ, 2034 ਤੱਕ ਦੇ 8 ਸਾਲਾਂ ਤੋਂ ਵੀ ਵੱਧ। 9 ਯੂਰੋ ਕਿਲੋ ਤੇ 2034 ’ਚ ਪਾਈਪ ਹੋਵੇ ਤਾਂ 20 ਸਾਲਾਂ ਦੀ ਹਾਈਡ੍ਰੋਜਨ ਅੱਜ ਦੇ ਪੈਸਿਆਂ ’ਚ 80 ਦੀ ਥਾਂ 68 ਮਿਲੀਅਨ ਯੂਰੋ ਦੀ ਪੈਂਦੀ।
+- [C29 ਇੱਕੋ ਤਾਰ ਪਿੱਛੇ ਹਵਾ, ਧੁੱਪ ਤੇ ਬੈਟਰੀ](https://errajat060.github.io/energy-modelling-projects/company-questions-6/pa/#c29): 1,000 MW ਹਵਾ ਤੇ 1,500 MW ਸੋਲਰ ਨਾਲ ਲਗਭਗ ਕੁਝ ਨਹੀਂ ਗੁਆਚਦਾ, ਸਿਰਫ਼ 0.9 %। ਦੁੱਗਣੇ ਲਾਈਏ ਤਾਂ 19 %, ਤੇ ਬੈਟਰੀ ਇਹਨੂੰ ਘਟਾ ਕੇ 13 % ਕਰ ਦਿੰਦੀ। ਬਾਕੀ ਬਚੀ ਬਿਜਲੀ ਉੱਤੇ 100 MW ਦੀਆਂ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਣ ਵਾਲੀਆਂ ਮਸ਼ੀਨਾਂ ਸਾਲ ’ਚ 1,427 ਘੰਟੇ ਚੱਲਦੀਆਂ ਤੇ 2,643 ਟਨ ਹਾਈਡ੍ਰੋਜਨ ਬਣਾਉਂਦੀਆਂ।
+- [C30 ਖਾਣਾਂ ਤੋਂ ਬਾਅਦ ਜ਼ਮੀਨ ਲਈ ਪੈਸੇ ਜੋੜਨੇ](https://errajat060.github.io/energy-modelling-projects/company-questions-6/pa/#c30): 2039 ਤੋਂ 2068 ਤੱਕ ਦੇ ਹਰ 1,000 ਮਿਲੀਅਨ ਯੂਰੋ ਦੇ ਕੰਮ ਲਈ 2026 ਤੋਂ 2038 ਤੱਕ ਸਾਲ ਦੇ 62 ਮਿਲੀਅਨ ਯੂਰੋ ਕਾਫ਼ੀ, ਜੇ ਪੈਸਾ ਮਹਿੰਗਾਈ ਤੋਂ 1 % ਵੱਧ ਵਧੇ। ਕੋਲਾ 2034 ’ਚ ਹੀ ਬੰਦ ਹੋ ਜਾਵੇ ਤਾਂ ਸਾਲ ਦੇ 90 ਮਿਲੀਅਨ। ਜੇ 2 % ਸੋਚ ਕੇ ਪੈਸੇ ਪਾਏ ਤੇ ਮਹਿੰਗਾਈ ਤੋਂ ਵੱਧ ਕੁਝ ਨਾ ਮਿਲਿਆ, ਤਾਂ ਖਾਤਾ 2058 ’ਚ ਖ਼ਾਲੀ। ਜੇ 2032 ’ਚ ਹੋਰ ਕੰਮਾਂ ਲਈ 100 ਮਿਲੀਅਨ ਕੱਢ ਲਏ, ਤਾਂ 141 ਮਿਲੀਅਨ ਦੇ ਕੰਮ ਦੇ ਪੈਸੇ ਨਹੀਂ ਬਚਦੇ।
+
+[GitHub ਉੱਤੇ ਕੋਡ ਤੇ ਡੇਟਾ](studies/c26-c30)
+
+<details>
+<summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
+
+27 ਮੁਕਾਬਲੇ, 27 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ’ਚ ਦੋ ਵੱਖਰੇ ਤਰੀਕਿਆਂ ਨਾਲ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। ਮੈਂ ਮਾਡਲ MATLAB ’ਚ ਵੀ ਗਿਣੇ।
 
 </details>
 

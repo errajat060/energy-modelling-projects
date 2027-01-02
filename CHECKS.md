@@ -111,6 +111,16 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 | MATLAB | 12 | 12 |
 | Python, by hand | 1 | 1 |
 
+## C26 to C30: questions about the energy change in Lusatia
+
+2 January 2027, see [studies/c26-c30](studies/c26-c30). 27 comparisons, 27 passed, 0 failed. The models were calculated a second time with GAMS and MATLAB. The hourly models of C26, C27 and C29 run in GAMS for two weeks, so that they fit into the free licence. The store in C27 was compared only there, because MATLAB checks C27 without a store.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 7 | 7 |
+| GAMS HIGHS | 7 | 7 |
+| MATLAB | 13 | 13 |
+
 ## TC-01 to TC-04: four studies on metal hydrides
 
 1 January 2027, see [studies/tc01-tc04](studies/tc01-tc04). 18 comparisons, 18 passed, 0 failed. The models were written a second time for GNU Octave and GAMS, the gas values were compared with CoolProp, and the energy balance was checked. COMSOL has not been run: the input values and steps for it are in the repository, and it is not counted as passed. There are no own lab measurements.

@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 52](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 11](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 20](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-52 + 11 + 9 = 72. I 20 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 53](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 20](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+53 + 12 + 12 = 77. I 20 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -195,6 +195,32 @@ Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnet
 <summary>Come è stato verificato</summary>
 
 19 confronti, 19 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e con un altro metodo in Python. Ho calcolato i modelli anche in MATLAB.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande sulla transizione energetica in Lusazia
+
+È la sesta serie di domande. Vengono dalla Lusazia, la regione del carbone intorno a Cottbus, dove studio: una centrale di riserva per le settimane senza vento, calore da elettricità economica, l’attesa di una condotta di idrogeno, una batteria dietro un solo cavo e i risparmi per il territorio dopo le miniere. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C26 Una centrale di riserva per le settimane buie e senza vento](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c26): 84 MW, anche con una batteria per 4 ore. Fornisce solo il 25 % dell’energia e funziona 2 582 ore equivalenti. Con il doppio di vento e sole servono ancora 80 MW, ma per sole 1 186 ore equivalenti. Nella riserva conta la potenza, non l’energia.
+- [C27 Calore per una città da elettricità economica](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c27): Una caldaia elettrica da 120 MW fornisce il 12 % del calore del 2025. Con un serbatoio di acqua calda da 600 MWh si arriva al 22 %, e il costo dell’energia scende da 50 a 45 EUR per MWh di calore. Il solo gas costa 56 EUR. Un serbatoio grande il doppio fa risparmiare solo 0,4 EUR in più.
+- [C28 In attesa della condotta di idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c28): Dipende dal prezzo su strada. A 9 EUR/kg l’impianto proprio costa meno se la condotta si fa attendere più di 3,7 anni. A 7 EUR/kg servono 9,2 anni, più degli 8 anni fino al 2034. Con 9 EUR/kg e una condotta dal 2034, l’idrogeno per 20 anni costa 68 invece di 80 milioni di EUR, in moneta di oggi.
+- [C29 Vento, sole e una batteria dietro un solo cavo](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c29): Con 1 000 MW di eolico e 1 500 MW di solare non si perde quasi nulla, solo lo 0,9 %. Con il doppio degli impianti è il 19 %, e la batteria riduce la perdita al 13 %. Elettrolizzatori da 100 MW che usano solo il resto funzionano 1 427 ore equivalenti all’anno e producono 2 643 t di idrogeno.
+- [C30 Risparmiare per il territorio dopo le miniere](https://errajat060.github.io/energy-modelling-projects/company-questions-6/it/#c30): Per ogni 1 000 milioni di EUR di lavori dal 2039 al 2068 bastano 62 milioni di EUR all’anno dal 2026 al 2038, se il fondo rende l’1 % oltre l’inflazione. Se l’estrazione finisce nel 2034, sono 90 milioni all’anno. Un fondo pianificato con il 2 % che non rende nulla oltre l’inflazione è vuoto nel 2058. Se nel 2032 si prelevano 100 milioni per altri investimenti, restano non pagati lavori per 141 milioni.
+
+[Codice e dati su GitHub](studies/c26-c30)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+27 confronti, 27 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, con due solutori diversi. Ho calcolato i modelli anche in MATLAB.
 
 </details>
 
