@@ -14,9 +14,9 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 63 + 12 + 12 = 87. I 21 contenuti sull’Italia sono già compresi.
 
 <!-- repositories -->
-## Tutti i repository dei progetti (15)
+## Tutti i repository dei progetti (16)
 
-I 14 progetti e 1 studio con un repository dedicato.
+I 14 progetti e 2 studi con un repository dedicato.
 
 - [Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [L’alta pressione in uno stack AEM rende l’idrogeno più economico?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -33,6 +33,7 @@ I 14 progetti e 1 studio con un repository dedicato.
 - [Quali centrali si costruiscono quando la CO₂ ha un prezzo?](https://github.com/errajat060/co2-price-investment-gams)
 - [Quanto deve essere grande una rete isolata con sole e idrogeno?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
 - [Vecchia condotta del gas o nuova per l'idrogeno](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
+- [Un serbatoio a temperatura ambiente](https://github.com/errajat060/metal-hydride-tank-heat-transfer) (TC-03)
 <!-- /repositories -->
 
 ## Dati ufficiali

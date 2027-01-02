@@ -14,9 +14,9 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 63 + 12 + 12 = 87. Die 21 Beiträge zu Italien sind darin enthalten.
 
 <!-- repositories -->
-## Alle Projekt-Repositories (15)
+## Alle Projekt-Repositories (16)
 
-Die 14 Projekte und 1 Studie mit eigenem Repository.
+Die 14 Projekte und 2 Studien mit eigenem Repository.
 
 - [Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [Macht hoher Druck im AEM-Stack den Wasserstoff billiger?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -33,6 +33,7 @@ Die 14 Projekte und 1 Studie mit eigenem Repository.
 - [Welche Kraftwerke werden gebaut, wenn CO₂ einen Preis bekommt?](https://github.com/errajat060/co2-price-investment-gams)
 - [Wie groß muss ein Inselnetz mit Solarstrom und Wasserstoff sein?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
 - [Alte Gasleitung oder neue Wasserstoffleitung](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
+- [Ein Tank für Raumtemperatur](https://github.com/errajat060/metal-hydride-tank-heat-transfer) (TC-03)
 <!-- /repositories -->
 
 ## Amtliche Daten

@@ -23,9 +23,9 @@ I build small energy models, check them in more than one program and write down 
 - Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
 
 <!-- repositories -->
-## All project repositories (15)
+## All project repositories (16)
 
-The 14 projects and 1 study that has its own repository.
+The 14 projects and 2 studies that have their own repository.
 
 - [What is a flexible electrolyzer worth on the German power market?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [Does high pressure in an AEM stack make hydrogen cheaper?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -42,6 +42,7 @@ The 14 projects and 1 study that has its own repository.
 - [Which power plants are built when CO2 gets a price?](https://github.com/errajat060/co2-price-investment-gams)
 - [How big must a solar and hydrogen island grid be?](https://github.com/errajat060/solar-hydrogen-microgrid-sizing)
 - [Old gas pipe or new hydrogen pipe](https://github.com/errajat060/hydrogen-pipeline-repurposing) (P33)
+- [A tank that works at room temperature](https://github.com/errajat060/metal-hydride-tank-heat-transfer) (TC-03)
 <!-- /repositories -->
 
 ## Watch the projects at work

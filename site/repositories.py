@@ -4,6 +4,7 @@ from html import escape
 GIT = "https://github.com/errajat060/"
 OWN = {
     "P33": "hydrogen-pipeline-repurposing",
+    "TC-03": "metal-hydride-tank-heat-transfer",
 }
 T = {
     "en": {"link": "Own repository with code and tests", "h": "All project repositories", "one": "The {a} projects and {b} study that has its own repository.", "many": "The {a} projects and {b} studies that have their own repository."},
