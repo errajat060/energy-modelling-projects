@@ -111,6 +111,17 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 | MATLAB | 12 | 12 |
 | Python, by hand | 1 | 1 |
 
+## C31 to C35: questions about ports, borders and mountain roads
+
+2 January 2027, see [studies/c31-c35](studies/c31-c35). 26 comparisons, 26 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and the heat of the steam was compared with CoolProp. The hourly models of C31 and C34 run in GAMS for two weeks, so that they fit into the free licence. MATLAB has not been run yet and is not counted.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 6 | 6 |
+| GAMS HIGHS | 6 | 6 |
+| GNU Octave | 13 | 13 |
+| CoolProp | 1 | 1 |
+
 ## C26 to C30: questions about the energy change in Lusatia
 
 2 January 2027, see [studies/c26-c30](studies/c26-c30). 27 comparisons, 27 passed, 0 failed. The models were calculated a second time with GAMS and MATLAB. The hourly models of C26, C27 and C29 run in GAMS for two weeks, so that they fit into the free licence. The store in C27 was compared only there, because MATLAB checks C27 without a store.

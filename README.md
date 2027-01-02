@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 77 entries: 14 project repositories, the 30 studies C01 to C30 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 82 entries: 14 project repositories, the 35 studies C01 to C35 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 53](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 12](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 12](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 20](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-53 + 12 + 12 = 77. The 20 entries about Italy are part of these.
+**By topic:** [Hydrogen 58](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 12](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 12](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 21](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+58 + 12 + 12 = 82. The 21 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -19,7 +19,7 @@ I build small energy models, check them in more than one program and write down 
 **What you can check yourself**
 
 - Five studies are solved in Python, MATLAB and GAMS, and the answers are compared.
-- [CHECKS.md](CHECKS.md) lists what I calculated again from 30 December 2026 to 1 January 2027, and what I did not.
+- [CHECKS.md](CHECKS.md) lists what I calculated again from 30 December 2026 to 2 January 2027, and what I did not.
 - Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
 
 ## Watch the projects at work
@@ -247,6 +247,32 @@ This is the sixth set of questions. They come from Lusatia, the coal region arou
 <summary>How it was checked</summary>
 
 27 comparisons, 27 passed, 0 failed. The models were calculated a second time with GAMS, with two different solvers. I also ran the models in MATLAB.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Weather: ERA5 from Copernicus through Open-Meteo.com, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
+
+## Questions about ports, borders and mountain roads
+
+This is the seventh set of questions. They come from places where energy is handed over: the windy grid in the east of Germany, a chemical site, a port, a border and the road over the Alps. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C31 Does a cheaper connection bring electrolyzers to the wind?](https://errajat060.github.io/energy-modelling-projects/company-questions-7/#c31): Not alone. The cheaper connection saves 0.10 EUR/kg, but the way through the hydrogen network costs 0.49 EUR/kg. If the plant gets power for free in the 500 windiest hours, it saves another 0.34 EUR/kg. About 570 such hours per year pay for the way.
+- [C32 Steam for the electrolyzer from the methanol reactor](https://errajat060.github.io/energy-modelling-projects/company-questions-7/#c32): No, only 34 % of it. The steam needs 1.25 MWh per t of methanol, and the reaction gives 0.43 MWh. The hot electrolyzer still lowers the energy cost from 910 to 744 EUR per t of methanol, and to 720 EUR with the heat of the reactor. Every 20 EUR/MWh of grid fees add 204 EUR with a normal electrolyzer and 151 EUR with the hot one.
+- [C33 One ammonia tank and late ships](https://errajat060.github.io/energy-modelling-projects/company-questions-7/#c33): 41,507 t, if every ship brings 30,000 t and can be up to 7 days late. With 14 days it is 53,014 t. Ships with half the load save more than punctual ships: 26,507 t are enough with 7 days of delay. The tank for 7 days holds 214 GWh of energy, almost as much as the hydrogen cavern of 230 GWh in C16.
+- [C34 2 % hydrogen at the border](https://errajat060.github.io/energy-modelling-projects/company-questions-7/#c34): 2 % of the volume is only 0.6 % of the energy. At a border point with 5,000 MW of gas, this is 31 MW of hydrogen from 49 MW of electrolyzers. There the hydrogen only replaces gas and is worth 1.71 EUR/kg. The plant would need 5.81 EUR/kg. If the meters did not notice the hydrogen, customers would pay 21 million EUR per year too much.
+- [C35 Trucks at a hydrogen station in the Alps](https://errajat060.github.io/energy-modelling-projects/company-questions-7/#c35): About 2 minutes on average with four dispensers, but 9 minutes with three. Two separate stations with two dispensers each make the trucks wait 7 minutes, although they have the same number of dispensers. For one day the store must hold at least 637 kg.
+
+[Code and data on GitHub](studies/c31-c35)
+
+<details>
+<summary>How it was checked</summary>
+
+26 comparisons, 26 passed, 0 failed. The models were calculated a second time with GAMS, with two different solvers, and with GNU Octave. The heat of the steam was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
 
 </details>
 

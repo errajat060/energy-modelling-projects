@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 53](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 20](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-53 + 12 + 12 = 77. Die 20 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 58](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 12](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 21](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+58 + 12 + 12 = 82. Die 21 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -221,6 +221,32 @@ Das ist die sechste Reihe mit Fragen. Sie kommen aus der Lausitz, dem Kohlerevie
 <summary>Wie geprüft wurde</summary>
 
 27 Vergleiche, 27 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS ein zweites Mal gerechnet, mit zwei verschiedenen Solvern. Ich habe die Modelle auch in MATLAB gerechnet.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zu Häfen, Grenzen und Bergstraßen
+
+Das ist die siebte Reihe von Fragen. Sie kommen von Orten, an denen Energie übergeben wird: aus dem windreichen Stromnetz im Osten Deutschlands, von einem Chemiestandort, aus einem Hafen, von einer Grenze und von der Straße über die Alpen. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich habe keine Verbindung zu den Unternehmen, und sie haben diese Arbeit weder geprüft noch empfohlen. Arbeitspapier, nicht begutachtet.
+
+- [C31 Bringt ein günstiger Anschluss Elektrolyseure zum Wind?](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c31): Allein nicht. Der günstigere Anschluss spart 0,10 EUR/kg, der Weg durch das Wasserstoffnetz kostet aber 0,49 EUR/kg. Bekommt die Anlage in den 500 windreichsten Stunden kostenlosen Strom, spart sie weitere 0,34 EUR/kg. Rund 570 solche Stunden im Jahr bezahlen den Weg.
+- [C32 Dampf für den Elektrolyseur aus dem Methanolreaktor](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c32): Nein, nur für 34 %. Der Dampf braucht 1,25 MWh pro t Methanol, die Reaktion liefert 0,43 MWh. Trotzdem senkt der heiße Elektrolyseur die Energiekosten von 910 auf 744 EUR pro t Methanol, mit der Wärme des Reaktors auf 720 EUR. Je 20 EUR/MWh Netzentgelt kommen mit einem normalen Elektrolyseur 204 EUR dazu, mit dem heißen 151 EUR.
+- [C33 Ein Ammoniaktank und verspätete Schiffe](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c33): 41 507 t, wenn jedes Schiff 30.000 t bringt und bis zu 7 Tage zu spät kommt. Bei 14 Tagen sind es 53 014 t. Schiffe mit halber Ladung sparen mehr als pünktliche Schiffe: Bei 7 Tagen Verspätung reichen 26 507 t. Der Tank für 7 Tage enthält 214 GWh Energie, fast so viel wie die Wasserstoffkaverne mit 230 GWh in C16.
+- [C34 2 % Wasserstoff an der Grenze](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c34): 2 % des Volumens sind nur 0,6 % der Energie. An einem Grenzpunkt mit 5.000 MW Gas sind das 31 MW Wasserstoff aus Elektrolyseuren mit 49 MW. Der Wasserstoff ersetzt dort nur Gas und ist 1,71 EUR/kg wert. Die Anlage bräuchte 5,81 EUR/kg. Würden die Zähler den Wasserstoff nicht bemerken, zahlten die Kunden 21 Millionen Euro im Jahr zu viel.
+- [C35 Lkw an einer Wasserstofftankstelle in den Alpen](https://errajat060.github.io/energy-modelling-projects/company-questions-7/de/#c35): Mit vier Zapfsäulen im Mittel etwa 2 Minuten, mit drei 9 Minuten. An zwei getrennten Tankstellen mit je zwei Zapfsäulen warten die Lkw 7 Minuten, obwohl es gleich viele Zapfsäulen sind. Für einen Tag muss der Speicher mindestens 637 kg fassen.
+
+[Code und Daten auf GitHub](studies/c31-c35)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+26 Vergleiche, 26 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, mit zwei verschiedenen Lösern, und mit GNU Octave ein zweites Mal gerechnet. Die Wärme des Dampfs wurde mit CoolProp verglichen. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
 
 </details>
 

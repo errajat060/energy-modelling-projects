@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 53](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 20](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-53 + 12 + 12 = 77. I 20 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 58](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 21](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+58 + 12 + 12 = 82. I 21 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -221,6 +221,32 @@ Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnet
 <summary>Come è stato verificato</summary>
 
 27 confronti, 27 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, con due solutori diversi. Ho calcolato i modelli anche in MATLAB.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande su porti, confini e strade di montagna
+
+È la settima serie di domande. Vengono da luoghi in cui l’energia passa di mano: la rete ventosa dell’est della Germania, un sito chimico, un porto, un confine e la strada che attraversa le Alpi. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C31 Un allacciamento più economico porta gli elettrolizzatori verso il vento?](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c31): Da solo no. L’allacciamento più economico fa risparmiare 0,10 EUR/kg, ma il trasporto nella rete dell’idrogeno costa 0,49 EUR/kg. Se nelle 500 ore più ventose l’elettricità è gratuita, si risparmiano altri 0,34 EUR/kg. Circa 570 ore di questo tipo all’anno pagano il trasporto.
+- [C32 Vapore per l’elettrolizzatore dal reattore del metanolo](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c32): No, solo per il 34 %. Il vapore richiede 1,25 MWh per t di metanolo, la reazione ne dà 0,43. L’elettrolizzatore caldo abbassa comunque il costo dell’energia da 910 a 744 EUR per t di metanolo, e a 720 EUR con il calore del reattore. Ogni 20 EUR/MWh di tariffe di rete aggiungono 204 EUR con un elettrolizzatore normale e 151 EUR con quello caldo.
+- [C33 Un serbatoio di ammoniaca e navi in ritardo](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c33): 41 507 t, se ogni nave porta 30.000 t e può avere fino a 7 giorni di ritardo. Con 14 giorni sono 53 014 t. Navi con metà carico fanno risparmiare più delle navi puntuali: con 7 giorni di ritardo bastano 26 507 t. Il serbatoio per 7 giorni contiene 214 GWh di energia, quasi quanto la caverna di idrogeno da 230 GWh dello studio C16.
+- [C34 Il 2 % di idrogeno al confine](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c34): Il 2 % del volume è solo lo 0,6 % dell’energia. In un punto di confine con 5.000 MW di gas sono 31 MW di idrogeno da elettrolizzatori per 49 MW. Lì l’idrogeno sostituisce soltanto il gas e vale 1,71 EUR/kg. All’impianto servirebbero 5,81 EUR/kg. Se i contatori non si accorgessero dell’idrogeno, i clienti pagherebbero 21 milioni di euro all’anno di troppo.
+- [C35 Camion a una stazione di idrogeno nelle Alpi](https://errajat060.github.io/energy-modelling-projects/company-questions-7/it/#c35): In media circa 2 minuti con quattro erogatori, ma 9 minuti con tre. In due stazioni separate con due erogatori ciascuna i camion aspettano 7 minuti, anche se gli erogatori sono gli stessi. Per un giorno l’accumulo deve contenere almeno 637 kg.
+
+[Codice e dati su GitHub](studies/c31-c35)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+26 confronti, 26 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, con due solutori diversi, e con GNU Octave. Il calore del vapore è stato confrontato con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
 
 </details>
 

@@ -8,8 +8,8 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
-**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 53](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 20](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
-53 + 12 + 12 = 77। ਇਟਲੀ ਦੇ 20 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 58](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 12](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 21](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+58 + 12 + 12 = 82। ਇਟਲੀ ਦੇ 21 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
@@ -221,6 +221,32 @@
 <summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
 
 27 ਮੁਕਾਬਲੇ, 27 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ’ਚ ਦੋ ਵੱਖਰੇ ਤਰੀਕਿਆਂ ਨਾਲ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। ਮੈਂ ਮਾਡਲ MATLAB ’ਚ ਵੀ ਗਿਣੇ।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ</summary>
+
+ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਮੌਸਮ: Copernicus ਦਾ ERA5, Open-Meteo.com ਤੋਂ, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
+
+</details>
+
+## ਬੰਦਰਗਾਹ, ਸਰਹੱਦ ਤੇ ਪਹਾੜੀ ਸੜਕ ਬਾਰੇ ਪੰਜ ਸਵਾਲ
+
+ਇਹ ਸਵਾਲਾਂ ਦਾ ਸੱਤਵਾਂ ਹਿੱਸਾ ਆ। ਇਹ ਉਨ੍ਹਾਂ ਥਾਵਾਂ ਬਾਰੇ ਨੇ ਜਿੱਥੇ ਊਰਜਾ ਇੱਕ ਤੋਂ ਦੂਜੇ ਕੋਲ ਜਾਂਦੀ ਆ: ਜਰਮਨੀ ਦੇ ਪੂਰਬ ’ਚ ਹਵਾ ਦੀ ਬਿਜਲੀ, ਇੱਕ ਰਸਾਇਣ ਦਾ ਕਾਰਖ਼ਾਨਾ, ਇੱਕ ਬੰਦਰਗਾਹ, ਇੱਕ ਸਰਹੱਦ ਤੇ ਐਲਪਸ ਪਹਾੜਾਂ ਦੀ ਸੜਕ। ਜਵਾਬ ਮੈਂ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲਾਂ ਨਾਲ ਕੱਢੇ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਤੇ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ ਵੀ ਨਹੀਂ। ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ.
+
+- [C31 ਸਸਤਾ ਕੁਨੈਕਸ਼ਨ ਮਸ਼ੀਨਾਂ ਨੂੰ ਹਵਾ ਕੋਲ ਲਿਆਊ?](https://errajat060.github.io/energy-modelling-projects/company-questions-7/pa/#c31): ਇਕੱਲੇ ਏਨੇ ਨਾਲ ਨਹੀਂ। ਸਸਤੇ ਕੁਨੈਕਸ਼ਨ ਨਾਲ ਕਿਲੋ ਪਿੱਛੇ 0.10 ਯੂਰੋ ਬਚਦੇ, ਪਰ ਪਾਈਪਾਂ ਰਾਹੀਂ ਭੇਜਣ ’ਤੇ 0.49 ਯੂਰੋ ਲੱਗਦੇ। ਜੇ ਸਾਲ ਦੇ ਸਭ ਤੋਂ ਵੱਧ ਹਵਾ ਵਾਲੇ 500 ਘੰਟੇ ਬਿਜਲੀ ਮੁਫ਼ਤ ਮਿਲੇ, ਤਾਂ 0.34 ਯੂਰੋ ਹੋਰ ਬਚਦੇ। ਸਾਲ ’ਚ ਕਰੀਬ 570 ਇਹੋ ਜਿਹੇ ਘੰਟੇ ਹੋਣ ਤਾਂ ਭੇਜਣ ਦਾ ਖ਼ਰਚਾ ਨਿਕਲ ਆਉਂਦਾ।
+- [C32 ਮੀਥੇਨੌਲ ਦੀ ਗਰਮੀ ਤੋਂ ਮਸ਼ੀਨ ਲਈ ਭਾਫ਼](https://errajat060.github.io/energy-modelling-projects/company-questions-7/pa/#c32): ਨਹੀਂ, ਸਿਰਫ਼ 34 %। ਇੱਕ ਟਨ ਮੀਥੇਨੌਲ ਲਈ ਭਾਫ਼ ਨੂੰ 1.25 ਮੈਗਾਵਾਟ-ਘੰਟੇ ਗਰਮੀ ਚਾਹੀਦੀ ਆ, ਤੇ ਮਿਲਦੀ 0.43 ਆ। ਫਿਰ ਵੀ ਗਰਮ ਮਸ਼ੀਨ ਨਾਲ ਊਰਜਾ ਦਾ ਖ਼ਰਚਾ ਟਨ ਪਿੱਛੇ 910 ਤੋਂ ਘਟ ਕੇ 744 ਯੂਰੋ ਰਹਿ ਜਾਂਦਾ, ਤੇ ਇਹ ਗਰਮੀ ਵਰਤ ਕੇ 720 ਯੂਰੋ। ਬਿਜਲੀ ’ਤੇ 20 ਯੂਰੋ ਕਿਰਾਇਆ ਹੋਰ ਲੱਗੇ ਤਾਂ ਆਮ ਮਸ਼ੀਨ ਨਾਲ 204 ਯੂਰੋ ਵਧਦੇ, ਗਰਮ ਨਾਲ 151।
+- [C33 ਅਮੋਨੀਆ ਦੀ ਟੈਂਕੀ ਤੇ ਲੇਟ ਜਹਾਜ਼](https://errajat060.github.io/energy-modelling-projects/company-questions-7/pa/#c33): 41,507 ਟਨ, ਜੇ ਹਰ ਜਹਾਜ਼ 30,000 ਟਨ ਲਿਆਵੇ ਤੇ 7 ਦਿਨ ਤੱਕ ਲੇਟ ਹੋ ਸਕੇ। 14 ਦਿਨ ਲਈ 53,014 ਟਨ। ਅੱਧੇ ਮਾਲ ਵਾਲੇ ਜਹਾਜ਼ਾਂ ਨਾਲ ਹੋਰ ਵੀ ਬੱਚਤ ਆ: 7 ਦਿਨ ਲੇਟ ਹੋਣ ’ਤੇ 26,507 ਟਨ ਨਾਲ ਸਰ ਜਾਂਦਾ। 7 ਦਿਨ ਵਾਲੀ ਟੈਂਕੀ ’ਚ 214 ਗੀਗਾਵਾਟ-ਘੰਟੇ ਊਰਜਾ ਆ, ਕਰੀਬ ਓਨੀ ਜਿੰਨੀ C16 ਵਾਲੇ ਹਾਈਡ੍ਰੋਜਨ ਦੇ ਗੋਦਾਮ ’ਚ (230)।
+- [C34 ਸਰਹੱਦ ’ਤੇ 2 % ਹਾਈਡ੍ਰੋਜਨ](https://errajat060.github.io/energy-modelling-projects/company-questions-7/pa/#c34): 2 % ਗੈਸ ’ਚ ਸਿਰਫ਼ 0.6 % ਊਰਜਾ ਹਾਈਡ੍ਰੋਜਨ ਦੀ ਆ। ਜਿੱਥੋਂ 5,000 ਮੈਗਾਵਾਟ ਗੈਸ ਲੰਘਦੀ, ਉੱਥੇ ਇਹ 31 ਮੈਗਾਵਾਟ ਹਾਈਡ੍ਰੋਜਨ ਬਣਦੀ, ਤੇ ਮਸ਼ੀਨਾਂ 49 ਮੈਗਾਵਾਟ ਦੀਆਂ। ਉੱਥੇ ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਮੁੱਲ ਗੈਸ ਜਿੰਨਾ ਹੀ ਆ, ਕਿਲੋ ਦਾ 1.71 ਯੂਰੋ। ਮਸ਼ੀਨ ਦਾ ਖ਼ਰਚਾ ਕੱਢਣ ਲਈ 5.81 ਯੂਰੋ ਚਾਹੀਦੇ। ਜੇ ਮੀਟਰ ਨੂੰ ਹਾਈਡ੍ਰੋਜਨ ਦਾ ਪਤਾ ਨਾ ਲੱਗੇ, ਤਾਂ ਲੋਕ ਸਾਲ ਦੇ 21 ਮਿਲੀਅਨ ਯੂਰੋ ਵੱਧ ਦੇਣਗੇ।
+- [C35 ਪਹਾੜਾਂ ’ਚ ਹਾਈਡ੍ਰੋਜਨ ਪੰਪ ’ਤੇ ਟਰੱਕ](https://errajat060.github.io/energy-modelling-projects/company-questions-7/pa/#c35): ਚਾਰ ਨੋਜ਼ਲਾਂ ਨਾਲ ਔਸਤ ਕਰੀਬ 2 ਮਿੰਟ, ਪਰ ਤਿੰਨ ਨਾਲ 9 ਮਿੰਟ। ਜੇ ਦੋ-ਦੋ ਨੋਜ਼ਲਾਂ ਵਾਲੇ ਦੋ ਵੱਖਰੇ ਪੰਪ ਹੋਣ, ਤਾਂ 7 ਮਿੰਟ ਖੜ੍ਹਨਾ ਪੈਂਦਾ, ਭਾਵੇਂ ਨੋਜ਼ਲਾਂ ਓਨੀਆਂ ਹੀ ਨੇ। ਇੱਕ ਦਿਨ ਲਈ ਘੱਟੋ-ਘੱਟ 637 ਕਿਲੋ ਸਾਂਭਣੀ ਪੈਂਦੀ ਆ।
+
+[GitHub ਉੱਤੇ ਕੋਡ ਤੇ ਡੇਟਾ](studies/c31-c35)
+
+<details>
+<summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
+
+26 ਮੁਕਾਬਲੇ, 26 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ਦੇ ਦੋ ਤਰੀਕਿਆਂ ਨਾਲ ਤੇ GNU Octave ’ਚ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। ਭਾਫ਼ ਦੀ ਗਰਮੀ CoolProp ਨਾਲ ਮਿਲਾਈ। MATLAB ਹਾਲੇ ਨਹੀਂ ਚਲਾਇਆ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
 
 </details>
 

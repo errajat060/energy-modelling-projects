@@ -62,7 +62,7 @@ class PageTests(unittest.TestCase):
     def test_core_work_and_extras_are_labelled(self):
         home = self.pages[""]
         self.assertEqual(home.count(start.CORE), len(build.GROUPS) + 1)
-        for part in ("companies", "companies-2", "companies-3", "companies-4", "companies-5", "companies-6", "hydrides", "germany", "batch", "new", "real"):
+        for part in ("companies", "companies-2", "companies-3", "companies-4", "companies-5", "companies-6", "companies-7", "hydrides", "germany", "batch", "new", "real"):
             self.assertIn(start.LAB, home[home.index(f'id="{part}"'):][:12000], part)
 
     def test_voice_has_a_stop_button(self):
