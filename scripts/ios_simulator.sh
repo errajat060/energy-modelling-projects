@@ -14,7 +14,7 @@ echo "Simulator: ${phone#* }"; phone=${phone%% *}
 within 60 xcrun simctl boot "$phone" || true
 say "waiting for the simulator"
 within 420 xcrun simctl bootstatus "$phone" -b | tail -3 || say "the simulator did not report that it is ready"
-check() {   # 0: the page is fine, 1: the app closed or reported an error, 2: the simulator itself did not answer in time
+check() {   # 0: the page is fine, 1: the app closed or reported an error, 2: no answer from the simulator in time, or the page is still empty
   page=$1; name=$(echo "${page%/index.html}" | tr '/' '-'); name=${name%.html}
   # the app starts on this page; only the copy for the simulator is changed
   python3 - "$app/capacitor.config.json" "$page" <<'P'
@@ -28,14 +28,16 @@ P
   sleep 20
   within 60 xcrun simctl io "$phone" screenshot "shots/$name.png" || return 2
   within 60 xcrun simctl spawn "$phone" launchctl list > shots/running.txt || return 2
+  # a picture of a loaded page has more than 300 kB, an empty page about 75 kB
+  [ "$(wc -c < "shots/$name.png")" -gt 150000 ] || { echo "the page is empty"; return 2; }
   grep -q "$id" shots/running.txt || { echo "the app closed"; return 1; }
   if grep -iE '\[error\]|JS Eval error|startup error|WebView failed' "shots/$name.log"; then return 1; fi
 }
 bad=0
 for page in index.html hub/index.html company-questions-8/index.html de/index.html pa/index.html cv/index.html; do
   result=0; check "$page" || result=$?
-  if [ $result = 2 ]; then say "$page: the simulator did not answer, second try"; result=0; check "$page" || result=$?; fi
-  case $result in 0) echo "ok   $page";; 1) echo "FAIL $page"; bad=1;; *) echo "FAIL $page: not checked, the simulator did not answer twice"; bad=1;; esac
+  if [ $result = 2 ]; then say "$page: second try"; result=0; check "$page" || result=$?; fi
+  case $result in 0) echo "ok   $page";; 1) echo "FAIL $page"; bad=1;; *) echo "FAIL $page: no answer or an empty page, twice"; bad=1;; esac
 done
 kill $(jobs -p) 2>/dev/null || true
 exit $bad
