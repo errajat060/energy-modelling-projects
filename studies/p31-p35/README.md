@@ -1,5 +1,7 @@
 # P31 to P35: five studies on hydrogen in Germany
 
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](models.py) [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](models.py) [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](models.py) [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](figure.py) [![GAMS](https://img.shields.io/badge/GAMS-1f5fa8)](models) [![CPLEX solver](https://img.shields.io/badge/CPLEX%20solver-052FAD)](check.py) [![HiGHS solver](https://img.shields.io/badge/HiGHS%20solver-2e7d32)](check.py) [![CBC solver](https://img.shields.io/badge/CBC%20solver-455A64)](check.py) [![SoPlex solver](https://img.shields.io/badge/SoPlex%20solver-5D4037)](check.py) [![CONOPT solver](https://img.shields.io/badge/CONOPT%20solver-6A1B9A)](check.py) [![IPOPT solver](https://img.shields.io/badge/IPOPT%20solver-AD1457)](check.py) [![GNU Octave](https://img.shields.io/badge/GNU%20Octave-0790C0?logo=octave&logoColor=white)](models/checks.m) [![CoolProp](https://img.shields.io/badge/CoolProp-00695C)](check.py)
+
 Working paper, not peer reviewed. What does the new hydrogen network cost per kilogram? When does power beat gas? Five small models answer such questions with the measured German power prices of 2025. [Read it on the website](https://errajat060.github.io/energy-modelling-projects/p31-p35/).
 
 ![Results of the five studies](../../docs/figures/p31_p35_provenance_gate.png)

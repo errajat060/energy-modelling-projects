@@ -1,5 +1,7 @@
 # C21 to C25: questions about slow plants, ammonia and long pipes
 
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](models.py) [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](models.py) [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](models.py) [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](figure.py) [![GAMS](https://img.shields.io/badge/GAMS-1f5fa8)](models) [![CPLEX solver](https://img.shields.io/badge/CPLEX%20solver-052FAD)](check.py) [![HiGHS solver](https://img.shields.io/badge/HiGHS%20solver-2e7d32)](check.py) [![MATLAB](https://img.shields.io/badge/MATLAB-e16737)](models/checks.m)
+
 No affiliation or endorsement. Working paper, not peer reviewed. This is the fifth set of questions from projects in Germany and Italy: electrolyzers next to a slow gas reformer, a factory plant on hydrogen, hydrogen from ammonia, a refinery on wind and sun, and compressors for a long pipe. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. [Read it on the website](https://errajat060.github.io/energy-modelling-projects/company-questions-5/) in English, German, Italian or Punjabi.
 
 ![Results of the five studies](../../docs/figures/company_batch5_gate.png)

@@ -1,5 +1,7 @@
 # TC-01 to TC-04: four studies on metal hydrides
 
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](models.py) [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](models.py) [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](models.py) [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](figure.py) [![GAMS](https://img.shields.io/badge/GAMS-1f5fa8)](models) [![CONOPT solver](https://img.shields.io/badge/CONOPT%20solver-6A1B9A)](check.py) [![IPOPT solver](https://img.shields.io/badge/IPOPT%20solver-AD1457)](check.py) [![GNU Octave](https://img.shields.io/badge/GNU%20Octave-0790C0?logo=octave&logoColor=white)](models/checks.m) [![CoolProp](https://img.shields.io/badge/CoolProp-00695C)](check.py)
+
 Working paper, not peer reviewed. Some metals soak up hydrogen when they are cold and give it back when they are warm. Four small models show what that can do: clean hydrogen, compress it, store it and make cold. [Read it on the website](https://errajat060.github.io/energy-modelling-projects/metal-hydrides/).
 
 ![Results of the four studies](../../docs/figures/thermochemical_h2_gate.png)

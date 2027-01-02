@@ -1,5 +1,7 @@
 # C11 to C15: questions behind projects of car makers and the power grid
 
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](models.py) [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](models.py) [![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](models.py) [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](figure.py) [![GAMS](https://img.shields.io/badge/GAMS-1f5fa8)](models) [![CPLEX solver](https://img.shields.io/badge/CPLEX%20solver-052FAD)](check.py) [![HiGHS solver](https://img.shields.io/badge/HiGHS%20solver-2e7d32)](check.py) [![MATLAB](https://img.shields.io/badge/MATLAB-e16737)](models/checks.m)
+
 No affiliation or endorsement. Working paper, not peer reviewed. This is the third set of questions from projects in Germany and Italy: heat or hydrogen for a car plant, fuel for forklifts, wind power for factories, a full power line and hydrogen from solar power. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. [Read it on the website](https://errajat060.github.io/energy-modelling-projects/company-questions-3/) in English, German, Italian or Punjabi.
 
 ![Results of the five studies](../../docs/figures/company_batch3_gate.png)

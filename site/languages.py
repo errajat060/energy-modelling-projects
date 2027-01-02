@@ -4,6 +4,7 @@ Each text stands next to its project key, so a test can compare the numbers with
 """
 from icon import ICON
 import html
+from pathlib import Path
 import topics
 import json
 import re
@@ -286,13 +287,19 @@ def topic_lists(entries, code):
     return "".join(f'<details class="tl" id="topic-{key}"><summary><b>{n}</b><span>{html.escape(name)}<small>{html.escape(text)}</small></span></summary><ul>{items}</ul></details>' for key, name, text, items, n in topics.groups(entries, code))
 
 
+def badges():
+    """The row of software badges from README.md, so that all four languages show the same one."""
+    text = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    return next(x for x in text.split("\n") if x.startswith("[![Python]")) + "\n\n"
+
+
 def readme(t, projects, entries):
     """The same short version for GitHub."""
     n, words = topics.count(entries), topics.W[t["code"]]
     by_topic = f"**{words['topic']}:** " + " · ".join(f"[{words[k][0]} {n[k]}]({URL}{t['code']}/#topic-{k})" for k in (*topics.ORDER, "italy")) + f"<br>\n{topics.total(entries, t['code'])}\n\n"
     link = lambda p: f"{URL.rsplit('/', 2)[0]}/{p[3]}/{t['code']}/" if p[4] else GIT + p[3]
     part = lambda a, b, rows: f"## {a}\n\n{b}\n\n" + "\n".join(rows) + "\n\n"
-    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/{t['code']}/)\n\n" + by_topic
+    return (f"# {t['title']}\n\n[English](README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾਬੀ](README.pa.md)\n\n{t['who']}\n\n**{t['lead']}**\n\n[Website]({URL}{t['code']}/) · [{t['full']}]({URL}) · [{t['cv']}]({URL}cv/{t['code']}/)\n\n" + badges() + by_topic
             + part(t["data"], t["datatext"], [f"- [{t['official'][k][0]}]({u}): {t['official'][k][1]}" for k, u in OFFICIAL])
             + part(t["h14"], t["t14"], [f"- [{t['projects'][p[3]][0]}]({link(p)}) {t['projects'][p[3]][1]}" for p in projects])
             + part(t["h5"], t["t5"], [f"- [{a}]({URL}#study-{k}): {b}" for k, (a, b) in t["studies"].items()])

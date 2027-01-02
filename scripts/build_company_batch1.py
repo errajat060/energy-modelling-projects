@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import badges
+
 ROOT = Path(__file__).parent.parent
 REFS = {"C01": ("RWE, Lingen", "DE", "Python, HiGHS, GAMS"), "C02": ("Siemens Energy, 280 MW for Emden", "DE", "Python, Octave"), "C03": ("thyssenkrupp Steel, Duisburg", "DE", "Python, GAMS, Octave"),
         "C04": ("Snam, hydrogen network in Italy", "IT", "Python, GAMS, Octave, CoolProp"), "C05": ("Enel and De Nora, two separate examples", "IT", "Python, Octave")}
@@ -45,6 +47,8 @@ def write(folder, module, refs, catalog, script, licence=LICENCE):
     octave = ", it also runs in GNU Octave" if "GNU Octave" in (STUDY / "models" / "checks.m").read_text(encoding="utf-8") else ""
     sources = "\n".join(f"- [{s}]({u})" for s, u in zip(t["s"], SOURCES))
     (STUDY / "README.md").write_text(f"""# {t["title"]}
+
+{badges.row(STUDY)}
 
 No affiliation or endorsement. Working paper, not peer reviewed. {t["intro"]} [Read it on the website](https://errajat060.github.io/energy-modelling-projects/{c.SLUG}/) in English, German, Italian or Punjabi.
 
