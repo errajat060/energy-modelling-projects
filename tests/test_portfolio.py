@@ -632,6 +632,12 @@ class PortfolioTests(unittest.TestCase):
             self.assertEqual(page.count('id="electrolysis"'), 1, name)
             self.assertIn("Pause", page[page.index('id="electrolysis"'):][:4000])
 
+    def test_github_mark_opens_the_profile(self):
+        for page in ("", "hub/", "de/", "it/", "pa/", "company-questions-5/", "company-questions-5/de/"):
+            bar = re.search(r'<header class="nav">.*?</header>', (ROOT / "docs" / page / "index.html").read_text(encoding="utf-8"), re.S)[0]
+            marks = re.findall(r'<a class="(?:ico|round) gh" href="([^"]+)" aria-label="[^"]+"', bar)
+            self.assertEqual(marks, ["https://github.com/errajat060"], page)
+
     def test_language_pages_have_the_toolbar_of_the_home_page(self):
         for name in ("de", "it", "pa", "p26/de", "p26/it", "p26/pa", "company-questions", "company-questions-3/pa"):
             page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")

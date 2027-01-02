@@ -14,9 +14,9 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 63 + 12 + 12 = 87. Die 21 Beiträge zu Italien sind darin enthalten.
 
 <!-- repositories -->
-## Alle Projekt-Repositories (31)
+## Alle Projekt-Repositories (32)
 
-Die 14 Projekte und 17 Studien mit eigenem Repository.
+Die 14 Projekte und 18 Studien mit eigenem Repository.
 
 - [Was ist ein flexibler Elektrolyseur am deutschen Strommarkt wert?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [Macht hoher Druck im AEM-Stack den Wasserstoff billiger?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -38,6 +38,7 @@ Die 14 Projekte und 17 Studien mit eigenem Repository.
 - [Was eine Wasserstoffkaverne einbringt](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
 - [Überschüssiger Windstrom als Dampf](https://github.com/errajat060/offshore-wind-surplus-steam) (C18)
 - [Solarer Wasserstoff im Gasnetz einer Stadt](https://github.com/errajat060/hydrogen-gas-network-blending) (C19)
+- [Ein Elektrolyseur neben einem trägen Reformer](https://github.com/errajat060/electrolyzer-beside-gas-reformer) (C21)
 - [Ein Reservekraftwerk für dunkle, windstille Wochen](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
 - [Wärme für eine Stadt aus billigem Strom](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
 - [Warten auf die Wasserstoffleitung](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
@@ -406,11 +407,11 @@ P26 bis P30, Deutschland und Italien. Fünf kleine lineare Programme. Jedes plan
 <details>
 <summary>Fähigkeiten, aus dem öffentlichen GitHub-Konto</summary>
 
-Gezählt in 33 öffentlichen Repositories von github.com/errajat060 mit der GitHub-Sprachliste. Das ist eine Liste dessen, was der Code enthält, keine Bewertung eines Kenntnisstands.
+Gezählt in 34 öffentlichen Repositories von github.com/errajat060 mit der GitHub-Sprachliste. Das ist eine Liste dessen, was der Code enthält, keine Bewertung eines Kenntnisstands.
 
-- GAMS: in 29 von 33 Repositories
-- MATLAB: in 29 von 33
-- Python: in allen 33
+- GAMS: in 30 von 34 Repositories
+- MATLAB: in 30 von 34
+- Python: in allen 34
 - TeX (Papers): in 5
 - Jupyter Notebook: in 2
 - HTML und JavaScript: in diesem Repository, für die Website

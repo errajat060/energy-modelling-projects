@@ -23,9 +23,9 @@ I build small energy models, check them in more than one program and write down 
 - Ten projects have a short paper with sources and limits. The papers are not peer reviewed.
 
 <!-- repositories -->
-## All project repositories (31)
+## All project repositories (32)
 
-The 14 projects and 17 studies that have their own repository.
+The 14 projects and 18 studies that have their own repository.
 
 - [What is a flexible electrolyzer worth on the German power market?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [Does high pressure in an AEM stack make hydrogen cheaper?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -47,6 +47,7 @@ The 14 projects and 17 studies that have their own repository.
 - [What a hydrogen cavern earns](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
 - [Surplus wind power as steam](https://github.com/errajat060/offshore-wind-surplus-steam) (C18)
 - [Solar hydrogen in a town gas network](https://github.com/errajat060/hydrogen-gas-network-blending) (C19)
+- [An electrolyzer next to a slow reformer](https://github.com/errajat060/electrolyzer-beside-gas-reformer) (C21)
 - [A backup plant for calm, dark weeks](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
 - [Heat for a town from cheap power](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
 - [Waiting for the hydrogen pipeline](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
@@ -430,11 +431,11 @@ P26 to P30, Germany and Italy. Five small linear programs. Each one schedules an
 <details>
 <summary>Skills, from the public GitHub account</summary>
 
-Counted on 33 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.
+Counted on 34 public repositories of github.com/errajat060 with the GitHub language list. This is a list of what the code contains, not a rating of skill level.
 
-- GAMS: in 29 of 33 repositories
-- MATLAB: in 29 of 33
-- Python: in all 33
+- GAMS: in 30 of 34 repositories
+- MATLAB: in 30 of 34
+- Python: in all 34
 - TeX (papers): in 5
 - Jupyter Notebook: in 2
 - HTML and JavaScript: in this repository, for the website

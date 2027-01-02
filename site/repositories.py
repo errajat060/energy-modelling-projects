@@ -9,6 +9,7 @@ OWN = {
     "C16": "hydrogen-cavern-storage-value",
     "C18": "offshore-wind-surplus-steam",
     "C19": "hydrogen-gas-network-blending",
+    "C21": "electrolyzer-beside-gas-reformer",
     "C26": "backup-plant-wind-solar-battery",
     "C27": "town-heat-from-cheap-power",
     "C28": "hydrogen-pipeline-waiting-cost",

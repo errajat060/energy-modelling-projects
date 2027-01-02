@@ -14,9 +14,9 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 63 + 12 + 12 = 87. I 21 contenuti sull’Italia sono già compresi.
 
 <!-- repositories -->
-## Tutti i repository dei progetti (31)
+## Tutti i repository dei progetti (32)
 
-I 14 progetti e 17 studi con un repository dedicato.
+I 14 progetti e 18 studi con un repository dedicato.
 
 - [Quanto vale un elettrolizzatore flessibile sul mercato elettrico tedesco?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 - [L’alta pressione in uno stack AEM rende l’idrogeno più economico?](https://github.com/errajat060/high-pressure-aem-stack-design)
@@ -38,6 +38,7 @@ I 14 progetti e 17 studi con un repository dedicato.
 - [Quanto rende una caverna per l’idrogeno](https://github.com/errajat060/hydrogen-cavern-storage-value) (C16)
 - [L’eccesso di energia eolica come vapore](https://github.com/errajat060/offshore-wind-surplus-steam) (C18)
 - [Idrogeno solare nella rete gas di una città](https://github.com/errajat060/hydrogen-gas-network-blending) (C19)
+- [Un elettrolizzatore accanto a un reformer lento](https://github.com/errajat060/electrolyzer-beside-gas-reformer) (C21)
 - [Una centrale di riserva per le settimane buie e senza vento](https://github.com/errajat060/backup-plant-wind-solar-battery) (C26)
 - [Calore per una città da elettricità economica](https://github.com/errajat060/town-heat-from-cheap-power) (C27)
 - [In attesa della condotta di idrogeno](https://github.com/errajat060/hydrogen-pipeline-waiting-cost) (C28)
@@ -406,11 +407,11 @@ Da P26 a P30, Germania e Italia. Cinque piccoli programmi lineari. Ognuno pianif
 <details>
 <summary>Competenze, dall’account GitHub pubblico</summary>
 
-Conteggiate su 33 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.
+Conteggiate su 34 repository pubblici di github.com/errajat060 con l’elenco dei linguaggi di GitHub. È un elenco di ciò che contiene il codice, non una valutazione del livello.
 
-- GAMS: in 29 repository su 33
-- MATLAB: in 29 su 33
-- Python: in tutti e 33
+- GAMS: in 30 repository su 34
+- MATLAB: in 30 su 34
+- Python: in tutti e 34
 - TeX (articoli): in 5
 - Jupyter Notebook: in 2
 - HTML e JavaScript: in questo repository, per il sito
