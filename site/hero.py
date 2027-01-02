@@ -574,22 +574,21 @@ CSS = """<style>
 @media print{.sl-hq{display:none!important}}
 </style>"""
 
-# The order is shuffled at every visit, also the first slide. The slides stop under the mouse, while a part has the focus, when they are
+# The order is shuffled at every visit, also the first slide. The slides run by themselves, also under the mouse. They stop while a part has the keyboard focus, when they are
 # off the screen and after the pause button. Nobody who asked for less motion gets moving slides.
 JS = """<script>(()=>{const x=document.getElementById('sl-hx'),S=[...x.querySelectorAll('.sl-hs')],q=x.querySelector('.sl-hq'),o=x.querySelector('output'),bar=x.querySelector('.sl-hb i'),less=matchMedia('(prefers-reduced-motion:reduce)').matches,N=S.length;
 const R=S.map((_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[R[i],R[j]]=[R[j],R[i]]}
-let k=0,play=!less,over=false,focus=false,seen=true,left=@SEC000,since=0,timer=0,count=0;
+let k=0,play=!less,focus=false,seen=true,left=@SEC000,since=0,timer=0,count=0;
 const load=s=>{const m=s.querySelector('img[data-src]');if(m&&getComputedStyle(m).display!='none'){m.src=m.dataset.src;m.removeAttribute('data-src')}};
 function roll(s){const b=s.querySelector('.sl-hk b'),v=+b.dataset.v,d=+b.dataset.d,f=new Intl.NumberFormat('@NUMBERS',{minimumFractionDigits:d,maximumFractionDigits:d}),t0=performance.now();cancelAnimationFrame(count);if(less){b.textContent=f.format(v);return}
 (function t(n){const p=Math.min(1,Math.max(0,(n-t0)/1100));b.textContent=f.format(v*(1-(1-p)**3));if(p<1)count=requestAnimationFrame(t)})(t0)}
-const hold=()=>over||focus||!seen||document.hidden;
+const hold=()=>focus||!seen||document.hidden;
 function tick(){clearTimeout(timer);x.classList.toggle('sl-hold',hold());if(!play||hold())return;since=performance.now();timer=setTimeout(()=>show(k+1),left)}
 function rest(){if(since){left=Math.max(900,left-(performance.now()-since));since=0}tick()}
 function show(n){const a=x.querySelector('.sl-hs.on'),b=a.querySelector('.sl-hk b');cancelAnimationFrame(count);b.textContent=new Intl.NumberFormat('@NUMBERS',{minimumFractionDigits:+b.dataset.d,maximumFractionDigits:+b.dataset.d}).format(b.dataset.v);a.classList.remove('on','sl-go');
 k=(n%N+N)%N;const s=S[R[k]];load(s);load(S[R[(k+1)%N]]);s.classList.add('on','sl-go');roll(s);o.textContent=(k+1)+' / '+N;left=@SEC000;since=0;x.classList.remove('sl-run');void bar.offsetWidth;x.classList.toggle('sl-run',play);tick()}
 function set(p){play=p;x.classList.toggle('sl-still',!p);x.querySelector('.sl-hv').setAttribute('aria-live',p?'off':'polite');const b=q.querySelector('[data-a=p]');b.setAttribute('aria-label',p?'@STOP':'@START');b.title=b.getAttribute('aria-label');if(p)show(k+1);else{clearTimeout(timer);x.classList.remove('sl-run')}}
 q.hidden=false;q.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;a=='p'?set(!play):show(k+(a=='n'?1:-1))};
-x.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){over=true;rest()}});x.addEventListener('pointerleave',()=>{over=false;rest()});
 x.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');rest()});x.addEventListener('focusout',()=>{focus=false;rest()});document.addEventListener('visibilitychange',rest);
 new IntersectionObserver(r=>{seen=r[r.length-1].isIntersecting;rest()},{threshold:.25}).observe(x);
 let X=0,Y=0;x.addEventListener('touchstart',e=>{X=e.touches[0].clientX;Y=e.touches[0].clientY},{passive:true});x.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-X;if(Math.abs(d)>50&&Math.abs(d)>1.5*Math.abs(e.changedTouches[0].clientY-Y))show(k+(d<0?1:-1))},{passive:true});

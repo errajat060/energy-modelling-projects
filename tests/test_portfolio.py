@@ -681,6 +681,18 @@ class PortfolioTests(unittest.TestCase):
         # its draw() once replaced the draw() of the price map
         page = build.build()
         self.assertIn("(()=>{const C=$('air')", page)
+        self.assertNotIn("@STREET", page)
+        for part in ("function mountains(", "function foliage(", "function walk(", "speechBubble('It is everyone’s problem.'", "speechBubble('Not our problem!'"):
+            self.assertEqual(page.count(part), 1, part)
+
+    def test_the_slides_at_the_top_run_by_themselves(self):
+        # they once stood still while the mouse was over them
+        script = build.hero({p[3]: p[4] for p in build.PROJECTS})
+        self.assertNotIn("pointerenter", script)
+        self.assertIn("setTimeout(()=>show(k+1),left)", script)
+
+    def test_tree_scene_has_one_draw(self):
+        page = build.build()
         self.assertEqual(len(re.findall(r"^function draw\(", page.replace(build.TOOLJS, "").split("(()=>{const C=$('air')")[0], re.M)), 1)
 
     def test_every_project_has_a_working_tool(self):
