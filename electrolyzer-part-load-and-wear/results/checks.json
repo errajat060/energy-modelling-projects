@@ -1,0 +1,175 @@
+[
+ {
+  "program": "GAMS CONOPT",
+  "what": "EUR per kg at the best load, stack at 100 EUR/kW",
+  "value": 3.3242167903,
+  "python": 3.3242167902511754,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "best load, stack at 100 EUR/kW",
+  "value": 0.63551209,
+  "python": 0.6355120896414497,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "EUR per kg at the best load, stack at 250 EUR/kW",
+  "value": 3.6018152606,
+  "python": 3.6018152605564135,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "best load, stack at 250 EUR/kW",
+  "value": 0.8530112,
+  "python": 0.8530112045227015,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "EUR per kg at the best load, stack at 500 EUR/kW",
+  "value": 3.9599463158,
+  "python": 3.959946315789474,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "best load, stack at 500 EUR/kW",
+  "value": 1.0,
+  "python": 1.0,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "EUR per kg at the best load, stack at 100 EUR/kW",
+  "value": 3.3242167899,
+  "python": 3.3242167902511754,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "best load, stack at 100 EUR/kW",
+  "value": 0.63551209,
+  "python": 0.6355120896414497,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "EUR per kg at the best load, stack at 250 EUR/kW",
+  "value": 3.6018152606,
+  "python": 3.6018152605564135,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "best load, stack at 250 EUR/kW",
+  "value": 0.8530112,
+  "python": 0.8530112045227015,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "EUR per kg at the best load, stack at 500 EUR/kW",
+  "value": 3.9599463158,
+  "python": 3.959946315789474,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "best load, stack at 500 EUR/kW",
+  "value": 1.0,
+  "python": 1.0,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg at a load of 30%",
+  "value": 5.400169053,
+  "python": 5.400169052631578,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg at a load of 50%",
+  "value": 4.449552632,
+  "python": 4.449552631578947,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg at a load of 75%",
+  "value": 4.069968421,
+  "python": 4.069968421052631,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg at a load of 100%",
+  "value": 3.959946316,
+  "python": 3.959946315789474,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per year, any load, hydrogen at 6 EUR/kg",
+  "value": 53931052.79,
+  "python": 53931052.79110493,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours in operation",
+  "value": 4961.0,
+  "python": 4961,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours at part load",
+  "value": 302.0,
+  "python": 302,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per year, full load or off, 6 EUR/kg",
+  "value": 53927798.16,
+  "python": 53927798.15553563,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per year, full load or off, 4 EUR/kg",
+  "value": 23338286.07,
+  "python": 23338286.071418937,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

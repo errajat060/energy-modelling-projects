@@ -1,0 +1,135 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "GW booked, all bookings by 2035",
+  "value": 68.0626644284,
+  "python": 68.06266442840854,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "GW booked, all bookings by 2040",
+  "value": 77.8898070717,
+  "python": 77.88980707167353,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "GW booked, all bookings by 2045",
+  "value": 89.6651473873,
+  "python": 89.66514738733277,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR per kWh/h and year, bookings five years late",
+  "value": 28.7794869311,
+  "python": 28.779486931076768,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "GW booked, all bookings by 2035",
+  "value": 68.0626644284,
+  "python": 68.06266442840854,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "GW booked, all bookings by 2040",
+  "value": 77.8898070717,
+  "python": 77.88980707167353,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "GW booked, all bookings by 2045",
+  "value": 89.6651473873,
+  "python": 89.66514738733277,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR per kWh/h and year, bookings five years late",
+  "value": 28.7794869311,
+  "python": 28.779486931076768,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "GW booked, all bookings by 2035",
+  "value": 68.06266443,
+  "python": 68.06266442840854,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "GW booked, all bookings by 2040",
+  "value": 77.88980707,
+  "python": 77.88980707167353,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "GW booked, all bookings by 2045",
+  "value": 89.66514739,
+  "python": 89.66514738733277,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kWh/h and year, bookings five years late",
+  "value": 28.77948693,
+  "python": 28.779486931076768,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "million EUR on the account in its worst year",
+  "value": -8152.956246,
+  "python": -8152.9562462744125,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "worst year",
+  "value": 2038.0,
+  "python": 2038,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "highest cost in one year, million EUR",
+  "value": 1815.683001,
+  "python": 1815.6830007270776,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg, 4,000 full hours",
+  "value": 0.4925,
+  "python": 0.4925,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

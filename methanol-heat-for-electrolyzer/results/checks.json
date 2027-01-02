@@ -1,0 +1,103 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR per t of methanol at the mean price of 2025",
+  "value": 719.8760487149,
+  "python": 719.8760487149023,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR per t of methanol at 10 EUR/MWh, a mix is best",
+  "value": 92.8338299925,
+  "python": 92.8338299924678,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR per t of methanol at the mean price of 2025",
+  "value": 719.8760487149,
+  "python": 719.8760487149023,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR per t of methanol at 10 EUR/MWh, a mix is best",
+  "value": 92.8338299925,
+  "python": 92.8338299924678,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per t of methanol, normal",
+  "value": 910.4245027,
+  "python": 910.4245027374174,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per t of methanol, hot",
+  "value": 743.7375973,
+  "python": 743.7375972802364,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per t of methanol, hot with reactor",
+  "value": 719.8760487,
+  "python": 719.8760487149023,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the steam heat that the reactor gives",
+  "value": 0.3440788211,
+  "python": 0.34407882107585375,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MWh of power at which both cost the same",
+  "value": 17.21361699,
+  "python": 17.213616987675202,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MWh of power from which bought steam pays off",
+  "value": 26.24342305,
+  "python": 26.243423052613256,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MJ per kmol from heats of formation",
+  "value": 49.246,
+  "python": 49.5,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ },
+ {
+  "program": "CoolProp",
+  "what": "kJ to make 1 kg of steam of 150 C from water of 20 C",
+  "value": 2661.918150579438,
+  "python": 2661.9,
+  "tolerance": 0.001,
+  "result": "PASS"
+ }
+]
