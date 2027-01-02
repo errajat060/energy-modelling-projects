@@ -235,8 +235,9 @@ class PortfolioTests(unittest.TestCase):
         for name in ("", "de/", "it/", "pa/"):
             with self.subTest(name=name):
                 page = (ROOT / "docs" / name / "index.html").read_text(encoding="utf-8")
-                self.assertRegex(page, r'class="(sgn )?hyd"')
-                self.assertRegex(page, r'class="(sgn )?pwr"')
+                self.assertNotRegex(page, r'class="(sgn )?(hyd|pwr)"')
+                self.assertEqual(page.count('class="h2b"'), 1)
+                self.assertEqual(page.count("data-gas="), 2)
                 self.assertIn("@keyframes hms", page)
                 self.assertIn("@keyframes wink", page)
                 self.assertNotIn(".popup{", page)

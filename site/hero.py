@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import batch
+import bubbles
 from companies import companies
 from companies2 import companies2
 from companies3 import companies3
@@ -431,7 +432,7 @@ CSS = """<style>
 .sl-hs .lead{color:#E2E8F0;margin-top:20px;max-width:36em;font-size:clamp(18px,1.5vw,21px)}
 .sl-ho{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:0 21px;border-radius:24px;background:#5EEAD4;color:#06251F;font-weight:700;text-decoration:none}
 .sl-ho:hover{background:#99F6E4}
-.sl-ho:focus-visible,.sl-hq button:focus-visible{outline:3px solid #67E8F9;outline-offset:3px}
+.sl-ho:focus-visible,.sl-hq [data-a]:focus-visible{outline:3px solid #67E8F9;outline-offset:3px}
 .sl-hc{padding:18px 20px 20px;border:1px solid rgba(148,163,184,.3);border-radius:24px;background:rgba(8,15,30,.62);color:#E2E8F0}
 .sl-hc img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:14px;border-radius:14px;color-scheme:dark;background:#0B1222}
 .sl-hk{font-size:18px;color:#CBD5E1}.sl-hk b{font-size:clamp(34px,3.3vw,48px);line-height:1.05;letter-spacing:-.03em;color:#5EEAD4;font-variant-numeric:tabular-nums}
@@ -445,8 +446,8 @@ CSS = """<style>
 .sl-hc.sl-big{padding:28px 26px}.sl-hc.sl-big li{margin-top:15px;font-size:16px}.sl-hc.sl-big i{height:17px;border-radius:9px}.sl-hc.sl-big u{border-radius:9px}
 .sl-hq{display:flex;align-items:center;gap:8px;margin-top:24px}
 .sl-hq[hidden]{display:none}
-.sl-hq button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid rgba(203,213,225,.4);border-radius:50%;background:rgba(255,255,255,.08);color:#F8FAFC;cursor:pointer}
-.sl-hq button:hover{background:rgba(255,255,255,.18);border-color:#67E8F9}
+.sl-hq [data-a]{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid rgba(203,213,225,.4);border-radius:50%;background:rgba(255,255,255,.08);color:#F8FAFC;cursor:pointer}
+.sl-hq [data-a]:hover{background:rgba(255,255,255,.18);border-color:#67E8F9}
 .sl-hq .sl-pl{display:none}.sl-hx.sl-still .sl-pl{display:block}.sl-hx.sl-still .sl-pa{display:none}
 .sl-hq output{margin-left:6px;color:#CBD5E1;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sl-hb{flex:1;max-width:260px;height:4px;margin-left:8px;border-radius:2px;background:rgba(203,213,225,.22);overflow:hidden}
@@ -476,7 +477,7 @@ function rest(){if(since){left=Math.max(900,left-(performance.now()-since));sinc
 function show(n){const a=x.querySelector('.sl-hs.on'),b=a.querySelector('.sl-hk b');cancelAnimationFrame(count);b.textContent=new Intl.NumberFormat('@NUMBERS',{minimumFractionDigits:+b.dataset.d,maximumFractionDigits:+b.dataset.d}).format(b.dataset.v);a.classList.remove('on','sl-go');
 k=(n%N+N)%N;const s=S[R[k]];load(s);load(S[R[(k+1)%N]]);s.classList.add('on','sl-go');roll(s);o.textContent=(k+1)+' / '+N;left=@SEC000;since=0;x.classList.remove('sl-run');void bar.offsetWidth;x.classList.toggle('sl-run',play);tick()}
 function set(p){play=p;x.classList.toggle('sl-still',!p);x.querySelector('.sl-hv').setAttribute('aria-live',p?'off':'polite');const b=q.querySelector('[data-a=p]');b.setAttribute('aria-label',p?'@STOP':'@START');b.title=b.getAttribute('aria-label');if(p)show(k+1);else{clearTimeout(timer);x.classList.remove('sl-run')}}
-q.hidden=false;q.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;a=='p'?set(!play):show(k+(a=='n'?1:-1))};
+q.hidden=false;q.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;a=='p'?set(!play):show(k+(a=='n'?1:-1))};
 x.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){over=true;rest()}});x.addEventListener('pointerleave',()=>{over=false;rest()});
 x.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');rest()});x.addEventListener('focusout',()=>{focus=false;rest()});document.addEventListener('visibilitychange',rest);
 new IntersectionObserver(r=>{seen=r[r.length-1].isIntersecting;rest()},{threshold:.25}).observe(x);
@@ -501,6 +502,6 @@ def hero(live, code="en"):
         + sign.format(' class="sl-pl"', "M8 5l11 7-11 7Z")
         + '</button><button type="button" data-a="n" aria-label="' + words["next"] + '" title="' + words["next"] + '">'
         + sign.format("", "M9 5l7 7-7 7")
-        + '</button><output></output><span class="sl-hb" aria-hidden="true"><i></i></span></div></section>'
+        + '</button><output></output><span class="sl-hb" aria-hidden="true"><i></i></span>' + bubbles.button(code) + '</div></section>'
         + script
     )

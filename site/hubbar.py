@@ -22,7 +22,7 @@ WHO = (".nav .who{position:relative;flex:none;margin-right:auto}.nav .who>summar
 BAR = """
 .nav{position:sticky;top:0;z-index:20;padding:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%)}.nav .w{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:64px}
 .brand{margin-right:0;min-height:44px;font-size:19px;letter-spacing:-.02em;white-space:nowrap}.brand .h2s{width:32px;height:auto}
-.dock{display:flex}.dock a,.drop summary,.ico{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:15px;font-weight:550;text-decoration:none;white-space:nowrap}.dock a:hover,.drop summary:hover,.drop[open] summary,.ico:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;box-shadow:none!important}.dock svg{width:16px;height:16px;color:var(--acc)}.dock .pwr svg{color:var(--amb)}.ico{min-width:44px;justify-content:center;padding:0}
+.dock{display:flex}.dock a,.drop summary,.ico{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:15px;font-weight:550;text-decoration:none;white-space:nowrap}.dock a:hover,.drop summary:hover,.drop[open] summary,.ico:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;box-shadow:none!important}.dock svg{width:16px;height:16px;color:var(--acc)}.ico{min-width:44px;justify-content:center;padding:0}
 .cv{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:21px;background:#115E59;color:#fff;font-weight:650;text-decoration:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}.cv:hover{background:#0B4F4A}
 .drop{position:relative}.drop summary{list-style:none;cursor:pointer;min-width:44px;justify-content:center}.drop summary::-webkit-details-marker{display:none}.drop nav{position:absolute;right:0;top:54px;width:min(264px,82vw);max-height:calc(100dvh - 90px);overflow:auto;padding:8px;border-radius:16px;background:var(--solid);border:1px solid var(--line);box-shadow:0 24px 50px -18px rgba(0,0,0,.55)}.drop nav a{display:flex;align-items:center;gap:13px;min-height:46px;padding:0 13px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:550}.drop nav a:hover,.drop nav a[aria-current]{background:color-mix(in srgb,var(--acc) 15%,transparent)}.drop nav svg{flex:none}.drop nav svg:not(.fl){color:var(--acc)}.drop hr{border:0;border-top:1px solid var(--line);margin:7px 12px}.fl{width:26px;height:18px;flex:none;border-radius:3px}.mcv{display:none!important}
 .tabs{display:none}@media(max-width:1180px){.dock{display:none}}@media(max-width:760px){.langs .ln{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav .cv{display:none}.mcv{display:flex!important}.nav .w{gap:0;padding:0 8px 0 12px}.brand{font-size:16px;gap:6px}.brand .h2s{width:26px}.drop summary{padding:0 6px;gap:3px}
@@ -64,8 +64,7 @@ def who(sign, four):
 
 def toolbar(sign, big, hand, ring, four, page, dock, tabs, tools, contacts, switch, flag, icon, pictures):
     """Header and bottom bar. The name shows the four symbols and the identity card."""
-    marks = {"projects": ("hyd", '<path d="M12 3c3.500 4.600 6 7.400 6 10.500a6 6 0 0 1-12 0C6 10.400 8.500 7.600 12 3z"/>'), "skills": ("pwr", '<path d="M13 2 5 13.500h6L10 22l9-12h-6z"/>')}
-    top = "".join(f'<a{f""" class="{marks[k][0]}" """.rstrip() if k in marks else ""} href="../#{to}">{icon(marks[k][1], 16) if k in marks else ""}{name}</a>' for k, name, to in dock)
+    top = "".join(f'<a href="../#{to}">{name}</a>' for _, name, to in dock)
     menu = "".join(f'<a href="../#{to}">{icon(pictures[k], 20)}{name}</a>' for k, name, to in dock) + "<hr>" + "".join(
         f'<a href="./" aria-current="page">{icon(pictures[k], 20)}{name}</a>' if k == "hub" else f'<a href="../{to}">{icon(pictures[k], 20)}{name}</a>' for k, name, to in tools) + "<hr>" + contacts
     head = (f'<header class="nav"><div class="w">{who(sign, four)}'
@@ -104,9 +103,7 @@ def page_bar(code, base, own, sign, big, four, page, contacts, flag, icon, pictu
     at = lambda i: f"{base}cv/{code}/" if not places[i] else ("" if own else home) + "#" + places[i]
     cv = f"{base}cv/" + ("" if code == "en" else code + "/")
     hub = f"{base}hub/" + ("" if code == "en" else f"#lang={code}")
-    marks = {"projects": "hyd", "skills": "pwr"}
-    shapes = {"hyd": '<path d="M12 3c3.500 4.600 6 7.400 6 10.500a6 6 0 0 1-12 0C6 10.400 8.500 7.600 12 3z"/>', "pwr": '<path d="M13 2 5 13.500h6L10 22l9-12h-6z"/>'}
-    dock = "".join(f'<a{f""" class="{marks[k]}" """.rstrip() if k in marks else ""} href="{at(i)}">{icon(shapes[marks[k]], 16) if k in marks else ""}{t["dock"][i]}</a>' for i, k in enumerate(KEYS))
+    dock = "".join(f'<a href="{at(i)}">{name}</a>' for i, name in enumerate(t["dock"]))
     tools = "".join(f'<a href="{to}"{"" if k == "hub" or code == "en" else """ hreflang="en" """.rstrip()}>{icon(pictures[k], 20)}{name}</a>' for (k, to), name in zip((("hub", hub), ("months", base + "#mine"), ("guess", base + "#guess")), t["tools"]))
     menu = "".join(f'<a href="{at(i)}">{icon(pictures[k], 20)}{t["dock"][i]}</a>' for i, k in enumerate(KEYS)) + "<hr>" + tools + "<hr>" + contacts
     go = base if own else home  # a link in the identity card leads to the homepage of the language, and from there to the English one

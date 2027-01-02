@@ -221,8 +221,6 @@ def signs(page, words=None):
     return drawing
 
 
-DROP = "M12 3c3.5 4.6 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.5 7.6 12 3z"
-BOLT = "M13 2 5 13.5h6L10 22l9-12h-6z"
 
 
 FLAGS = {

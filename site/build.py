@@ -17,7 +17,7 @@ from hero_words import drawing
 from path import PATH
 from year import YEAR, year_section
 from icon import ICON as SITE_ICON, h2
-from languages import BOLT, DE, DROP, IT, LANGUAGES, OFFICIAL_EN, alternates, flag, flags, official_links, readme, short_page, signs, switch, symbols
+from languages import DE, IT, LANGUAGES, OFFICIAL_EN, alternates, flag, flags, official_links, readme, short_page, signs, switch, symbols
 from studies import STUDIES, TOOLS as STUDY_TOOLS
 from punjabi import PA
 from cv import COPY_SCRIPT, STYLE as CV_STYLE, WORDS as CV_WORDS, cv_page, toolbar
@@ -26,6 +26,7 @@ from citing import describe
 from start import CORE, LAB, TIERS, start
 from scenes import scenes
 import batch
+import bubbles
 import hubbar
 import hubtalk
 import space
@@ -857,14 +858,8 @@ SCROLL_JS = ("(()=>{const x=document.getElementById('h2sx'),u=document.getElemen
 
 
 def top_bar():
-    """The links of the top bar. Projects and Skills carry the two signs, a drop for hydrogen and a bolt for power."""
-    signs = {"projects": ("hyd", DROP), "skills": ("pwr", BOLT)}
-    out = ""
-    for key, name, to in DOCK:
-        cls, path = signs.get(key, ("", ""))
-        sign = f'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{path}"/></svg>' if cls else ""
-        out += f'<a{f" class={chr(34)}sgn {cls}{chr(34)}" if cls else ""} href="#{to}">{sign}<span>{name}</span></a>'
-    return out
+    """The links of the top bar, all in the same plain style."""
+    return "".join(f'<a href="#{to}"><span>{name}</span></a>' for _, name, to in DOCK)
 
 
 def scroll_control(page):
@@ -876,10 +871,10 @@ def scroll_control(page):
             '<circle cx="22" cy="22" r="19" fill="none" stroke="#CBD5E1" stroke-width="2.4"/><circle id="h2sxr" cx="22" cy="22" r="19" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4" transform="rotate(-90 22 22)"/>'
             '<g clip-path="url(#h2sxc)"><rect id="h2sxl" x="5" y="39" width="34" height="0" fill="#0369A1" opacity=".3"/><circle class="bb" cx="17" cy="33" r="1.7" fill="#0369A1"/><circle class="bb" cx="26" cy="31" r="1.2" fill="#0F766E" style="animation-delay:1.1s"/></g>'
             '<text x="22" y="26" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#0F172A">H<tspan font-size="7" dy="2">2</tspan></text></svg>')
-    markup = (f'<div class="sx" id="h2sx" role="group" aria-label="{group}" hidden>'
+    markup = (f'<div class="sx" id="h2sx" data-gas="12" role="group" aria-label="{group}" hidden><span class="gas" aria-hidden="true"></span>'
               f'<button type="button" id="h2sxu" class="off" aria-label="{top}" title="{top}">{arrow.format("m6 15 6-6 6 6")}</button>{tank}'
               f'<button type="button" id="h2sxd" aria-label="{bottom}" title="{bottom}">{arrow.format("m6 9 6 6 6-6")}</button></div>')
-    return page.replace("</head>", SCROLL_CSS + "</head>", 1).replace("</body>", markup + f"<script>{SCROLL_JS}</script></body>", 1)
+    return page.replace("</head>", SCROLL_CSS + bubbles.CSS + "</head>", 1).replace("</body>", markup + f"<script>{SCROLL_JS}</script><script>{bubbles.JS}</script></body>", 1)
 
 
 SHAKE_CSS = ("<style>" + hubbar.WHO + ".h2s{overflow:visible}.h2s.shk .hsm{animation:hms 1.1s ease-in-out}.h2s .hsa .hsm{transform-origin:9px 18px;--r:19deg}.h2s .hsb .hsm{transform-origin:23px 18px;--r:-19deg}.h2s.shk .hsa{animation:lean 1.1s ease-in-out;--l:1.5deg}.h2s.shk .hsb{animation:lean 1.1s ease-in-out;--l:-1.5deg}"
@@ -969,7 +964,7 @@ if __name__ == "__main__":
     hub.parent.mkdir(exist_ok=True)
     hub.write_text(protect(build_hub()), encoding="utf-8")
     shell = (HERE / "short.html").read_text(encoding="utf-8")
-    parents = (HERE / "parents.html").read_text(encoding="utf-8").replace("@READER@", reader("pa")).replace("@MAPSCRIPT@", shell[shell.index("<script>"):shell.index("</script>") + 9])
+    parents = (HERE / "parents.html").read_text(encoding="utf-8").replace("@BUBBLE@", bubbles.button("pa")).replace("@READER@", reader("pa")).replace("@MAPSCRIPT@", shell[shell.index("<script>"):shell.index("</script>") + 9])
     for words in LANGUAGES:
         short = out.parent / words["code"] / "index.html"
         short.parent.mkdir(exist_ok=True)
