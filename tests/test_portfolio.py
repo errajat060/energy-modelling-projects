@@ -66,7 +66,7 @@ class PortfolioTests(unittest.TestCase):
         )
         self.assertIn(f"<b>{build.counts()['companies']}</b> questions from public projects", page)
         self.assertIn("See all 72 entries", page)
-        self.assertIn("33 portfolio entries", build.build_hub())
+        self.assertIn(f"33 of my {build.counts()['total']} portfolio entries", build.build_hub())
 
     def test_homepage_brand_has_accessible_humanity_symbols_for_small_screens(self):
         page = build.build()
