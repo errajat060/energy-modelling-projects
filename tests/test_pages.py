@@ -87,22 +87,25 @@ class PageTests(unittest.TestCase):
         for _, name, target in build.DOCK:
             self.assertIn(f'href="../#{target}"', bar)
             self.assertIn(f'id="{target}"', home)
-        self.assertEqual(len(re.findall(r'class="four" href="../"', bar)), 1)  # the four symbols lead home
+        self.assertIn('<a class="idh" href="../">', hub)  # the identity card leads home
         for folder in ("../", "../de/", "../it/", "../pa/", "../cv/"):
             self.assertIn(f'href="{folder}"', bar)
 
     def test_the_name_shows_four_symbols(self):
-        """In every language the symbols are closed at first, and the name opens them."""
+        """In every language the symbols are closed at first, and the name opens them together with the identity card."""
         for path, page in self.pages.items():
             if '<header class="nav">' not in page:
                 continue
             bar = page[page.index('<header class="nav">'):page.index("</header>")]
-            name = re.search(r'<details class="drop who"><summary class="(?:me|brand)"[^>]*>(.*?)</summary>(.*?)</details>', bar, re.S)
+            name = re.search(r'<details class="who"><summary class="(?:me|brand)"[^>]*>(.*?)</summary>(.*?)</details>', bar, re.S)
             self.assertIsNotNone(name, path)
             self.assertIn("Rajat Kumar", name[1], path)
             self.assertEqual(re.findall(r'<svg class="(\w+)"', name[2]), ["unity", "ring", "solidarity", "care"], path)
             for symbol in ("unity", "ring", "solidarity", "care"):
                 self.assertEqual(bar.count(f'<svg class="{symbol}"'), 1, path)
+            self.assertEqual(page.count('id="idc"'), 1, path)
+            card = page.split('<ul class="sym">', 1)[1].split("</ul>", 1)[0]
+            self.assertEqual(card.count("<li>"), 8, path)
 
     def test_hub_voice_can_be_stopped(self):
         hub = self.pages["hub"]
