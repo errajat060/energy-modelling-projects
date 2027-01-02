@@ -1,0 +1,55 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks with a store for 500 t",
+  "value": 4204223.06944444,
+  "python": 4204223.069444446,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks with a store for 500 t",
+  "value": 4204223.06944444,
+  "python": 4204223.069444446,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR for power in two weeks with a store for 500 t",
+  "value": 4204223.069,
+  "python": 4204223.069444446,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR/kg for power without a store",
+  "value": 4.823383253,
+  "python": 4.823383253424658,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per year for 250 MW more",
+  "value": 62196462.87,
+  "python": 62196462.87162783,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg and year for a cavern",
+  "value": 15.17441935,
+  "python": 15.174419346983123,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

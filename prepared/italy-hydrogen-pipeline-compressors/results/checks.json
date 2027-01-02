@@ -1,0 +1,127 @@
+[
+ {
+  "program": "GAMS CONOPT",
+  "what": "EUR/kg for 1 million t per year",
+  "value": 0.220511222591,
+  "python": 0.22051122259088662,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "EUR/kg for 2 million t per year",
+  "value": 0.145031864293,
+  "python": 0.14503186429325957,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "EUR/kg for 3 million t per year",
+  "value": 0.156389831233,
+  "python": 0.15638983123507855,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "EUR/kg for 4 million t per year",
+  "value": 0.202049806303,
+  "python": 0.20204980632685132,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "EUR/kg for 1 million t per year",
+  "value": 0.220511222591,
+  "python": 0.22051122259088662,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "EUR/kg for 2 million t per year",
+  "value": 0.145031864293,
+  "python": 0.14503186429325957,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "EUR/kg for 3 million t per year",
+  "value": 0.156389831235,
+  "python": 0.15638983123507855,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "EUR/kg for 4 million t per year",
+  "value": 0.202049806327,
+  "python": 0.20204980632685132,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR/kg for 1 million t per year",
+  "value": 0.2205112226,
+  "python": 0.22051122259088662,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR/kg for 2 million t per year",
+  "value": 0.1450318643,
+  "python": 0.14503186429325957,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR/kg for 3 million t per year",
+  "value": 0.1563898312,
+  "python": 0.15638983123507855,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR/kg for 4 million t per year",
+  "value": 0.2020498063,
+  "python": 0.20204980632685132,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "bar at the end of the best distance for 4 million t",
+  "value": 74.99528058,
+  "python": 74.99528063502827,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ },
+ {
+  "program": "CoolProp",
+  "what": "density of hydrogen at 80 bar and 15 C in kg/m3",
+  "value": 6.41733969485988,
+  "python": 6.434003768343425,
+  "tolerance": 0.005,
+  "result": "PASS"
+ },
+ {
+  "program": "CoolProp",
+  "what": "MW of one compressor station, from the enthalpy",
+  "value": 13.542845092159054,
+  "python": 13.514467520994026,
+  "tolerance": 0.02,
+  "result": "PASS"
+ }
+]

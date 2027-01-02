@@ -1,0 +1,103 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "million EUR for the best plan, pipeline after 2 years",
+  "value": 62.285460438,
+  "python": 62.28546043849464,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "million EUR for the best plan, pipeline after 4 years",
+  "value": 67.809103869,
+  "python": 67.80910386948048,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "million EUR for the best plan, pipeline after 8 years",
+  "value": 68.325749795,
+  "python": 68.3257497947827,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "million EUR for the best plan, pipeline after 2 years",
+  "value": 62.285460438,
+  "python": 62.28546043849464,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "million EUR for the best plan, pipeline after 4 years",
+  "value": 67.809103869,
+  "python": 67.80910386948048,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "million EUR for the best plan, pipeline after 8 years",
+  "value": 68.325749795,
+  "python": 68.3257497947827,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "years of waiting, 7 EUR/kg by road",
+  "value": 9.153418387,
+  "python": 9.15341838652645,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "years of waiting, 8 EUR/kg by road",
+  "value": 5.212534554,
+  "python": 5.212534554041573,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "years of waiting, 9 EUR/kg by road",
+  "value": 3.655671222,
+  "python": 3.6556712219395227,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "years of waiting, 11 EUR/kg by road",
+  "value": 2.29205917,
+  "python": 2.2920591698567865,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "million EUR by road, pipeline in 2034",
+  "value": 79.51486896,
+  "python": 79.51486896390803,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "million EUR with an own plant, pipeline in 2034",
+  "value": 68.32574979,
+  "python": 68.3257497947827,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

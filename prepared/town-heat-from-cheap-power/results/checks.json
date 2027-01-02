@@ -1,0 +1,55 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR for heat in two weeks, store for 600 MWh",
+  "value": 2642875.87078871,
+  "python": 2642875.870788711,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR for heat in two weeks, store for 600 MWh",
+  "value": 2642875.87078871,
+  "python": 2642875.870788711,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MWh of heat in 2025",
+  "value": 561148.4035,
+  "python": 561148.4034582132,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR for heat in 2025 without a store",
+  "value": 28147276.15,
+  "python": 28147276.149986092,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "the same with 30 EUR/MWh of fees",
+  "value": 29915396.22,
+  "python": 29915396.219696477,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR for heat in two weeks, store for 600 MWh",
+  "value": 2642875.871,
+  "python": 2642875.870788711,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

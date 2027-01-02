@@ -1,0 +1,111 @@
+[
+ {
+  "program": "GAMS CONOPT",
+  "what": "kg/s of hydrogen, new pipe",
+  "value": 121.82034493,
+  "python": 121.82034798364936,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "kg/s of hydrogen, repurposed pipe",
+  "value": 109.18726546,
+  "python": 109.18726816665578,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CONOPT",
+  "what": "kg/s of hydrogen, rough pipe",
+  "value": 102.85063693,
+  "python": 102.85063945433576,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "kg/s of hydrogen, new pipe",
+  "value": 121.82034494,
+  "python": 121.82034798364936,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "kg/s of hydrogen, repurposed pipe",
+  "value": 109.18726549,
+  "python": 109.18726816665578,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS IPOPT",
+  "what": "kg/s of hydrogen, rough pipe",
+  "value": 102.85063694,
+  "python": 102.85063945433576,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kg/s of hydrogen, new pipe",
+  "value": 121.820348,
+  "python": 121.82034798364936,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kg/s of hydrogen, repurposed pipe",
+  "value": 109.1872682,
+  "python": 109.18726816665578,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kg/s of hydrogen, rough pipe",
+  "value": 102.8506395,
+  "python": 102.85063945433576,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ },
+ {
+  "program": "CoolProp",
+  "what": "kg/s of hydrogen, repurposed pipe, with the density of CoolProp",
+  "value": 109.05944863675062,
+  "python": 109.18726816665578,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "CoolProp",
+  "what": "viscosity of hydrogen at 70 bar in Pa s",
+  "value": 8.669042970641586e-06,
+  "python": 8.6e-06,
+  "tolerance": 0.06,
+  "result": "PASS"
+ },
+ {
+  "program": "CoolProp",
+  "what": "kg/s of methane, repurposed pipe, with the density of CoolProp",
+  "value": 340.36195520644526,
+  "python": 339.962219709226,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "CoolProp",
+  "what": "viscosity of methane at 70 bar in Pa s",
+  "value": 1.2247844367596775e-05,
+  "python": 1.2e-05,
+  "tolerance": 0.06,
+  "result": "PASS"
+ }
+]

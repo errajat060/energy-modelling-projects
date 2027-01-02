@@ -1,0 +1,79 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks, matched by the month",
+  "value": 764768.0,
+  "python": 764768.0,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR for power in two weeks, matched by the hour",
+  "value": 891173.15876057,
+  "python": 891173.1587605684,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks, matched by the month",
+  "value": 764768.0,
+  "python": 764768.0,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR for power in two weeks, matched by the hour",
+  "value": 891173.15876057,
+  "python": 891173.1587605684,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of wind for 7,000 t, matched by the month",
+  "value": 105.2021937,
+  "python": 105.20219371089493,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of wind for 7,000 t, matched by the hour",
+  "value": 105.2021937,
+  "python": 105.20219371089493,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of wind for 11,000 t, matched by the month",
+  "value": 165.3177329,
+  "python": 165.31773297426346,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of wind for 11,000 t, matched by the hour",
+  "value": 293.3552692,
+  "python": 293.35526921346667,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t per year by the hour with the contract for the month",
+  "value": 9003.179437,
+  "python": 9003.179438981226,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

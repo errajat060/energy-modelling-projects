@@ -1,0 +1,63 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "MW of backup in the two hardest weeks",
+  "value": 78.700112402,
+  "python": 78.70011240184193,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MW of backup in the two hardest weeks",
+  "value": 78.700112402,
+  "python": 78.70011240184193,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MWh from the backup plant, 1.0 times the energy",
+  "value": 215604.8463,
+  "python": 215604.84629946004,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MWh from the backup plant, 1.5 times the energy",
+  "value": 132820.0621,
+  "python": 132820.06208908698,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MWh from the backup plant, 2.0 times the energy",
+  "value": 94298.67244,
+  "python": 94298.67243557684,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MWh from the backup plant without a battery",
+  "value": 302745.1481,
+  "python": 302745.14811694686,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "MW of backup in the two hardest weeks",
+  "value": 78.7001124,
+  "python": 78.70011240184193,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

@@ -1,0 +1,87 @@
+[
+ {
+  "program": "GNU Octave",
+  "what": "s to fill, 10 mm, plain bed, water",
+  "value": 406.4358691,
+  "python": 406.40797543494284,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "s to empty, 10 mm, plain bed, water",
+  "value": 2829.362857,
+  "python": 2828.3177688847227,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "s to fill, 20 mm, with graphite, water",
+  "value": 420.0370679,
+  "python": 419.94469148586984,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "s to empty, 20 mm, with graphite, water",
+  "value": 2953.681668,
+  "python": 2952.538084014796,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "s to fill, 10 mm, plain bed, air",
+  "value": 6474.683225,
+  "python": 6474.719135666682,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "s to empty, 10 mm, plain bed, air",
+  "value": 42307.58655,
+  "python": 42306.86175268004,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ },
+ {
+  "program": "Python, finer grid",
+  "what": "s to fill, 10 mm, plain bed, water, 80 cells",
+  "value": 406.3788414007147,
+  "python": 406.40797543494284,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "Python, energy balance",
+  "what": "J/m2 through the wall to fill 10 mm",
+  "value": -6148548.120344282,
+  "python": -6148548.120341149,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "Python, finer grid",
+  "what": "s to empty, 10 mm, plain bed, water, 80 cells",
+  "value": 2828.1213257746085,
+  "python": 2828.3177688847227,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "Python, energy balance",
+  "what": "J/m2 through the wall to empty 10 mm",
+  "value": 6481945.291399085,
+  "python": 6481945.291399089,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ }
+]

@@ -1,0 +1,103 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "MWh used in two weeks, 1 block(s)",
+  "value": 62074.60424829,
+  "python": 62074.604248288866,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "MWh used in two weeks, 8 block(s)",
+  "value": 64376.44336577,
+  "python": 64376.44336577073,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MWh used in two weeks, 1 block(s)",
+  "value": 62074.60424829,
+  "python": 62074.604248288866,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MWh used in two weeks, 8 block(s)",
+  "value": 64376.44336577,
+  "python": 64376.44336577073,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t per year, 1 block(s)",
+  "value": 17434.01335,
+  "python": 17434.013346511452,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t per year, 2 block(s)",
+  "value": 19118.85277,
+  "python": 19118.852767546297,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t per year, 4 block(s)",
+  "value": 19637.11574,
+  "python": 19637.115736281525,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t per year, 8 block(s)",
+  "value": 19770.10648,
+  "python": 19770.106481627325,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours without hydrogen, 1 block(s)",
+  "value": 4221.0,
+  "python": 4221,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours without hydrogen, 2 block(s)",
+  "value": 2661.0,
+  "python": 2661,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours without hydrogen, 4 block(s)",
+  "value": 1730.0,
+  "python": 1730,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours without hydrogen, 8 block(s)",
+  "value": 1251.0,
+  "python": 1251,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

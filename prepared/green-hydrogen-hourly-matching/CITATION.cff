@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "How much wind does green hydrogen need, matched by the month or by the hour?"
+authors:
+  - family-names: Kumar
+    given-names: Rajat
+    orcid: "https://orcid.org/0009-0009-8115-8099"
+license: MIT
+repository-code: "https://github.com/errajat060/green-hydrogen-hourly-matching"
+url: "https://errajat060.github.io/energy-modelling-projects/company-questions-8/#c38"
+date-released: 2027-01-02

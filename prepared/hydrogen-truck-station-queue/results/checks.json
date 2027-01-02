@@ -1,0 +1,127 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "minutes in the queue, 3 dispensers",
+  "value": 8.888888889,
+  "python": 8.88888888888889,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "minutes in the queue, 4 dispensers",
+  "value": 1.739130435,
+  "python": 1.7391304347826086,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "kg of hydrogen in the store",
+  "value": 636.66666667,
+  "python": 636.6666666666667,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "minutes in the queue, 5 dispensers",
+  "value": 0.39800995,
+  "python": 0.3980099502487562,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "minutes in the queue, 3 dispensers",
+  "value": 8.888888889,
+  "python": 8.88888888888889,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "minutes in the queue, 4 dispensers",
+  "value": 1.739130435,
+  "python": 1.7391304347826086,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "kg of hydrogen in the store",
+  "value": 636.66666667,
+  "python": 636.6666666666667,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "minutes in the queue, 5 dispensers",
+  "value": 0.39800995,
+  "python": 0.3980099502487562,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "minutes in the queue, 3 dispensers",
+  "value": 8.888888889,
+  "python": 8.88888888888889,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "minutes in the queue, 4 dispensers",
+  "value": 1.739130435,
+  "python": 1.7391304347826086,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "minutes in the queue, 5 dispensers",
+  "value": 0.3980099502,
+  "python": 0.3980099502487562,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "minutes in the queue, two stations with 2 dispensers",
+  "value": 6.666666667,
+  "python": 6.666666666666666,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kg of hydrogen in the store",
+  "value": 636.6666667,
+  "python": 636.6666666666667,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ },
+ {
+  "program": "Python, simulation",
+  "what": "minutes in the queue, 3 dispensers, 400,000 trucks",
+  "value": 9.062749892850553,
+  "python": 8.88888888888889,
+  "tolerance": 0.05,
+  "result": "PASS"
+ },
+ {
+  "program": "Python, simulation",
+  "what": "minutes in the queue, 4 dispensers, 400,000 trucks",
+  "value": 1.7794838549528247,
+  "python": 1.7391304347826086,
+  "tolerance": 0.05,
+  "result": "PASS"
+ }
+]

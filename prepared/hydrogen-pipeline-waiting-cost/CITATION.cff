@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Wait for the hydrogen pipeline or build an own electrolyzer?"
+authors:
+  - family-names: Kumar
+    given-names: Rajat
+    orcid: "https://orcid.org/0009-0009-8115-8099"
+license: MIT
+repository-code: "https://github.com/errajat060/hydrogen-pipeline-waiting-cost"
+url: "https://errajat060.github.io/energy-modelling-projects/company-questions-6/#c28"
+date-released: 2027-01-02

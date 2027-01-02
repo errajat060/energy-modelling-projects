@@ -1,0 +1,87 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "MWh lost in two weeks, electrolyzers in the south",
+  "value": 373740.106669,
+  "python": 373740.1066692425,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "MWh lost in two weeks, electrolyzers in the north",
+  "value": 437383.609919,
+  "python": 437383.6099191484,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MWh lost in two weeks, electrolyzers in the south",
+  "value": 373740.106669,
+  "python": 373740.1066692425,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MWh lost in two weeks, electrolyzers in the north",
+  "value": 437383.609919,
+  "python": 437383.6099191484,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "full hours per year with 2.0 times the plants",
+  "value": 1435.305428,
+  "python": 1435.3054284678385,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "full hours per year with 3.0 times the plants",
+  "value": 2705.244154,
+  "python": 2705.2441536502206,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "full hours per year with 4.0 times the plants",
+  "value": 3824.051203,
+  "python": 3824.0512028497187,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "TWh stuck per year with 2 times the plants",
+  "value": 3.672780047,
+  "python": 3.6727800470880814,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "the same with the planned link",
+  "value": 2.823090151,
+  "python": 2.823090151246821,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "growth of the plants for 2,000 full hours",
+  "value": 2.447650048,
+  "python": 2.4476500484862957,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

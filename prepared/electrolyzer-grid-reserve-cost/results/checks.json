@@ -1,0 +1,119 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR lost by 1 MW of reserve in two weeks",
+  "value": 100.23,
+  "python": 100.23000000000002,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR lost by 1 MW of reserve in two weeks",
+  "value": 100.23,
+  "python": 100.23000000000002,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, always less, hydrogen at 4.0 EUR/kg",
+  "value": 27.8167785,
+  "python": 27.816778496533065,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, always more, hydrogen at 4.0 EUR/kg",
+  "value": 12.56894047,
+  "python": 12.568940470150515,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, free choice, hydrogen at 4.0 EUR/kg",
+  "value": 0.7441412143,
+  "python": 0.7441412142736344,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of blocks without a loss, hydrogen at 4.0 EUR/kg",
+  "value": 0.8132420091,
+  "python": 0.8132420091324201,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, always less, hydrogen at 5.0 EUR/kg",
+  "value": 16.14997645,
+  "python": 16.149976450194483,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, always more, hydrogen at 5.0 EUR/kg",
+  "value": 19.42065694,
+  "python": 19.420656942330464,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, free choice, hydrogen at 5.0 EUR/kg",
+  "value": 0.8297662354,
+  "python": 0.8297662354134958,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of blocks without a loss, hydrogen at 5.0 EUR/kg",
+  "value": 0.7073059361,
+  "python": 0.7073059360730594,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, always less, hydrogen at 6.0 EUR/kg",
+  "value": 9.082192922,
+  "python": 9.082192922374427,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, always more, hydrogen at 6.0 EUR/kg",
+  "value": 30.87139193,
+  "python": 30.871391933028924,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MW and hour, free choice, hydrogen at 6.0 EUR/kg",
+  "value": 1.090565703,
+  "python": 1.0905657026889903,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of blocks without a loss, hydrogen at 6.0 EUR/kg",
+  "value": 0.701369863,
+  "python": 0.7013698630136986,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]
