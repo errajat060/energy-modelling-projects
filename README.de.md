@@ -8,8 +8,8 @@ Rajat Kumar, Masterstudium Power Engineering an der BTU Cottbus-Senftenberg. Off
 
 [Website](https://errajat060.github.io/energy-modelling-projects/de/) · [Ganze Website auf Englisch](https://errajat060.github.io/energy-modelling-projects/) · [Lebenslauf](https://errajat060.github.io/energy-modelling-projects/cv/de/)
 
-**Nach Themen:** [Wasserstoff 48](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 10](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 18](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
-48 + 10 + 9 = 67. Die 18 Beiträge zu Italien sind darin enthalten.
+**Nach Themen:** [Wasserstoff 52](https://errajat060.github.io/energy-modelling-projects/de/#topic-hydrogen) · [Wärme 11](https://errajat060.github.io/energy-modelling-projects/de/#topic-thermal) · [Strom 9](https://errajat060.github.io/energy-modelling-projects/de/#topic-power) · [Italien 20](https://errajat060.github.io/energy-modelling-projects/de/#topic-italy)<br>
+52 + 11 + 9 = 72. Die 20 Beiträge zu Italien sind darin enthalten.
 
 ## Amtliche Daten
 
@@ -169,6 +169,32 @@ Das ist die vierte Reihe mit Fragen aus Projekten in Deutschland und Italien: ei
 <summary>Wie geprüft wurde</summary>
 
 21 Vergleiche, 21 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS, GNU Octave und mit einer anderen Methode in Python ein zweites Mal gerechnet. MATLAB ist noch nicht gelaufen und zählt deshalb nicht als bestanden.
+
+</details>
+
+<details>
+<summary>Lizenz und Unabhängigkeit</summary>
+
+Mein Code und Text: MIT-Lizenz. Strompreise: Bundesnetzagentur, SMARD.de, CC BY 4.0. Wetter: ERA5 von Copernicus über Open-Meteo.com, CC BY 4.0. Die Namen der Unternehmen zeigen nur, woher eine Frage kommt. Keine Verbindung, keine Empfehlung, keine Logos und keine Unternehmensdaten außer öffentlichen Fakten.
+
+</details>
+
+## Fragen zu trägen Anlagen, Ammoniak und langen Leitungen
+
+Das ist die fünfte Reihe mit Fragen aus Projekten in Deutschland und Italien: Elektrolyseure neben einem trägen Gasreformer, ein Kraftwerk einer Fabrik mit Wasserstoff, Wasserstoff aus Ammoniak, eine Raffinerie mit Wind und Sonne und Verdichter für eine lange Leitung. Ich habe sie mit eigenen kleinen Modellen beantwortet. Ich stehe mit den Unternehmen in keiner Verbindung, und sie haben diese Arbeit nicht empfohlen oder geprüft. Arbeitspapier, nicht begutachtet.
+
+- [C21 Ein Elektrolyseur neben einem trägen Reformer](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c21): Unter 42 EUR/MWh ist die Elektrolyse günstiger als der Weg über Gas, in 1 421 Stunden von 2025. Kann der Reformer seine Leistung sofort ändern, spart das 2,9 Millionen EUR pro Jahr. Bei 5 % pro Stunde sind es 2,0 Millionen, bei 1 % nur 0,7 Millionen.
+- [C22 Ein Fabrikkraftwerk nur mit Wasserstoff](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c22): Rund 2,0 EUR/kg, wenn sie bei den Strompreisen von 2025 auf 4.000 Stunden kommen soll. Bei 3 EUR/kg liefe sie nur 133 Stunden, denn der Strom müsste dann 215 EUR/MWh kosten.
+- [C23 Wo der Wasserstoff aus dem Ammoniak bleibt](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c23): Ammoniak zu spalten braucht Wärme. Wird dafür ein Teil des Wasserstoffs verbrannt, gehen mindestens 20 % verloren, und 4,0 von 5,0 t bleiben übrig. Mit den Verlusten, die ich annehme, sind es 3,8 t.
+- [C24 Eine Raffinerie mit Wind und Sonne](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c24): 61 % ohne Speicher. Ein Speicher für 12 Stunden hebt das auf 80 %, einer für einen Tag auf 83 % und einer für eine Woche auf 88 %. Wind und Sonne zusammen schaffen mehr als eines allein: Ohne Speicher deckt die Sonne 41 % und der Wind 50 %.
+- [C25 Verdichter und das Gas in der Leitung](https://errajat060.github.io/energy-modelling-projects/company-questions-5/de/#c25): Die Verdichter brauchen 20 % mehr Leistung: 334 statt 278 MW pro 1.000 km. Die Leitung kann auch mehr zusätzliches Gas aufnehmen, 1,9 statt 0,9 Stunden ihres Durchflusses pro 1.000 km. Das ist immer noch ein kleiner Speicher.
+
+[Code und Daten auf GitHub](studies/c21-c25)
+
+<details>
+<summary>Wie geprüft wurde</summary>
+
+19 Vergleiche, 19 bestanden, 0 nicht bestanden. Die Modelle wurden mit GAMS und mit einer anderen Methode in Python ein zweites Mal gerechnet. Ich habe die Modelle auch in MATLAB gerechnet.
 
 </details>
 

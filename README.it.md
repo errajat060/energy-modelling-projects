@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 48](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 10](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 18](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-48 + 10 + 9 = 67. I 18 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 52](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 11](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 9](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 20](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+52 + 11 + 9 = 72. I 20 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -169,6 +169,32 @@ Il mio codice e il mio testo: licenza MIT. Prezzi e produzione di elettricità: 
 <summary>Come è stato verificato</summary>
 
 21 confronti, 21 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, GNU Octave e con un altro metodo in Python. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande su impianti lenti, ammoniaca e lunghe condotte
+
+È la quinta serie di domande da progetti in Germania e in Italia: elettrolizzatori accanto a un reformer lento, la centrale di una fabbrica a idrogeno, idrogeno dall’ammoniaca, una raffineria con vento e sole e i compressori di una lunga condotta. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C21 Un elettrolizzatore accanto a un reformer lento](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c21): L’elettrolisi costa meno del gas sotto 42 EUR/MWh, cioè in 1 421 ore del 2025. Se il reformer può cambiare subito, il risparmio è di 2,9 milioni di EUR all’anno. Con il 5 % all’ora sono 2,0 milioni, con l’1 % solo 0,7 milioni.
+- [C22 La centrale di una fabbrica solo a idrogeno](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c22): Circa 2,0 EUR/kg, se deve funzionare 4.000 ore ai prezzi dell’elettricità del 2025. A 3 EUR/kg funzionerebbe solo 133 ore, perché l’elettricità dovrebbe costare 215 EUR/MWh.
+- [C23 Dove finisce l’idrogeno dell’ammoniaca](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c23): Per scomporre l’ammoniaca serve calore. Se per questo si brucia una parte dell’idrogeno, se ne perde almeno il 20 % e restano 4,0 t su 5,0. Con le perdite che ipotizzo sono 3,8 t.
+- [C24 Una raffineria costante con vento e sole](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c24): Il 61 % senza stoccaggio. Uno stoccaggio per 12 ore porta al 80 %, uno per un giorno al 83 % e uno per una settimana al 88 %. Vento e sole insieme fanno meglio di uno solo: senza stoccaggio, il sole copre il 41 % e il vento il 50 %.
+- [C25 I compressori e il gas dentro la condotta](https://errajat060.github.io/energy-modelling-projects/company-questions-5/it/#c25): I compressori richiedono il 20 % di potenza in più: 334 invece di 278 MW ogni 1.000 km. La condotta può anche accogliere più gas in più, 1,9 invece di 0,9 ore del suo flusso ogni 1.000 km. Resta un piccolo stoccaggio.
+
+[Codice e dati su GitHub](studies/c21-c25)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+19 confronti, 19 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS e con un altro metodo in Python. Ho calcolato i modelli anche in MATLAB.
 
 </details>
 

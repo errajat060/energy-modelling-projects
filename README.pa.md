@@ -8,8 +8,8 @@
 
 [Website](https://errajat060.github.io/energy-modelling-projects/pa/) · [ਪੂਰੀ ਵੈੱਬਸਾਈਟ (ਅੰਗਰੇਜ਼ੀ)](https://errajat060.github.io/energy-modelling-projects/) · [ਮੇਰੀ ਪੜ੍ਹਾਈ ਤੇ ਨੌਕਰੀ (CV)](https://errajat060.github.io/energy-modelling-projects/cv/pa/)
 
-**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 48](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 10](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 18](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
-48 + 10 + 9 = 67। ਇਟਲੀ ਦੇ 18 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
+**ਵਿਸ਼ੇ:** [ਹਾਈਡ੍ਰੋਜਨ 52](https://errajat060.github.io/energy-modelling-projects/pa/#topic-hydrogen) · [ਗਰਮੀ 11](https://errajat060.github.io/energy-modelling-projects/pa/#topic-thermal) · [ਬਿਜਲੀ 9](https://errajat060.github.io/energy-modelling-projects/pa/#topic-power) · [ਇਟਲੀ 20](https://errajat060.github.io/energy-modelling-projects/pa/#topic-italy)<br>
+52 + 11 + 9 = 72। ਇਟਲੀ ਦੇ 20 ਕੰਮ ਇਨ੍ਹਾਂ ਵਿੱਚ ਹੀ ਨੇ।
 
 ## ਸਰਕਾਰੀ ਅੰਕੜੇ
 
@@ -169,6 +169,32 @@
 <summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
 
 21 ਮੁਕਾਬਲੇ, 21 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ’ਚ, GNU Octave ’ਚ ਤੇ Python ਦੇ ਦੂਜੇ ਤਰੀਕੇ ਨਾਲ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। MATLAB ਹਾਲੇ ਨਹੀਂ ਚਲਾਇਆ, ਇਸ ਕਰਕੇ ਉਹਨੂੰ ਠੀਕ ਨਹੀਂ ਗਿਣਿਆ।
+
+</details>
+
+<details>
+<summary>ਲਾਇਸੰਸ</summary>
+
+ਮੇਰਾ ਕੋਡ ਤੇ ਲਿਖਤ: MIT ਲਾਇਸੰਸ। ਬਿਜਲੀ ਦੇ ਭਾਅ: Bundesnetzagentur, SMARD.de, CC BY 4.0। ਮੌਸਮ: Copernicus ਦਾ ERA5, Open-Meteo.com ਤੋਂ, CC BY 4.0। ਕੰਪਨੀਆਂ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਇਹ ਦੱਸਦੇ ਕਿ ਸਵਾਲ ਕਿੱਥੋਂ ਆਇਆ। ਮੇਰਾ ਉਨ੍ਹਾਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ, ਕੋਈ ਲੋਗੋ ਨਹੀਂ ਤੇ ਛਪੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੋਈ ਅੰਕੜਾ ਨਹੀਂ।
+
+</details>
+
+## ਹੌਲੀ ਚੱਲਦੀਆਂ ਮਸ਼ੀਨਾਂ, ਅਮੋਨੀਆ ਤੇ ਲੰਮੀਆਂ ਪਾਈਪਾਂ ਬਾਰੇ ਪੰਜ ਸਵਾਲ
+
+ਜਰਮਨੀ ਤੇ ਇਟਲੀ ਦੇ ਕੰਮਾਂ ’ਚੋਂ ਪੰਜ ਹੋਰ ਸਵਾਲ: ਗੈਸ ਵਾਲੇ ਹੌਲੀ ਪਲਾਂਟ ਨਾਲ ਬਿਜਲੀ ਵਾਲੀ ਮਸ਼ੀਨ, ਹਾਈਡ੍ਰੋਜਨ ਉੱਤੇ ਚੱਲਦਾ ਫ਼ੈਕਟਰੀ ਦਾ ਬਿਜਲੀ ਘਰ, ਅਮੋਨੀਆ ’ਚੋਂ ਹਾਈਡ੍ਰੋਜਨ, ਹਵਾ ਤੇ ਧੁੱਪ ਉੱਤੇ ਰਿਫ਼ਾਈਨਰੀ ਤੇ ਲੰਮੀ ਪਾਈਪ ਦੇ ਪੰਪ। ਜਵਾਬ ਮੈਂ ਆਪਣੇ ਛੋਟੇ ਮਾਡਲਾਂ ਨਾਲ ਕੱਢੇ। ਮੇਰਾ ਇਨ੍ਹਾਂ ਕੰਪਨੀਆਂ ਨਾਲ ਕੋਈ ਸੰਬੰਧ ਨਹੀਂ ਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਕੰਮ ਪਰਖਿਆ। ਕੰਮ-ਪੇਪਰ, ਹੋਰ ਮਾਹਰਾਂ ਨੇ ਨਹੀਂ ਪਰਖਿਆ.
+
+- [C21 ਹੌਲੀ ਪਲਾਂਟ ਨਾਲ ਬਿਜਲੀ ਵਾਲੀ ਮਸ਼ੀਨ](https://errajat060.github.io/energy-modelling-projects/company-questions-5/pa/#c21): 42 EUR/MWh ਤੋਂ ਸਸਤੀ ਬਿਜਲੀ ਹੋਵੇ ਤਾਂ ਹਾਈਡ੍ਰੋਜਨ ਗੈਸ ਨਾਲੋਂ ਸਸਤੀ ਬਣਦੀ, 2025 ’ਚ 1,421 ਘੰਟੇ। ਜੇ ਗੈਸ ਵਾਲਾ ਪਲਾਂਟ ਝੱਟ ਬਦਲ ਸਕੇ ਤਾਂ ਸਾਲ ਦੇ 2.9 ਮਿਲੀਅਨ ਯੂਰੋ ਬਚਦੇ। ਘੰਟੇ ’ਚ 5 % ਬਦਲੇ ਤਾਂ 2.0 ਮਿਲੀਅਨ, 1 % ਬਦਲੇ ਤਾਂ ਸਿਰਫ਼ 0.7 ਮਿਲੀਅਨ।
+- [C22 ਸਿਰਫ਼ ਹਾਈਡ੍ਰੋਜਨ ਵਾਲਾ ਫ਼ੈਕਟਰੀ ਦਾ ਬਿਜਲੀ ਘਰ](https://errajat060.github.io/energy-modelling-projects/company-questions-5/pa/#c22): ਲਗਭਗ 2.0 ਯੂਰੋ ਕਿਲੋ, ਜੇ 2025 ਦੇ ਬਿਜਲੀ ਦੇ ਭਾਅ ਉੱਤੇ 4,000 ਘੰਟੇ ਚਲਾਉਣਾ ਹੋਵੇ। 3 ਯੂਰੋ ਕਿਲੋ ਹੋਵੇ ਤਾਂ ਸਿਰਫ਼ 133 ਘੰਟੇ ਚੱਲਦਾ, ਕਿਉਂਕਿ ਫਿਰ ਬਿਜਲੀ 215 EUR/MWh ਦੀ ਵਿਕਣੀ ਚਾਹੀਦੀ।
+- [C23 ਅਮੋਨੀਆ ਦੀ ਹਾਈਡ੍ਰੋਜਨ ਕਿੱਥੇ ਜਾਂਦੀ](https://errajat060.github.io/energy-modelling-projects/company-questions-5/pa/#c23): ਅਮੋਨੀਆ ਤੋੜਨ ਲਈ ਗਰਮੀ ਚਾਹੀਦੀ। ਜੇ ਉਹਦੇ ਲਈ ਥੋੜ੍ਹੀ ਹਾਈਡ੍ਰੋਜਨ ਬਾਲੀਏ ਤਾਂ ਘੱਟੋ-ਘੱਟ 20 % ਚਲੀ ਜਾਂਦੀ ਤੇ 5.0 ’ਚੋਂ 4.0 ਟਨ ਬਚਦੀ। ਜਿਹੜਾ ਘਾਟਾ ਮੈਂ ਮੰਨਿਆ, ਉਸ ਨਾਲ 3.8 ਟਨ।
+- [C24 ਹਵਾ ਤੇ ਧੁੱਪ ਉੱਤੇ ਰਿਫ਼ਾਈਨਰੀ](https://errajat060.github.io/energy-modelling-projects/company-questions-5/pa/#c24): ਗੋਦਾਮ ਤੋਂ ਬਿਨਾਂ 61 %। 12 ਘੰਟਿਆਂ ਦਾ ਗੋਦਾਮ ਹੋਵੇ ਤਾਂ 80 %, ਇੱਕ ਦਿਨ ਦਾ ਹੋਵੇ ਤਾਂ 83 %, ਇੱਕ ਹਫ਼ਤੇ ਦਾ ਹੋਵੇ ਤਾਂ 88 %। ਹਵਾ ਤੇ ਧੁੱਪ ਰਲ ਕੇ ਇਕੱਲੀ ਨਾਲੋਂ ਚੰਗੀਆਂ: ਗੋਦਾਮ ਤੋਂ ਬਿਨਾਂ ਇਕੱਲੀ ਧੁੱਪ 41 % ਤੇ ਇਕੱਲੀ ਹਵਾ 50 %।
+- [C25 ਲੰਮੀ ਪਾਈਪ ਦੇ ਪੰਪ ਤੇ ਅੰਦਰਲੀ ਗੈਸ](https://errajat060.github.io/energy-modelling-projects/company-questions-5/pa/#c25): ਪੰਪਾਂ ਨੂੰ 20 % ਵੱਧ ਤਾਕਤ ਚਾਹੀਦੀ: 1,000 ਕਿਲੋਮੀਟਰ ਪਿੱਛੇ 278 ਦੀ ਥਾਂ 334 MW। ਪਾਈਪ ’ਚ ਵਾਧੂ ਗੈਸ ਲਈ ਥਾਂ ਵੀ ਵੱਧ, 1,000 ਕਿਲੋਮੀਟਰ ਪਿੱਛੇ 0.9 ਦੀ ਥਾਂ 1.9 ਘੰਟਿਆਂ ਦੀ। ਫਿਰ ਵੀ ਇਹ ਗੋਦਾਮ ਛੋਟਾ ਹੀ।
+
+[GitHub ਉੱਤੇ ਕੋਡ ਤੇ ਡੇਟਾ](studies/c21-c25)
+
+<details>
+<summary>ਜਾਂਚ ਕਿਵੇਂ ਹੋਈ</summary>
+
+19 ਮੁਕਾਬਲੇ, 19 ਠੀਕ, 0 ਗ਼ਲਤ। ਮਾਡਲ GAMS ’ਚ ਤੇ Python ਦੇ ਦੂਜੇ ਤਰੀਕੇ ਨਾਲ ਦੂਜੀ ਵਾਰ ਗਿਣੇ। ਮੈਂ ਮਾਡਲ MATLAB ’ਚ ਵੀ ਗਿਣੇ।
 
 </details>
 

@@ -1,0 +1,173 @@
+[
+ {
+  "study": "C21",
+  "program": "GAMS CPLEX",
+  "what": "EUR saved in two weeks, 5% per hour",
+  "value": 191637.335519997,
+  "python": 191637.33551999988,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C21",
+  "program": "GAMS HIGHS",
+  "what": "EUR saved in two weeks, 5% per hour",
+  "value": 191637.335519997,
+  "python": 191637.33551999988,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C21",
+  "program": "GAMS CPLEX",
+  "what": "EUR saved in two weeks, 2% per hour",
+  "value": 101426.159343998,
+  "python": 101426.15934399997,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C21",
+  "program": "GAMS HIGHS",
+  "what": "EUR saved in two weeks, 2% per hour",
+  "value": 101426.159343998,
+  "python": 101426.15934399997,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C23",
+  "program": "GAMS CPLEX",
+  "what": "days of mean use in the smallest store",
+  "value": 46.473386835,
+  "python": 46.47338683486276,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C23",
+  "program": "GAMS HIGHS",
+  "what": "days of mean use in the smallest store",
+  "value": 46.473386835,
+  "python": 46.47338683486276,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C22",
+  "program": "MATLAB",
+  "what": "hours with hydrogen at 2 EUR/kg",
+  "value": 4254.0,
+  "python": 4254,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C22",
+  "program": "MATLAB",
+  "what": "hours with hydrogen at 3 EUR/kg",
+  "value": 133.0,
+  "python": 133,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "study": "C22",
+  "program": "MATLAB",
+  "what": "EUR/kg allowed for 4,000 hours",
+  "value": 2.019124702,
+  "python": 2.019124701797101,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C23",
+  "program": "MATLAB",
+  "what": "t of hydrogen per day, best case",
+  "value": 3.994327579,
+  "python": 3.9943275789833774,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C23",
+  "program": "MATLAB",
+  "what": "t of hydrogen per day, assumed losses",
+  "value": 3.774926278,
+  "python": 3.77492627790525,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C24",
+  "program": "MATLAB",
+  "what": "share covered without a store",
+  "value": 0.606156031,
+  "python": 0.6061560309515375,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C24",
+  "program": "MATLAB",
+  "what": "share covered with a store for a day",
+  "value": 0.82650047,
+  "python": 0.8265004695087176,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C24",
+  "program": "MATLAB",
+  "what": "share covered with a store for a week",
+  "value": 0.876683082,
+  "python": 0.8766830821921768,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "study": "C25",
+  "program": "MATLAB",
+  "what": "MW per 1,000 km, stations every 100 km",
+  "value": 277.506641736,
+  "python": 277.5066417438959,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C25",
+  "program": "MATLAB",
+  "what": "MW per 1,000 km, stations every 200 km",
+  "value": 333.884588602,
+  "python": 333.88458860332275,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C25",
+  "program": "MATLAB",
+  "what": "hours of flow that still fit in, 100 km",
+  "value": 0.893212201,
+  "python": 0.8932122010204292,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C25",
+  "program": "MATLAB",
+  "what": "hours of flow that still fit in, 200 km",
+  "value": 1.879534524,
+  "python": 1.8795345236914258,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "study": "C21",
+  "program": "Python, by hand",
+  "what": "EUR saved in the year if the reformer changes at once",
+  "value": 2941244.8096000003,
+  "python": 2941244.8095999933,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ }
+]

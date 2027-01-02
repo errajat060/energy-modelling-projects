@@ -17,6 +17,7 @@ from companies import companies
 from companies2 import companies2
 from companies3 import companies3
 from companies4 import companies4
+from companies5 import companies5
 URL = "https://errajat060.github.io/energy-modelling-projects/"
 GIT = "https://github.com/errajat060/"
 
@@ -51,7 +52,7 @@ OFFICIAL_EN = {
 DE = {
     "code": "de", "locale": "de_DE", "name": "Deutsch",
     "title": "Rajat Kumar: Modelle für Wasserstoff und Stromsysteme",
-    "desc": "67 Beiträge zu Wasserstoff und Strom: 14 offene Projekte, 20 Studien zu Fragen aus öffentlichen Projekten, 4 Studien zu Metallhydriden, 5 Studien zu Deutschland, 5 neue Standorte, 13 neue kleine Modelle und 6 Fallstudien zu echten Wasserstoffprojekten, kurz auf Deutsch. Mit Code, Quellen und amtlichen Daten.",
+    "desc": "72 Beiträge zu Wasserstoff und Strom: 14 offene Projekte, 25 Studien zu Fragen aus öffentlichen Projekten, 4 Studien zu Metallhydriden, 5 Studien zu Deutschland, 5 neue Standorte, 13 neue kleine Modelle und 6 Fallstudien zu echten Wasserstoffprojekten, kurz auf Deutsch. Mit Code, Quellen und amtlichen Daten.",
     "skip": "Direkt zum Inhalt", "langs": "Sprache", "signs": ["Handschlag, ein Zeichen für Zusammenhalt", "Handschlag", "Lachendes Gesicht, ein Zeichen für Menschlichkeit", "Menschlichkeit"],
     "h1": "Wasserstoff erzeugen, wenn Strom günstig ist",
     "slides": "Jede Zeile oben ist ein Ergebnis eines meiner offenen Modelle. Die Seite dazu zeigt Daten, Code und Grenzen.",
@@ -126,7 +127,7 @@ DE = {
 IT = {
     "code": "it", "locale": "it_IT", "name": "Italiano",
     "title": "Rajat Kumar: modelli per idrogeno e sistemi elettrici",
-    "desc": "67 contenuti su idrogeno ed elettricità: 14 progetti aperti, 20 studi su domande da progetti pubblici, 4 studi sugli idruri metallici, 5 studi sulla Germania, 5 nuovi siti, 13 nuovi piccoli modelli e 6 casi di studio su progetti reali di idrogeno. In breve, con codice, fonti e dati ufficiali.",
+    "desc": "72 contenuti su idrogeno ed elettricità: 14 progetti aperti, 25 studi su domande da progetti pubblici, 4 studi sugli idruri metallici, 5 studi sulla Germania, 5 nuovi siti, 13 nuovi piccoli modelli e 6 casi di studio su progetti reali di idrogeno. In breve, con codice, fonti e dati ufficiali.",
     "skip": "Vai al contenuto", "langs": "Lingua", "signs": ["Stretta di mano, un segno di unione", "Stretta di mano", "Faccina felice, un segno di umanità", "Umanità"],
     "h1": "Produrre idrogeno quando l’elettricità costa poco",
     "slides": "Ogni frase qui sopra è un risultato di uno dei miei modelli aperti. La sua pagina mostra dati, codice e limiti.",
@@ -269,7 +270,7 @@ def short_page(t, shell, main, projects, prices, contacts, entries):
         "S5": "".join(row(f"../#study-{k}", *v) for k, v in t["studies"].items()), "C6": "".join(row(f"../#case-{k}", *v) for k, v in t["cases"].items()),
         "CHECKS": "".join(f"<li>{esc(x)}</li>" for x in t["checks"]), "CONTACTS": "".join(f'<a href="{url}">{name}</a>' for name, url in contacts),
         "PRICES": json.dumps(prices, separators=(",", ":")), "SAY": json.dumps(t["say"], ensure_ascii=False), "GIT": GIT, "URL": URL, "SIGNS": signs(main, t["signs"]), "ICON": ICON,
-        "BATCH": companies.overview(t["code"], "../") + companies2.overview(t["code"], "../") + companies3.overview(t["code"], "../") + companies4.overview(t["code"], "../") + thermo.overview(t["code"], "../") + germany.overview(t["code"], "../") + batch.overview(t["code"], "../"), "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
+        "BATCH": companies.overview(t["code"], "../") + companies2.overview(t["code"], "../") + companies3.overview(t["code"], "../") + companies4.overview(t["code"], "../") + companies5.overview(t["code"], "../") + thermo.overview(t["code"], "../") + germany.overview(t["code"], "../") + batch.overview(t["code"], "../"), "STEPS": "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in t.get("steps", [])),
     }
     for k, v in t.items():
         if isinstance(v, str):
@@ -295,5 +296,5 @@ def readme(t, projects, entries):
             + part(t["h14"], t["t14"], [f"- [{t['projects'][p[3]][0]}]({link(p)}) {t['projects'][p[3]][1]}" for p in projects])
             + part(t["h5"], t["t5"], [f"- [{a}]({URL}#study-{k}): {b}" for k, (a, b) in t["studies"].items()])
             + part(t["h6"], t["t6"], [f"- [{a}]({URL}#case-{k}): {b}" for k, (a, b) in t["cases"].items()])
-            + companies.readme_section(t["code"]) + companies2.readme_section(t["code"]) + companies3.readme_section(t["code"]) + companies4.readme_section(t["code"]) + thermo.readme_section(t["code"]) + germany.readme_section(t["code"]) + batch.readme_section(t["code"])
+            + companies.readme_section(t["code"]) + companies2.readme_section(t["code"]) + companies3.readme_section(t["code"]) + companies4.readme_section(t["code"]) + companies5.readme_section(t["code"]) + thermo.readme_section(t["code"]) + germany.readme_section(t["code"]) + batch.readme_section(t["code"])
             + f"## {t['hc']}\n\n" + "\n".join(f"- {x}" for x in t["checks"]) + f"\n- [{t['report']}](CHECKS.md)\n\n{t['note']}\n\n{t['prices']}: Bundesnetzagentur, SMARD.de, CC BY 4.0. Code: MIT.\n")

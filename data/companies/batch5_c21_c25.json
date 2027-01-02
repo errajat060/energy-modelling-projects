@@ -1,0 +1,87 @@
+[
+ {
+  "id": "C21",
+  "title": "An electrolyzer next to a slow reformer",
+  "company_ref": "BASF, Ludwigshafen",
+  "country": "DE",
+  "tool": "Python, HiGHS, GAMS",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "BASF runs a 54 MW electrolyzer in Ludwigshafen. If such a plant works next to a reformer that uses natural gas and changes its output slowly, how much of the cheap power can it still use?",
+  "result": "Electrolysis is cheaper than the gas route below 42 EUR/MWh, in 1,421 hours of 2025. If the reformer can change at once, this saves 2.9 million EUR per year. At 5 % per hour it is 2.0 million, at 1 % only 0.7 million.",
+  "limits": "Assumed: a site that needs 3 t per hour, a reformer of the same size, gas at 35 EUR/MWh, CO₂ at 80 EUR/t and power at the market price of 2025 without fees. All prices are known in advance. The cost of the plants is left out. The steam system, the real need of the site and the real reformers are not in the model.",
+  "checks": {
+   "PASS": 5,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C22",
+  "title": "A factory plant that burns only hydrogen",
+  "company_ref": "E.ON, heat and power plant in Neuss",
+  "country": "DE",
+  "tool": "Python, MATLAB",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "The plant of E.ON and a cardboard factory in Neuss makes 22 MW of power and 59 MW of heat from natural gas. What could hydrogen cost if a plant of this size burned nothing else?",
+  "result": "About 2.0 EUR/kg, if it should run 4,000 hours at the power prices of 2025. At 3 EUR/kg the plant would run only 133 hours, because power would have to cost 215 EUR/MWh.",
+  "limits": "A gas boiler makes the same heat in all other hours. Assumed: gas at 35 EUR/MWh, CO₂ at 80 EUR/t, a plant that uses 91 % of its fuel and a boiler with 92 %. For 1,000 hours hydrogen may cost 2.4 EUR/kg, for 7,000 hours 1.7 EUR/kg. Starts, grid fees, taxes and a change of the burners are left out. The real plant takes 10 % hydrogen and has no such plan that I know of.",
+  "checks": {
+   "PASS": 3,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C23",
+  "title": "Where the hydrogen in ammonia goes",
+  "company_ref": "Uniper and thyssenkrupp Uhde, Gelsenkirchen",
+  "country": "DE",
+  "tool": "Python, GAMS, MATLAB",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "A test plant of Uniper and thyssenkrupp Uhde in Gelsenkirchen is planned to split up to 28 t of ammonia per day and to release up to 4 t of hydrogen. This ammonia holds about 5 t. Where is the rest?",
+  "result": "Splitting ammonia takes heat. If part of the hydrogen is burned for it, at least 20 % is lost and 4.0 of 5.0 t are left. With the losses that I assume it is 3.8 t.",
+  "limits": "Heat values come from the NIST Chemistry WebBook. Assumed losses: gases leave at 150 °C and 10 % of the heat is lost. All ammonia is split in the model. I do not know how the real plant is heated. With electric heat, 1 kg of hydrogen needs about 7 kWh before losses. If demand is 40 % higher in winter and 40 % lower in summer (assumed), a steady plant needs a store for 46 days of use.",
+  "checks": {
+   "PASS": 4,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C24",
+  "title": "A steady refinery on wind and sun",
+  "company_ref": "Eni, biorefinery in Livorno",
+  "country": "IT",
+  "tool": "Python, MATLAB",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "A biorefinery like the one Eni is building in Livorno needs hydrogen in every hour. If wind and solar plants make as much power per year as this takes, how much of the need do they really cover?",
+  "result": "61 % without a store. A store for 12 hours raises this to 80 %, one for a day to 83 % and one for a week to 88 %. Wind and sun together do better than one alone: without a store, sun covers 41 % and wind 50 %.",
+  "limits": "The weather is that of Foggia in 2025 and not of Livorno, and weather data shows less wind there than turbines find. Assumed: 12,500 t of hydrogen per year, the lower value of study C09, half of the power from each source and electrolyzers with 154 MW, twice the mean need. A store for a day holds 34 t. Costs are left out. This is not a plan of Eni.",
+  "checks": {
+   "PASS": 3,
+   "FAIL": 0
+  }
+ },
+ {
+  "id": "C25",
+  "title": "Compressors and the gas inside the pipe",
+  "company_ref": "Saipem, hydrogen pipelines",
+  "country": "IT",
+  "tool": "Python, MATLAB",
+  "affiliation": "Independent academic model, no affiliation or endorsement",
+  "status": "Working paper, not peer reviewed",
+  "license": "MIT for code and text, CC BY 4.0 for the SMARD.de prices and for the ERA5 weather data from Open-Meteo.com",
+  "question": "Companies like Saipem build long pipelines. The gas in a pipe is also a small store. What changes if the compressor stations stand 200 km apart instead of 100 km?",
+  "result": "The compressors need 20 % more power: 334 instead of 278 MW per 1,000 km. The pipe can also take in more extra gas, 1.9 instead of 0.9 hours of its flow per 1,000 km. That is still a small store.",
+  "limits": "The pipe is the one from study C04: 48 inch, 80 bar and 4 million t per year on land. Extra gas means gas that fits in until the whole pipe is at 80 bar. At half the flow and 100 km the compressors need only 32 MW per 1,000 km. The building costs are left out. C04 counts them, and its best distance is 52 km. This is not a project of Saipem.",
+  "checks": {
+   "PASS": 4,
+   "FAIL": 0
+  }
+ }
+]

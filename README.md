@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 67 entries: 14 project repositories, the 20 studies C01 to C20 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 72 entries: 14 project repositories, the 25 studies C01 to C25 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 48](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 10](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 9](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 18](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-48 + 10 + 9 = 67. The 18 entries about Italy are part of these.
+**By topic:** [Hydrogen 52](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 11](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 9](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 20](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+52 + 11 + 9 = 72. The 20 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -195,6 +195,32 @@ This is the fourth set of questions from projects in Germany and Italy: a salt c
 <summary>How it was checked</summary>
 
 21 comparisons, 21 passed, 0 failed. The models were calculated a second time with GAMS, GNU Octave and with another method in Python. MATLAB has not been run yet, so it is not counted as passed.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Weather: ERA5 from Copernicus through Open-Meteo.com, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
+
+## Questions about slow plants, ammonia and long pipes
+
+This is the fifth set of questions from projects in Germany and Italy: electrolyzers next to a slow gas reformer, a factory plant on hydrogen, hydrogen from ammonia, a refinery on wind and sun, and compressors for a long pipe. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C21 An electrolyzer next to a slow reformer](https://errajat060.github.io/energy-modelling-projects/company-questions-5/#c21): Electrolysis is cheaper than the gas route below 42 EUR/MWh, in 1,421 hours of 2025. If the reformer can change at once, this saves 2.9 million EUR per year. At 5 % per hour it is 2.0 million, at 1 % only 0.7 million.
+- [C22 A factory plant that burns only hydrogen](https://errajat060.github.io/energy-modelling-projects/company-questions-5/#c22): About 2.0 EUR/kg, if it should run 4,000 hours at the power prices of 2025. At 3 EUR/kg the plant would run only 133 hours, because power would have to cost 215 EUR/MWh.
+- [C23 Where the hydrogen in ammonia goes](https://errajat060.github.io/energy-modelling-projects/company-questions-5/#c23): Splitting ammonia takes heat. If part of the hydrogen is burned for it, at least 20 % is lost and 4.0 of 5.0 t are left. With the losses that I assume it is 3.8 t.
+- [C24 A steady refinery on wind and sun](https://errajat060.github.io/energy-modelling-projects/company-questions-5/#c24): 61 % without a store. A store for 12 hours raises this to 80 %, one for a day to 83 % and one for a week to 88 %. Wind and sun together do better than one alone: without a store, sun covers 41 % and wind 50 %.
+- [C25 Compressors and the gas inside the pipe](https://errajat060.github.io/energy-modelling-projects/company-questions-5/#c25): The compressors need 20 % more power: 334 instead of 278 MW per 1,000 km. The pipe can also take in more extra gas, 1.9 instead of 0.9 hours of its flow per 1,000 km. That is still a small store.
+
+[Code and data on GitHub](studies/c21-c25)
+
+<details>
+<summary>How it was checked</summary>
+
+19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS and with another method in Python. I also ran the models in MATLAB.
 
 </details>
 

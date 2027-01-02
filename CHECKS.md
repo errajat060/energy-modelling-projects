@@ -100,6 +100,17 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 | Python, by stretches | 1 | 1 |
 | Python, by hand | 1 | 1 |
 
+## C21 to C25: questions about slow plants, ammonia and long pipes
+
+2 January 2027, see [studies/c21-c25](studies/c21-c25). 19 comparisons, 19 passed, 0 failed. The models were calculated a second time with GAMS, MATLAB and with another method in Python.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 3 | 3 |
+| GAMS HIGHS | 3 | 3 |
+| MATLAB | 12 | 12 |
+| Python, by hand | 1 | 1 |
+
 ## TC-01 to TC-04: four studies on metal hydrides
 
 1 January 2027, see [studies/tc01-tc04](studies/tc01-tc04). 18 comparisons, 18 passed, 0 failed. The models were written a second time for GNU Octave and GAMS, the gas values were compared with CoolProp, and the energy balance was checked. COMSOL has not been run: the input values and steps for it are in the repository, and it is not counted as passed. There are no own lab measurements.
