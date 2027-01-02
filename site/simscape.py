@@ -18,13 +18,15 @@ MODELS = [
         "figures/simscape_model.png",
         "figures/fig4_standby.png",
     ),
+    ("compressed-hydrogen-bunkering", "figures/simscape_model.png", "figures/steel_wall.png"),
+    ("metal-hydride-tank-heat-transfer", "figures/simscape_model.png", "figures/warm_water.png"),
 ]
 WIDTH = 1400
 
 WORDS = {
     "en": {
         "h": "Simulink and Simscape models",
-        "p": "Two complete plants as physical networks. Blue lines are electric, orange lines carry heat and purple lines carry hydrogen gas.",
+        "p": "Two electrolyzer plants and two hydrogen tanks as physical networks. Blue lines are electric, orange lines carry heat and purple lines carry hydrogen gas.",
         "zoom": "Open the large picture",
         "skills": "Skills used",
         "open": "Open the model",
@@ -55,11 +57,35 @@ WORDS = {
                     "Eight loads and seven stops by script",
                 ],
             ),
+            "compressed-hydrogen-bunkering": (
+                "Filling a hydrogen vessel",
+                "How hot does the gas get? At 350 bar it has 53 °C with a steel wall and would have 123 °C without one. With the wall, 18 % more hydrogen fits in.",
+                "Simscape diagram: hydrogen supply, dispenser and vessel in a gas network, with heat flowing through a steel wall to the air",
+                "Chart: temperature of the gas while the vessel fills, with and without a steel wall",
+                [
+                    "Gas network with real hydrogen",
+                    "Heat through a steel wall",
+                    "Property table with 729 gas states",
+                    "Eleven cases by script",
+                ],
+            ),
+            "metal-hydride-tank-heat-transfer": (
+                "Metal hydride tank",
+                "How warm must the water be to empty the tank as fast as it fills? About 65 °C for a layer of 10 mm. With water at 20 °C, emptying takes 47 minutes instead of 7.",
+                "Simscape diagram: water, heat transfer and a metal hydride layer that takes up or releases hydrogen",
+                "Chart: time for emptying the layer with water from 20 to 80 °C, the same in Simscape and Python",
+                [
+                    "Own component with 40 slices",
+                    "Heat transfer with a chemical reaction",
+                    "30 cases by script",
+                    "Stops by itself at 90 %",
+                ],
+            ),
         },
     },
     "de": {
         "h": "Modelle in Simulink und Simscape",
-        "p": "Zwei vollständige Anlagen als physikalische Netze. Blaue Linien sind elektrisch, orange Linien führen Wärme und violette Linien führen Wasserstoff.",
+        "p": "Zwei Elektrolyseanlagen und zwei Wasserstoffspeicher als physikalische Netze. Blaue Linien sind elektrisch, orange Linien führen Wärme und violette Linien führen Wasserstoff.",
         "zoom": "Großes Bild öffnen",
         "skills": "Gezeigte Kenntnisse",
         "open": "Modell öffnen",
@@ -88,6 +114,30 @@ WORDS = {
                     "Wärmespeicher, Konvektion und Strahlung",
                     "PI-Regelung für Heizen und Kühlen",
                     "Acht Lasten und sieben Stillstände per Skript",
+                ],
+            ),
+            "compressed-hydrogen-bunkering": (
+                "Füllen eines Wasserstoffbehälters",
+                "Wie heiß wird das Gas? Bei 350 bar hat es mit einer Stahlwand 53 °C und ohne sie 123 °C. Mit der Wand passen 18 % mehr Wasserstoff hinein.",
+                "Simscape-Schema: Wasserstoffquelle, Zapfanlage und Behälter als Gasnetz, mit Wärme durch eine Stahlwand an die Luft",
+                "Diagramm: Temperatur des Gases beim Füllen, mit und ohne Stahlwand",
+                [
+                    "Gasnetz mit realem Wasserstoff",
+                    "Wärme durch eine Stahlwand",
+                    "Stoffwerte für 729 Gaszustände",
+                    "Elf Fälle per Skript",
+                ],
+            ),
+            "metal-hydride-tank-heat-transfer": (
+                "Metallhydridspeicher",
+                "Wie warm muss das Wasser sein, damit sich der Speicher so schnell leert, wie er sich füllt? Etwa 65 °C bei einer Schicht von 10 mm. Mit Wasser von 20 °C dauert das Leeren 47 Minuten statt 7.",
+                "Simscape-Schema: Wasser, Wärmeübergang und eine Metallhydridschicht, die Wasserstoff aufnimmt oder abgibt",
+                "Diagramm: Zeit zum Leeren der Schicht mit Wasser von 20 bis 80 °C, gleich in Simscape und Python",
+                [
+                    "Eigene Komponente mit 40 Schichten",
+                    "Wärmeübergang mit chemischer Reaktion",
+                    "30 Fälle per Skript",
+                    "Hält bei 90 % von selbst an",
                 ],
             ),
         },
@@ -129,6 +179,8 @@ def section(code, base=""):
             ("plot", alt_plot, ""),
         ):
             wide, high = size(f"simscape-{repo}-{kind}.webp")
+            if wide > 2.5 * high:  # a flat diagram keeps its own shape
+                css = ""
             image = f'<img{css} src="{base}figures/simscape-{repo}-{kind}.webp" alt="{html.escape(alt)}" width="{wide}" height="{high}" loading="lazy" decoding="async">'
             if kind == "model":
                 image = f'<a href="{GIT}{repo}/blob/HEAD/{diagram}" title="{w["zoom"]}">{image}</a>'
