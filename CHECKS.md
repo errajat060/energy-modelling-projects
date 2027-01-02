@@ -111,6 +111,17 @@ The five new models in [studies](studies) were solved twice on 31 December 2026:
 | MATLAB | 12 | 12 |
 | Python, by hand | 1 | 1 |
 
+## C36 to C40: questions behind green hydrogen for industry
+
+2 January 2027, see [studies/c36-c40](studies/c36-c40). 30 comparisons, 30 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and the power for compression was compared with CoolProp. The hourly models run in GAMS for two weeks, so that they fit into the free licence. GNU Octave calculates the full year. MATLAB has not been run yet and is not counted.
+
+| Program | Comparisons | Passed |
+|---|---|---|
+| GAMS CPLEX | 7 | 7 |
+| GAMS HIGHS | 7 | 7 |
+| GNU Octave | 15 | 15 |
+| CoolProp | 1 | 1 |
+
 ## C31 to C35: questions about ports, borders and mountain roads
 
 2 January 2027, see [studies/c31-c35](studies/c31-c35). 26 comparisons, 26 passed, 0 failed. The models were calculated a second time with GAMS and GNU Octave, and the heat of the steam was compared with CoolProp. The hourly models of C31 and C34 run in GAMS for two weeks, so that they fit into the free licence. MATLAB has not been run yet and is not counted.

@@ -29,6 +29,7 @@ jobs:
       - run: python studies/c21-c25/models.py --check
       - run: python studies/c26-c30/models.py --check
       - run: python studies/c31-c35/models.py --check
+      - run: python studies/c36-c40/models.py --check
       - run: python -m unittest discover -s studies/green-hydrogen-cost-sensitivity/tests -v
       - run: python -m unittest discover -s studies/hydrogen-compression-staging/tests -v
       - run: python -m unittest discover -s studies/battery-vs-hydrogen-storage/tests -v

@@ -8,8 +8,8 @@ Rajat Kumar, laurea magistrale in corso in Power Engineering alla BTU Cottbus-Se
 
 [Website](https://errajat060.github.io/energy-modelling-projects/it/) · [Sito completo in inglese](https://errajat060.github.io/energy-modelling-projects/) · [CV](https://errajat060.github.io/energy-modelling-projects/cv/it/)
 
-**Per tema:** [Idrogeno 58](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 21](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
-58 + 12 + 12 = 82. I 21 contenuti sull’Italia sono già compresi.
+**Per tema:** [Idrogeno 63](https://errajat060.github.io/energy-modelling-projects/it/#topic-hydrogen) · [Calore 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-thermal) · [Elettricità 12](https://errajat060.github.io/energy-modelling-projects/it/#topic-power) · [Italia 21](https://errajat060.github.io/energy-modelling-projects/it/#topic-italy)<br>
+63 + 12 + 12 = 87. I 21 contenuti sull’Italia sono già compresi.
 
 ## Dati ufficiali
 
@@ -247,6 +247,32 @@ Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnet
 <summary>Come è stato verificato</summary>
 
 26 confronti, 26 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, con due solutori diversi, e con GNU Octave. Il calore del vapore è stato confrontato con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
+
+</details>
+
+<details>
+<summary>Licenza e indipendenza</summary>
+
+Il mio codice e il mio testo: licenza MIT. Prezzi dell’elettricità: Bundesnetzagentur, SMARD.de, CC BY 4.0. Meteo: ERA5 di Copernicus tramite Open-Meteo.com, CC BY 4.0. I nomi delle aziende indicano solo da dove viene la domanda. Nessun legame né approvazione, nessun logo e nessun dato aziendale oltre ai fatti pubblici.
+
+</details>
+
+## Domande sull’idrogeno verde per l’industria
+
+È l’ottava serie di domande. Vengono da piani pubblici per elettrolizzatori presso raffinerie e siti chimici in Germania. Ho risposto con miei piccoli modelli. Non ho legami con le aziende, che non hanno né approvato né verificato questo lavoro. Articolo di lavoro, non sottoposto a revisione.
+
+- [C36 Un blocco grande o molti piccoli](https://errajat060.github.io/energy-modelling-projects/company-questions-8/it/#c36): Resta fermo meno spesso. Otto blocchi producono 19 770 t all’anno, un blocco 17 434 t. Un blocco grande deve fermarsi per 4 221 ore, perché il vento dà meno del suo carico minimo. Otto blocchi restano fermi 1 251 ore. Se uno degli otto è guasto per tutto l’anno, si perde solo il 5 % dell’idrogeno, perché l’impianto è di rado a pieno carico.
+- [C37 Quanto costa una riserva per la rete](https://errajat060.github.io/energy-modelling-projects/company-questions-8/it/#c37): Molto poco, se l’impianto può scegliere. In quel caso perde in media 0,83 EUR per MW e ora, e nulla nel 71 % dei blocchi di quattro ore. Quando l’elettricità costa poco, funziona e può offrire di consumare meno. Quando costa molto, è fermo e può offrire di consumare di più. Se dovesse offrire sempre la stessa cosa, perderebbe 16 EUR per consumare meno o 19 EUR per consumare di più.
+- [C38 Verde al mese o all’ora](https://errajat060.github.io/energy-modelling-projects/company-questions-8/it/#c38): 293 MW di eolico in mare invece di 165 MW per 11.000 t all’anno. Il vento dà abbastanza energia, ma non in ogni ora. Mantenendo il contratto da 165 MW, con la regola oraria si otterrebbero solo 9 003 t di idrogeno verde.
+- [C39 Idrogeno liquido o compresso su strada](https://errajat060.github.io/energy-modelling-projects/company-questions-8/it/#c39): Da circa 849 km, se il confronto è con rimorchi nuovi da 1.000 kg. Con rimorchi vecchi da 350 kg bastano 236 km. Liquefare richiede 11 kWh per kg, cioè il 33 % dell’energia contenuta nell’idrogeno, e l’impianto è costoso. Con un impianto cinque volte più grande bastano 645 km.
+- [C40 Usare l’ossigeno o costruire più in grande](https://errajat060.github.io/energy-modelling-projects/company-questions-8/it/#c40): L’impianto più grande fa risparmiare di più, ma si mangia quasi tutto il vantaggio: 0,98 EUR/kg in meno per l’elettricità e 0,86 EUR/kg in più per l’impianto. L’ossigeno fa risparmiare solo 0,16 EUR/kg, perché ricavarlo dall’aria richiede poca elettricità. Dovrebbe rendere 54 EUR per t per abbassare del 10 % il costo dell’elettricità.
+
+[Codice e dati su GitHub](studies/c36-c40)
+
+<details>
+<summary>Come è stato verificato</summary>
+
+30 confronti, 30 superati, 0 non superati. I modelli sono stati calcolati una seconda volta con GAMS, con due solutori diversi, e con GNU Octave. L’elettricità per la compressione è stata confrontata con CoolProp. MATLAB non è ancora stato eseguito e quindi non è contato come superato.
 
 </details>
 

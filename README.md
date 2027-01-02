@@ -7,10 +7,10 @@ English · [Deutsch](README.de.md) · [Italiano](README.it.md) · [ਪੰਜਾ�
 
 **[Website](https://errajat060.github.io/energy-modelling-projects/)** · **[Interactive hub](https://errajat060.github.io/energy-modelling-projects/hub/)** · [CV](https://errajat060.github.io/energy-modelling-projects/cv/) · [LinkedIn](https://www.linkedin.com/in/rajat-k-914028201/) · [ResearchGate](https://www.researchgate.net/profile/Rajat-Kumar-88) · [ORCID](https://orcid.org/0009-0009-8115-8099)
 
-The website shows 82 entries: 14 project repositories, the 35 studies C01 to C35 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
+The website shows 87 entries: 14 project repositories, the 40 studies C01 to C40 with questions from public projects, the 4 metal hydride studies TC-01 to TC-04, the 5 Germany studies P31 to P35, the 5 new sites P26 to P30, 13 new small models and 6 case studies of real hydrogen projects by other companies in Germany and Italy, with sources. The [project list on GitHub](https://github.com/errajat060/energy-modelling-projects/blob/main/README.md) is the source for the repository count. The connected-project explorer suggests related work using curated topic links, not AI; models and case studies use the links of their associated project.
 
-**By topic:** [Hydrogen 58](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 12](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 12](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 21](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
-58 + 12 + 12 = 82. The 21 entries about Italy are part of these.
+**By topic:** [Hydrogen 63](https://errajat060.github.io/energy-modelling-projects/#topic-hydrogen) · [Thermal 12](https://errajat060.github.io/energy-modelling-projects/#topic-thermal) · [Power 12](https://errajat060.github.io/energy-modelling-projects/#topic-power) · [Italy 21](https://errajat060.github.io/energy-modelling-projects/#topic-italy)<br>
+63 + 12 + 12 = 87. The 21 entries about Italy are part of these.
 
 All code is free to use under the [MIT licence](LICENSE).
 
@@ -273,6 +273,32 @@ This is the seventh set of questions. They come from places where energy is hand
 <summary>How it was checked</summary>
 
 26 comparisons, 26 passed, 0 failed. The models were calculated a second time with GAMS, with two different solvers, and with GNU Octave. The heat of the steam was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
+
+</details>
+
+<details>
+<summary>Licence and independence</summary>
+
+My code and text: MIT licence. Power prices: Bundesnetzagentur, SMARD.de, CC BY 4.0. Weather: ERA5 from Copernicus through Open-Meteo.com, CC BY 4.0. Company names only show where a question comes from. No affiliation or endorsement, no logos and no company data beyond public facts.
+
+</details>
+
+## Questions behind green hydrogen for industry
+
+This is the eighth set of questions. They come from public plans for electrolyzers at refineries and chemical sites in Germany. I answered them with small models of my own. I have no affiliation with the companies, and they have not endorsed this work. Working paper, not peer reviewed.
+
+- [C36 One large block or many small ones](https://errajat060.github.io/energy-modelling-projects/company-questions-8/#c36): It stands still less often. Eight blocks make 19,770 t per year, one block 17,434 t. One large block must stop in 4,221 hours, because the wind gives less than its lowest load. Eight blocks stop in 1,251 hours. If one of the eight is broken all year, only 5 % of the hydrogen is lost, because the plant is rarely full.
+- [C37 What a reserve for the grid costs](https://errajat060.github.io/energy-modelling-projects/company-questions-8/#c37): Very little, if the plant may choose. It then loses 0.83 EUR per MW and hour on average, and nothing at all in 71 % of the four-hour blocks. When power is cheap, it runs and can promise to use less. When power is dear, it stands still and can promise to use more. If it always had to promise the same, it would lose 16 EUR for less or 19 EUR for more.
+- [C38 Green by the month or by the hour](https://errajat060.github.io/energy-modelling-projects/company-questions-8/#c38): 293 MW of offshore wind instead of 165 MW for 11,000 t per year. The wind gives enough energy, but not in every hour. A plant that keeps its contract for 165 MW could make only 9,003 t of green hydrogen under the rule for every hour.
+- [C39 Liquid or compressed hydrogen on the road](https://errajat060.github.io/energy-modelling-projects/company-questions-8/#c39): From about 849 km, if it competes with new trailers for 1,000 kg. Against old trailers for 350 kg, it is 236 km. Making hydrogen liquid takes 11 kWh per kg, which is 33 % of its energy, and the plant is expensive. With a plant five times as large, 645 km are enough.
+- [C40 Sell the oxygen or build a larger plant](https://errajat060.github.io/energy-modelling-projects/company-questions-8/#c40): The larger plant saves more, but it almost eats up its own gain: 0.98 EUR/kg less for power and 0.86 EUR/kg more for the plant. The oxygen saves only 0.16 EUR/kg, because oxygen from air needs little power. It would have to bring 54 EUR per t to lower the power cost by 10 %.
+
+[Code and data on GitHub](studies/c36-c40)
+
+<details>
+<summary>How it was checked</summary>
+
+30 comparisons, 30 passed, 0 failed. The models were calculated a second time with GAMS, with two different solvers, and with GNU Octave. The power for compression was compared with CoolProp. MATLAB has not been run yet, so it is not counted as passed.
 
 </details>
 
