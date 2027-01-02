@@ -1,0 +1,111 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR earned in two weeks, natural gas",
+  "value": 5493835.48541001,
+  "python": 5493835.485410001,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR earned in two weeks, half hydrogen at 4 EUR/kg",
+  "value": 1738716.39060541,
+  "python": 1738716.3906054122,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR earned in two weeks, natural gas",
+  "value": 5493835.48541001,
+  "python": 5493835.485410001,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR earned in two weeks, half hydrogen at 4 EUR/kg",
+  "value": 1738716.39060541,
+  "python": 1738716.3906054122,
+  "tolerance": 1e-06,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR earned in 2025, natural gas",
+  "value": 130779065.9,
+  "python": 130779065.89166756,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours in operation, natural gas",
+  "value": 5852.0,
+  "python": 5852,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "starts, natural gas",
+  "value": 212.0,
+  "python": 212,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR earned in 2025, half hydrogen at 4 EUR/kg",
+  "value": 51327139.87,
+  "python": 51327139.86851089,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours in operation, half hydrogen at 4 EUR/kg",
+  "value": 2165.0,
+  "python": 2165,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "starts, half hydrogen at 4 EUR/kg",
+  "value": 180.0,
+  "python": 180,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR earned in 2025, pure hydrogen at 4 EUR/kg",
+  "value": 6890176.061,
+  "python": 6890176.061422702,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours in operation, pure hydrogen at 4 EUR/kg",
+  "value": 140.0,
+  "python": 140,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "starts, pure hydrogen at 4 EUR/kg",
+  "value": 41.0,
+  "python": 41,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

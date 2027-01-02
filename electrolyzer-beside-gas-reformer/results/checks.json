@@ -1,0 +1,135 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR saved in two weeks, reformer changes by 100% per hour",
+  "value": 265394.7912,
+  "python": 265394.7912,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR saved in two weeks, reformer changes by 10% per hour",
+  "value": 237377.33456,
+  "python": 237377.33456000002,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR saved in two weeks, reformer changes by 5% per hour",
+  "value": 191637.33552,
+  "python": 191637.33551999988,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR saved in two weeks, reformer changes by 2% per hour",
+  "value": 101426.159344,
+  "python": 101426.15934399997,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR saved in two weeks, reformer changes by 1% per hour",
+  "value": 51189.541728,
+  "python": 51189.54172799999,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR saved in two weeks, reformer changes by 100% per hour",
+  "value": 265394.7912,
+  "python": 265394.7912,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR saved in two weeks, reformer changes by 10% per hour",
+  "value": 237377.33456,
+  "python": 237377.33456000002,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR saved in two weeks, reformer changes by 5% per hour",
+  "value": 191637.33552,
+  "python": 191637.33551999988,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR saved in two weeks, reformer changes by 2% per hour",
+  "value": 101426.159344,
+  "python": 101426.15934399997,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR saved in two weeks, reformer changes by 1% per hour",
+  "value": 51189.541728,
+  "python": 51189.54172799999,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "hours in which electrolysis is cheaper",
+  "value": 1421.0,
+  "python": 1421,
+  "tolerance": 1e-09,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR saved per year, reformer can change at once",
+  "value": 2941244.81,
+  "python": 2941244.8095999933,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR saved in two weeks, reformer changes by 10% per hour",
+  "value": 237377.3346,
+  "python": 237377.33456000002,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR saved in two weeks, reformer changes by 5% per hour",
+  "value": 191637.3355,
+  "python": 191637.33551999988,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR saved in two weeks, reformer changes by 2% per hour",
+  "value": 101426.1593,
+  "python": 101426.15934399997,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR saved in two weeks, reformer changes by 1% per hour",
+  "value": 51189.54173,
+  "python": 51189.54172799999,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

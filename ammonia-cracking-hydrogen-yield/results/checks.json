@@ -1,0 +1,119 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "days of use in the store, demand swings by 20%",
+  "value": 23.2366934174,
+  "python": 23.236693417431376,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "days of use in the store, demand swings by 40%",
+  "value": 46.4733868349,
+  "python": 46.47338683486276,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS CPLEX",
+  "what": "days of use in the store, demand swings by 60%",
+  "value": 69.7100802523,
+  "python": 69.71008025229408,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "days of use in the store, demand swings by 20%",
+  "value": 23.2366934174,
+  "python": 23.236693417431376,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "days of use in the store, demand swings by 40%",
+  "value": 46.4733868349,
+  "python": 46.47338683486276,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "days of use in the store, demand swings by 60%",
+  "value": 69.7100802523,
+  "python": 69.71008025229408,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t of hydrogen per day, no losses",
+  "value": 3.994327579,
+  "python": 3.9943275789833774,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t of hydrogen per day, good",
+  "value": 3.880028407,
+  "python": 3.880028406977012,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t of hydrogen per day, usual",
+  "value": 3.774926278,
+  "python": 3.77492627790525,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "t of hydrogen per day, poor",
+  "value": 3.52493533,
+  "python": 3.5249353295621106,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "kWh of heat per kg of hydrogen, gases leave at 150 C",
+  "value": 7.218833906,
+  "python": 7.218833906418425,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ },
+ {
+  "program": "CoolProp",
+  "what": "MJ to boil 1 kg of ammonia and warm it to 25 C",
+  "value": 1.4978914566081156,
+  "python": 1.492,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "CoolProp",
+  "what": "kJ to warm 1 mol of N2 from 25 to 250 C",
+  "value": 6.60235097615122,
+  "python": 6.596855714518686,
+  "tolerance": 0.01,
+  "result": "PASS"
+ },
+ {
+  "program": "CoolProp",
+  "what": "kJ to warm 1 mol of H2 from 25 to 250 C",
+  "value": 6.56032527969123,
+  "python": 6.559425146803026,
+  "tolerance": 0.01,
+  "result": "PASS"
+ }
+]

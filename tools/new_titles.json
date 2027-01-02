@@ -1,0 +1,8 @@
+{
+ "electrolyzer-blocks-wind-following": "One large electrolyzer or many small blocks on wind power?",
+ "electrolyzer-grid-reserve-cost": "What does a reserve for the grid cost an electrolyzer?",
+ "green-hydrogen-hourly-matching": "How much wind does green hydrogen need, matched by the month or by the hour?",
+ "hydrogen-cavern-storage-value": "What does a hydrogen cavern save, and when is a large one needed?",
+ "town-heat-from-cheap-power": "How much heat of a town can come from cheap power?",
+ "hydrogen-pipeline-repurposing": "How much hydrogen fits through an old gas pipe?"
+}

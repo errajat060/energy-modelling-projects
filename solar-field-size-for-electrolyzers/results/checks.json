@@ -1,0 +1,71 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "EUR per kg with the best ratio, every 26th hour",
+  "value": 7.963230121,
+  "python": 7.963230121292002,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "EUR per kg with the best ratio, every 26th hour",
+  "value": 7.963230121,
+  "python": 7.963230121292002,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg, 1 MW of panels per MW",
+  "value": 11.46595096,
+  "python": 11.46595095851894,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg, 1.7 MW of panels per MW",
+  "value": 8.182813001,
+  "python": 8.182813000883902,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg, best ratio",
+  "value": 7.91157057,
+  "python": 7.91157056999603,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg, 4 MW of panels per MW",
+  "value": 8.793302055,
+  "python": 8.79330205531176,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per kg with power from the grid",
+  "value": 5.551597209,
+  "python": 5.551597208666004,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "best ratio of panels to electrolyzers",
+  "value": 2.252195474,
+  "python": 2.2521954763167513,
+  "tolerance": 0.0001,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

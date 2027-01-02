@@ -1,0 +1,87 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "hours of the need covered in two weeks, store for 24 hours",
+  "value": 212.6605953523,
+  "python": 212.6605953522655,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "hours of the need covered in two weeks, store for 24 hours",
+  "value": 212.6605953523,
+  "python": 212.6605953522655,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, store for 0 hours",
+  "value": 0.606156031,
+  "python": 0.6061560309515375,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, store for 12 hours",
+  "value": 0.7960018884,
+  "python": 0.7960018883920047,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, store for 24 hours",
+  "value": 0.8265004695,
+  "python": 0.8265004695087176,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, store for 168 hours",
+  "value": 0.8766830822,
+  "python": 0.8766830821921768,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, sun only, store for 0 hours",
+  "value": 0.4118511144,
+  "python": 0.41185111438807565,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, sun only, store for 24 hours",
+  "value": 0.70529851,
+  "python": 0.7052985099887318,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, wind only, store for 0 hours",
+  "value": 0.4966710457,
+  "python": 0.496671045699851,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share covered, wind only, store for 24 hours",
+  "value": 0.6603447083,
+  "python": 0.6603447083037628,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]

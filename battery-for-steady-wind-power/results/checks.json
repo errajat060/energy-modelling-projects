@@ -1,0 +1,71 @@
+[
+ {
+  "program": "GAMS CPLEX",
+  "what": "MWh from the battery in two weeks, 4 hours",
+  "value": 607.42274674,
+  "python": 607.4227467423565,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GAMS HIGHS",
+  "what": "MWh from the battery in two weeks, 4 hours",
+  "value": 607.42274674,
+  "python": 607.4227467423565,
+  "tolerance": 1e-07,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered, battery for 0 hours",
+  "value": 0.6040646504,
+  "python": 0.6040646504432462,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered, battery for 4 hours",
+  "value": 0.6470665094,
+  "python": 0.6470665093522916,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered, battery for 12 hours",
+  "value": 0.6879341318,
+  "python": 0.6879341318305058,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "share of the need covered, battery for 48 hours",
+  "value": 0.7707094745,
+  "python": 0.7707094745449274,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MWh, surplus is lost otherwise, 4 hours",
+  "value": 127.7763794,
+  "python": 127.77637944925337,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "GNU Octave",
+  "what": "EUR per MWh of the surplus at the market",
+  "value": 63.40734875,
+  "python": 63.40734874887413,
+  "tolerance": 1e-08,
+  "result": "PASS"
+ },
+ {
+  "program": "MATLAB",
+  "what": "not run yet",
+  "result": "SKIP"
+ }
+]
